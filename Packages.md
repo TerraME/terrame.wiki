@@ -206,9 +206,7 @@ The command to build the documentation of a package is:
 terrame -package pkg -doc
 ```
 
-TerraME will automatically create folder doc in the respective package and save the HTML documentation in such folder.
-
-The tool to test the documentation executes the following verifications:
+TerraME will automatically create folder doc in the respective package and save the HTML documentation in such folder. The tool to test the documentation executes the following verifications:
 
 1. Check if every declared function of the package is documented.
 2. Check if every parameter is documented.
@@ -219,7 +217,7 @@ The tool to test the documentation executes the following verifications:
 7. Check if all data files are documented.
 8. Check if every internal link is valid.
 
-The documentation of TerraME is written using a slightly changed version of LuaDoc. Every non-local function of the package should be documented (Local functions cannot be documented). LuaDoc looks for the sequence of three minus signs (---). This sequence of characters indicates the beginning of a documented comment. The documentation ends with the first line of code found. The following code defines a function and its documentation.
+The documentation of TerraME is written using a slightly changed version of LuaDoc. Every non-local function of the package should be documented (Local functions cannot be documented). LuaDoc looks for the sequence of three minus signs (```---```). This sequence of characters indicates the beginning of a documented comment. The documentation ends with the first line of code found. The following code defines a function and its documentation.
 
 ```lua
 --- Round a number given its value and a precision.
@@ -231,8 +229,8 @@ function round(num, idp)
 end 
 ```
 
-The first sentence (until the first period) will be the resume. The last two, which begins with -- 
-@param, will compound the parameters section. The other lines will complete the description of the function. The corresponding documentation should be something like:
+The first sentence (until the first period) will be the resume. The last two, which begins with ```-- 
+@param```, will compound the parameters section. The other lines will complete the description of the function. The corresponding documentation should be something like:
 
 ``` lua
 --- Type to generate random numbers.
@@ -253,13 +251,17 @@ The parameters are then described as data<dot><parameter-name>. In the HTML, we 
 The function with the same name of the file (removing “.lua”) will be shown on the top of the HTML. Then the other functions are described in alphabetical order.
 
 The following tags are available to document packages:
-_@param <word> <text>_
+
+```@param <word> <text>```
+
     Describe function parameters. It requires the name of the parameter and its description.
 
-_@usage <text>_
+```@usage <text>```
+
     Describe the usage of the function or variable.
 
-_@tabular <word>_
+```@tabular <word>```
+
 
 ```lua
 -- @tabular strategy
@@ -272,23 +274,29 @@ _@tabular <word>_
 -- name, self, wrap \    
 -- "vonneumann" & Rook Neighborhood. & & name, self, wrap
 ```
-Builds a table for a given parameter of a function with named parameters. Values of the table are separated by “&” (for new columns) or “\” (for new lines). The first line of the table is recognised as titles, and not fields, so they will be displayed in bold font. If any of this names have the word “Parameters” then all the elements of the column need to be argument of the function. Additionally, LuaDoc will check if all parameters of the function are used in this column at least once. See the example below:
-_@see <text>_
-    Refers to other descriptions of functions or tables. Every reference in @see should follow the standard <file-without-.lua>:<function-name>. The HTML documentation will contain a link to such function.
 
-_@deprecated <link>_
+Builds a table for a given parameter of a function with named parameters. Values of the table are separated by “&” (for new columns) or “\” (for new lines). The first line of the table is recognised as titles, and not fields, so they will be displayed in bold font. If any of this names have the word “Parameters” then all the elements of the column need to be argument of the function. Additionally, LuaDoc will check if all parameters of the function are used in this column at least once. See the example below:
+
+```@see <text>```
+
+Refers to other descriptions of functions or tables. Every reference in ```@see``` should follow the standard <file-without-.lua>:<function-name>. The HTML documentation will contain a link to such function.
+
+```@deprecated <link>```
+
 Indicates that a given function is deprecated and will be removed in the next versions. The link describes the function that can be used instead of the deprecated one.
 
 ###Examples
 Examples are documented using the tag @example. All examples of a package should contain this and only this tag.
 
 ```@example <text>```
+
 Describes an example. This parameter does not require the --- in the beginning of the comment. Files with @header will be put in the group “Examples” in the menu bar. 
 
 ###Files without type
 Files without type are documented with @header:
 
 ```@header <text>```
+
 Describes the content of a file. This parameter does not require the --- in the beginning of the comment. It is useful when the source code does not have a function with the same name of the file. Files with ```@header``` will be put in the group “Functions” in the menu bar.  
 
 ###Data files
