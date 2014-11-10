@@ -17,23 +17,23 @@ end)
 ```
 customError("Package '"..package.."' is not installed.")
 ```
-*  **VII:**8. Todos os operadores de atribuição, lógicos (==, >, <, etc.) ou aritméticos (+, -, *, etc.) devem ter um espaço antes e outro depois. Adicionalmente, é possível ter operadores como o primeiro caracter válido de uma linha, mas nunca como último. Exemplo:
+*  **VII:** Todos os operadores de atribuição, lógicos (==, >, <, etc.) ou aritméticos (+, -, *, etc.) devem ter um espaço antes e outro depois. Adicionalmente, é possível ter operadores como o primeiro caracter válido de uma linha, mas nunca como último. Exemplo:
 ```
 expected =  - 0.450 * math.log(cell.distRoads)
             + 0.260 * 1 / cell.distPorts
             - 0.140 * cell.protectedArea
             + 5.313
 ```
-*  **IX:**9. Parenthesis inside of ifs should be avoided, using only when necessary. Note that ifs do not require parenthesis in Lua. Small ifs with only one command can be written in only one line. Never use ```else if```, use ```elseif``` instead. Every ```then``` should be written in the same line of the ```if```.
-*  **VII:**10. Every ```for``` that has an increment of one should ommit the third parameter after ```=```, as it is the default value.
-*  **XI:**11. Operators ```#```, ```.```, ```..``` and ```:``` should not be preceded by empty space. 
-*  **XII:**12. Tables with only one attribute should be written in a single line. Tables with two attributes can have its attributes described in different lines. Tables with three or more attributes should have each attribute described in a separate line. One exception is when there are different tables with the same attributes, where all them can be described in a single line to simplify reading.
-*  **XIII:**13. Point and comma should be used in the source code, unless when separating commands in a single line.
-*  **XIV:**14. There should not exist an empty line separating two elements of a table, even when the table defines a new type.
-*  **XV:**15. There should not exist two blank lines in sequence.
-*  **XVI:**16. Although possible, comma after the last element of a table should be removed.
-*  **XVII:**17. Every line whould have up to 100 characters. Exceptions are allowed when there is a large string or arithmetical operation.
-*  **XVIII:**18. Elements of a table with a constant value should not be written using brackets. Use ```.``` instead. This way, the following code:
+*  **IX:** Parenthesis inside of ifs should be avoided, using only when necessary. Note that ifs do not require parenthesis in Lua. Small ifs with only one command can be written in only one line. Never use ```else if```, use ```elseif``` instead. Every ```then``` should be written in the same line of the ```if```.
+*  **VII:** Every ```for``` that has an increment of one should ommit the third parameter after ```=```, as it is the default value.
+*  **XI:** Operators ```#```, ```.```, ```..``` and ```:``` should not be preceded by empty space. 
+*  **XII:** Tables with only one attribute should be written in a single line. Tables with two attributes can have its attributes described in different lines. Tables with three or more attributes should have each attribute described in a separate line. One exception is when there are different tables with the same attributes, where all them can be described in a single line to simplify reading.
+*  **XIII:** Point and comma should be used in the source code, unless when separating commands in a single line.
+*  **XIV:** There should not exist an empty line separating two elements of a table, even when the table defines a new type.
+*  **XV:** There should not exist two blank lines in sequence.
+*  **XVI:** Although possible, comma after the last element of a table should be removed.
+*  **XVII:** Every line whould have up to 100 characters. Exceptions are allowed when there is a large string or arithmetical operation.
+*  **XVIII:** Elements of a table with a constant value should not be written using brackets. Use ```.``` instead. This way, the following code:
 ```lua
 switch(data, "strategy"): caseof {
     ["probability"] = function()  
@@ -55,8 +55,8 @@ switch(data, "strategy"): caseof {
     end
 }
 ```
-*  **XIX:**19. Every file should end with an empty line.
-*  **XX:**20. Every comment should have a space after ```--```.
-*  **XXI:**21. After a line that stops the simulation with one error there should not exist any command but an ```end```.
-*  **XXII:**22. Every line that contains an ```end``` should be follwed by an empty line, or by a line with another ```end```. 
-*  **XXIII:**23. An empty line should be used in the _end_ of something, not in the _beginning_. For example, there should not exist an empty line just after the declaration of a function, or between a comment and the source code it refers.
+*  **XIX:** Every file should end with an empty line.
+*  **XX:** Every comment should have a space after ```--```.
+*  **XXI:** After a line that stops the simulation with one error there should not exist any command but an ```end```.
+*  **XXII:** Every line that contains an ```end``` should be follwed by an empty line, or by a line with another ```end```. 
+*  **XXIII:** An empty line should be used in the _end_ of something, not in the _beginning_. For example, there should not exist an empty line just after the declaration of a function, or between a comment and the source code it refers.
