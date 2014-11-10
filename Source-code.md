@@ -1,4 +1,4 @@
-#Rules for Writting TerraME source code
+#Rules for Writing TerraME source code
 
 This small report describes some rules to write source code in TerraME. Its main usage is for TerraME developers, but it can also be used by modelers in general or package developers.
 
