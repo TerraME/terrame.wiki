@@ -231,6 +231,8 @@ function round(num, idp)
 end 
 ```
 
+The first sentence (until the first period) will be the resume. The last two, which begins with -- 
+@param, will compound the parameters section. The other lines will complete the description of the function. The corresponding documentation should be something like:
 
 ``` lua
 --- Type to generate random numbers.
@@ -243,3 +245,69 @@ function Random(data)
     -- ...
 end
 ```
+
+Note that the function gets parameters using names in the source code, but the parameters are described as positions in the HTML documentation. It is necessary to differentiate named from non-named parameters. In the case of non-named parameters (as above), the user does not use the name of the parameters, only their position, to call a function. When the parameters are named, the user needs to use the names explicitly. In this case, the function in the source code needs to get a single parameter named data. For instance:
+
+The parameters are then described as data<dot><parameter-name>. In the HTML, we have the following documentation:
+
+The function with the same name of the file (removing “.lua”) will be shown on the top of the HTML. Then the other functions are described in alphabetical order.
+
+The following tags are available to document packages:
+_@param <word> <text>_
+    Describe function parameters. It requires the name of the parameter and its description.
+
+_@usage <text>_
+    Describe the usage of the function or variable.
+
+_@tabular <word>_
+
+```lua
+-- @tabular strategy
+-- Strategy & Description & Compulsory Parameters & 
+-- Optional Parameters \
+-- "coord" & A bidirected relation. & target & name \
+-- "function" & A Neighborhood based on a function. & 
+-- filter & name \
+-- "moore"(default) & Eight touching Cells. & &
+-- name, self, wrap \    
+-- "vonneumann" & Rook Neighborhood. & & name, self, wrap
+```
+Builds a table for a given parameter of a function with named parameters. Values of the table are separated by “&” (for new columns) or “\” (for new lines). The first line of the table is recognised as titles, and not fields, so they will be displayed in bold font. If any of this names have the word “Parameters” then all the elements of the column need to be argument of the function. Additionally, LuaDoc will check if all parameters of the function are used in this column at least once. See the example below:
+_@see <text>_
+    Refers to other descriptions of functions or tables. Every reference in @see should follow the standard <file-without-.lua>:<function-name>. The HTML documentation will contain a link to such function.
+
+_@deprecated <link>_
+Indicates that a given function is deprecated and will be removed in the next versions. The link describes the function that can be used instead of the deprecated one.
+
+###Examples
+Examples are documented using the tag @example. All examples of a package should contain this and only this tag.
+
+_@example <text>_
+Describes an example. This parameter does not require the --- in the beginning of the comment. Files with @header will be put in the group “Examples” in the menu bar. 
+
+###Files without type
+Files without type are documented with @header:
+
+_@header <text>_
+Describes the content of a file. This parameter does not require the --- in the beginning of the comment. It is useful when the source code does not have a function with the same name of the file. Files with _@header_ will be put in the group “Functions” in the menu bar.  
+
+###Data files
+
+Data files are documented in a file called data.lua. This file should have only calls to Data() function, which takes as argument the following named parameters:
+
+*  **file:** A string (or vector of strings) with the name(s) of the documented file(s).
+*  **summary:** A string describing the data. 
+*  **source:** Where the data was taken from.
+*  **attributes:** A vector of strings, with the name of each attribute of the file.
+*  **types:** A vector of strings, with the types of each attribute. It must have the same size of parameter attributes.
+*  **description:** A vector of strings, with the description of each attribute. It must have the same size of parameter attributes.
+*  **reference:** A string describing a reference to be cited by those who want to use the file.
+Add example of a data.lua.
+Building Packages
+To build a package, we need to use the option -build:
+
+``
+terrame -build pkg
+```
+
+When this option is executed, TerraME will first check if the folder contains the required information, then it executes all the tests, builds the documentation, and then creates  a zip file with the content of the package.
