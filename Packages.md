@@ -316,7 +316,7 @@ Add example of a data.lua.
 ###Building Packages
 To build a package, we need to use the option -build:
 
-``
+```
 terrame -build pkg
 ```
 
