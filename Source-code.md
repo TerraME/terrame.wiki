@@ -1,4 +1,4 @@
-#Rules for Writing TerraME source code
+#Rules for Writing TerraME Source Code
 
 This small report describes some rules to write source code in TerraME. Its main usage is for TerraME developers, but it can also be used by modelers in general or package developers.
 
@@ -54,9 +54,9 @@ switch(data, "strategy"): caseof {
         checkUnnecessaryParameters(data, {"strategy"})
     end
 }
-``
+```
 19. Every file should end with an empty line.
 20. Every comment should have a space after ```--```.
-21. Depois de uma linha de código que gera um erro, não deve haver nenhum comando antes do end.
-22. Toda vez que existir um end no final de uma linha, a próxima linha tem que ser deixada em branco, a menos que seja outro end. Por exemplo, no caso de um if que termina na mesma linha.
-23. Deixar uma linha em branco deve ser usado apenas ao final de algo importante, e não no começo. Por exemplo, não deve-se colocar uma linha em branco logo após  a primeira linha da declaração de uma função (a menos que ela tenha apenas uma linha) ou entre um comentário e aquilo que o comentário explica. Um exemplo de bom uso é ao final de um forEach que tenha várias linhas de código.
+21. After a line that stops the simulation with one error there should not exist any command but an ```end```.
+22. Every line that contains an ```end``` should be follwed by an empty line, or by a line with another ```end```. 
+23. An empty line should be used in the _end_ of something, not in the _beginning_. For example, there should not exist an empty line just after the declaration of a function, or between a comment and the source code it refers.
