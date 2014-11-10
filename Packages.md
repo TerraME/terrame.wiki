@@ -290,10 +290,10 @@ Examples are documented using the tag @example. All examples of a package should
 
 ```@example <text>```
 
-Describes an example. This parameter does not require the --- in the beginning of the comment. Files with @header will be put in the group “Examples” in the menu bar. 
+Describes an example. This parameter does not require the ```---``` in the beginning of the comment. Files with ```@header``` will be put in the group “Examples” in the menu bar. 
 
 ###Files without type
-Files without type are documented with @header:
+Files without type are documented with ```@header```:
 
 ```@header <text>```
 
