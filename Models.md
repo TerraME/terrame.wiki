@@ -1,6 +1,76 @@
 # Model and Model instances in TerraME
 
-In TerraME, `Model` is a type useful for describing how a given model can be created, built, and executed.
+In TerraME, `Model` is a type useful for describing how a given model can be created, built, and executed. It contains functionalities to verify whether a given model instance was correctly created.
+
+##Parameters
+
+This section describes how model instances can be created according to the definition of the parameters of the model.
+
+###Number and boolean
+
+Number and boolean are the most basic values for a model. Whenever a model contains a variable number or boolean it means that they are the respective default values, and that model instances should have such type. For example,  the model below (`MyModel`) has two parameters, `par1` and `par2`. The fist one is a number and the second is a boolean.
+
+```lua
+MyModel = Model{
+    par1 = 3,
+    par2 = true,
+    build = function() end
+}
+```
+
+Some ways to build an instance of `MyModel` is shown below. The first three are valid commands, but the last one has an error that will stop the simulation. (When developing packages, usually models and models instances are in separated files).
+
+```lua
+m1 = MyModel{}
+m2 = MyModel{par1 = 5}
+m3 = MyModel{par1 = 0, par2 = false}
+m4 = MyModel{par1 = 2, par2 = 7}
+```
+
+###Strings
+
+### Non-named tables
+
+```lua
+mymodel = Model{
+    par1 = {1, 2, 3, 4, 5},
+    par2 = {"low", "medium", "high"}
+}
+```
+
+
+
+### Named tables
+
+
+```lua
+mymodel = Model{
+    par1 = 3,
+    par2 = {"low", "medium", "high"},
+    par3 = {min = 3, max = 5},
+    -- ...
+}
+```
+
+```lua
+scenario1 = mymodel{} -- par1 = 3, par2 = "low", par3.min = 3, par3.max = 5
+```
+
+```lua 
+scenario2 = mymodel{par2 = "medium", par3 = {max = 6}} -- par1 = 3, par3.min = 3
+```
+
+```lua 
+scenario3 = mymodel{par2 = "equal"} -- error: there is no such option in par2
+```
+
+```lua 
+scenario4 = mymodel{par3 = {average = 2}} -- error: there is no such name in par3
+```
+
+## Check and Setup
+
+
 
 ```lua
 Tube = Model{
@@ -20,6 +90,10 @@ Tube = Model{
     end
 }
 ```
+The declaration of a `Model` returns a constructor for that model. The attributes defined in the model have two objectives:
+1. Define the default value (or even the available values) for a given parameter.
+2. Define what th
+
 
 ```lua
 scenario0 = Tube{}
