@@ -210,7 +210,7 @@ The tool to test packages executes the following verifications:
 
 ##Documentation
 
-The documentation of TerraME is written using a slightly changed version of [LuaDoc](http://keplerproject.github.io/luadoc/). Every non-local function of the package should be documented (`local` functions cannot be documented). LuaDoc looks for the sequence of three minus signs (`---`). This sequence of characters indicates the beginning of a documented comment. The documentation ends with the first line of code found. The following code defines a function and its documentation.
+The documentation of TerraME is written using a slightly changed version of [LuaDoc](http://keplerproject.github.io/luadoc/). Every non-local function of the package should be documented (`local` functions cannot be documented). LuaDoc looks for the sequence of three minus signs (`---`) in the source code of the package. This sequence of characters indicates the beginning of a documented comment. The documentation ends with the first line of code found. The following code defines a function and its documentation.
 
 ```lua
 --- Round a number given its value and a precision.
@@ -224,6 +224,10 @@ end
 
 The first sentence (until the first period) will be the resume. The last two, which begins with `-- @param`, will compound the parameters section. The other lines will complete the description of the function. The corresponding documentation should be something like:
 
+XXXXXXXXXXXX
+
+Note that the function gets parameters using names in the source code, but the parameters are described as positions in the HTML documentation. It is necessary to differentiate named from non-named parameters. In the case of non-named parameters (as above), the user does not use the name of the parameters, only their position, to call a function. When the parameters are named, the user needs to use the names explicitly. In this case, the function in the source code needs to get a single parameter named data. For instance:
+
 ```lua
 --- Type to generate random numbers.
 -- @param data.seed A number to generate the pseudo-random numbers.
@@ -236,9 +240,9 @@ function Random(data)
 end
 ```
 
-Note that the function gets parameters using names in the source code, but the parameters are described as positions in the HTML documentation. It is necessary to differentiate named from non-named parameters. In the case of non-named parameters (as above), the user does not use the name of the parameters, only their position, to call a function. When the parameters are named, the user needs to use the names explicitly. In this case, the function in the source code needs to get a single parameter named data. For instance:
-
 The parameters are then described as `data.<parameter-name>`. In the HTML, we have the following documentation:
+
+XXXXXXXXXXXX
 
 The function with the same name of the file (removing “.lua”) will be shown on the top of the HTML. Then the other functions are described in alphabetical order.
 
@@ -248,13 +252,13 @@ The following tags are available to document packages:
 -- @param <word> <text>
 ```
 
-    Describe function parameters. It requires the name of the parameter and its description.
+Describe function parameters. It requires the name of the parameter and its description.
 
 ```lua
 -- @usage <text>
 ```
 
-    Describe the usage of the function or variable.
+Describe the usage of the function or variable.
 
 ```lua
 -- @tabular <parameter>
@@ -274,18 +278,24 @@ Builds a table for a given _parameter_ of a function with named parameters. Tabl
 -- "vonneumann" & Rook Neighborhood. & & name, self, wrap
 ```
 
-```@see <text>```
+```lua
+-- @see <text>
+```
 
 Refers to other descriptions of functions or tables. Every reference in ```@see``` should follow the standard `<file-without-.lua>:<function-name>`. The HTML documentation will contain a link to such function.
 
-```@deprecated <link>```
+```lua
+-- @deprecated <link>
+```
 
 Indicates that a given function is deprecated and will be removed in the next versions. The link describes the function that can be used instead of the deprecated one.
 
 ###Examples
 Examples are documented using the tag @example. All examples of a package should contain this and only this tag.
 
-```@example <text>```
+```lua
+-- @example <text>
+```
 
 Describes an example. This parameter does not require the `---` in the beginning of the comment. Files with `@header` will be put in the group “Examples” in the menu bar. 
 
@@ -293,7 +303,9 @@ Describes an example. This parameter does not require the `---` in the beginning
 
 Files without type are documented with `@header`:
 
-```@header <text>```
+```lua
+-- @header <text>
+```
 
 Describes the content of a file. This parameter does not require the `---` in the beginning of the comment. It is useful when the source code does not have a function with the same name of the file. Files with `@header` will be put in the group “Functions” in the menu bar.  
 
@@ -322,9 +334,9 @@ The tool to build the documentation executes the following verifications:
 
 1. Check if every declared function of the package is documented.
 2. Check if every parameter is documented.
-3. Check if every tabular uses all available arguments of the function.
+3. Check if every `@tabular` uses all available arguments of the function.
 4. Check if there is any unnecessary tag in the documentation.
-5. Check if every global function or functions inside of global tables have an `@usage`, and if they contain a call to the function itself.
+5. Check if every global function or functions inside of global tables have an `@usage`, and if each of them contains a call to the function itself.
 6. Check if all examples are documented.
 7. Check if all data files are documented.
 8. Check if every internal link is valid.
