@@ -17,11 +17,11 @@ authors = "INPE and TerraLAB/UFOP"
 contact = "pedro.andrade@inpe.br, tiago@iceb.ufop.br"
 content = "Detailed description of the package"
 ```
-* **lua:** a folder with the source code of the package. The functions in the files of this folder will be available for the simulation when the user loads the package using require(). See section Types and Functions for more details.
-* **load.lua:** an optional file that describes the order that the files in lua folder will be loaded. If this file does not exist, the files will be loaded in alphabetical order. If lua folder contains other folders, they will not be loaded automatically if load.la does not exist.
+* **lua:** a folder with the source code of the package. The functions in the files of this folder will be available for the simulation when the user loads the package using `require()`. See section _Types, Models, and Functions_ for more details.
+* **load.lua:** an optional file that describes the order that the files in lua folder will be loaded. If this file does not exist, the files will be loaded in alphabetical order. If lua folder contains other folders, they will not be loaded automatically if load.lua does not exist.
 *  **tests:** A folder with unit tests for the package. See section Tests for more details.
 *  **examples:** A folder with examples of the package. See section Tests and Documentation for more details.
-*  **data:** A folder with files storing data that can be used by the tests or the examples of the package. These files are typically used to build CellularSpaces, Societies, Neighborhoods, SocialNetworks, or placements, but can have any other use. The user can handle files in this folder using function file, available in TerraME (see its documentation in Package). For example:
+*  **data:** A folder with files storing data that can be used by the tests or the examples of the package. These files are typically used to build CellularSpaces, Societies, Neighborhoods, SocialNetworks, or placements, but can have any other use. The user can handle files in this folder using `file()`, available in TerraME (see its documentation in Package). For example:
 ```lua
 local cs = CellularSpace{
     database = file("Costanza.map", "calibration")
