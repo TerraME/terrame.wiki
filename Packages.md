@@ -254,8 +254,8 @@ Refers to other descriptions of functions or tables. Every reference in ```@see`
 
 Indicates that a given function is deprecated and will be removed in the next versions. The `<link>` describes the function that can be used instead of the deprecated one.
 
-###Functions with named parameters
-When the parameters are named, the user needs to use the names explicitly. In this case, the function in the source code needs to get a single parameter named data. For instance:
+###Types and functions with named parameters
+When the parameters are named, which is the case of types and possibly other functions in the package, the user needs to use the names explicitly. In this case, the function in the source code needs to get a single parameter named `data`. For instance:
 
 ```lua
 --- Type to generate random numbers.
@@ -273,6 +273,21 @@ The parameters are then described as `data.<parameter-name>`. In the HTML, we ha
 ![Random](http://www.leg.ufpr.br/~pedro/tme-git/random.png)
 
 The function with the same name of the file (removing “.lua”) will be shown on the top of the HTML. Then the other functions are described in alphabetical order.
+
+In the case of new types, the first argument of all functions (which is `self`) should not be documented, as it will comes from the element in the left of the `:` in the function call. For example:
+
+```lua
+--- Reset the seed to generate random numbers.
+-- @param seed A positive integer number.
+-- @usage value = random:reSeed(1)
+reSeed = function(self, seed)
+    -- ...
+end
+```
+will produce the following HTML documentation:
+
+![reSeed](http://www.leg.ufpr.br/~pedro/tme-git/reSeed.png)
+
 
 Every function with named parameters can have HTML tables. It is useful to describe parameters that represent strategies or options, described as strings.
 
