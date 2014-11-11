@@ -1,6 +1,6 @@
 # Building TerraME Packages
 
-Contributions to TerraME can be made in the form of packages. A package encapsulates a set of functionalities with a given purpose. This report describes the rules for building and validating packages in TerraME. A good way to learn about how to build packages in TerraME is by studying the code of some of the available packages. Additional information about packages can be found in the TerraME documentation, more specifically in UnitTest type and Package functions.
+Contributions to TerraME can be made in the form of packages. A package encapsulates a set of functionalities with a given purpose. This report describes the rules for building and validating packages in TerraME. A good way to learn about how to build packages in TerraME is by studying the code of some of the available packages. Additional information about packages can be found in the TerraME documentation, more specifically in `UnitTest` type and `Package` functions.
 
 ###General Structure
 
@@ -19,8 +19,8 @@ content = "Detailed description of the package"
 ```
 * **lua:** a folder with the source code of the package. The functions in the files of this folder will be available for the simulation when the user loads the package using `require()`. See section _Types, Models, and Functions_ for more details.
 * **load.lua:** an optional file that describes the order that the files in lua folder will be loaded. If this file does not exist, the files will be loaded in alphabetical order. If lua folder contains other folders, they will not be loaded automatically if load.lua does not exist.
-*  **tests:** A folder with unit tests for the package. See section Tests for more details.
-*  **examples:** A folder with examples of the package. See section Tests and Documentation for more details.
+*  **tests:** A folder with unit tests for the package. See section _Tests_ for more details.
+*  **examples:** A folder with examples of the package. See section _Tests_ and _Documentation_ for more details.
 *  **data:** A folder with files storing data that can be used by the tests or the examples of the package. These files are typically used to build CellularSpaces, Societies, Neighborhoods, SocialNetworks, or placements, but can have any other use. The user can handle files in this folder using `file()`, available in TerraME (see its documentation in Package). For example:
 ```lua
 local cs = CellularSpace{
