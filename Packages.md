@@ -196,6 +196,7 @@ terrame -package pkg -test test-file.lua
 ```
 
 The tool to test packages executes the following verifications:
+
 1. Check if the package can be loaded.
 2. Check if the package prints messages when loading.
 3. Check if every test function executes correctly, checking its asserts.
@@ -209,24 +210,7 @@ The tool to test packages executes the following verifications:
 
 ##Documentation
 
-The command to build the documentation of a package is:
-
-```
-terrame -package pkg -doc
-```
-
-TerraME will automatically create folder doc in the respective package and save the HTML documentation in such folder. The tool to test the documentation executes the following verifications:
-
-1. Check if every declared function of the package is documented.
-2. Check if every parameter is documented.
-3. Check if every tabular uses all available arguments of the function.
-4. Check if there is any unnecessary tag in the documentation.
-5. Check if every global function or functions inside of global tables have an `@usage`, and if they contain a call to the function itself.
-6. Check if all examples are documented.
-7. Check if all data files are documented.
-8. Check if every internal link is valid.
-
-The documentation of TerraME is written using a slightly changed version of LuaDoc. Every non-local function of the package should be documented (`local` functions cannot be documented). LuaDoc looks for the sequence of three minus signs (`---`). This sequence of characters indicates the beginning of a documented comment. The documentation ends with the first line of code found. The following code defines a function and its documentation.
+The documentation of TerraME is written using a slightly changed version of [LuaDoc](http://keplerproject.github.io/luadoc/). Every non-local function of the package should be documented (`local` functions cannot be documented). LuaDoc looks for the sequence of three minus signs (`---`). This sequence of characters indicates the beginning of a documented comment. The documentation ends with the first line of code found. The following code defines a function and its documentation.
 
 ```lua
 --- Round a number given its value and a precision.
@@ -240,7 +224,7 @@ end
 
 The first sentence (until the first period) will be the resume. The last two, which begins with `-- @param`, will compound the parameters section. The other lines will complete the description of the function. The corresponding documentation should be something like:
 
-``` lua
+```lua
 --- Type to generate random numbers.
 -- @param data.seed A number to generate the pseudo-random numbers.
 -- Default is the current time of the system.
@@ -260,15 +244,21 @@ The function with the same name of the file (removing “.lua”) will be shown 
 
 The following tags are available to document packages:
 
-```@param <word> <text>```
+```lua
+-- @param <word> <text>
+```
 
     Describe function parameters. It requires the name of the parameter and its description.
 
-```@usage <text>```
+```lua
+-- @usage <text>
+```
 
     Describe the usage of the function or variable.
 
-```@tabular <parameter>```
+```lua
+-- @tabular <parameter>
+```
 
 Builds a table for a given _parameter_ of a function with named parameters. Tables are placed in the same order of its declaration, so it might be placed above or below the description of its _parameter_. Values of the table are separated by `&` (for new columns) or `\` (for new lines). The first line of the table is recognised as titles, and not fields, so they will be displayed in bold font. If any of this names have the word `Parameters` then all the elements of the column need to be argument of the function. Additionally, LuaDoc will check if all parameters of the function are used in this column at least once. See the example below:
 
@@ -321,6 +311,32 @@ Data files are documented in a file called data.lua. This file should have only 
 
 Add example of a data.lua.
 
+###Building documentation
+The command to build the documentation of a package is:
+
+```
+terrame -package pkg -doc
+```
+
+The tool to build the documentation executes the following verifications:
+
+1. Check if every declared function of the package is documented.
+2. Check if every parameter is documented.
+3. Check if every tabular uses all available arguments of the function.
+4. Check if there is any unnecessary tag in the documentation.
+5. Check if every global function or functions inside of global tables have an `@usage`, and if they contain a call to the function itself.
+6. Check if all examples are documented.
+7. Check if all data files are documented.
+8. Check if every internal link is valid.
+
+TerraME will automatically create folder doc in the respective package and save the HTML documentation in such folder. It will create the following HTML webpages:
+
+1. A webpage describing the package using the content of description.lua.
+2. One webpage for each file in the folder that contain a type or functions.
+3. One webpage for the `Models`.
+4. One webpage for the examples.
+5. One webpage for the data, using data.lua.
+
 ##Building Packages
 To build a package, we need to use the option -build:
 
@@ -329,5 +345,3 @@ terrame -build pkg
 ```
 
 When this option is executed, TerraME will first check if the folder contains the required information, then it executes all the tests, builds the documentation, and then creates  a zip file with the content of the package.
-
-
