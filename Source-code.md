@@ -17,7 +17,7 @@ end)
 ```
 customError("Package '"..package.."' is not installed.")
 ```
-*  **VII:** Todos os operadores de atribuição, lógicos (==, >, <, etc.) ou aritméticos (+, -, *, etc.) devem ter um espaço antes e outro depois. Adicionalmente, é possível ter operadores como o primeiro caracter válido de uma linha, mas nunca como último. Exemplo:
+*  **VII:** Assign operator (`=`), logic operators (`==`, `>`, `<`, etc.), and arithmetic operators (`+`, `-`, `*`, etc.) should follow and be follwed by an empty space. Additionally, it is possible to have such operators as the first valid character of a line, but not as the last one. For example:
 ```
 expected =  - 0.450 * math.log(cell.distRoads)
             + 0.260 * 1 / cell.distPorts
