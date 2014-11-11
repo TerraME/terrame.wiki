@@ -260,8 +260,9 @@ The following tags are available to document packages:
 
     Describe the usage of the function or variable.
 
-```@tabular <word>```
+```@tabular <parameter>```
 
+Builds a table for a given _parameter_ of a function with named parameters. Tables are placed in the same order of its declaration, so it might be placed above or below the description of its _parameter_. Values of the table are separated by `&` (for new columns) or `\` (for new lines). The first line of the table is recognised as titles, and not fields, so they will be displayed in bold font. If any of this names have the word “Parameters” then all the elements of the column need to be argument of the function. Additionally, LuaDoc will check if all parameters of the function are used in this column at least once. See the example below:
 
 ```lua
 -- @tabular strategy
@@ -274,8 +275,6 @@ The following tags are available to document packages:
 -- name, self, wrap \    
 -- "vonneumann" & Rook Neighborhood. & & name, self, wrap
 ```
-
-Builds a table for a given parameter of a function with named parameters. Values of the table are separated by “&” (for new columns) or “\” (for new lines). The first line of the table is recognised as titles, and not fields, so they will be displayed in bold font. If any of this names have the word “Parameters” then all the elements of the column need to be argument of the function. Additionally, LuaDoc will check if all parameters of the function are used in this column at least once. See the example below:
 
 ```@see <text>```
 
@@ -297,7 +296,7 @@ Files without type are documented with ```@header```:
 
 ```@header <text>```
 
-Describes the content of a file. This parameter does not require the --- in the beginning of the comment. It is useful when the source code does not have a function with the same name of the file. Files with ```@header``` will be put in the group “Functions” in the menu bar.  
+Describes the content of a file. This parameter does not require the `---` in the beginning of the comment. It is useful when the source code does not have a function with the same name of the file. Files with ```@header``` will be put in the group “Functions” in the menu bar.  
 
 ###Data files
 
