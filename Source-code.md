@@ -7,7 +7,7 @@ This small report describes some rules to write source code in TerraME. Its main
 * **III:** Source code should not contain any special character such as á or õ.
 * **IV:** After every comma there should exist an empty space or an end of line. Before the comma, there should not exist any space. This rule has priority over any other rule.
 * **V:** There should not exist empty space before opening a parenthesis. In the same way, there should not exist any empty space before closing parenthesis. The same rule is applied for brackets and braces.
-* **VI:** Second order functions should use only one indentation, as it adds only one scope. All arguments should be declared in the first line, with the function being the last argument. The last line of the second order function should have ```end)```, in the following way:
+* **VI:** Second order functions should use only one indentation, as it adds only one scope. All arguments should be declared in the first line, with the function being the last argument. The last line of the second order function should have `end)`, in the following way:
 ```lua
 forEachNeighbor(cell, "id", function(cell, neighbor)
     neighbor.value = neighbor.value + 1
