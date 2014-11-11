@@ -224,7 +224,7 @@ end
 
 The first sentence (until the first period) will be the resume. The last two, which begins with `-- @param`, will compound the parameters section. The other lines will complete the description of the function. The corresponding documentation should be something like:
 
-XXXXXXXXXXXX
+![round](http://www.leg.ufpr.br/~pedro/tme-git/round.png)
 
 Note that the function gets parameters using names in the source code, but the parameters are described as positions in the HTML documentation. It is necessary to differentiate named from non-named parameters. In the case of non-named parameters (as above), the user does not use the name of the parameters, only their position, to call a function. When the parameters are named, the user needs to use the names explicitly. In this case, the function in the source code needs to get a single parameter named data. For instance:
 
@@ -241,8 +241,7 @@ end
 ```
 
 The parameters are then described as `data.<parameter-name>`. In the HTML, we have the following documentation:
-
-XXXXXXXXXXXX
+![Random](http://www.leg.ufpr.br/~pedro/tme-git/random.png)
 
 The function with the same name of the file (removing “.lua”) will be shown on the top of the HTML. Then the other functions are described in alphabetical order.
 
@@ -277,6 +276,7 @@ Builds a table for a given _parameter_ of a function with named parameters. Tabl
 -- name, self, wrap \    
 -- "vonneumann" & Rook Neighborhood. & & name, self, wrap
 ```
+![@tabular](http://www.leg.ufpr.br/~pedro/tme-git/table-createNeighborhood.png)
 
 ```lua
 -- @see <text>
