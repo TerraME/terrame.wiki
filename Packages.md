@@ -226,7 +226,36 @@ The first sentence (until the first period) will be the resume. The last two, wh
 
 ![round](http://www.leg.ufpr.br/~pedro/tme-git/round.png)
 
-Note that the function gets parameters using names in the source code, but the parameters are described as positions in the HTML documentation. It is necessary to differentiate named from non-named parameters. In the case of non-named parameters (as above), the user does not use the name of the parameters, only their position, to call a function. When the parameters are named, the user needs to use the names explicitly. In this case, the function in the source code needs to get a single parameter named data. For instance:
+Note that the function gets parameters using names in the source code, but the parameters are described as positions in the HTML documentation. It is necessary to differentiate named from non-named parameters. In the case of non-named parameters (as above), the user does not use the name of the parameters, only their position, to call a function. 
+
+### Basic tags
+
+```lua
+-- @param <word> <text>
+```
+
+Describe function parameters. It requires the name of the parameter (`<word>`) and its description (`<text>`).
+
+```lua
+-- @usage <text>
+```
+
+Describe the usage of the function or variable.
+
+```lua
+-- @see <text>
+```
+
+Refers to other descriptions of functions or tables. Every reference in ```@see``` should follow the standard `<file-without-.lua>:<function-name>`. The HTML documentation will contain a link to such function.
+
+```lua
+-- @deprecated <link>
+```
+
+Indicates that a given function is deprecated and will be removed in the next versions. The `<link>` describes the function that can be used instead of the deprecated one.
+
+###Functions with named parameters
+When the parameters are named, the user needs to use the names explicitly. In this case, the function in the source code needs to get a single parameter named data. For instance:
 
 ```lua
 --- Type to generate random numbers.
@@ -245,25 +274,13 @@ The parameters are then described as `data.<parameter-name>`. In the HTML, we ha
 
 The function with the same name of the file (removing “.lua”) will be shown on the top of the HTML. Then the other functions are described in alphabetical order.
 
-The following tags are available to document packages:
-
-```lua
--- @param <word> <text>
-```
-
-Describe function parameters. It requires the name of the parameter and its description.
-
-```lua
--- @usage <text>
-```
-
-Describe the usage of the function or variable.
+Every function with named parameters can have HTML tables. It is useful to describe parameters that represent strategies or options, described as strings.
 
 ```lua
 -- @tabular <parameter>
 ```
 
-Builds a table for a given _parameter_ of a function with named parameters. Tables are placed in the same order of its declaration, so it might be placed above or below the description of its _parameter_. Values of the table are separated by `&` (for new columns) or `\` (for new lines). The first line of the table is recognised as titles, and not fields, so they will be displayed in bold font. If any of this names have the word `Parameters` then all the elements of the column need to be argument of the function. Additionally, LuaDoc will check if all parameters of the function are used in this column at least once. See the example below:
+Tag `@tabular` builds a table for a given `<parameter>` of a function with named parameters. Tables are placed in the same order of its declaration, so it might be placed above or below the description of its parameter. Values of the table are separated by `&` (for new columns) or `\` (for new lines). The first line of the table is recognised as titles, and not fields, so they will be displayed in bold font. If any of this names have the word `Parameters` then all the elements of the column need to be argument of the function. Additionally, LuaDoc will check if all parameters of the function are used in this column at least once. The example below describes a `@tabular`:
 
 ```lua
 -- @tabular strategy
@@ -276,28 +293,10 @@ Builds a table for a given _parameter_ of a function with named parameters. Tabl
 -- name, self, wrap \    
 -- "vonneumann" & Rook Neighborhood. & & name, self, wrap
 ```
+
+The table below will then be created:
+
 ![@tabular](http://www.leg.ufpr.br/~pedro/tme-git/table-createNeighborhood.png)
-
-```lua
--- @see <text>
-```
-
-Refers to other descriptions of functions or tables. Every reference in ```@see``` should follow the standard `<file-without-.lua>:<function-name>`. The HTML documentation will contain a link to such function.
-
-```lua
--- @deprecated <link>
-```
-
-Indicates that a given function is deprecated and will be removed in the next versions. The link describes the function that can be used instead of the deprecated one.
-
-###Examples
-Examples are documented using the tag `@example`. All examples of a package should contain this and only this tag.
-
-```lua
--- @example <text>
-```
-
-The `<text>` describes the example. This parameter does not require the `---` in the beginning of the comment. 
 
 ###Files without type
 
@@ -338,6 +337,15 @@ data{
     summary = "Land cover data on Parque Nacional das Emas, Brazil"
 }
 ```
+
+###Examples
+Examples are documented using the tag `@example`. All examples of a package should contain this and only this tag.
+
+```lua
+-- @example <text>
+```
+
+The `<text>` describes the example. This parameter does not require the `---` in the beginning of the comment. 
 
 ###Building documentation
 The command to build the documentation of a package is:
