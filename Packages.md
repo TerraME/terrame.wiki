@@ -291,13 +291,13 @@ Refers to other descriptions of functions or tables. Every reference in ```@see`
 Indicates that a given function is deprecated and will be removed in the next versions. The link describes the function that can be used instead of the deprecated one.
 
 ###Examples
-Examples are documented using the tag @example. All examples of a package should contain this and only this tag.
+Examples are documented using the tag `@example`. All examples of a package should contain this and only this tag.
 
 ```lua
 -- @example <text>
 ```
 
-Describes an example. This parameter does not require the `---` in the beginning of the comment. Files with `@header` will be put in the group “Examples” in the menu bar. 
+The `<text>` describes the example. This parameter does not require the `---` in the beginning of the comment. 
 
 ###Files without type
 
@@ -307,11 +307,11 @@ Files without type are documented with `@header`:
 -- @header <text>
 ```
 
-Describes the content of a file. This parameter does not require the `---` in the beginning of the comment. It is useful when the source code does not have a function with the same name of the file. Files with `@header` will be put in the group “Functions” in the menu bar.  
+The `<text>` describes the content of a file. This parameter does not require the `---` in the beginning of the comment.
 
 ###Data files
 
-Data files are documented in a file called data.lua. This file should have only calls to `Data()` function, which takes as argument the following named parameters:
+Data files are documented in a file called data.lua. This file should have only calls to `data()`, which takes as argument the following named parameters:
 
 *  `file`: A string (or vector of strings) with the name(s) of the documented file(s).
 *  `summary`: A string describing the data. 
@@ -321,7 +321,23 @@ Data files are documented in a file called data.lua. This file should have only 
 *  `description`: A vector of strings, with the description of each attribute. It must have the same size of parameter attributes.
 *  `reference`: A string describing a reference to be cited by those who want to use the file.
 
-Add example of a data.lua.
+An example of a data.lua is shown below:
+
+```lua
+data{
+    file = "agents.csv",
+    summary = "A simple set of four agents",
+    attributes = {"name", "age"},
+    types = {"string", "number"},
+    description = {"Name of the agent", "Age of the agent"}
+}
+
+data{
+    file = {"db_emas.mdb"},
+    reference = "Almeida, Rodolfo M., et al. (2008) ...",
+    summary = "Land cover data on Parque Nacional das Emas, Brazil"
+}
+```
 
 ###Building documentation
 The command to build the documentation of a package is:
@@ -344,9 +360,10 @@ The tool to build the documentation executes the following verifications:
 TerraME will automatically create folder doc in the respective package and save the HTML documentation in such folder. It will create the following HTML webpages:
 
 1. A webpage describing the package using the content of description.lua.
-2. One webpage for each file in the folder that contain a type or functions.
+2. One webpage for each file in the folder that contain a type. The beginning of such webpages will describe the constructor of the type. Such files will be put in the group “Types” in the menu bar.
+3. One webpage for each file that contains functions (with `@header`). Such files will be put in the group “Functions” in the menu bar.
 3. One webpage for the `Models`.
-4. One webpage for the examples.
+4. One webpage for all `@example`.
 5. One webpage for the data, using data.lua.
 
 ##Building Packages
