@@ -2,11 +2,11 @@
 
 Contributions to TerraME can be made in the form of packages. A package encapsulates a set of functionalities with a given purpose. This report describes the rules for building and validating packages in TerraME. A good way to learn about how to build packages in TerraME is by studying the code of some of the available packages. Additional information about packages can be found in the TerraME documentation, more specifically in `UnitTest` type and `Package` functions.
 
-###General Structure
+##General Structure
 
 A package is stored as a folder. It should contain the following internal folders and files:
 
-* **description.lua:** A compulsory Lua file that describes the package. It must have the following string variables: `package`, `title` (optional title for the HTML documentation), `version`, `date`, `authors`, `contact`, `content`, and `url` (optional). For example:
+* **description.lua:** Compulsory Lua file that describes the package. It must have the following string variables: `package`, `title` (optional title for the HTML documentation), `version`, `date`, `authors`, `contact`, `content`, and `url` (optional). For example:
 ```lua
 version = "2.0"
 date = "17 October 2014"
@@ -17,11 +17,11 @@ authors = "INPE and TerraLAB/UFOP"
 contact = "pedro.andrade@inpe.br, tiago@iceb.ufop.br"
 content = "Detailed description of the package"
 ```
-* **lua:** a folder with the source code of the package. The functions in the files of this folder will be available for the simulation when the user loads the package using `require()`. See section _Types, Models, and Functions_ for more details.
-* **load.lua:** an optional file that describes the order that the files in lua folder will be loaded. If this file does not exist, the files will be loaded in alphabetical order. If lua folder contains other folders, they will not be loaded automatically if load.lua does not exist.
-*  **tests:** A folder with unit tests for the package. See section _Tests_ for more details.
-*  **examples:** A folder with examples of the package. See section _Tests_ and _Documentation_ for more details.
-*  **data:** A folder with files storing data that can be used by the tests or the examples of the package. These files are typically used to build CellularSpaces, Societies, Neighborhoods, SocialNetworks, or placements, but can have any other use. The user can handle files in this folder using `file()`, available in TerraME (see its documentation in `Package`). For example:
+* **lua:** Folder with the source code of the package. The functions in the files of this folder will be available for the simulation when the user loads the package using `require()`. See section _Types, Models, and Functions_ for more details.
+* **load.lua:** Optional file that describes the order that the files in lua folder will be loaded. If this file does not exist, the files will be loaded in alphabetical order. If lua folder contains other folders, they will not be loaded automatically if load.lua does not exist.
+*  **tests:** Folder with unit tests for the package. See section _Tests_ for more details.
+*  **examples:** Folder with examples of the package. See section _Tests_ and _Documentation_ for more details.
+*  **data:** Folder with files storing data that can be used by tests or examples of the package. These files are typically used to build CellularSpaces, Societies, Neighborhoods, SocialNetworks, or placements, but can have any other usage. The user can handle files in this folder using `file()`, available in TerraME (see its documentation in `Package`). For example:
 ```lua
 local cs = CellularSpace{
     database = file("Costanza.map", "calibration")
@@ -29,7 +29,7 @@ local cs = CellularSpace{
 ```
 *  **data.lua:** A lua file that documents all data files. See section _Documentation_ for more details.
 
-###Types, Models, and Functions
+##Types, Models, and Functions
 
 In a package, source code files group functions with similar purposes. There are three types of files in TerraME:
 *  **Model:** Declares a model. Instances of the model can be implemented in the examples of the package. The name of the file should have the same name of the model, plus “.lua”. Each Model of a package should be implemented in a different file.
@@ -38,28 +38,9 @@ In a package, source code files group functions with similar purposes. There are
 
 In any of the files above, if it contains internal functions that should not be published by the package, such functions need to be declared as `local`.
 
-###Tests
+##Tests
 
-The command to test a package is:
-```
-terrame -package pkg -test
-```
-
-The tool to test packages execute the following verifications:
-1. Check if the package can be loaded.
-2. Check if the package prints messages when loading.
-3. Check if every test function executes correctly, checking its asserts.
-4. Check if every test function has at least one assert.
-5. Check if every test function exists in the source code of the package. If the name of a file that contains a set of tests does not match any file in the source code, this verification is ignored for such file.
-6. Check if any function creates global variables when executed. Global variables should be created only then the package is loaded.
-7. Check if the tests execute some `print()`. It is possible to `print()` only in the examples. 
-8. Check if error messages point to the test files. This can occur when the package uses Lua functions `error()` or `assert()` directly, instead of the ones available in `Package`, or when there is some unexpected internal error in the package.
-9. Check if all functions of the source code have at least one test.
-10. Check if all examples execute correctly.
-
-###Unit tests
-
-Every documented function of a package should be tested. In the folder tests, there should exist files with the same name of the files in the source code. These files should return a table with the tests to be executed for the respective file in the source code. The table contains functions with names equal to the names of the functions of the respective file in the source code. For example, the code below implements tests for functions `belong()` and `levenshtein()`, declared in the source code.
+Every documented function of a package should be tested. In the folder tests, there should exist files with the same name of the files in the source code. These files must return a table with the tests to be executed for the respective file in the source code. Such table contains functions with names equal to the names of the functions of the respective file in the source code. For example, the code below implements tests for functions `belong()` and `levenshtein()`, declared in the source code.
 
 ```lua
 return{
@@ -77,11 +58,11 @@ return{
 }
 ```
 
-Each test function takes as argument an instance of `UnitTest`. This argument can be used to execute asserts. See the available asserts in the documentation of `UnitTest`.
+Each test function takes as argument an instance of `UnitTest`. This argument can be used to execute asserts, verifying results of the functions from the package. See the available asserts in the documentation of `UnitTest`.
 
-###Database tests
+###Database
 
-Database tests require external files or connections to a DBMS. When using files available in data folder, it is possible to implement tests using `file()`. For example:
+Database tests require external files or connections to a DBMS. When the tests use files available in data folder, it is possible to implement tests using `file()`. For example:
 
 ```lua
 cs = CellularSpace{database = file("cs.csv", "base"), sep = ";"}
@@ -90,7 +71,7 @@ unitTest:assert_type(cs, "CellularSpace")
 unitTest:assert_equal(2500, #cs)
 ```
 
-Database tests should use file config.lua through `getConfig()` (see `Utils`) to get information about how to connect to external databases. Note that config.lua should be placed in the same directory TerraME will be executed. Using this strategy guarantees that the tests could be run in different machines without needing to change the test files. An example of config.lua is shown below:
+When the tests use a database connection, they should use file config.lua through `getConfig()` (see `Utils`) to get information about how to connect to a database. Note that config.lua should be placed in the same directory TerraME will be executed for testing the package. Using this strategy guarantees that the tests could be run in different DBMS or even different machines without needing to change the test files. An example of config.lua is shown below:
 
 ```lua
 password = ""
@@ -123,9 +104,18 @@ CellularSpace = function(unitTest)
 
 ###Testing errors
 
-Functions usually require some parameters, needing specific types or values. If such requirements are not followed, they should produce an error and abort the simulation. In the documentation of `Package`, there are some functions useful to verify parameters of functions and to produce errors and warnings.
+Functions usually require specific types or values in their parameters. If such requirements are not followed, they should produce an error and abort the simulation. In the documentation of `Package`, there are some functions useful to verify parameters of functions and to produce errors and warnings, such as `customError`, `verify`, and `invalidFileExtensionError`.
 
-It might be interesting to test errors in your package to ensure that the package produces the expected error messages. The way to do so is by implementing a function that will produce the error and then use UnitTest:assert_error to check the message. Every error function in `Package` has one or more associated functions ending with `Msg` that return the respective error message. For example:
+It might be interesting to test errors in your package to ensure that the package produces the right error messages. The way to do so is by generating the error in the source code functions and then use `UnitTest:assert_error` to check the error message. For example, the first argument of `forEachElement()` is mandatory:
+
+```lua
+function forEachElement(obj, func)
+    if obj == nil then
+        mandatoryArgumentError(1)
+    --- ...
+end
+```
+Every error function in `Package` has one or more associated functions ending with `Msg` that return the respective error message. Therefore, to test this error, we can use the code below:
 
 ```lua
 return{
@@ -141,7 +131,7 @@ Unit tests are run in the debug mode. It means that all warnings will be conside
 
 ###Random numbers
 
-The internal random number generator uses a seed with the current simulation time. It means that, as default, random numbers of two different simulations will not be the same. In the tests, it is necessary to have exactly the same random numbers in order to ensure that the asserts will not fail. To do so, we need to set the seed to a constant value before using random numbers. An example is shown in the code below. Note that, as we do not know previously the result of a test computed from random values, it is necessary to set the correct value after running the test for the first time and then run the test again to check if the same value is recomputed.
+The internal random number generator uses a seed with the current simulation time. It means that, as default, random numbers of two different simulations will not be the same. In the tests, it is necessary to have exactly the same random numbers in order to ensure that the asserts will not fail. Because of that, it is necessary to set the seed to a constant value before using random numbers. An example is shown in the code below.
 
 ```lua
 Society = function(unitTest)
@@ -167,20 +157,22 @@ Society = function(unitTest)
 end
 ```
 
+Note that, as we do not know previously the result of a test computed from random values, it is necessary to set the correct value after running the test for the first time and then run the test again to check if the same value is recomputed.
+
 ###Examples
 
-Examples describe the main functionalities of a package. They are scripts that should run stand alone. They need even to require the package itself explicitly. A package should have at least one example to be validated.
+Examples describe the main functionalities of a package. They are scripts that should run stand alone, needing even to `require()` the package itself explicitly. 
 
-Examples can contain calls to `print()`. During the tests, in the first time TerraME finds a print call in an example, it tries to find a file with the same name of the example but with the extension .log. If it exists, TerraME compares the outputs of the simulation with its log. If it does not exist, TerraME creates the log file and fills it with the output of the simulation. In this case, TerraME will show an error in the end of the tests pointing out that the tests should be run again to check if the same output will be produced again.
+Examples can contain calls to `print()`. During the tests, in the first time TerraME finds a print call in an example, it tries to find a file with the same name of the example but with the extension .log, within the same folder. If it exists, TerraME compares the outputs of the simulation with its log. If it does not exist, TerraME creates the log file and fills it with the output of the simulation. In this case, TerraME will show an error in the end of the tests pointing out that the tests should be run again to check if the same output will be produced again.
 
 ###Configuration file
 
-It is possible to run only part of the tests, or configure parts of its execution, using a file that can contain the following optional variables:
-*  `folder`: When the package contains lots of functions, it might be interesting to have an internal structure of folders, grouping the tests into classes. This argument contains a string or a vector of strings describing the folder(s) to be tested. For instance, if folder is “basic" then all folders that contain “basic” in its name, such as “basic/core”, or “alternative/displaybasic” will be tested. If folder is nil, then all folders will be tested.
-*  `file`: A string or vector of strings with the files to be tested. If nil, all wiles within the selected folders will be tested.
+It is possible to run only part of the tests, or configure parts of its execution, using a file that might contain the following optional variables:
+*  `folder`: When the package contains lots of functions, it might be interesting to have an internal structure of folders, grouping the tests into classes. This argument contains a string or a vector of strings describing the folder(s) to be tested. These strings can describe the name or part of the name of the folder to be tested. For instance, if folder is “basic” then folders such as “basic/core” or “alternative/displaybasic” will be tested. If folder is nil, then all folders will be tested.
+*  `file`: A string or vector of strings with the files to be tested. If nil, all files within the selected folders will be tested.
 *  `test`: A string or vector of strings with the name of the function(s) to be tested. If nil, all tests within the selected files will be tested.
-*  `examples`: A boolean value, indicating whether the examples should be executed. As default, examples are executed only if all tests were executed.
-*  `sleep`: A number value indicating how long should the tests sleep when needed. Usually it is necessary to delay the tests when they plot chart or maps, in order to check the results visually. In the source code of the tests, every time the modeller needs to pause for some time it is necessary to call ```UnitTest:delay()```. As default, tests will never sleep.
+*  `examples`: A boolean value, indicating whether the examples should be executed. As default, examples are executed only when all tests are executed.
+*  `sleep`: A number indicating how long should the tests sleep when needed. Usually it is necessary to delay the tests when they plot chart or maps, in order to check the results visually. In the source code of the tests, every time the modeller needs to pause the execution for some time it is necessary to call `UnitTest:delay()`. As default, tests will never sleep.
 The box below shows an example of a config file:
 
 ```lua
@@ -190,14 +182,32 @@ file = {"CellularSpace.lua", "Society.lua"}
 test = {"synchronize", "add"}
 sleep = 2
 ```
+###Executing tests
 
-The configuration file is passed as argument to TerraME, in the following way:
+The command to test a package is:
+```
+terrame -package pkg -test
+```
+
+The configuration file can be used as optional argument, in the following way:
 
 ```
 terrame -package pkg -test test-file.lua
 ```
 
-###Documentation
+The tool to test packages executes the following verifications:
+1. Check if the package can be loaded.
+2. Check if the package prints messages when loading.
+3. Check if every test function executes correctly, checking its asserts.
+4. Check if every test function has at least one assert.
+5. Check if every test function exists in the source code of the package. If the name of a file that contains a set of tests does not match any file in the source code, this verification is skipped for such file. In this sense, there can exist more functions in the tests than in the source code of the package.
+6. Check if any function creates global variables when executed. Global variables should be created only then the package is loaded.
+7. Check if the tests execute some `print()`. It is possible to `print()` only in the examples. 
+8. Check if error messages point to the test files. This kind of error can occur when the package uses Lua functions `error()` or `assert()` directly, instead of the ones available in `Package`, or when there is some unexpected internal error in the package.
+9. Check if all functions of the source code have at least one test.
+10. Check if all examples execute correctly. A package should have at least one example to be validated.
+
+##Documentation
 
 The command to build the documentation of a package is:
 
@@ -311,7 +321,7 @@ Data files are documented in a file called data.lua. This file should have only 
 
 Add example of a data.lua.
 
-###Building Packages
+##Building Packages
 To build a package, we need to use the option -build:
 
 ```
@@ -319,3 +329,5 @@ terrame -build pkg
 ```
 
 When this option is executed, TerraME will first check if the folder contains the required information, then it executes all the tests, builds the documentation, and then creates  a zip file with the content of the package.
+
+
