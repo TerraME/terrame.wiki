@@ -21,7 +21,7 @@ content = "Detailed description of the package"
 * **load.lua:** an optional file that describes the order that the files in lua folder will be loaded. If this file does not exist, the files will be loaded in alphabetical order. If lua folder contains other folders, they will not be loaded automatically if load.lua does not exist.
 *  **tests:** A folder with unit tests for the package. See section _Tests_ for more details.
 *  **examples:** A folder with examples of the package. See section _Tests_ and _Documentation_ for more details.
-*  **data:** A folder with files storing data that can be used by the tests or the examples of the package. These files are typically used to build CellularSpaces, Societies, Neighborhoods, SocialNetworks, or placements, but can have any other use. The user can handle files in this folder using `file()`, available in TerraME (see its documentation in Package). For example:
+*  **data:** A folder with files storing data that can be used by the tests or the examples of the package. These files are typically used to build CellularSpaces, Societies, Neighborhoods, SocialNetworks, or placements, but can have any other use. The user can handle files in this folder using `file()`, available in TerraME (see its documentation in `Package`). For example:
 ```lua
 local cs = CellularSpace{
     database = file("Costanza.map", "calibration")
@@ -53,7 +53,7 @@ The tool to test packages execute the following verifications:
 5. Check if every test function exists in the source code of the package. If the name of a file that contains a set of tests does not match any file in the source code, this verification is ignored for such file.
 6. Check if any function creates global variables when executed. Global variables should be created only then the package is loaded.
 7. Check if the tests execute some `print()`. It is possible to `print()` only in the examples. 
-8. Check if error messages point to the test files. This can occur when the package uses Lua functions `error()` or `assert()` directly, instead of the ones available in Package, or when there is some unexpected internal error in the package.
+8. Check if error messages point to the test files. This can occur when the package uses Lua functions `error()` or `assert()` directly, instead of the ones available in `Package`, or when there is some unexpected internal error in the package.
 9. Check if all functions of the source code have at least one test.
 10. Check if all examples execute correctly.
 
@@ -123,9 +123,9 @@ CellularSpace = function(unitTest)
 
 ###Testing errors
 
-Functions usually require some parameters, needing specific types or values. If such requirements are not followed, they should produce an error and abort the simulation. In the documentation of Package, there are some functions useful to verify parameters of functions and to produce errors and warnings.
+Functions usually require some parameters, needing specific types or values. If such requirements are not followed, they should produce an error and abort the simulation. In the documentation of `Package`, there are some functions useful to verify parameters of functions and to produce errors and warnings.
 
-It might be interesting to test errors in your package to ensure that the package produces the expected error messages. The way to do so is by implementing a function that will produce the error and then use UnitTest:assert_error to check the message. Every error function in Package has one or more associated functions ending with `Msg` that return the respective error message. For example:
+It might be interesting to test errors in your package to ensure that the package produces the expected error messages. The way to do so is by implementing a function that will produce the error and then use UnitTest:assert_error to check the message. Every error function in `Package` has one or more associated functions ending with `Msg` that return the respective error message. For example:
 
 ```lua
 return{
