@@ -33,10 +33,10 @@ local cs = CellularSpace{
 
 In a package, source code files group functions with similar purposes. There are three types of files in TerraME:
 *  **Model:** Declares a model. Instances of the model can be implemented in the examples of the package. The name of the file should have the same name of the model, plus “.lua”. Each Model of a package should be implemented in a different file.
-*  **Type:** Define a new type. This file contains a function with the same name. The name of the file should have the same name of the type, plus “.lua”. Each type of a package should be implemented in a different file. Files with a function with the same name of the file will be considered as a new type by the package. This function is called constructor. All functions inside this file will be considered as functions related to the objects returned as result of calling the constructor. It means that the first argument of each function will be considered the instance of the new type and will not be documented, as those functions will be called using `:`. Every function belonging to a type should have the first parameter named self. Only with this name the argument will be ignored.
+*  **Type:** Define a new type. This file contains a function with the same name. The name of the file should have the same name of the type, plus “.lua”. Each type of a package should be implemented in a different file. Files with a function with the same name of the file will be considered as a new type by the package. This function is called constructor. All functions inside this file will be considered as functions related to the objects returned as result of calling the constructor. It means that the first argument of each function will be considered the instance of the new type and will not be documented, as those functions will be called using `:`. Every function belonging to a type should have the first parameter named `self`. Only with this name the first argument will be ignored.
 *  **Functions:** Describe a set of functions. The name of the file is independent from the names of the functions it contains, but usually it summarizes its internal content. Files with functions only should not use self as first argument of any of its functions, otherwise they will be ignored.
 
-In any of the files above, if it contains internal functions that should not be published by the package, such functions need to be declared as local. 
+In any of the files above, if it contains internal functions that should not be published by the package, such functions need to be declared as `local`.
 
 ###Tests
 
@@ -90,7 +90,7 @@ unitTest:assert_type(cs, "CellularSpace")
 unitTest:assert_equal(2500, #cs)
 ```
 
-Database tests should use file config.lua through `getConfig()` (see Utils) to get information about how to connect to external databases. Note that config.lua should be placed in the same directory TerraME will be executed. Using this strategy guarantees that the tests could be run in different machines without needing to change the test files. An example of config.lua is shown below:
+Database tests should use file config.lua through `getConfig()` (see `Utils`) to get information about how to connect to external databases. Note that config.lua should be placed in the same directory TerraME will be executed. Using this strategy guarantees that the tests could be run in different machines without needing to change the test files. An example of config.lua is shown below:
 
 ```lua
 password = ""
@@ -211,12 +211,12 @@ TerraME will automatically create folder doc in the respective package and save 
 2. Check if every parameter is documented.
 3. Check if every tabular uses all available arguments of the function.
 4. Check if there is any unnecessary tag in the documentation.
-5. Check if every global function or functions inside of global tables have an @usage, and if they contain a call to the function itself.
+5. Check if every global function or functions inside of global tables have an `@usage`, and if they contain a call to the function itself.
 6. Check if all examples are documented.
 7. Check if all data files are documented.
 8. Check if every internal link is valid.
 
-The documentation of TerraME is written using a slightly changed version of LuaDoc. Every non-local function of the package should be documented (Local functions cannot be documented). LuaDoc looks for the sequence of three minus signs (`---`). This sequence of characters indicates the beginning of a documented comment. The documentation ends with the first line of code found. The following code defines a function and its documentation.
+The documentation of TerraME is written using a slightly changed version of LuaDoc. Every non-local function of the package should be documented (`local` functions cannot be documented). LuaDoc looks for the sequence of three minus signs (`---`). This sequence of characters indicates the beginning of a documented comment. The documentation ends with the first line of code found. The following code defines a function and its documentation.
 
 ```lua
 --- Round a number given its value and a precision.
@@ -228,8 +228,7 @@ function round(num, idp)
 end 
 ```
 
-The first sentence (until the first period) will be the resume. The last two, which begins with `-- 
-@param`, will compound the parameters section. The other lines will complete the description of the function. The corresponding documentation should be something like:
+The first sentence (until the first period) will be the resume. The last two, which begins with `-- @param`, will compound the parameters section. The other lines will complete the description of the function. The corresponding documentation should be something like:
 
 ``` lua
 --- Type to generate random numbers.
@@ -245,7 +244,7 @@ end
 
 Note that the function gets parameters using names in the source code, but the parameters are described as positions in the HTML documentation. It is necessary to differentiate named from non-named parameters. In the case of non-named parameters (as above), the user does not use the name of the parameters, only their position, to call a function. When the parameters are named, the user needs to use the names explicitly. In this case, the function in the source code needs to get a single parameter named data. For instance:
 
-The parameters are then described as data<dot><parameter-name>. In the HTML, we have the following documentation:
+The parameters are then described as `data.<parameter-name>`. In the HTML, we have the following documentation:
 
 The function with the same name of the file (removing “.lua”) will be shown on the top of the HTML. Then the other functions are described in alphabetical order.
 
@@ -261,7 +260,7 @@ The following tags are available to document packages:
 
 ```@tabular <parameter>```
 
-Builds a table for a given _parameter_ of a function with named parameters. Tables are placed in the same order of its declaration, so it might be placed above or below the description of its _parameter_. Values of the table are separated by `&` (for new columns) or `\` (for new lines). The first line of the table is recognised as titles, and not fields, so they will be displayed in bold font. If any of this names have the word “Parameters” then all the elements of the column need to be argument of the function. Additionally, LuaDoc will check if all parameters of the function are used in this column at least once. See the example below:
+Builds a table for a given _parameter_ of a function with named parameters. Tables are placed in the same order of its declaration, so it might be placed above or below the description of its _parameter_. Values of the table are separated by `&` (for new columns) or `\` (for new lines). The first line of the table is recognised as titles, and not fields, so they will be displayed in bold font. If any of this names have the word `Parameters` then all the elements of the column need to be argument of the function. Additionally, LuaDoc will check if all parameters of the function are used in this column at least once. See the example below:
 
 ```lua
 -- @tabular strategy
@@ -277,7 +276,7 @@ Builds a table for a given _parameter_ of a function with named parameters. Tabl
 
 ```@see <text>```
 
-Refers to other descriptions of functions or tables. Every reference in ```@see``` should follow the standard <file-without-.lua>:<function-name>. The HTML documentation will contain a link to such function.
+Refers to other descriptions of functions or tables. Every reference in ```@see``` should follow the standard `<file-without-.lua>:<function-name>`. The HTML documentation will contain a link to such function.
 
 ```@deprecated <link>```
 
@@ -288,18 +287,19 @@ Examples are documented using the tag @example. All examples of a package should
 
 ```@example <text>```
 
-Describes an example. This parameter does not require the ```---``` in the beginning of the comment. Files with ```@header``` will be put in the group “Examples” in the menu bar. 
+Describes an example. This parameter does not require the `---` in the beginning of the comment. Files with `@header` will be put in the group “Examples” in the menu bar. 
 
 ###Files without type
-Files without type are documented with ```@header```:
+
+Files without type are documented with `@header`:
 
 ```@header <text>```
 
-Describes the content of a file. This parameter does not require the `---` in the beginning of the comment. It is useful when the source code does not have a function with the same name of the file. Files with ```@header``` will be put in the group “Functions” in the menu bar.  
+Describes the content of a file. This parameter does not require the `---` in the beginning of the comment. It is useful when the source code does not have a function with the same name of the file. Files with `@header` will be put in the group “Functions” in the menu bar.  
 
 ###Data files
 
-Data files are documented in a file called data.lua. This file should have only calls to ```Data()``` function, which takes as argument the following named parameters:
+Data files are documented in a file called data.lua. This file should have only calls to `Data()` function, which takes as argument the following named parameters:
 
 *  `file`: A string (or vector of strings) with the name(s) of the documented file(s).
 *  `summary`: A string describing the data. 
@@ -319,4 +319,3 @@ terrame -build pkg
 ```
 
 When this option is executed, TerraME will first check if the folder contains the required information, then it executes all the tests, builds the documentation, and then creates  a zip file with the content of the package.
-
