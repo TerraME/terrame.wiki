@@ -1,9 +1,43 @@
-# Model and Model instances in TerraME
+# Models and Instances of Models in TerraME
 
 In TerraME, `Model` is a type useful for describing how a given model can be created, built, and executed. This type is useful when the modeler wants to simulate the same model
 with different parameters. The main usages are to create scenarios and to calibrate the model,
 executing it several times with different parameter values. It is also useful to publish the model
-in order to build an automatic graphical interface to configure parameters visually, avoiding writing source code.
+in order to build an automatic graphical interface to configure parameters visually, without writing any source code.
+
+Models can be created using `Model`:
+
+```lua
+MyModel = Model{
+    parameter1 = ...,
+    parameter2 = ...,
+    -- ...
+    parametern = ...,
+    check = function() ... end,
+    build = function() ... end
+}
+```
+
+When we execute the command above, we create `MyModel`, that has a set of parameters, and describes how it willl be checked and built. Using `MyModel`, we can create model instances, such as:
+
+```lua
+instance1 = MyModel{}
+
+instance2 = MyModel{
+    parameter1 = value1,
+    parameter2 = value2,
+    -- ...
+    parametern = valuen
+}
+```
+
+We can then simulate an instance by calling `execute`:
+
+```lua
+instance1:execute(20)
+```
+
+This tutorial describes how to create models and how they can be used.
 
 ##Parameters
 
@@ -32,6 +66,31 @@ m4 = MyModel{par1 = 2, par2 = 7}
 
 ###Strings
 
+Strings works just like numbers and boolean. They define the type and the default value. Additionally, if the string is in the format "*.a;*.b;...", it describes a set of file extensions. The modeler then has to use a filename as argument with one of the extensions defined by this string. In this case, the argument becomes compulsory. For example, using the model below:
+
+```lua
+MyModel = Model{
+    par1 = "data",
+    par2 = "*.csv",
+    par3 = "*.txt;*.dat",
+    build = function() end
+}
+```
+
+We can create instances like:
+
+```lua
+m1 = MyModel{par2 = "data.csv", par3 = "file.txt"} 
+m2 = MyModel{par1 = "mydata", par2 = "data.csv", par3 = "file.txt"}
+```
+
+However, the instances below are not valid. The first one does not use compulsory parameters `par2` and `par3`, while the second one uses a wrong file extension for `par3`.
+
+```lua
+m1 = MyModel{}
+m2 = MyModel{par2 = "data.csv", par3 = "file.csv"}
+```
+
 ### Non-named tables
 
 Non-named tables allow the modeler to define a set of possible values for a given parameter. Their elements should have the same type. In this case, an instance of a model should belong to the same type of these elements. For instance, in the code below, parameter `par1` has five numbers as options, while `par2` has three strings as options.
@@ -42,6 +101,7 @@ MyModel = Model{
     par2 = {"low", "medium", "high"}
 }
 ```
+
 When we create an instance of such model, the default value for each non-named table is its first element (`1` for `par1` and `"low"` for `par2`). See some examples below. The first three instances are valid. However, `m4` and `m5` have errors. The first one has an invalid value for `par1` (`6`), while the second one has a wrong type for `par2` (`number`).
 
 ```lua
@@ -53,6 +113,8 @@ m5 = MyModel{par1 = 2, par2 = 7}
 ```
 
 ### Named tables
+
+Named tables group a set of parameters that have 
 
 
 ```lua
