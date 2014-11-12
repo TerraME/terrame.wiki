@@ -161,26 +161,9 @@ m3 = MyModel{par1 = 3.7}
 
 ```
 
-
-```lua
-scenario1 = mymodel{} -- par1 = 3, par2 = "low", par3.min = 3, par3.max = 5
-```
-
-```lua 
-scenario2 = mymodel{par2 = "medium", par3 = {max = 6}} -- par1 = 3, par3.min = 3
-```
-
-```lua 
-scenario3 = mymodel{par2 = "equal"} -- error: there is no such option in par2
-```
-
-```lua 
-scenario4 = mymodel{par3 = {average = 2}} -- error: there is no such name in par3
-```
-
 ## Check and Setup
 
-
+Models have two functions: `check` and `setup`. Both functions take as single argument the model instance itself, with all parameters passed by the modeler. Function `check` verifies whether the model instance has the correct parameters. It is an optional function. It can check if the values follow some rules that cannot be determined by the rules of the parameters as stated above. For example, it can check whether a given parameter is greater than zero. This function is executed when the model instance is being build, therefore if there is some inconsistency in the parameters then the model instance will not be built.
 
 ```lua
 Tube = Model{
@@ -200,10 +183,26 @@ Tube = Model{
     end
 }
 ```
-The declaration of a `Model` returns a constructor for that model. The attributes defined in the model have two objectives:
-1. Define the default value (or even the available values) for a given parameter.
-2. Define what th
 
+```lua
+Tube = Model{
+    initialWater = 200,
+    flow = 20,
+    observingStep = 1,
+    checkZero = false,
+    setup = function(model)
+        model.cell = TubeCell(model)
+        model.timer = TubeTimer(model)
+        TubeObserver(model)
+    end,
+    check = function(model)
+        verify(model.flow > 0, "Flow should be greater than zero.")
+        verify(model.initialWater > 0, "Initial water should be greater than zero.")
+        verify(model.observingStep > 0, "Observing step should be greater than zero.")
+    end
+}
+```
+The declaration of a `Model` returns a constructor for that model.
 
 ```lua
 scenario0 = Tube{}
@@ -215,10 +214,6 @@ scenario2 = Tube{
     flow = 25
 }
 ```
-
-###Parameters
-
-There are some rules for describing the parameters of a model. Each rule allows TerraME to automatically verify whether the parameter values were correctly set up by the modeler.
 
 ###Setup
 
@@ -234,9 +229,32 @@ scenario0 = Tube{}
 scenario0:execute(20)
 ```
 
-###Graphical Interface
+##Multiple simulations (to be implemented)
 
-If an instance of a model is created without any parameter, by using `()`, TerraME will create a graphical interface where the modeler can fill the parameters of the model visually.
+It is possible to run multiple simulations of a given `Model` by using a configuration file.
+
+```lua
+package = "tube"
+model = "Tube"
+time = 200
+parameters = {
+    initialWater = {50, 100, 150, 200},
+    flow = {5, 10, 15, 20}
+}
+output = function(model)
+    print(model.water)
+end
+```
+
+TerraME will simulate every combination of the parameters. In the case of the figure above, it will simulate 16 times, combining four `initialWater` with four `flow` values. Output is a function that describes what to do with the model once the simulation has finished. Note that the parameter `model` contains all the parameters set in the beginning of the simulation. TerraME will create a folder `mtube_outputs`, with internal folders named `initialWater_50_flow_5`, `initialWater_50_flow_10`, and so one, for each simulation. Any file opened inside `output()` will be saved in the respective folder.
+
+```
+terrame -mrun mtube.lua
+```
+
+##Graphical Interface
+
+If an instance of a model is created without any parameter, by using `()`, TerraME will automatically create a graphical interface where the modeler can fill the parameters of the model visually.
 
 The parameter names will be used in the interface. Capital letters will be replaced by a space in the label referencing to the given parameter in the graphical interface. Therefore, it is very important to define good parameter names for the model.
 
