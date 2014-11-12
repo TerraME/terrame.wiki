@@ -114,17 +114,43 @@ m5 = MyModel{par1 = 2, par2 = 7}
 
 ### Named tables
 
-Named tables group a set of parameters that have 
-
+Named tables group a set of parameters that have similar objectives. The elements inside of a named table can be of any of the types above and should follow the same rules. Named tables are useful when the model has many parameters, grouping them. For instance:
 
 ```lua
 mymodel = Model{
-    par1 = 3,
-    par2 = {"low", "medium", "high"},
-    par3 = {min = 3, max = 5},
+    par1 = {
+        para = 3,
+        parb = {"low", "medium", "high"},
+        parc = {min = 3, max = 5}
+    }
     -- ...
 }
 ```
+
+One exception with named tables is when they have exactly three attributes: `minimum`, `maximum`, and `step`, all them being numbers. In this case, the value for the argument should be a number and the default value is the `minimum`. For example:
+
+```lua
+mymodel = Model{
+    par1 = {
+        minimum = 3,
+        maximum = 8,
+        step = 0.5
+    }
+}
+```
+
+```lua
+m1 = MyModel{}
+m2 = MyModel{par1 = 5}
+```
+
+The following instance is invalid:
+
+```lua
+m3 = MyModel{par1 = 3.7}
+
+```
+
 
 ```lua
 scenario1 = mymodel{} -- par1 = 3, par2 = "low", par3.min = 3, par3.max = 5
