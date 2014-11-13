@@ -263,6 +263,17 @@ terrame -mrun mtube.lua
 ##Graphical Interface
 
 If an instance of a model is created without any parameter, by using `()`, TerraME will automatically create a graphical interface where the modeler can fill the parameters of the model visually.
+Each parameter of the model will have an associated graphical component, according to its definition. See the table below:
+
+Parameter | Graphical component
+------------ | -------------
+boolean  | checkbox
+number   | box
+string   | box
+file string | button to select the file
+non-named table | combobox
+named table | box with its elements as above
+
 
 The parameter names will be used in the interface. Capital letters will be replaced by a space in the label referencing to the given parameter in the graphical interface. Therefore, it is very important to define good parameter names for the model. The graphical elements will be built as follows:
 
