@@ -66,7 +66,7 @@ m4 = MyModel{par1 = 2, par2 = 7}
 
 ###Strings
 
-Strings works just like numbers and boolean. They define the type and the default value. Additionally, if the string is in the format "*.a;*.b;...", it describes a set of file extensions. The modeler then has to use a filename as argument with one of the extensions defined by this string. In this case, the argument becomes compulsory. For example, using the model below:
+Strings works just like numbers and boolean. They define the type and the default value. Additionally, if the string is in the format "*.a;*.b;...", it describes a set of file extensions ([#167](https://github.com/pedro-andrade-inpe/terrame/issues/167)). The modeler then has to use a filename as argument with one of the extensions defined by this string. In this case, the argument becomes compulsory. For example, using the model below:
 
 ```lua
 MyModel = Model{
@@ -137,10 +137,10 @@ m1 = MyModel{
 }
 ```
 
-One exception with named tables is when a given table has exactly two three attributes: `minimum`, `maximum`, and `step` (optional), all them being numbers. In this case, the value for the argument should be a number and the default value is the `minimum`. For example:
+One exception with named tables is when a given table has exactly two three attributes: `minimum`, `maximum`, and `step` (optional), all them being numbers ([#166](https://github.com/pedro-andrade-inpe/terrame/issues/166)). In this case, the value for the argument should be a number and the default value is the `minimum`. For example:
 
 ```lua
-mymodel = Model{
+MyModel = Model{
     par1 = {
         minimum = 3,
         maximum = 8,
