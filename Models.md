@@ -267,12 +267,13 @@ Each parameter of the model will have an associated graphical component, accordi
 
 Parameter | Graphical component
 ------------ | -------------
-boolean  | checkbox
-number   | box
-string   | box
-file string | button to select the file
-non-named table | combobox
-named table | box with its elements as above
+boolean  | Check box
+number   | Edit box
+string   | Edit box
+file string | Read only edit box and a button to select the file
+non-named table | List box
+named table | Box with its elements as above
+named table with maximum, minimum, and step | Slider
 
 
 The parameter names will be used in the interface. Capital letters will be replaced by a space in the label referencing to the given parameter in the graphical interface. Therefore, it is very important to define good parameter names for the model. The graphical elements will be built as follows:
@@ -290,7 +291,7 @@ terrame -package tube -model
 
 ###Interface
 
-It is possible to describe the order of each parameter of the model using function `interface()`, within the description of a `Model`. If this function is not implemented in the Model, the components will be distributed automatically. This function should return a table with tables composed by strings. Each position of the table describes a column for the interface. The columns contain the name of the parameters of the model. When using a named table, all its elements will be placed together within a box. For example, in the code below, the graphical interface will have two columns. The first will have attributes `mapFile`, `distFile`, and a box will the attributes of `block`. The second one will have a box with the attributes of `agents`. Attributes with `math.huge` or `-math.huge` will be shown as `inf` and `-inf` in the respective 
+It is possible to describe the order of each parameter of the model using function `interface()`, within the description of a `Model`. If this function is not implemented in the Model, the components will be distributed automatically. This function should return a table with tables composed by strings. Each position of the table describes a column for the interface. The columns contain the name of the parameters of the model. When using a named table, all its elements will be placed together within a box. For example, in the code below, the graphical interface will have two columns. The first will have attributes `mapFile`, `distFile`, and a box will the attributes of `block`. The second one will have a box with the attributes of `agents`. Attributes with `math.huge` or `-math.huge` will be shown as `inf` and `-inf` in the respective box.
 
 ```lua
 Sugarscape = Model{
