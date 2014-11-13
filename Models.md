@@ -260,7 +260,7 @@ terrame -mrun mtube.lua
 
 If an instance of a model is created without any parameter, by using `()`, TerraME will automatically create a graphical interface where the modeler can fill the parameters of the model visually.
 
-The parameter names will be used in the interface. Capital letters will be replaced by a space in the label referencing to the given parameter in the graphical interface. Therefore, it is very important to define good parameter names for the model.
+The parameter names will be used in the interface. Capital letters will be replaced by a space in the label referencing to the given parameter in the graphical interface. Therefore, it is very important to define good parameter names for the model. The graphical elements will be built as follows:
 
 ```lua
 scenario0 = Tube()
@@ -273,5 +273,33 @@ A simple way to execute this is by using the option `-model` from TerraME:
 terrame -package tube -model
 ```
 
-It is possible to describe the order of each parameter of the model using function `interface()`, within the description of a `Model`.
+###Interface
 
+It is possible to describe the order of each parameter of the model using function `interface()`, within the description of a `Model`. If this function is not implemented in the Model, the components will be distributed automatically. This function should return a table with tables composed by strings. Each position of the table describes a column for the interface. The columns contain the name of the parameters of the model. When using a named table, all its elements will be placed together within a box. For example, in the code below, the graphical interface will have two columns. The first will have attributes `mapFile`, `distFile`, and a box will the attributes of `block`. The second one will have a box with the attributes of `agents`. Attributes with `math.huge` or `-math.huge` will be shown as `inf` and `-inf` in the respective 
+
+```lua
+Sugarscape = Model{
+    mapFile        = {"sugar-map.csv"},
+    distFile       = "sugarscape_dist",
+    agents = {
+        quantity   = 10,
+        wealth     = {min = 5, max = 25},
+        metabolism = {min = 1, max = 4},
+    },
+    block = {
+        xmin       = 0,
+        xmax       = math.huge,
+        ymin       = 0,
+        ymax       = math.huge
+    },
+    interface = function()
+        return {
+            {"mapFile", "distFile", "block"},
+            {"agents"}
+        }
+    end,
+    -- ...
+}
+```
+
+Note that the elements that do not belong to the table will not be shown in the graphical interface.
