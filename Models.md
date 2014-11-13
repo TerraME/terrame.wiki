@@ -161,6 +161,10 @@ m3 = MyModel{par1 = 3.7}
 
 ```
 
+###Empty tables
+
+When the argument is an empty table, it will verify whether the instance has a non-empty table as argument. It does not check any table values, but all them must have the same type. 
+
 ## Check and Setup
 
 Models have two functions: `check` and `setup`. Both functions take as single argument the model instance itself, with all parameters passed by the modeler. Function `check` verifies whether the model instance has the correct parameters. It is an optional function. It can check if the values follow some rules that cannot be determined by the rules of the parameters as stated above. For example, it can check whether a given parameter is greater than zero. This function is executed when the model instance is being build, therefore if there is some inconsistency in the parameters then the model instance will not be built.
