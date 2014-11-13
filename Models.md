@@ -229,7 +229,7 @@ scenario0 = Tube{}
 scenario0:execute(20)
 ```
 
-##Multiple simulations (to be implemented)
+##Multiple simulations (to be implemented #165)
 
 It is possible to run multiple simulations of a given `Model` by using a configuration file.
 
