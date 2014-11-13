@@ -32,8 +32,8 @@ local cs = CellularSpace{
 ##Types, Models, and Functions
 
 In a package, source code files group functions with similar purposes. There are three types of files in TerraME:
-*  **Model:** Declares a model. Instances of the model can be implemented in the examples of the package. The name of the file should have the same name of the model, plus “.lua”. Each Model of a package should be implemented in a different file. Functions `setup()` and `check()` should not be documented, as well as any other user-defined function in the file.
-*  **Type:** Define a new type. This file must contain a function with the same name. The name of the file should have the same name of the type, plus “.lua”. Each type of a package should be implemented in a different file. Files with a function with the same name of the file will be considered as a new type by the package. This function is called constructor. All functions inside this file will be considered as functions related to the objects returned as result of calling the constructor. It means that the first argument of each function will be considered the instance of the new type and will not be documented, as those functions will be called using `:`. Every function belonging to a type should have the first parameter named `self`. Only with this name the first argument will be ignored.
+*  **Model:** Declares a model. Instances of the model can be implemented in the examples of the package. The name of the file should have the same name of the model, plus ".lua". Each Model of a package should be implemented in a different file. Functions `setup()` and `check()` should not be documented, as well as any other user-defined function in the file.
+*  **Type:** Define a new type. This file must contain a function with the same name. The name of the file should have the same name of the type, plus ".lua". Each type of a package should be implemented in a different file. Files with a function with the same name of the file will be considered as a new type by the package. This function is called constructor. All functions inside this file will be considered as functions related to the objects returned as result of calling the constructor. It means that the first argument of each function will be considered the instance of the new type and will not be documented, as those functions will be called using `:`. Every function belonging to a type should have the first parameter named `self`. Only with this name the first argument will be ignored.
 *  **Functions:** Describe a set of functions. The name of the file is independent from the names of the functions it contains, but usually it summarizes its internal content. Files with functions should not use `self` as first argument of any of its functions, otherwise they will be ignored by the documentation.
 
 In any of the files above, if it contains internal functions that should not be published by the package, such functions need to be declared as `local`.
@@ -168,7 +168,7 @@ Examples can contain calls to `print()`. During the tests, in the first time Ter
 ###Configuration file
 
 It is possible to run only part of the tests, or configure parts of its execution, using a file that might contain the following optional variables:
-*  `folder`: When the package contains lots of functions, it might be interesting to have an internal structure of folders, grouping the tests into classes. This argument contains a string or a vector of strings describing the folder(s) to be tested. These strings can describe the name or part of the name of the folder to be tested. For instance, if folder is “basic” then folders such as “basic/core” or “alternative/displaybasic” will be tested. If folder is nil, then all folders will be tested.
+*  `folder`: When the package contains lots of functions, it might be interesting to have an internal structure of folders, grouping the tests into classes. This argument contains a string or a vector of strings describing the folder(s) to be tested. These strings can describe the name or part of the name of the folder to be tested. For instance, if folder is "basic" then folders such as "basic/core" or "alternative/displaybasic" will be tested. If folder is nil, then all folders will be tested.
 *  `file`: A string or vector of strings with the files to be tested. If nil, all files within the selected folders will be tested.
 *  `test`: A string or vector of strings with the name of the function(s) to be tested. If nil, all tests within the selected files will be tested.
 *  `examples`: A boolean value, indicating whether the examples should be executed. As default, examples are executed only when all tests are executed.
@@ -272,7 +272,7 @@ end
 The parameters are then described as `data.<parameter-name>`. In the HTML, we have the following documentation:
 ![Random](http://www.leg.ufpr.br/~pedro/tme-git/random.png)
 
-The function with the same name of the file (removing “.lua”) will be shown on the top of the HTML. Then the other functions are described in alphabetical order.
+The function with the same name of the file (removing ".lua") will be shown on the top of the HTML. Then the other functions are described in alphabetical order.
 
 In the case of new types, the first argument of all functions (which is `self`) should not be documented, as it will comes from the element in the left of the `:` in the function call. For example:
 
@@ -383,8 +383,8 @@ The tool to build the documentation executes the following verifications:
 TerraME will automatically create folder doc in the respective package and save the HTML documentation in such folder. It will create the following HTML webpages:
 
 1. A webpage describing the package using the content of description.lua.
-2. One webpage for each file in the folder that contain a type. The beginning of such webpages will describe the constructor of the type. Such files will be put in the group “Types” in the menu bar.
-3. One webpage for each file that contains functions (with `@header`). Such files will be put in the group “Functions” in the menu bar.
+2. One webpage for each file in the folder that contain a type. The beginning of such webpages will describe the constructor of the type. Such files will be put in the group "Types" in the menu bar.
+3. One webpage for each file that contains functions (with `@header`). Such files will be put in the group "Functions" in the menu bar.
 3. One webpage for the `Models`.
 4. One webpage for all `@example`.
 5. One webpage for the data, using data.lua.
@@ -397,3 +397,4 @@ terrame -build pkg
 ```
 
 When this option is executed, TerraME will first check if the folder contains the required information, then it executes all the tests, builds the documentation, and then creates  a zip file with the content of the package.
+

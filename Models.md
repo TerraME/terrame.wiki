@@ -303,3 +303,4 @@ Sugarscape = Model{
 ```
 
 Note that the elements that do not belong to the table will not be shown in the graphical interface.
+
