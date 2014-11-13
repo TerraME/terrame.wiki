@@ -1,13 +1,12 @@
 * [[Home]] 
-* [[Getting Started]]
 
 * [[Models]]
   * [[Parameters|Models#Parameters]]
-  * [[Check and Setup|Model#Check]]
-  * [[Multiple Simulations|Model#Simulations]]
-  * [[Graphical Interface|Model#Interface]]
+  * [[Check and Setup|Models#Check]]
+  * [[Multiple Simulations|Models#Simulations]]
+  * [[Graphical Interface|Models#Interface]]
 
-* [[Packagess]]
+* [[Packages]]
   * [[General Structure|Packages#Structure]]
   * [[File Types|Packages#Types]]
   * [[Tests|Packages#Tests]]
