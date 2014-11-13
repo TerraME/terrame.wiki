@@ -3,6 +3,14 @@
 
 * [[Models]]
   * [[Parameters|Models#Parameters]]
-  * [[Synchronous Execution|How-To-Use#wiki-Synchronous-Execution]]
-  * [[Asynchronous Execution|How-To-Use#wiki-Asynchronous-Execution]]
-  * [[Reactive Execution|How-To-Use#wiki-Reactive-Execution]]
+  * [[Check and Setup|Model#Check]]
+  * [[Multiple Simulations|Model#Simulations]]
+  * [[Graphical Interface|Model#Interface]]
+
+* [[Packagess]]
+  * [[General Structure|Packages#Structure]]
+  * [[File Types|Packages#Types]]
+  * [[Tests|Packages#Tests]]
+  * [[Documentation|Packages#Documentation]]
+  * [[Build Command|Packages#Build]]
+

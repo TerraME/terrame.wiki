@@ -2,6 +2,7 @@
 
 Contributions to TerraME can be made in the form of packages. A package encapsulates a set of functionalities with a given purpose. This report describes the rules for building and validating packages in TerraME. A good way to learn about how to build packages in TerraME is by studying the code of some of the available packages. Additional information about packages can be found in the TerraME documentation, more specifically in `UnitTest` type and `Package` functions.
 
+<a name='Structure'/>
 ##General Structure
 
 A package is stored as a folder. It should contain the following internal folders and files:
@@ -29,7 +30,8 @@ local cs = CellularSpace{
 ```
 *  **data.lua:** A lua file that documents all data files. See section _Documentation_ for more details.
 
-##Types, Models, and Functions
+<a name='Types'/>
+##File Types
 
 In a package, source code files group functions with similar purposes. There are three types of files in TerraME:
 *  **Model:** Declares a model. Instances of the model can be implemented in the examples of the package. The name of the file should have the same name of the model, plus ".lua". Each Model of a package should be implemented in a different file. Functions `setup()` and `check()` should not be documented, as well as any other user-defined function in the file.
@@ -38,6 +40,7 @@ In a package, source code files group functions with similar purposes. There are
 
 In any of the files above, if it contains internal functions that should not be published by the package, such functions need to be declared as `local`.
 
+<a name='Tests'/>
 ##Tests
 
 Every documented function of a package should be tested. In the folder tests, there should exist files with the same name of the files in the source code. These files must return a table with the tests to be executed for the respective file in the source code. Such table contains functions with names equal to the names of the functions of the respective file in the source code. For example, the code below implements tests for functions `belong()` and `levenshtein()`, declared in the source code.
@@ -208,6 +211,7 @@ The tool to test packages executes the following verifications:
 9. Check if all functions of the source code have at least one test.
 10. Check if all examples execute correctly. A package should have at least one example to be validated.
 
+<a name='Documentation'/>
 ##Documentation
 
 The documentation of TerraME is written using a slightly changed version of [LuaDoc](http://keplerproject.github.io/luadoc/). Every non-local function of the package should be documented (`local` functions cannot be documented). LuaDoc looks for the sequence of three minus signs (`---`) in the source code of the package. This sequence of characters indicates the beginning of a documented comment. The documentation ends with the first line of code found. The following code defines a function and its documentation.
@@ -389,7 +393,8 @@ TerraME will automatically create folder doc in the respective package and save 
 4. One webpage for all `@example`.
 5. One webpage for the data, using data.lua.
 
-##Building Packages
+<a name='Build'/>
+##Build Command
 To build a package, we need to use the option -build:
 
 ```
