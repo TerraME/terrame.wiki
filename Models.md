@@ -3,7 +3,7 @@
 In TerraME, `Model` is a type useful for describing how a given model can be created, built, and executed. This type is useful when the modeler wants to simulate the same model
 with different parameters. The main usages are to create scenarios and to calibrate the model,
 executing it several times with different parameter values. It is also useful to publish the model
-in order to build an automatic graphical interface to configure parameters visually, without writing any source code.
+in order to build an automatic graphical interface to configure parameters visually, without having to write any source code.
 
 Models can be created using `Model`:
 
