@@ -364,7 +364,7 @@ Examples are documented using the tag `@example`. All examples of a package shou
 -- @example <text>
 ```
 
-The `<text>` describes the example. This parameter does not require the `---` in the beginning of the comment. 
+The `<text>` describes the example. This parameter does not require the `---` in the beginning of the comment. Examples can also have tags `@par`, to describe their parameters. ([#175](https://github.com/pedro-andrade-inpe/terrame/issues/175))
 
 ###Building documentation
 The command to build the documentation of a package is:
