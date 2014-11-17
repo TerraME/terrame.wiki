@@ -89,7 +89,7 @@ switch(data, "strategy"): caseof {
 
 **XXVI:** An empty line should be used in the _end_ of a group of commands, not in the _beginning_. For example, there should not exist an empty line just after the declaration of a function, or between a comment and the source code it refers.
 
-**XXVII** Global functions should be declared without using `=`. This way, code below:
+**XXVII:** Global functions should be declared without using `=`. This way, code below:
 ```lua
 round = function(...) end
 ```
@@ -97,4 +97,7 @@ should be:
 ```lua
 function round(...) end
 ```
+
+**XXVIII:** Functions of a file should be declared in alphabetical order whenever possible.
+
 
