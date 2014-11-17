@@ -259,6 +259,8 @@ TerraME will simulate every combination of the parameters. In the case of the fi
 terrame -mrun mtube.lua
 ```
 
+**(Think about repeating the same simulation n times. How to run two or more simulations at the same time and see the results simutaneously? How to put results from different simulations in the same Chart?)**
+
 <a name='Interface'/>
 ##Graphical Interface
 
