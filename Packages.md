@@ -218,15 +218,15 @@ The documentation of TerraME is written using a slightly changed version of [Lua
 
 ```lua
 --- Round a number given its value and a precision.
--- @param num A number.
--- @param idp The number of decimal places to be used.
+-- @arg num A number.
+-- @arg idp The number of decimal places to be used.
 -- @usage round(2.34566, 3)
 function round(num, idp)
     -- ...
 end 
 ```
 
-The first sentence (until the first period) will be the resume. The last two, which begins with `-- @param`, will compound the arguments section. The other lines will complete the description of the function. The corresponding documentation should be something like:
+The first sentence (until the first period) will be the resume. The last two, which begins with `-- @arg`, will compound the arguments section. The other lines will complete the description of the function. The corresponding documentation should be something like:
 
 ![round](http://www.leg.ufpr.br/~pedro/tme-git/round.png)
 
@@ -235,7 +235,7 @@ Note that the function gets arguments using names in the source code, but the ar
 ### Basic tags
 
 ```lua
--- @param <word> <text>
+-- @arg <word> <text>
 ```
 
 Describe function arguments. It requires the name of the argument (`<word>`) and its description (`<text>`).
@@ -263,7 +263,7 @@ When the arguments are named, which is the case of types and possibly other func
 
 ```lua
 --- Type to generate random numbers.
--- @param data.seed A number to generate the pseudo-random numbers.
+-- @arg data.seed A number to generate the pseudo-random numbers.
 -- Default is the current time of the system.
 -- @usage random = Random()
 --
@@ -282,7 +282,7 @@ In the case of new types, the first argument of all functions (which is `self`) 
 
 ```lua
 --- Reset the seed to generate random numbers.
--- @param seed A positive integer number.
+-- @arg seed A positive integer number.
 -- @usage value = random:reSeed(1)
 reSeed = function(self, seed)
     -- ...
