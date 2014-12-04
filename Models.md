@@ -1,33 +1,33 @@
 # Models and Instances of Models in TerraME
 
 In TerraME, `Model` is a type useful for describing how a given model can be created, built, and executed. This type is useful when the modeler wants to simulate the same model
-with different parameters. The main usages are to create scenarios and to calibrate the model,
-executing it several times with different parameter values. It is also useful to publish the model
-in order to build an automatic graphical interface to configure parameters visually, without having to write any source code.
+with different arguments. The main usages are to create scenarios and to calibrate the model,
+executing it several times with different argument values. It is also useful to publish the model
+in order to build an automatic graphical interface to configure arguments visually, without having to write any source code.
 
 Models can be created using `Model`:
 
 ```lua
 MyModel = Model{
-    parameter1 = ...,
-    parameter2 = ...,
+    argument1 = ...,
+    argument2 = ...,
     -- ...
-    parametern = ...,
+    argumentn = ...,
     check = function() ... end,
     build = function() ... end
 }
 ```
 
-When we execute the command above, we create `MyModel`, that has a set of parameters, and describes how it willl be checked and built. Using `MyModel`, we can create model instances, such as:
+When we execute the command above, we create `MyModel`, that has a set of arguments, and describes how it willl be checked and built. Using `MyModel`, we can create model instances, such as:
 
 ```lua
 instance1 = MyModel{}
 
 instance2 = MyModel{
-    parameter1 = value1,
-    parameter2 = value2,
+    argument1 = value1,
+    argument2 = value2,
     -- ...
-    parametern = valuen
+    argumentn = valuen
 }
 ```
 
@@ -39,14 +39,14 @@ instance1:execute(20)
 
 This tutorial describes how to create models and how they can be used.
 
-<a name='Parameters'/>
-##Parameters
+<a name='Arguments'/>
+##Arguments
 
-Each model has a set of parameters. This section describe how to describe the parameters of a model in order to allow the user to create instances of the model.
+Each model has a set of arguments. This section describe how to describe the arguments of a model in order to allow the user to create instances of the model.
 
 ###Number and boolean
 
-Number and boolean are the most basic parameters for a model. Whenever a model contains a variable number or boolean it means that the model has such parameter with the respective default values. Additionally, any instance of the model that does not use the default values will need to have the same type of the default value. For example,  the model below (`MyModel`) has two parameters, `par1` and `par2`. The fist one is a number and has `3` as default value, while the second is a boolean, with `true` as default value (It is a convention that a `Model` should start with a capital letter to differentiate it from common functions).
+Number and boolean are the most basic arguments for a model. Whenever a model contains a variable number or boolean it means that the model has such argument with the respective default values. Additionally, any instance of the model that does not use the default values will need to have the same type of the default value. For example,  the model below (`MyModel`) has two arguments, `par1` and `par2`. The fist one is a number and has `3` as default value, while the second is a boolean, with `true` as default value (It is a convention that a `Model` should start with a capital letter to differentiate it from common functions).
 
 ```lua
 MyModel = Model{
@@ -85,7 +85,7 @@ m1 = MyModel{par2 = "data.csv", par3 = "file.txt"}
 m2 = MyModel{par1 = "mydata", par2 = "data.csv", par3 = "file.txt"}
 ```
 
-However, the instances below are not valid. The first one does not use compulsory parameters `par2` and `par3`, while the second one uses a wrong file extension for `par3`.
+However, the instances below are not valid. The first one does not use compulsory arguments `par2` and `par3`, while the second one uses a wrong file extension for `par3`.
 
 ```lua
 m1 = MyModel{}
@@ -94,7 +94,7 @@ m2 = MyModel{par2 = "data.csv", par3 = "file.csv"}
 
 ### Non-named tables
 
-Non-named tables allow the modeler to define a set of possible values for a given parameter. Their elements should have the same type. In this case, an instance of a model should belong to the same type of these elements. For instance, in the code below, parameter `par1` has five numbers as options, while `par2` has three strings as options.
+Non-named tables allow the modeler to define a set of possible values for a given argument. Their elements should have the same type. In this case, an instance of a model should belong to the same type of these elements. For instance, in the code below, argument `par1` has five numbers as options, while `par2` has three strings as options.
 
 ```lua
 MyModel = Model{
@@ -115,7 +115,7 @@ m5 = MyModel{par1 = 2, par2 = 7}
 
 ### Named tables
 
-Named tables group a set of parameters that have a  similar context in the model. They are useful when the model has many parameters, grouping them. As an example, one can put parameters relative to properties of a given `Society` inside of a named table, and properties relative to a given `CellularSpace` in another. The elements inside of a named table can follow any of the rules defined above. For instance:
+Named tables group a set of arguments that have a  similar context in the model. They are useful when the model has many arguments, grouping them. As an example, one can put arguments relative to properties of a given `Society` inside of a named table, and properties relative to a given `CellularSpace` in another. The elements inside of a named table can follow any of the rules defined above. For instance:
 
 ```lua
 MyModel = Model{
@@ -169,7 +169,7 @@ When the argument is an empty table, it will verify whether the instance has a n
 <a name='Check'/>
 ## Check and Setup
 
-Models have two functions: `check` and `setup`. Both functions take as single argument the model instance itself, with all parameters passed by the modeler. Function `check` verifies whether the model instance has the correct parameters. It is an optional function. It can check if the values follow some rules that cannot be determined by the rules of the parameters as stated above. For example, it can check whether a given parameter is greater than zero. This function is executed when the model instance is being build, therefore if there is some inconsistency in the parameters then the model instance will not be built.
+Models have two functions: `check` and `setup`. Both functions take as single argument the model instance itself, with all arguments passed by the modeler. Function `check` verifies whether the model instance has the correct arguments. It is an optional function. It can check if the values follow some rules that cannot be determined by the rules of the arguments as stated above. For example, it can check whether a given argument is greater than zero. This function is executed when the model instance is being build, therefore if there is some inconsistency in the arguments then the model instance will not be built.
 
 ```lua
 Tube = Model{
@@ -244,7 +244,7 @@ It is possible to run multiple simulations of a given `Model` by using a configu
 package = "tube"
 model = "Tube"
 time = 200
-parameters = {
+arguments = {
     initialWater = {50, 100, 150, 200},
     flow = {5, 10, 15, 20}
 }
@@ -253,7 +253,7 @@ output = function(model)
 end
 ```
 
-TerraME will simulate every combination of the parameters. In the case of the figure above, it will simulate 16 times, combining four `initialWater` with four `flow` values. Output is a function that describes what to do with the model once the simulation has finished. Note that the parameter `model` contains all the parameters set in the beginning of the simulation. TerraME will create a folder `mtube_outputs`, with internal folders named `initialWater_50_flow_5`, `initialWater_50_flow_10`, and so one, for each simulation. Any file opened inside `output()` will be saved in the respective folder.
+TerraME will simulate every combination of the arguments. In the case of the figure above, it will simulate 16 times, combining four `initialWater` with four `flow` values. Output is a function that describes what to do with the model once the simulation has finished. Note that the argument `model` contains all the arguments set in the beginning of the simulation. TerraME will create a folder `mtube_outputs`, with internal folders named `initialWater_50_flow_5`, `initialWater_50_flow_10`, and so one, for each simulation. Any file opened inside `output()` will be saved in the respective folder.
 
 ```
 terrame -mrun mtube.lua
@@ -264,10 +264,10 @@ terrame -mrun mtube.lua
 <a name='Interface'/>
 ##Graphical Interface
 
-If an instance of a model is created without any parameter, by using `()`, TerraME will automatically create a graphical interface where the modeler can fill the parameters of the model visually.
-Each parameter of the model will have an associated graphical component, according to its definition. See the table below:
+If an instance of a model is created without any argument, by using `()`, TerraME will automatically create a graphical interface where the modeler can fill the arguments of the model visually.
+Each argument of the model will have an associated graphical component, according to its definition. See the table below:
 
-Parameter | Graphical component
+Argument | Graphical component
 ------------ | -------------
 boolean  | Check box
 number   | Edit box
@@ -278,7 +278,7 @@ named table | Box with its elements as above
 named table with maximum, minimum, and step | Slider
 
 
-The parameter names will be used in the interface. Capital letters will be replaced by a space in the label referencing to the given parameter in the graphical interface. Therefore, it is very important to define good parameter names for the model. The graphical elements will be built as follows:
+The argument names will be used in the interface. Capital letters will be replaced by a space in the label referencing to the given argument in the graphical interface. Therefore, it is very important to define good argument names for the model. The graphical elements will be built as follows:
 
 ```lua
 scenario0 = Tube()
@@ -293,7 +293,7 @@ terrame -package tube -model
 
 ###Interface
 
-It is possible to describe the order of each parameter of the model using function `interface()`, within the description of a `Model`. If this function is not implemented in the Model, the components will be distributed automatically. This function should return a table with tables composed by strings. Each position of the table describes a column for the interface. The columns contain the name of the parameters of the model. When using a named table, all its elements will be placed together within a box. For example, in the code below, the graphical interface will have two columns. The first will have attributes `mapFile`, `distFile`, and a box will the attributes of `block`. The second one will have a box with the attributes of `agents`. Attributes with `math.huge` or `-math.huge` will be shown as `inf` and `-inf` in the respective box.
+It is possible to describe the order of each argument of the model using function `interface()`, within the description of a `Model`. If this function is not implemented in the Model, the components will be distributed automatically. This function should return a table with tables composed by strings. Each position of the table describes a column for the interface. The columns contain the name of the arguments of the model. When using a named table, all its elements will be placed together within a box. For example, in the code below, the graphical interface will have two columns. The first will have attributes `mapFile`, `distFile`, and a box will the attributes of `block`. The second one will have a box with the attributes of `agents`. Attributes with `math.huge` or `-math.huge` will be shown as `inf` and `-inf` in the respective box.
 
 ```lua
 Sugarscape = Model{

@@ -35,7 +35,7 @@ local cs = CellularSpace{
 
 In a package, source code files group functions with similar purposes. There are three types of files in TerraME:
 *  **Model:** Declares a [[Model|Models]]. Instances of the model can be implemented in the examples of the package. The name of the file should have the same name of the model, plus ".lua". Each Model of a package should be implemented in a different file. Functions `setup()` and `check()` should not be documented, as well as any other user-defined function in the file.
-*  **Type:** Define a new type. This file must contain a function with the same name. The name of the file should have the same name of the type, plus ".lua". Each type of a package should be implemented in a different file. Files with a function with the same name of the file will be considered as a new type by the package. This function is called constructor. All functions inside this file will be considered as functions related to the objects returned as result of calling the constructor. It means that the first argument of each function will be considered the instance of the new type and will not be documented, as those functions will be called using `:`. Every function belonging to a type should have the first parameter named `self`. Only with this name the first argument will be ignored.
+*  **Type:** Define a new type. This file must contain a function with the same name. The name of the file should have the same name of the type, plus ".lua". Each type of a package should be implemented in a different file. Files with a function with the same name of the file will be considered as a new type by the package. This function is called constructor. All functions inside this file will be considered as functions related to the objects returned as result of calling the constructor. It means that the first argument of each function will be considered the instance of the new type and will not be documented, as those functions will be called using `:`. Every function belonging to a type should have the first argument named `self`. Only with this name the first argument will be ignored.
 *  **Functions:** Describe a set of functions. The name of the file is independent from the names of the functions it contains, but usually it summarizes its internal content. Files with functions should not use `self` as first argument of any of its functions, otherwise they will be ignored by the documentation.
 
 In any of the files above, if it contains internal functions that should not be published by the package, such functions need to be declared as `local`.
@@ -107,7 +107,7 @@ CellularSpace = function(unitTest)
 
 ###Testing errors
 
-Functions usually require specific types or values in their parameters. If such requirements are not followed, they should produce an error and abort the simulation. In the documentation of `Package`, there are some functions useful to verify parameters of functions and to produce errors and warnings, such as `customError`, `verify`, and `invalidFileExtensionError`.
+Functions usually require specific types or values in their arguments. If such requirements are not followed, they should produce an error and abort the simulation. In the documentation of `Package`, there are some functions useful to verify arguments of functions and to produce errors and warnings, such as `customError`, `verify`, and `invalidFileExtensionError`.
 
 It might be interesting to test errors in your package to ensure that the package produces the right error messages. The way to do so is by generating the error in the source code functions and then use `UnitTest:assert_error` to check the error message. For example, the first argument of `forEachElement()` is mandatory:
 
@@ -226,11 +226,11 @@ function round(num, idp)
 end 
 ```
 
-The first sentence (until the first period) will be the resume. The last two, which begins with `-- @param`, will compound the parameters section. The other lines will complete the description of the function. The corresponding documentation should be something like:
+The first sentence (until the first period) will be the resume. The last two, which begins with `-- @param`, will compound the arguments section. The other lines will complete the description of the function. The corresponding documentation should be something like:
 
 ![round](http://www.leg.ufpr.br/~pedro/tme-git/round.png)
 
-Note that the function gets parameters using names in the source code, but the parameters are described as positions in the HTML documentation. It is necessary to differentiate named from non-named parameters. In the case of non-named parameters (as above), the user does not use the name of the parameters, only their position, to call a function. 
+Note that the function gets arguments using names in the source code, but the arguments are described as positions in the HTML documentation. It is necessary to differentiate named from non-named arguments. In the case of non-named arguments (as above), the user does not use the name of the arguments, only their position, to call a function. 
 
 ### Basic tags
 
@@ -238,7 +238,7 @@ Note that the function gets parameters using names in the source code, but the p
 -- @param <word> <text>
 ```
 
-Describe function parameters. It requires the name of the parameter (`<word>`) and its description (`<text>`).
+Describe function arguments. It requires the name of the argument (`<word>`) and its description (`<text>`).
 
 ```lua
 -- @usage <text>
@@ -258,8 +258,8 @@ Refers to other descriptions of functions or tables. Every reference in ```@see`
 
 Indicates that a given function is deprecated and will be removed in the next versions. The `<link>` describes the function that can be used instead of the deprecated one.
 
-###Types and functions with named parameters
-When the parameters are named, which is the case of types and possibly other functions in the package, the user needs to use the names explicitly. In this case, the function in the source code needs to get a single parameter named `data`. For instance:
+###Types and functions with named arguments
+When the arguments are named, which is the case of types and possibly other functions in the package, the user needs to use the names explicitly. In this case, the function in the source code needs to get a single argument named `data`. For instance:
 
 ```lua
 --- Type to generate random numbers.
@@ -273,7 +273,7 @@ function Random(data)
 end
 ```
 
-The parameters are then described as `data.<parameter-name>`. In the HTML, we have the following documentation:
+The arguments are then described as `data.<argument-name>`. In the HTML, we have the following documentation:
 ![Random](http://www.leg.ufpr.br/~pedro/tme-git/random.png)
 
 The function with the same name of the file (removing ".lua") will be shown on the top of the HTML. Then the other functions are described in alphabetical order.
@@ -293,18 +293,18 @@ will produce the following HTML documentation:
 ![reSeed](http://www.leg.ufpr.br/~pedro/tme-git/reSeed.png)
 
 
-Every function with named parameters can have HTML tables. It is useful to describe parameters that represent strategies or options, described as strings.
+Every function with named arguments can have HTML tables. It is useful to describe arguments that represent strategies or options, described as strings.
 
 ```lua
--- @tabular <parameter>
+-- @tabular <argument>
 ```
 
-Tag `@tabular` builds a table for a given `<parameter>` of a function with named parameters. Tables are placed in the same order of its declaration, so it might be placed above or below the description of its parameter. Values of the table are separated by `&` (for new columns) or `\` (for new lines). The first line of the table is recognised as titles, and not fields, so they will be displayed in bold font. If any of this names have the word `Parameters` then all the elements of the column need to be argument of the function. Additionally, LuaDoc will check if all parameters of the function are used in this column at least once. The example below describes a `@tabular`:
+Tag `@tabular` builds a table for a given `<argument>` of a function with named arguments. Tables are placed in the same order of its declaration, so it might be placed above or below the description of its argument. Values of the table are separated by `&` (for new columns) or `\` (for new lines). The first line of the table is recognised as titles, and not fields, so they will be displayed in bold font. If any of this names have the word `arguments` (not case sensitive) then all the elements of the column need to be argument of the function. Additionally, LuaDoc will check if all arguments of the function are used in this column at least once. The example below describes a `@tabular`:
 
 ```lua
 -- @tabular strategy
--- Strategy & Description & Compulsory Parameters & 
--- Optional Parameters \
+-- Strategy & Description & Compulsory Arguments & 
+-- Optional Arguments \
 -- "coord" & A bidirected relation. & target & name \
 -- "function" & A Neighborhood based on a function. & 
 -- filter & name \
@@ -325,18 +325,18 @@ Files without type are documented with `@header`:
 -- @header <text>
 ```
 
-The `<text>` describes the content of a file. This parameter does not require the `---` in the beginning of the comment.
+The `<text>` describes the content of a file. This argument does not require the `---` in the beginning of the comment.
 
 ###Data files
 
-Data files are documented in a file called data.lua. This file should have only calls to `data()`, which takes as argument the following named parameters:
+Data files are documented in a file called data.lua. This file should have only calls to `data()`, which takes as argument the following named arguments:
 
 *  `file`: A string (or vector of strings) with the name(s) of the documented file(s).
 *  `summary`: A string describing the data. 
 *  `source`: Where the data was taken from.
 *  `attributes`: A vector of strings, with the name of each attribute of the file.
-*  `types`: A vector of strings, with the types of each attribute. It must have the same size of parameter attributes.
-*  `description`: A vector of strings, with the description of each attribute. It must have the same size of parameter attributes.
+*  `types`: A vector of strings, with the types of each attribute. It must have the same size of argument attributes.
+*  `description`: A vector of strings, with the description of each attribute. It must have the same size of argument attributes.
 *  `reference`: A string describing a reference to be cited by those who want to use the file.
 
 An example of a data.lua is shown below:
@@ -364,7 +364,7 @@ Examples are documented using the tag `@example`. All examples of a package shou
 -- @example <text>
 ```
 
-The `<text>` describes the example. This parameter does not require the `---` in the beginning of the comment. Examples can also have tags `@par`, to describe their parameters. ([#175](https://github.com/pedro-andrade-inpe/terrame/issues/175))
+The `<text>` describes the example. This argument does not require the `---` in the beginning of the comment. Examples can also have tags `@par`, to describe their arguments. ([#175](https://github.com/pedro-andrade-inpe/terrame/issues/175))
 
 ###Building documentation
 The command to build the documentation of a package is:
@@ -376,7 +376,7 @@ terrame -package pkg -doc
 The tool to build the documentation executes the following verifications:
 
 1. Check if every declared function of the package is documented.
-2. Check if every parameter is documented.
+2. Check if every argument is documented.
 3. Check if every `@tabular` uses all available arguments of the function.
 4. Check if there is any unnecessary tag in the documentation.
 5. Check if every global function or functions inside of global tables have an `@usage`, and if each of them contains a call to the function itself.

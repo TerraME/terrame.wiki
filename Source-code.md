@@ -40,7 +40,7 @@ expected =  - 0.450 * math.log(cell.distRoads)
 
 **XII:** Every `then` should be written in the same line of the `if`.
 
-**XIII:** Every `for` that has an increment of one should ommit the third parameter after `=`, as it is the default value.
+**XIII:** Every `for` that has an increment of one should ommit the third argument after `=`, as it is the default value.
 
 **XIV:** Operators `#`, `.`, `..` and `:` should not be preceded by empty space. 
 
@@ -60,10 +60,10 @@ expected =  - 0.450 * math.log(cell.distRoads)
 ```lua
 switch(data, "strategy"): caseof {
     ["probability"] = function()  
-        checkUnnecessaryParameters(data, {"strategy"})
+        checkUnnecessaryArguments(data, {"strategy"})
     end,
     ["quantity"] = function()
-        checkUnnecessaryParameters(data, {"strategy"})
+        checkUnnecessaryArguments(data, {"strategy"})
     end
 }
 ```
@@ -71,10 +71,10 @@ should be written as:
 ```lua
 switch(data, "strategy"): caseof {
     probability = function()  
-        checkUnnecessaryParameters(data, {"strategy"})
+        checkUnnecessaryArguments(data, {"strategy"})
     end,
     quantity = function()
-        checkUnnecessaryParameters(data, {"strategy"})
+        checkUnnecessaryArguments(data, {"strategy"})
     end
 }
 ```

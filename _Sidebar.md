@@ -1,7 +1,7 @@
 * [[Home]] 
 
 * [[Models]]
-  * [[Parameters|Models#Parameters]]
+  * [[Arguments|Models#Arguments]]
   * [[Check and Setup|Models#Check]]
   * [[Multiple Simulations|Models#Simulations]]
   * [[Graphical Interface|Models#Interface]]
