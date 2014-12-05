@@ -30,7 +30,7 @@ local cs = CellularSpace{
 }
 ```
 *  **data.lua:** A lua file that documents all data files. See section _Documentation_ for more details.
-*  **license.txt** A file with the license of the package. See some options [here](http://www.r-project.org/Licenses/).
+*  **license.txt: ** A file with the license of the package. See some options [here](http://www.r-project.org/Licenses/).
 
 <a name='Types'/>
 ##File Types
