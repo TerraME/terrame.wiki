@@ -14,3 +14,6 @@
   * [[Build Command|Packages#Build]]
 
 * [[Source Code Rules|Source-code]] 
+
+* [[Compiling and Configuring]]
+  * [[Compiling and Configuring|Compiling and Configuring#Mac-environment
