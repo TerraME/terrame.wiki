@@ -13,6 +13,7 @@ This small tutorial is a guide that describes the steps to compile and configure
 * QtLua 2.0 (Customized version Found in dependencies folder, in TerraME workspace)
 * QtLua-Extras (https://github.com/gqueiroz/qtluae)
 
+<a name='Mac-Environment'/>
 ## Mac OSX environment
 
 To compile TerraME in Mac OSX environment, first, you must install the Xcode software (found in AppStore) and the Xcode command-line tools (https://developer.apple.com/downloads/index.action?=command%20line%20tools). Most of the dependencies can be found in the MacPorts (https://www.macports.org) repository, thus you can install them by this way (and we strongly encourage this), or you can download and compile them manually. In this tutorial, we will use the libraries found in MacPorts repository whenever possible.
