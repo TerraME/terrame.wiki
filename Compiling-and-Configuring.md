@@ -2,13 +2,13 @@
 
 This small tutorial is a guide that describes the steps to compile and configure TerraME from its source code. In all the systems, TerraME depends on the external packages and libraries listed bellow, that should be installed separately:
 
-* lua 5.2 (www.lua.org)
-* TerraLib 4.2 (www.terralib.org)
+* lua 5.2 (http://www.lua.org)
+* TerraLib 4.2 (http://www.terralib.org)
 * MySQL 5.0 or greater
 * libJpeg
 * Qwt 5.1.1 (http://qwt.sourceforge.net)
-* QT 5.3
-* RandomLib (
+* QT 5.3 
+* RandomLib (http://randomlib.sourceforge.net)
 * Protocol Buffers Library
 * QtLua 2.0 (Customized version Found in dependencies folder, in TerraME workspace)
 * QtLua-Extras (https://github.com/gqueiroz/qtluae)
@@ -24,10 +24,29 @@ Thus, the steps to compile TerraME on Mac OSX are:
 2. Install Xcode command line tools;
 3. Install MacPorts;
 4. Through the following command, install Lua language and libraries:
-`sudo port install lua`
-5. Compile and install TerraLib 4.2. If you prefer, a compiled TerraLib can be found in **(Put the address here)**. Just copy the contents of the folder 'include' to '/usr/local/include' and the contents of the folder 'lib' to the folder '/usr/local/lib';
-6. Through the following command, install mysql: `sudo port install mysql56+server`
-7. Through the following command, install libJpeg: `sudo port install jpeg`
-8. Through the following command, install Qt5: `sudo port install qt5-mac`
-9. Download qwt 6.1.1, available at http://sourceforge.net/projects/qwt/files/qwt/6.1.1/, compile and install it. The instructions for compiling qwt 6.1.1 can be found in the file qwt-6.1.1/doc/html/qwtinstall.html, and in the web page http://qwt.sourceforge.net/qwtinstall.html.
-10. .....
+`sudo port install lua`;
+5. Compile and install TerraLib 4.2. If you prefer, a compiled TerraLib can be found in **(Put the address here)**. Just copy the contents of the folder 'include' to '/usr/local/include' and the contents of the folder 'lib' to the folder '/usr/local/lib'. We strongly encourage the use of the compiled version;
+6. Through the following command, install mysql: `sudo port install mysql56+server`;
+7. Through the following command, install libJpeg: `sudo port install jpeg`;
+8. Through the following command, install Qt5: `sudo port install qt5-mac`;
+9. Download qwt 6.1.1, available in http://sourceforge.net/projects/qwt/files/qwt/6.1.1/, compile and install it. The instructions for compiling qwt 6.1.1 can be found in the file qwt-6.1.1/doc/html/qwtinstall.html, and in the web page http://qwt.sourceforge.net/qwtinstall.html;
+10. Download RandomLib, available in http://sourceforge.net/projects/randomlib/files/distrib/, compile and install it. The instructions for compiling RandomLib can be in the web page http://randomlib.sourceforge.net/html/install.html;
+11. Through the following command, install Protocol buffers library and compiler: `sudo port install protobuf-cpp`;
+12. The customized QtLua needed by TerraME can be found in TerraME workspace, in the folder terrame/dependencies/libqtlua-2.0. To compile and install it, follow the steps above: 
+
+    12.1. Set the cmake variable CMAKE_BUILD_TYPE to 'Release' and CMAKE_INSTALL_PREFIX to the path where you want to install the QtLua Library. It can be done through the CMake User Interface or through the command line, when you run the cmake. The cmake sources (CMakeLists.txt) of QtLua can be found in the folder root folder libqtlua-2.0/. Thus, the command to set these variables and run cmake through the command line is: `cmake -DCMAKE_BUILD_TYPE:STRING="Release" -DCMAKE_INSTALL_PREFIX:PATH="<path_to_install_destination>" <path_to_qtluae_cmake_sources>`;
+
+    12.2. Compile QtLua-extras using `make`;
+
+    12.3. Install QtLua-extras through the command `make install`.
+
+13. The QtLua-extras library can be found in the github repository https://github.com/gqueiroz/qtluae. Download it, compile and install through the following steps:
+
+    13.1. Set the cmake variable CMAKE_BUILD_TYPE to 'Release' and CMAKE_INSTALL_PREFIX to the path where you want to install QtLua-extras. It can be done through the CMake User Interface or through the command line, when you run the cmake. The cmake sources (CMakeLists.txt) of QtLua-extras can be found in the folder qtluae/build/cmake. Thus, the command to set these variables and run cmake through the command line is: `cmake -DCMAKE_BUILD_TYPE:STRING="Release" -DCMAKE_INSTALL_PREFIX:PATH="<path_to_install_destination>" <path_to_qtluae_cmake_sources>`;
+
+    13.2. Compile QtLua-extras using `make`;
+
+    13.3. Install QtLua-extras through the command `make install`.
+
+14. Compile TerraME ..... TODO
+15. Set Environment variables ..... TODO
