@@ -48,5 +48,5 @@ Thus, the steps to compile TerraME on Mac OSX are:
 
     13.3. Install QtLua-extras through the command `make install`.
 
-14. Compile TerraME ..... TODO
-15. Set Environment variables ..... TODO
+14. Compile TerraME ..... **TODO**
+15. Set Environment variables ..... **TODO**
