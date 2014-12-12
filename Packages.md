@@ -260,8 +260,8 @@ Refers to other descriptions of functions or tables. Every reference in ```@see`
 
 Indicates that a given function is deprecated and will be removed in the next versions. The `<link>` describes the function that can be used instead of the deprecated one.
 
-###Types and functions with named arguments
-When the arguments are named, which is the case of types and possibly other functions in the package, the user needs to use the names explicitly. In this case, the function in the source code needs to get a single argument named `data`. For instance:
+###Types, Models, and functions with named arguments
+When the arguments are named, which is the case of types, Models, and possibly other functions in the package, the user needs to use the names explicitly. In this case, the function in the source code needs to get a single argument named `data`. For instance:
 
 ```lua
 --- Type to generate random numbers.
@@ -275,7 +275,7 @@ function Random(data)
 end
 ```
 
-The arguments are then described as `data.<argument-name>`. In the HTML, we have the following documentation:
+The arguments are then described as `<argument-name>`. In the HTML, we have the following documentation:
 ![Random](http://www.leg.ufpr.br/~pedro/tme-git/random.png)
 
 The function with the same name of the file (removing ".lua") will be shown on the top of the HTML. Then the other functions are described in alphabetical order.
@@ -293,7 +293,6 @@ end
 will produce the following HTML documentation:
 
 ![reSeed](http://www.leg.ufpr.br/~pedro/tme-git/reSeed.png)
-
 
 Every function with named arguments can have HTML tables. It is useful to describe arguments that represent strategies or options, described as strings.
 
