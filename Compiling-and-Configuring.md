@@ -7,7 +7,7 @@ This small tutorial is a guide that describes the steps to compile and configure
 * MySQL 5.0 or greater
 * libJpeg
 * Qwt 5.1.1 (http://qwt.sourceforge.net)
-* QT 5.3 
+* QT 5.3 (http://qt-project.org/qt5)
 * RandomLib (http://randomlib.sourceforge.net)
 * Protocol Buffers Library
 * QtLua 2.0 (Customized version Found in dependencies folder, in TerraME workspace)
