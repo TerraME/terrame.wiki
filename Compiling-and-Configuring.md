@@ -56,9 +56,9 @@ Thus, the steps to compile TerraME on Mac OSX are:
 15. After the compilation, you must set some environment variables needed to run TerraME. Open the file "~/.profile" (if it does not exist, create it) and add set the environment variables through the following code:
 
 ```Shell
-    TME_PATH=/Users/raian/Documents/INPE/TerraME/source_code/terrame-git/bin
+    TME_PATH=<path_to_TerraME_bin_folder>
     PATH=$PATH:$TME_PATH
-    DYLD_FRAMEWORK_PATH=$DYLD_FRAMEWORK_PATH:/usr/local/qwt-6.1.1/lib
-    DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:/usr/local/qtlua/lib:/usr/local/qtlua-extras/lib
+    DYLD_FRAMEWORK_PATH=$DYLD_FRAMEWORK_PATH:<path_to_qwt_library>
+    DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:<path_to_QtLua_library>:<path_to_QtLua-extras_folder>
     export TME_PATH PATH DYLD_FRAMEWORK_PATH DYLD_LIBRARY_PATH
 ```
