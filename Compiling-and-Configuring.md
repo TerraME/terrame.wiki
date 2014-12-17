@@ -62,3 +62,5 @@ Thus, the steps to compile TerraME on Mac OSX are:
     DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:<path_to_QtLua_library>:<path_to_QtLua-extras_folder>
     export TME_PATH PATH DYLD_FRAMEWORK_PATH DYLD_LIBRARY_PATH
 ```
+
+After these steps, if the compiling and configuration was sucessful, TerraME must execute without problems in the command line.
