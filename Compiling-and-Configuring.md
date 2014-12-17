@@ -36,9 +36,9 @@ Thus, the steps to compile TerraME on Mac OSX are:
 
     12.1. Set the cmake variable CMAKE_BUILD_TYPE to 'Release' and CMAKE_INSTALL_PREFIX to the path where you want to install the QtLua Library. It can be done through the CMake User Interface or through the command line, when you run the cmake. The cmake sources (CMakeLists.txt) of QtLua can be found in the folder root folder libqtlua-2.0/. Thus, the command to set these variables and run cmake through the command line is: `cmake -DCMAKE_BUILD_TYPE:STRING="Release" -DCMAKE_INSTALL_PREFIX:PATH="<path_to_install_destination>" <path_to_qtluae_cmake_sources>`;
 
-    12.2. Compile QtLua-extras using `make`;
+    12.2. Compile QtLua library using `make`;
 
-    12.3. Install QtLua-extras through the command `make install`.
+    12.3. Install QtLua library through the command `make install`.
 
 13. The QtLua-extras library can be found in the github repository https://github.com/gqueiroz/qtluae. Download it, compile and install through the following steps:
 
@@ -48,5 +48,17 @@ Thus, the steps to compile TerraME on Mac OSX are:
 
     13.3. Install QtLua-extras through the command `make install`.
 
-14. Compile TerraME ..... **TODO**
-15. Set Environment variables ..... **TODO**
+14. After the installation of all the dependencies, you must generate the builder for compiling TerraME through cmake and compile it. Follow the steps bellow:
+    
+    14.1. Generate the builder for compiling TerraME. The default builder is "Unix Makefile", but you can chose another builder through the option -G. In this tutorial, we will use the default option. Thus, to generate the Makefile, execute the command `cmake <path_to_TerraME_cmake_sources>`.
+    
+    14.2. Compile TerraME using `make`.
+15. After the compilation, you must set some environment variables needed to run TerraME. Open the file "~/.profile" (if it does not exist, create it) and add set the environment variables through the following code:
+
+```Shell
+    TME_PATH=/Users/raian/Documents/INPE/TerraME/source_code/terrame-git/bin
+    PATH=$PATH:$TME_PATH
+    DYLD_FRAMEWORK_PATH=$DYLD_FRAMEWORK_PATH:/usr/local/qwt-6.1.1/lib
+    DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:/usr/local/qtlua/lib:/usr/local/qtlua-extras/lib
+    export TME_PATH PATH DYLD_FRAMEWORK_PATH DYLD_LIBRARY_PATH
+```
