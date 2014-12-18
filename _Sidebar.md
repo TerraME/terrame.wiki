@@ -15,5 +15,5 @@
 
 * [[Source Code Rules|Source-code]] 
 
-* [[Compiling and Configuring]]
-  * [[Mac Environment|Compiling-and-Configuring#mac-osx-environment]]
+* [[Building and Configuring]]
+  * [[Mac Environment|Building-and-Configuring#mac-osx-environment]]
