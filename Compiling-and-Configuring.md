@@ -4,12 +4,12 @@ This small tutorial is a guide that describes the steps to compile and configure
 
 * lua 5.2 (http://www.lua.org)
 * TerraLib 4.2 (http://www.terralib.org)
-* MySQL 5.0 or greater
-* libJpeg
+* MySQL 5.0 or greater (http://www.mysql.com)
+* libJpeg (http://libjpeg.sourceforge.net)
 * Qwt 5.1.1 (http://qwt.sourceforge.net)
 * QT 5.3 (http://qt-project.org/qt5)
 * RandomLib (http://randomlib.sourceforge.net)
-* Protocol Buffers Library
+* Protocol Buffers Library (https://developers.google.com/protocol-buffers/)
 * QtLua 2.0 (Customized version Found in dependencies folder, in TerraME workspace)
 * QtLua-Extras (https://github.com/gqueiroz/qtluae)
 
@@ -55,12 +55,13 @@ Thus, the steps to compile TerraME on Mac OSX are:
     14.2. Compile TerraME using `make`.
 15. After the compilation, you must set some environment variables needed to run TerraME. Open the file "~/.profile" (if it does not exist, create it) and add set the environment variables through the following code:
 
-```Shell
+``` shell
     TME_PATH=<path_to_TerraME_bin_folder>
     PATH=$PATH:$TME_PATH
     DYLD_FRAMEWORK_PATH=$DYLD_FRAMEWORK_PATH:<path_to_qwt_library>
     DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:<path_to_QtLua_library>:<path_to_QtLua-extras_folder>
     export TME_PATH PATH DYLD_FRAMEWORK_PATH DYLD_LIBRARY_PATH
 ```
+    The TME_PATH variable is used by TerraME to find it's Lua sources. The variable PATH is used by the system to find the TerraME executable, when it is called from any other folder or program. The variable DYLD_FRAMEWORK_PATH is used by the system to found qwt framework and others frameworks and link it with TerraME when executing it. Thus, if Qt or any other framework used by TerraME is installed in a folder that is not the system default, you must add its path to this variable. The variable DYLD_LIBRARY_PATH is used by the system to find any library that is not installed in the system's default folder. Thus, if you install any other dependence in a folder that is not the system's default, you must add its path to this variable.  
 
 After these steps, if the compiling and configuration was sucessful, TerraME must execute without problems in the command line.
