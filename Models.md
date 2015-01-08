@@ -166,6 +166,10 @@ m3 = MyModel{par1 = 3.7}
 
 When the argument is an empty table, it will verify whether the instance has a non-empty table as argument. It does not check any table values, but all them must have the same type. 
 
+###finalTime
+
+When the Model has a numeric argument ```finalTime```, it means that it has a default final time for the simulation. The final time can then be set in the Model instance. When this functionality is used, the function ```execute``` **must** be called without any argument. When the modeler wants to have an automatic graphical interface for a given Model, then ```finalTime``` should be an argument of the Model.
+
 <a name='Check'/>
 ## Check and Setup
 
