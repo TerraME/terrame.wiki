@@ -14,7 +14,7 @@ MyModel = Model{
     -- ...
     argumentn = ...,
     check = function() ... end,
-    build = function() ... end
+    init = function() ... end
 }
 ```
 
@@ -171,9 +171,9 @@ When the argument is an empty table, it will verify whether the instance has a n
 When the Model has a numeric argument ```finalTime```, it means that it has a default final time for the simulation. The final time can then be set in the Model instance. When this functionality is used, the function ```execute``` **must** be called without any argument. When the modeler wants to have an automatic graphical interface for a given Model, then ```finalTime``` should be an argument of the Model.
 
 <a name='Check'/>
-## Check and Setup
+## Check and Init
 
-Models have two functions: `check` and `setup`. Both functions take as single argument the model instance itself, with all arguments passed by the modeler. Function `check` verifies whether the model instance has the correct arguments. It is an optional function. It can check if the values follow some rules that cannot be determined by the rules of the arguments as stated above. For example, it can check whether a given argument is greater than zero. This function is executed when the model instance is being build, therefore if there is some inconsistency in the arguments then the model instance will not be built.
+Models have two functions: `check` and `init`. Both functions take as single argument the model instance itself, with all arguments passed by the modeler. Function `check` verifies whether the model instance has the correct arguments. It is an optional function. It can check if the values follow some rules that cannot be determined by the rules of the arguments as stated above. For example, it can check whether a given argument is greater than zero. This function is executed when the model instance is being build, therefore if there is some inconsistency in the arguments then the model instance will not be built.
 
 ```lua
 Tube = Model{
@@ -181,7 +181,7 @@ Tube = Model{
     flow = 20,
     observingStep = 1,
     checkZero = false,
-    setup = function(model)
+    init = function(model)
         model.cell = TubeCell(model)
         model.timer = TubeTimer(model)
         TubeObserver(model)
@@ -200,7 +200,7 @@ Tube = Model{
     flow = 20,
     observingStep = 1,
     checkZero = false,
-    setup = function(model)
+    init = function(model)
         model.cell = TubeCell(model)
         model.timer = TubeTimer(model)
         TubeObserver(model)
@@ -225,10 +225,9 @@ scenario2 = Tube{
 }
 ```
 
-###Setup
+###Init
 
-An instance of a Model should contain only one `Timer` xor an `Environment` with at least one `Timer`. This is 
-necessary because otherwise TerraME does not know how the model instance can be executed.
+An instance of a Model should contain only one `Timer` xor an `Environment` with at least one `Timer`. This is necessary because otherwise TerraME does not know how the model instance can be executed.
 
 ###Executing
 
@@ -277,9 +276,10 @@ boolean  | Check box
 number   | Edit box
 string   | Edit box
 file string | Read only edit box and a button to select the file
-non-named table | List box
+choice vector | List box
 named table | Box with its elements as above
-named table with maximum, minimum, and step | Slider
+named choice | Slider
+compulsory | Graphical component of its element
 
 
 The argument names will be used in the interface. Capital letters will be replaced by a space in the label referencing to the given argument in the graphical interface. Therefore, it is very important to define good argument names for the model. The graphical elements will be built as follows:
