@@ -52,7 +52,7 @@ Number and boolean are the most basic arguments for a model. Whenever a model co
 MyModel = Model{
     par1 = 3,
     par2 = true,
-    build = function() end
+    init = function() end
 }
 ```
 
@@ -74,7 +74,7 @@ MyModel = Model{
     par1 = "data",
     par2 = "*.csv",
     par3 = "*.txt;*.dat",
-    build = function() end
+    init = function() end
 }
 ```
 
@@ -168,7 +168,7 @@ When the argument is an empty table, it will verify whether the instance has a n
 
 ###finalTime
 
-When the Model has a numeric argument ```finalTime```, it means that it has a default final time for the simulation. The final time can then be set in the Model instance. When this functionality is used, the function ```execute``` **must** be called without any argument. When the modeler wants to have an automatic graphical interface for a given Model, then ```finalTime``` should be an argument of the Model.
+When the Model has a numeric argument ```finalTime```, it means that it has a default final time for the simulation. The final time can then be set in the Model instance. When this functionality is used,  function ```execute``` **must** be called without any argument. When using automatic graphical interfaces, the Model should have ```finalTime``` as argument or set it in its ```init()```.
 
 <a name='Check'/>
 ## Check and Init
