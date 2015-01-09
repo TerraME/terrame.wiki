@@ -94,7 +94,7 @@ m2 = MyModel{par2 = "data.csv", par3 = "file.csv"}
 
 ### Non-named tables
 
-Non-named tables allow the modeler to define a set of possible values for a given argument. Their elements should have the same type. In this case, an instance of a model should belong to the same type of these elements. For instance, in the code below, argument `par1` has five numbers as options, while `par2` has three strings as options.
+Non-named tables allow the modeler to define a set of possible values for a given argument. Their elements should have the same type (number or string - in the case of strings, no value should start with a numeric character). In this case, an instance of a model should belong to the same type of these elements. For instance, in the code below, argument `par1` has five numbers as options, while `par2` has three strings as options.
 
 ```lua
 MyModel = Model{
