@@ -1,4 +1,7 @@
 # Building TerraME Packages
+_Pedro R. Andrade, Raian V. Maretto_
+
+<br>
 
 Contributions to TerraME can be made in the form of packages. A package encapsulates a set of functionalities with a given purpose. This report describes the rules for building and validating packages in TerraME. A good way to learn about how to build packages in TerraME is by studying the code of some of the available packages. Additional information about packages can be found in the TerraME documentation, more specifically in `UnitTest` type and `Package` functions.
 
