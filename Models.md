@@ -95,18 +95,26 @@ m1 = MyModel{}
 m2 = MyModel{par2 = "data.csv", par3 = "file.csv"}
 ```
 
-### Non-named tables
+### choice
 
-Non-named tables allow the modeler to define a set of possible values for a given argument. Their elements should have the same type (number or string - in the case of strings, no value should start with a numeric character). In this case, an instance of a model should belong to the same type of these elements. For instance, in the code below, argument `par1` has five numbers as options, while `par2` has three strings as options.
+The type `choice` allows the modeler to define a set of possible values for a given argument. It can be described as a vector of elements with the same type (number or string), or as a named table defining `min`, `max` (optional), and `step` (optional, but requires `max`). There is also an optional parameter `default` that defines the default value. The default default value is `min` or the first element of the vector. The value of this argument in the model instance should belong to the same type of these elements. For instance, in the code below: 
+-  `par1` has five numbers as options, with `1` as default.
+- `par2` has three strings as options, with `"medium"` as default.
+- `par3` requires a number greater than or equal to `0`, with `0` as default.
+- `par4` requires a number between `5` and `10`, with `7` as default.
+- `par5` has five numbers as options (`1`, `3`, `5`, `7`, `9`).
 
 ```lua
 MyModel = Model{
-    par1 = {1, 2, 3, 4, 5},
-    par2 = {"low", "medium", "high"}
+    par1 = choice{1, 2, 3, 4, 5},
+    par2 = choice{"low", "medium", "high", default = "medium"},
+    par3 = choice{min = 0},
+    par4 = choice{min = 5, max = 10, default = 7},
+    par5 = choice{min = 1, max = 9, step = 2}
 }
 ```
 
-When we create an instance of such model, the default value for each non-named table is its first element (`1` for `par1` and `"low"` for `par2`). See some examples below. The first three instances are valid. However, `m4` and `m5` have errors. The first one has an invalid value for `par1` (`6`), while the second one has a wrong type for `par2` (`number`).
+See some examples below. The first three instances are valid. However, `m4` and `m5` have errors. The first one has an invalid value for `par1` (`6`), while the second one has a wrong type for `par2` (`number`).
 
 ```lua
 m1 = MyModel{}
@@ -114,6 +122,17 @@ m2 = MyModel{par1 = 2}
 m3 = MyModel{par1 = 3, par2 = "medium"}
 m4 = MyModel{par1 = 6, par2 = "high"}
 m5 = MyModel{par1 = 2, par2 = 7}
+```
+###compulsory
+
+Type `compulsory` defines a parameter that belongs to a given type but does not have a default value, and should be described by the modeler in the model instance. For example:
+
+```lua
+MyModel = Model{
+    par1 = compulsory("number"),
+    par2 = compulsory("function"),
+    par3 = compulsory("CellularSpace")
+}
 ```
 
 ### Named tables
@@ -165,10 +184,6 @@ m3 = MyModel{par1 = 3.7}
 
 ```
 
-###Empty tables
-
-When the argument is an empty table, it will verify whether the instance has a non-empty table as argument. It does not check any table values, but all them must have the same type. 
-
 ###finalTime
 
 When the Model has a numeric argument ```finalTime```, it means that it has a default final time for the simulation. The final time can then be set in the Model instance. When this functionality is used,  function ```execute``` **must** be called without any argument. When using automatic graphical interfaces, the Model should have ```finalTime``` as argument or set it in its ```init()```.
@@ -197,24 +212,6 @@ Tube = Model{
 }
 ```
 
-```lua
-Tube = Model{
-    initialWater = 200,
-    flow = 20,
-    observingStep = 1,
-    checkZero = false,
-    init = function(model)
-        model.cell = TubeCell(model)
-        model.timer = TubeTimer(model)
-        TubeObserver(model)
-    end,
-    check = function(model)
-        verify(model.flow > 0, "Flow should be greater than zero.")
-        verify(model.initialWater > 0, "Initial water should be greater than zero.")
-        verify(model.observingStep > 0, "Observing step should be greater than zero.")
-    end
-}
-```
 The declaration of a `Model` returns a constructor for that model.
 
 ```lua
@@ -279,23 +276,22 @@ boolean  | Check box
 number   | Edit box
 string   | Edit box
 file string | Read only edit box and a button to select the file
-choice vector | List box
-named table | Box with its elements as above
-named choice | Slider
+choice with vector | List box
+choice step | Slider
+other choices | Edit box
 compulsory | Graphical component of its element
+named table | Box with its elements as above
 
-
-The argument names will be used in the interface. Capital letters will be replaced by a space in the label referencing to the given argument in the graphical interface. Therefore, it is very important to define good argument names for the model. The graphical elements will be built as follows:
-
-```lua
-scenario0 = Tube()
-scenario0:execute(20)
-```
-
-A simple way to execute this is by using the option `-model` from TerraME:
+The argument names will be used in the interface. Capital letters will be replaced by a space in the label referencing to the given argument in the graphical interface. Therefore, it is very important to define good argument names for the model. The graphical elements will be displayed in the command line using the option `-model`:
 
 ```
-terrame -package tube -model
+terrame -package tube -model Tube
+```
+
+A simpler option works when the package has only one Model. In this case, it is possible to write simply:
+
+```
+terrame -package
 ```
 
 ###Interface
