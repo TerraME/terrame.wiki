@@ -1,4 +1,7 @@
 # Models and Instances of Models in TerraME
+_Pedro R. Andrade, Raian V. Maretto_
+
+<br>
 
 In TerraME, `Model` is a type useful for describing how a given model can be created, built, and executed. This type is useful when the modeler wants to simulate the same model
 with different arguments. The main usages are to create scenarios and to calibrate the model,
