@@ -17,3 +17,5 @@
 
 * [[Building and Configuring]]
   * [[Mac OSX Environment|Building-and-Configuring#mac-osx-environment]]
+
+* [[pdf version]]
