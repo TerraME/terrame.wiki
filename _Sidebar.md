@@ -18,4 +18,4 @@
 * [[Building and Configuring]]
   * [[Mac OSX Environment|Building-and-Configuring#mac-osx-environment]]
 
-* [[Pdf versions]]
+* [[Pdf version]]
