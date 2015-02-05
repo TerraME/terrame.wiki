@@ -188,6 +188,10 @@ m3 = MyModel{par1 = 3.7}
 
 When the Model has a numeric argument ```finalTime```, it means that it has a default final time for the simulation. The final time can then be set in the Model instance. When this functionality is used,  function ```execute``` **must** be called without any argument. When using automatic graphical interfaces, the Model should have ```finalTime``` as argument or set it in its ```init()```.
 
+###seed
+
+When the Model has a numeric argument ```seed```, it means that it has a default seed, which means that two runs of the model should produce the same final outcomes. The seed can then be set in the Model instance. Otherwise, Model will automatically create a random initial seed to be used by Random. In any case, the model instance will always have a variable ```seed```.
+
 <a name='Check'/>
 ## Check and Init
 
@@ -239,9 +243,9 @@ scenario0:execute(20)
 ```
 
 <a name='Simulations'/>
-##Multiple simulations ([#165](https://github.com/pedro-andrade-inpe/terrame/issues/165))
+##Multiple simulations
 
-It is possible to run multiple simulations of a given `Model` by using a configuration file.
+It is possible to run multiple simulations of a given `Model` using type `MultipleRuns` from package calibration.
 
 ```lua
 package = "tube"
@@ -267,7 +271,7 @@ terrame -mrun mtube.lua
 <a name='Interface'/>
 ##Graphical Interface
 
-If an instance of a model is created without any argument, by using `()`, TerraME will automatically create a graphical interface where the modeler can fill the arguments of the model visually.
+If a given model is published in a package, it is possible to create a graphical interface where the modeler can fill the arguments of the model visually.
 Each argument of the model will have an associated graphical component, according to its definition. See the table below:
 
 Argument | Graphical component
@@ -277,7 +281,7 @@ number   | Edit box
 string   | Edit box
 file string | Read only edit box and a button to select the file
 choice with vector | List box
-choice step | Slider
+choice with step | Slider
 other choices | Edit box
 compulsory | Graphical component of its element
 named table | Box with its elements as above
@@ -304,8 +308,8 @@ Sugarscape = Model{
     distFile       = "sugarscape_dist",
     agents = {
         quantity   = 10,
-        wealth     = {min = 5, max = 25},
-        metabolism = {min = 1, max = 4},
+        wealth     = choice{min = 5, max = 25},
+        metabolism = choice{min = 1, max = 4},
     },
     block = {
         xmin       = 0,
