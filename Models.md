@@ -248,25 +248,25 @@ scenario0:execute(20)
 It is possible to run multiple simulations of a given `Model` using type `MultipleRuns` from package calibration.
 
 ```lua
-package = "tube"
-model = "Tube"
-time = 200
-arguments = {
-    initialWater = {50, 100, 150, 200},
-    flow = {5, 10, 15, 20}
+require("calibration")
+
+require("MyModel")
+
+r = MultipleRuns{
+    model = MyModel,
+    parameters = {water = 10, rain = 20},
+    quantity = 10,
+    finalTime = 10,
+    population = function(model)
+      return #model.society
+    end,
+    output = function(model)
+        model.obscs:save(“file.png”)
+    end
 }
-output = function(model)
-    print(model.water)
-end
 ```
 
-TerraME will simulate every combination of the arguments. In the case of the figure above, it will simulate 16 times, combining four `initialWater` with four `flow` values. Output is a function that describes what to do with the model once the simulation has finished. Note that the argument `model` contains all the arguments set in the beginning of the simulation. TerraME will create a folder `mtube_outputs`, with internal folders named `initialWater_50_flow_5`, `initialWater_50_flow_10`, and so one, for each simulation. Any file opened inside `output()` will be saved in the respective folder.
-
-```
-terrame -mrun mtube.lua
-```
-
-**(Think about repeating the same simulation n times. How to run two or more simulations at the same time and see the results simutaneously? How to put results from different simulations in the same Chart?)**
+In this case, TerraME will simulate the same model 10 times. See more options in the documentation of the package.
 
 <a name='Interface'/>
 ##Graphical Interface
