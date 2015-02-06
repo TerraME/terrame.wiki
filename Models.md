@@ -186,11 +186,11 @@ m3 = MyModel{par1 = 3.7}
 
 ###finalTime
 
-When the Model has a numeric argument ```finalTime```, it means that it has a default final time for the simulation. The final time can then be set in the Model instance. When this functionality is used,  function ```execute``` **must** be called without any argument. When using automatic graphical interfaces, the Model should have ```finalTime``` as argument or set it in its ```init()```.
+When the Model has a numeric argument ```finalTime```, it means that it has a default final time for the simulation. The final time can always be chosen in the Model instance, even if it was not defined in the Model. When ```finalTime``` is used in a Model or a Model instance,  function ```execute``` **must** be called without any argument. When using automatic graphical interfaces, the Model should have ```finalTime``` as argument or set it in its ```init()```.
 
 ###seed
 
-When the Model has a numeric argument ```seed```, it means that it has a default seed, which means that two runs of the model should produce the same final outcomes. The seed can then be set in the Model instance. Otherwise, Model will automatically create a random initial seed to be used by Random. In any case, the model instance will always have a variable ```seed```.
+When the Model has a numeric argument ```seed```, it means that two runs of the model should produce the same final outcomes. The seed can always be set in the Model instance, even if it was not defined in the Model. If it is not defined, all Model instances will automatically create a random initial seed to be used by Random. In any case, the model instance will always have a variable ```seed```.
 
 <a name='Check'/>
 ## Check and Init
