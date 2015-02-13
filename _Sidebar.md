@@ -17,5 +17,6 @@
 
 * [[Building and Configuring]]
   * [[Mac OSX Environment|Building-and-Configuring#mac-osx-environment]]
+  * [[Mac OSX Environment|Building-and-Configuring#linux-environment]]
 
 * [[Pdf versions]]
