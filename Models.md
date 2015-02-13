@@ -3,37 +3,40 @@ _Pedro R. Andrade, Raian V. Maretto_
 
 <br>
 
-In TerraME, `Model` is a type useful for describing how a given model can be created, built, and executed. This type is useful when the modeler wants to simulate the same model
-with different arguments. The main usages are to create scenarios and to calibrate the model,
-executing it several times with different argument values. It is also useful to publish the model
-in order to build an automatic graphical interface to configure arguments visually, without having to write any source code.
+In TerraME, `Model` is a top-level type useful to encapsulate the parameters of a model and
+how it can be created and executed. There are two main usages for this type: 
+1. Simulate the same model with different parameters, for example to create scenarios or to calibrate the model. 
+2. Build an automatic graphical interface to configure arguments visually, without having to write any source code.
 
-Models can be created using `Model`:
-
-```lua
-MyModel = Model{
-    argument1 = ...,
-    argument2 = ...,
-    -- ...
-    argumentn = ...,
-    check = function() ... end,
-    init = function() ... end
-}
-```
-
-When we execute the command above, we create `MyModel`, that has a set of arguments, and describes how it willl be checked and built. Using `MyModel`, we can create model instances, such as:
+An example of `Model` is shown below:
 
 ```lua
-instance1 = MyModel{}
-
-instance2 = MyModel{
-    argument1 = value1,
-    argument2 = value2,
-    -- ...
-    argumentn = valuen
+Tube = Model{
+    initialWater = 100,
+    flow = 10,
+	checkZero = false,
+    check = function(model) ... end,
+    init = function(model) ... end
 }
+
+type(Tube) -- "Model"
 ```
 
+When we execute the command above, we create a `Model` called `Tube`. It has three arguments (`initialWater` and `flow`, numbers, and `checkZero`, boolean), and describes how an instance of model will be checked and initialized. Using `Tube`, we can create model instances by selecting values for its parameters, such as:
+
+```lua
+instance1 = Tube{} -- do not change any attribute value
+
+instance2 = Tube{
+    initialWater = 200,
+    checkZero = true
+}
+
+type(instance1) -- "Tube"
+
+```
+
+The values 
 We can then simulate an instance by calling `execute`:
 
 ```lua
