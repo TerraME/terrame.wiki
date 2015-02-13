@@ -22,7 +22,7 @@ authors = "INPE and TerraLAB/UFOP"
 contact = "pedro.andrade@inpe.br, tiago@iceb.ufop.br"
 content = "Detailed description of the package"
 ```
-*  **license.txt: ** A file with the license of the package. See some options in (http://www.r-project.org/Licenses/).
+* **license.txt:** A file with the license of the package. See some options in http://www.r-project.org/Licenses/.
 * **lua:** Folder with the source code of the package. The functions in the files of this folder will be available for the simulation when the user loads the package using `require()`. See section _Types, Models, and Functions_ for more details.
 * **load.lua:** Optional file that describes the order that the files in lua folder will be loaded. If this file does not exist, the files will be loaded in alphabetical order. If lua folder contains internal folders with Lua files, they will not be loaded unless explicitly described in load.lua.
 *  **tests:** Folder with unit tests for the package. See section _Tests_ for more details.
