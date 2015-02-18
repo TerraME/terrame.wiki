@@ -34,7 +34,7 @@ Thus, the steps to build TerraME on Mac OSX are:
 8. Through the following command, install libJpeg: `sudo port install jpeg`;
 9. Through the following command, install Qt5: `sudo port install qt5-mac`;
 10. Download qwt 6.1.1, available in http://sourceforge.net/projects/qwt/files/qwt/6.1.1/, build and install it. The instructions for building and install qwt 6.1.1 can be found in the file qwt-6.1.1/doc/html/qwtinstall.html, and in the web page http://qwt.sourceforge.net/qwtinstall.html;
-11. Download RandomLib, available in http://sourceforge.net/projects/randomlib/files/distrib/, build and install it. The instructions for building and install RandomLib can be in the web page http://randomlib.sourceforge.net/html/install.html;
+11. Download RandomLib, available in http://sourceforge.net/projects/randomlib/files/distrib/, build and install it. The instructions for building and install RandomLib can be found in the web page http://randomlib.sourceforge.net/html/install.html;
 12. Through the following command, install Protocol buffers library and compiler: `sudo port install protobuf-cpp`;
 13. The customized QtLua needed by TerraME can be found in TerraME workspace, in the folder terrame/dependencies/libqtlua-2.0. To build and install it, follow the steps below: 
 
@@ -82,9 +82,9 @@ After these steps, if the building and configuration processes were sucessful, T
 
 This tutorial was developed using Ubuntu 14.04. Different linux distributions may have some different procedures or different names for the packages of the dependencies. To build TerraME in Linux environment, most of the dependencies can be found in the repository, and installed through apt-get, used in this tutorial, or similar, depending on the Linux distribution being used. In this tutorial, we will use the libraries found repository whenever possible.
 
-1. Install cmake tools (package _cmake_) through the command: `sudo apt-get install cmake`
-2. Install Lua language and libraries (package _liblua5.2-0_) through the command:
-`sudo apt-get install liblua5.2-0`;
+1. Download cmake 3.2 or greater, available in http://www.cmake.org/download/, build and install it. The instructions for building and install cmake can be found in the file `<cmake_directory>/README.txt`;
+2. Install Lua language and libraries (packages _liblua5.2-0_, _liblua5.2-dev_ and _lua5.2_) through the command:
+`sudo apt-get install liblua5.2-0 liblua5.2-dev lua5.2`;
 3. Build and install TerraLib 4.2 through the following steps: 
     
 3.1. Download TerraLib src and build folders from svn repository through the following commands: 
@@ -167,4 +167,28 @@ OPTION (TE_QWT3_DRIVERS_ENABLED "Add qwt-qt3 drivers support?" OFF)
 
 3.15. Build TerraLib using `make`. If you want to compile it in parallel, to make it fastar, use the command `make -j k`, where k is the number of cores to be used in the compilation. If k is not passed, it will use all the cores available.
 
-3.16. After TerraLib was successfully built, install it through the command `sudo make install`
+3.16. After TerraLib was successfully built, install it through the command `sudo make install`.
+
+4. Install Qt5 (packages _qt5-defaults_, _libqt5core5a_, _libqt5gui5_, _libqt5network5_, _libqt5designer5_, _libqt5designercomponents5_, _libqt5widgets5_, _libqt5svg5-dev_ and _qttools5-dev_) through the following command: `sudo apt-get install qt5-defaults libqt5core5a libqt5gui5 libqt5network5 libqt5designer5 libqt5designercomponents5 libqt5widgets5 libqt5svg5-dev qttools5-dev`;
+
+5. Download qwt 6.1.2, available in http://sourceforge.net/projects/qwt/files/qwt/6.1.2/, build and install it. The instructions for building and install qwt 6.1.2 can be found in the file qwt-6.1.2/doc/html/qwtinstall.html, and in the web page http://qwt.sourceforge.net/qwtinstall.html;
+
+6. Download RandomLib, available in http://sourceforge.net/projects/randomlib/files/distrib/, build and install it. The instructions for building and install RandomLib can be found in the web page http://randomlib.sourceforge.net/html/install.html;
+
+7. Install Protocol buffers (packages _libprotobuf-dev_, _libprotoc-dev_ and _protobuf-compiler_) through the following command: `sudo apt-get install libprotobuf-dev libprotoc-dev protobuf-compiler`;
+
+8. Install mysql (packages _mysql-client-5.6_, _mysql-server-5.6_ and _libmysqlclient-dev_) through the following command: `sudo apt-get install mysql-client-5.6 mysql-server-5.6 libmysqlclient-dev`
+
+9. The customized QtLua needed by TerraME can be found in TerraME workspace, in the folder terrame/dependencies/libqtlua-2.0. To build and install it, follow the steps below: 
+
+    9.1. Set the cmake variable CMAKE_BUILD_TYPE to 'Release' and CMAKE_INSTALL_PREFIX to the path where you want to install the QtLua Library. It can be done through the CMake User Interface or through the command line, when you run the cmake. The cmake sources (CMakeLists.txt) of QtLua can be found in the folder root folder libqtlua-2.0/. Thus, the command to set these variables and run cmake through the command line is: `cmake -DCMAKE_BUILD_TYPE:STRING="Release" -DCMAKE_INSTALL_PREFIX:PATH="<path_to_install_destination>" <path_to_qtluae_cmake_sources>`;
+
+    9.2. Build QtLua library using `make`. If you want to compile it in parallel, to make it fastar, use the command `make -j k`, where k is the number of cores to be used in the compilation. If k is not passed, it will use all the cores available;
+
+    9.3. Install QtLua library through the command `sudo make install`.
+
+10. The QtLua-extras library can be found in the github repository https://github.com/gqueiroz/qtluae. Download it, build and install through the following steps:
+
+    10.1. Set the cmake variable CMAKE_BUILD_TYPE to 'Release' and CMAKE_INSTALL_PREFIX to the path where you want to install QtLua-extras. It can be done through the CMake User Interface or through the command line, when you run the cmake. The cmake sources (CMakeLists.txt) of QtLua-extras can be found in the folder qtluae/build/cmake. Thus, the command to set these variables and run cmake through the command line is: `cmake -DCMAKE_BUILD_TYPE:STRING="Release" -DCMAKE_INSTALL_PREFIX:PATH="<path_to_install_destination>" <path_to_qtluae_cmake_sources>`;
+
+    10.2. Build QtLua-extras using `make`. If you want to compile it in parallel, to make it fastar, use the command `make -j k`, where k is the number of cores to be used in the compilation. If k is not passed, it will use all the cores available;
