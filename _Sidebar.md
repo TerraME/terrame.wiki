@@ -17,5 +17,6 @@
 
 * [[Building and Configuring]]
   * [[Mac OSX Environment|Building-and-Configuring#mac-osx-environment]]
+  * [[Linux (Ubunutu) Environment|Building-and-Configuring#Linux-Environment]]
 
 * [[Pdf versions]]
