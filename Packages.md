@@ -34,16 +34,16 @@ content = "Detailed description of the package"
 ##File Types
 
 In a package, source code files group functions with similar purposes. There are three types of files in TerraME:
-*  **Model:** Declares a [[Model|Models]]. Instances of the model can be implemented in the examples of the package. The name of the file should have the same name of the model, plus ".lua". Each Model of a package should be implemented in a different file. Functions `setup()` and `check()` should not be documented, as well as any other user-defined function in the file.
-*  **Type:** Define a new type. This file must contain a function with the same name. The name of the file should have the same name of the type, plus ".lua". Each type of a package should be implemented in a different file. Files with a function with the same name of the file will be considered as a new type by the package. This function is called constructor. All functions inside this file will be considered as functions related to the objects returned as result of calling the constructor. It means that the first argument of each function will be considered the instance of the new type and will not be documented, as those functions will be called using `:`. Every function belonging to a type should have the first argument named `self`. Only with this name the first argument will be ignored.
-*  **Functions:** Describe a set of functions. The name of the file is independent from the names of the functions it contains, but usually it summarizes its internal content. Files with functions should not use `self` as first argument of any of its functions, otherwise they will be ignored by the documentation.
+*  **Model:** File with the definition of a [[Model|Models]]. The name of the file must have the same name of the model, plus ".lua". Each Model of a package must be implemented in a different file. Functions `init()` and `check()` should not be documented, as well as any other user-defined function in the file. Instances of the model can then be implemented in the examples of the package. 
+*  **Type:** Define a new type. Files with a function with the same name of the file will be considered as a new type by the package. This function is called _constructor_. All functions inside this file will be considered as functions related to the objects returned as result of calling the constructor. It means that the first argument of each function will be considered the instance of the new type and will not be documented, as those functions will be called using operator `:`. Every function belonging to a type must have the first argument named `self`. Only with this name the first argument will be ignored by the documentation.
+*  **Functions:** Describe a set of functions. The name of the file is independent from the names of the functions it contains, but in some way it should summarize its internal content. Files with functions must never use `self` as first argument in any of its functions, otherwise they will be ignored by the documentation.
 
 In any of the files above, if it contains internal functions that should not be published by the package, such functions need to be declared as `local`.
 
 <a name='Tests'/>
 ##Tests
 
-Every documented function of a package should be tested. In the folder tests, there should exist files with the same name of the files in the source code. These files must return a table with the tests to be executed for the respective file in the source code. Such table contains functions with names equal to the names of the functions of the respective file in the source code. For example, the code below implements tests for functions `belong()` and `levenshtein()`, declared in the source code.
+Every global function of the source code must be tested in order to validate the package. In the folder `tests`, each file tests the functions of the file with the same name in the source code. Test files must return a table containing functions with names equal to the names of the functions of the respective file in the source code. Each of these functions get a `UnitTest` as argument and must have at least one assert. For example, the code below implements tests for functions `belong()` and `levenshtein()`, declared in the source code.
 
 ```lua
 return{
@@ -63,53 +63,9 @@ return{
 
 Each test function takes as argument an instance of `UnitTest`. This argument can be used to execute asserts, verifying results of the functions from the package. See the available asserts in the documentation of `UnitTest`.
 
-###Databases
+###Errors
 
-Database tests require external files or connections to a DBMS. When the tests use files available in data folder, it is possible to implement tests using `file()`, available in TerraME (see its documentation in `Package`). For example, the following command creates a `CellularSpace` from a CSV file available in the package `base`, the core package of TerraME.
-```lua
-cs = CellularSpace{
-    database = file("cs.csv", "base"),
-    sep = ";"
-}
-
-unitTest:assert_type(cs, "CellularSpace")
-unitTest:assert_equal(2500, #cs)
-```
-
-When the tests use a database connection, they should use file config.lua through `getConfig()` (see `Utils`) to get information about how to connect to a database. Note that config.lua should be placed in the same directory TerraME will be executed for testing the package. Using this strategy guarantees that the tests could be run in different DBMS or even different machines without needing to change the test files. An example of config.lua is shown below:
-
-```lua
-password = ""
-dbType = "mysql"
-```
-
-Using this config.lua, one can create tests such as the one below:
-
-```lua
-CellularSpace = function(unitTest)
-    local config = getConfig()
-    local mdbType = config.dbType
-    local mhost = config.host
-    local muser = config.user
-    local mpassword = config.password
-    local mport = config.port
-    local mdatabase = "cabeca"
-
-    local cs = CellularSpace{
-        dbType = mdbType,
-        host = mhost,
-        user = muser,
-        password = mpassword,
-        port = mport,
-        database = mdatabase,
-        theme = "cells90x90"
-    }
-}
-```
-
-###Testing errors
-
-Functions usually require specific types or values in their arguments. If such requirements are not followed, they should produce an error and abort the simulation. In the documentation of `Package`, there are some functions useful to verify arguments of functions and to produce errors and warnings, such as `customError`, `verify`, and `invalidFileExtensionError`.
+Functions usually require specific types or values in their arguments. If such requirements are not followed, they must stop the simulation with an error. In the documentation of `Package`, there are some useful functions to verify arguments of functions and to produce errors and warnings, such as `customError()`, `verify()`, and `invalidFileExtensionError()`.
 
 It might be interesting to test errors in your package to ensure that the package produces the right error messages. The way to do so is by generating the error in the source code functions and then use `UnitTest:assert_error` to check the error message. For example, the first argument of `forEachElement()` is mandatory:
 
@@ -136,7 +92,7 @@ Unit tests are run in the debug mode. It means that all warnings will be conside
 
 ###Random numbers
 
-The internal random number generator uses a seed with the current simulation time. It means that, as default, random numbers of two different simulations will not be the same. In the tests, it is necessary to have exactly the same random numbers in order to ensure that the asserts will not fail. Because of that, it is necessary to set the seed to a constant value before using random numbers. An example is shown in the code below.
+The internal random number generator of TerraME uses a seed with the current simulation time. It means that, as default, random numbers of two different simulations will not be the same. However, in the tests, it is necessary to have exactly the same random numbers to ensure that the asserts will not fail. Because of that, it is recommended to set the seed to a constant value in the beginning of each test that use random numbers. An example is shown in the code below.
 
 ```lua
 Society = function(unitTest)
@@ -164,21 +120,68 @@ end
 
 Note that, as we do not know previously the result of a test computed from random values, it is necessary to set the correct value after running the test for the first time and then run the test again to check if the same value is recomputed.
 
+###Databases
+
+Database tests require external files or connections to a DBMS. When the tests use files available in folder `data`, it is possible to implement tests using `file()`, available in TerraME (see its documentation in `Package`). For example, the following command creates a `CellularSpace` from a CSV file available in the package `base`, the core package of TerraME.
+```lua
+cs = CellularSpace{
+    database = file("cs.csv", "base"),
+    sep = ";"
+}
+
+unitTest:assert_type(cs, "CellularSpace")
+unitTest:assert_equal(2500, #cs)
+```
+
+When the tests use a database connection, they might use file config.lua through `getConfig()` (see `Utils`) to get information about how to connect to a database. Note that config.lua must be placed in the same directory TerraME will be executed for testing the package. Using this strategy guarantees that the tests could be run in different DBMSs or even in different machines without needing to change the test files. An example of config.lua is shown below:
+
+```lua
+password = ""
+dbType = "mysql"
+```
+
+Using this file, one can create tests such as the one below:
+
+```lua
+CellularSpace = function(unitTest)
+    local config = getConfig()
+    local mdbType = config.dbType
+    local mhost = config.host
+    local muser = config.user
+    local mpassword = config.password
+    local mport = config.port
+    local mdatabase = "cabeca"
+
+    local cs = CellularSpace{
+        dbType = mdbType,
+        host = mhost,
+        user = muser,
+        password = mpassword,
+        port = mport,
+        database = mdatabase,
+        theme = "cells90x90"
+    }
+}
+```
+
 ###Examples
 
-Examples describe the main functionalities of a package. They are scripts that should run stand alone, needing even to `require()` the package itself explicitly. 
+Examples describe the main functionalities of a package. They are scripts that must run stand alone, needing to `require()` the package itself explicitly. 
 
-Examples can contain calls to `print()`. During the tests, in the first time TerraME finds a print call in an example, it tries to find a file with the same name of the example but with the extension .log, within the same folder. If it exists, TerraME compares the outputs of the simulation with its log. If it does not exist, TerraME creates the log file and fills it with the output of the simulation. In this case, TerraME will show an error in the end of the tests pointing out that the tests should be run again to check if the same output will be produced again.
+Examples can contain calls to `print()`. During the tests, in the first time TerraME finds a print call in an example, it tries to find a file with the same name of the example but with the extension ".log", within the same folder. 
+If it does not exist, TerraME creates the log file, fills it with the output of the simulation, and show an error in the report pointing out that the tests must be run again to check if the same output will be produced again.
+If the log file exists, TerraME compares the simulation outputs with its log. 
 
 ###Configuration file
 
-It is possible to run only part of the tests, or configure parts of its execution, using a file that might contain the following optional variables:
-*  `folder`: When the package contains lots of functions, it might be interesting to have an internal structure of folders, grouping the tests into classes. This argument contains a string or a vector of strings describing the folder(s) to be tested. These strings can describe the name or part of the name of the folder to be tested. For instance, if folder is "basic" then folders such as "basic/core" or "alternative/displaybasic" will be tested. If folder is nil, then all folders will be tested.
+It is possible to run only part of the tests, or configure parts of its execution, using a file that might contain at lease one of the following optional variables:
+*  `folder`: When the package contains lots of functions, it might be interesting to have an internal structure of folders, grouping tests into classes. This argument contains a string or a vector of strings describing the folder(s) to be tested. These strings can describe the name or part of the name of the folder to be tested. For instance, if folder is "basic" then folders such as "basic/core" or "alternative/displaybasic" will be tested. If folder is nil, then all folders will be tested.
 *  `file`: A string or vector of strings with the files to be tested. If nil, all files within the selected folders will be tested.
 *  `test`: A string or vector of strings with the name of the function(s) to be tested. If nil, all tests within the selected files will be tested.
 *  `examples`: A boolean value, indicating whether the examples should be executed. As default, examples are executed only when all tests are executed.
-*  `sleep`: A number indicating how long should the tests sleep when needed. Usually it is necessary to delay the tests when they plot chart or maps, in order to check the results visually. In the source code of the tests, every time the modeller needs to pause the execution for some time it is necessary to call `UnitTest:delay()`. As default, tests will never sleep.
-The box below shows an example of a config file:
+*  `sleep`: A number indicating how long should the tests sleep when needed. Usually it is necessary to delay the tests when they plot charts or maps, in order to check the results visually. In the source code of the tests, every time the modeller needs to pause the execution for some time it is necessary to call `UnitTest:delay()`. As default, tests will never sleep.
+
+The code below shows an example of a config file:
 
 ```lua
 examples = false
@@ -207,16 +210,16 @@ The tool to test packages executes the following verifications:
 3. Check if every test function executes correctly, checking its asserts.
 4. Check if every test function has at least one assert.
 5. Check if every test function exists in the source code of the package. If the name of a file that contains a set of tests does not match any file in the source code, this verification is skipped for such file. In this sense, there can exist more functions in the tests than in the source code of the package.
-6. Check if any function creates global variables when executed. Global variables should be created only then the package is loaded.
+6. Check if any function creates global variables when executed. Global variables must be created only when the package is loaded.
 7. Check if the tests execute some `print()`. It is possible to `print()` only in the examples. 
 8. Check if error messages point to the test files. This kind of error can occur when the package uses Lua functions `error()` or `assert()` directly, instead of the ones available in `Package`, or when there is some unexpected internal error in the package.
 9. Check if all functions of the source code have at least one test.
-10. Check if all examples execute correctly. A package should have at least one example to be validated.
+10. Check if all examples execute correctly. A package must have at least one example to be validated.
 
 <a name='Documentation'/>
 ##Documentation
 
-The documentation of TerraME is written using a slightly changed version of [LuaDoc](http://keplerproject.github.io/luadoc/). Every non-local function of the package should be documented (`local` functions cannot be documented). LuaDoc looks for the sequence of three minus signs (`---`) in the source code of the package. This sequence of characters indicates the beginning of a documented comment. The documentation ends with the first line of code found. The following code defines a function and its documentation.
+The documentation of TerraME is written using a slightly changed version of [LuaDoc](http://keplerproject.github.io/luadoc/). Every non-local function of the package must be documented. LuaDoc looks for the sequence of three minus signs (`---`) in the source code of the package. This sequence of characters indicates the beginning of a documented comment. The documentation ends with the first line of code found. The following code defines a function and its documentation.
 
 ```lua
 --- Round a number given its value and a precision.
@@ -228,7 +231,7 @@ function round(num, idp)
 end 
 ```
 
-The first sentence (until the first period) will be the resume. The last two, which begins with `-- @arg`, will compound the arguments section. The other lines will complete the description of the function. The corresponding documentation should be something like:
+The first sentence (until the first period) will be the resume. The last two, which begins with `-- @arg`, will compound the arguments section. The other lines will complete the description of the function. The corresponding documentation will be something like:
 
 ![round](http://www.leg.ufpr.br/~pedro/tme-git/round.png)
 
@@ -247,12 +250,6 @@ Describe function arguments. It requires the name of the argument (`<word>`) and
 ```
 
 Describe the usage of the function or variable.
-
-```lua
--- @see <text>
-```
-
-Refers to other descriptions of functions or tables. Every reference in ```@see``` should follow the standard `<file-without-.lua>:<function-name>`. The HTML documentation will contain a link to such function.
 
 ```lua
 -- @deprecated <link>
@@ -280,7 +277,7 @@ The arguments are then described as `<argument-name>`. In the HTML, we have the 
 
 The function with the same name of the file (removing ".lua") will be shown on the top of the HTML. Then the other functions are described in alphabetical order.
 
-In the case of new types, the first argument of all functions (which is `self`) should not be documented, as it will comes from the element in the left of the `:` in the function call. For example:
+In the case of new types, the first argument of all functions (which is `self`) must not be documented, as it will comes from the element in the left of the `:` in the function call. For example:
 
 ```lua
 --- Reset the seed to generate random numbers.
@@ -330,14 +327,14 @@ The `<text>` describes the content of a file. This argument does not require the
 
 ###Data files
 
-Data files are documented in a file called data.lua. This file should have only calls to `data()`, which takes as argument the following named arguments:
+Data files are documented in a file called data.lua. This file must have only calls to `data{}`, which gets the following named arguments:
 
 *  `file`: A string (or vector of strings) with the name(s) of the documented file(s).
 *  `summary`: A string describing the data. 
 *  `source`: Where the data was taken from.
 *  `attributes`: A vector of strings, with the name of each attribute of the file.
-*  `types`: A vector of strings, with the types of each attribute. It must have the same size of argument attributes.
-*  `description`: A vector of strings, with the description of each attribute. It must have the same size of argument attributes.
+*  `types`: A vector of strings, with the types of each attribute. It must have the same size of `attributes`.
+*  `description`: A vector of strings, with the description of each attribute. It also must have the same size of `attributes`.
 *  `reference`: A string describing a reference to be cited by those who want to use the file.
 
 An example of a data.lua is shown below:
@@ -358,14 +355,24 @@ data{
 }
 ```
 
+###Internal links
+
+It is possible to create internal links in the documentation. They can be created using `<file-without-.lua>::<function-name>`. The types defined in the package are identified along the documentation and links are automatically created in the HTML documentation. It is also possible to create links in the end of each function:
+
+```lua
+-- @see <text>
+```
+
+Refers to te documentation of other functions. Every reference in `@see` must also follow the standard `<file-without-.lua>:<function-name>`.
+
 ###Examples
-Examples are documented using the tag `@example`. All examples of a package should contain this and only this tag.
+Examples are documented using the tag `@example`.
 
 ```lua
 -- @example <text>
 ```
 
-The `<text>` describes the example. This argument does not require the `---` in the beginning of the comment. Examples can also have tags `@par`, to describe their arguments. ([#175](https://github.com/pedro-andrade-inpe/terrame/issues/175))
+The `<text>` describes the example. This argument does not require the `---` in the beginning of the comment. Examples can also have tags `@arg`, describing global values that could be used as arguments for the script. 
 
 ###Building documentation
 The command to build the documentation of a package is:
@@ -376,23 +383,23 @@ terrame -package pkg -doc
 
 The tool to build the documentation executes the following verifications:
 
-1. Check if every declared function of the package is documented.
-2. Check if every argument is documented.
-3. Check if every `@tabular` uses all available arguments of the function.
+1. Check if every global function of the package is documented, as well as functions inside of global tables.
+2. Check if every non-named argument is documented.
+3. Check if every `@tabular` uses all available arguments of the function, in the columns that contain `argument`, and if all elements of `@tabular` are arguments of the function.
 4. Check if there is any unnecessary tag in the documentation.
 5. Check if every global function or functions inside of global tables have an `@usage`, and if each of them contains a call to the function itself.
 6. Check if all examples are documented.
 7. Check if all data files are documented.
 8. Check if every internal link is valid.
 
-TerraME will automatically create folder doc in the respective package and save the HTML documentation in such folder. It will create the following HTML webpages:
+TerraME will automatically create a folder `doc` in the respective package and save the HTML documentation in such folder. It will create the following HTML webpages:
 
-1. A webpage describing the package using the content of description.lua.
+1. An index.html, the main webpage describing the package using the content of description.lua. It also contains links to the other webpages.
 2. One webpage for each file in the folder that contain a type. The beginning of such webpages will describe the constructor of the type. Such files will be put in the group "Types" in the menu bar.
-3. One webpage for each file that contains functions (with `@header`). Such files will be put in the group "Functions" in the menu bar.
+3. One webpage for each file that contains functions (with `@header`).
 3. One webpage for the `Models`.
-4. One webpage for all `@example`.
-5. One webpage for the data, using data.lua.
+4. One webpage for all examples.
+5. One webpage for the data.
 
 <a name='Build'/>
 ##Build Command
@@ -402,5 +409,5 @@ To build a package, we need to use the option -build:
 terrame -build pkg
 ```
 
-When this option is executed, TerraME will first check if the folder contains the required information, then it executes all the tests, builds the documentation, and then creates  a zip file with the content of the package.
+When this option is executed, TerraME will first check if the folder contains the required information, then it builds the documentation, executes all the tests, and finally creates  a zip file with the content of the package.
 
