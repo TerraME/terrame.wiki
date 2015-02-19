@@ -34,9 +34,9 @@ content = "Detailed description of the package"
 ##File Types
 
 In a package, source code files group functions with similar purposes. There are three types of files in TerraME:
-*  **Model:** File with the definition of a [[Model|Models]]. The name of the file must have the same name of the model, plus ".lua". Each Model of a package must be implemented in a different file. Functions `init()` and `check()` should not be documented, as well as any other user-defined function in the file. Instances of the model can then be implemented in the examples of the package. 
-*  **Type:** Define a new type. Files with a function with the same name of the file will be considered as a new type by the package. This function is called _constructor_. All functions inside this file will be considered as functions related to the objects returned as result of calling the constructor. It means that the first argument of each function will be considered the instance of the new type and will not be documented, as those functions will be called using operator `:`. Every function belonging to a type must have the first argument named `self`. Only with this name the first argument will be ignored by the documentation.
-*  **Functions:** Describe a set of functions. The name of the file is independent from the names of the functions it contains, but in some way it should summarize its internal content. Files with functions must never use `self` as first argument in any of its functions, otherwise they will be ignored by the documentation.
+*  **Model:** File with the definition of a [[Model|Models]]. The name of the file must have the same name of the model, plus ".lua". Each Model of a package must be implemented in a different file. Instances of the model can then be implemented in the examples of the package. 
+*  **Type:** Define a new type. Files with a function with the same name of the file will be considered as a new type by the package. This function is called _constructor_. All functions inside this file will be considered as functions related to the objects returned as result of calling the constructor. It means that the first argument of each function will be considered the instance of the new type. Every function belonging to a type must have the first argument named `self` for documentation purposes.
+*  **Functions:** Describe a set of functions. The name of the file is independent from the names of the functions it contains, but in some way it should summarize its internal content. 
 
 In any of the files above, if it contains internal functions that should not be published by the package, such functions need to be declared as `local`.
 
@@ -323,11 +323,13 @@ Files without type are documented with `@header`:
 ```
 
 The `<text>` describes the content of a file. This argument does not require the `---` in the beginning of the comment.
+Files with functions must never use `self` as first argument in any of its functions, otherwise they will be ignored by the documentation.
 
 ###Models
 
-Models are documented as if they were types. However, as they do not have additional functions, all the
+Models are documented in the same way of named functions. All the
 models of a package will be placed in a single webpage.
+Functions `init()` and `check()` should not be documented, as well as any other user-defined function in the file. 
 
 ###Data files
 
