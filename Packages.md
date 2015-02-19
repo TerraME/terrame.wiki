@@ -238,21 +238,24 @@ The first sentence between `---` and the first period will be the resume. The ot
 ```
 
 Describe function arguments. It requires the name of the `argument` and its description (`<text>`).
+The function above has two arguments, `num` and `idp`.
 
 ```lua
 -- @usage <text>
 ```
 
-Describe the usage of the function or variable.
+Describe the usage of the function or variable. The usage must call the documented function.
+
 The corresponding HTML documentation for this function will be:
 
 ![round](http://www.leg.ufpr.br/~pedro/tme-git/round.png)
 
-Note that the function gets arguments using names in the source code, but the arguments are described as positions in the HTML documentation. It is necessary to differentiate named from non-named arguments. In the case of non-named arguments (as above), the user does not use the name of the arguments, only their position, to call a function. 
+Note that the function gets arguments using names in the source code, but the arguments are described as positions in the HTML documentation. 
+It is documented this way because the user does not use the name of the arguments, only their position, to call a function. 
 
-When the function gets named parameters, it has a single table as argument. In this case, the way to document
+In the case of functions with named arguments, they have a single table as argument. In this case, the way to document
 the parameters is by using `<table>.<attribute>` as name for the parameter. See an example below, where the 
-argument `attrs` is a named table with four documented parameters.
+argument `attrs` is a named table with four fields.
 
 ```lua
 --- A second order function to numerically solve ordinary differential equations with a given 
@@ -270,7 +273,9 @@ function integrate(attrs)
 end
 ```
 
-###Types, Models, and functions with named arguments
+The documentation of this function is shown as follows. Note that `attrs.` is not shown in the final documentation.
+
+###Types and Models
 When the arguments are named, which is the case of types, Models, and possibly other functions in the package, the user needs to use the names of the arguments in a function call. In this case, the function in the source code needs to get a single argument named `data`. For instance:
 
 ```lua
@@ -303,30 +308,6 @@ end
 will produce the following HTML documentation:
 
 ![reSeed](http://www.leg.ufpr.br/~pedro/tme-git/reSeed.png)
-
-Every function with named arguments can have HTML tables. It is useful to describe arguments that represent strategies or options, described as strings.
-
-```lua
--- @tabular <argument>
-```
-
-Tag `@tabular` builds a table for a given `<argument>` of a function with named arguments. Tables are placed in the same order of its declaration, so it might be placed above or below the description of its argument. Values of the table are separated by `&` (for new columns) or `\` (for new lines). The first line of the table is recognised as titles, and not fields, so they will be displayed in bold font. If any of this names have the word `arguments` (not case sensitive) then all the elements of the column need to be argument of the function. Additionally, LuaDoc will check if all arguments of the function are used in this column at least once. The example below describes a `@tabular`:
-
-```lua
--- @tabular strategy
--- Strategy & Description & Compulsory Arguments & 
--- Optional Arguments \
--- "coord" & A bidirected relation. & target & name \
--- "function" & A Neighborhood based on a function. & 
--- filter & name \
--- "moore"(default) & Eight touching Cells. & &
--- name, self, wrap \    
--- "vonneumann" & Rook Neighborhood. & & name, self, wrap
-```
-
-The table below will then be created:
-
-![@tabular](http://www.leg.ufpr.br/~pedro/tme-git/table-createNeighborhood.png)
 
 ###Files without type
 
@@ -367,6 +348,34 @@ data{
     summary = "Land cover data on Parque Nacional das Emas, Brazil"
 }
 ```
+
+###HTML tables
+
+Every function with named arguments can have HTML tables. It is useful to describe arguments that represent strategies or options, described as strings.
+
+```lua
+-- @tabular <argument>
+```
+
+Tag `@tabular` builds a table for a given `<argument>` of a function with named arguments. Tables are placed in the same order of its declaration. Values of tables are separated by `&` (columns) or `\` (lines). The first line of a table is recognised as titles, so they will be displayed in bold font. If any of these names have the word `arguments` (not case sensitive) then all the elements of the column need to be an argument of the function. Additionally, LuaDoc will check if all arguments of the function are used in this column at least once. The example below describes a `@tabular`:
+
+```lua
+-- @tabular strategy
+-- Strategy & Description & Compulsory Arguments & 
+-- Optional Arguments \
+-- "coord" & A bidirected relation. & target & name \
+-- "function" & A Neighborhood based on a function. & 
+-- filter & name \
+-- "moore"(default) & Eight touching Cells. & &
+-- name, self, wrap \    
+-- "vonneumann" & Rook Neighborhood. & & name, self, wrap
+```
+
+The table below will then be created:
+
+![@tabular](http://www.leg.ufpr.br/~pedro/tme-git/table-createNeighborhood.png)
+
+
 
 ###Internal links
 
