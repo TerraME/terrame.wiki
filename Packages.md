@@ -275,6 +275,8 @@ end
 
 The documentation of this function is shown as follows. Note that `attrs.` is not shown in the final documentation.
 
+![integrate](http://www.leg.ufpr.br/~pedro/tme-git/integrate.png)
+
 ###Types and Models
 When the arguments are named, which is the case of types, Models, and possibly other functions in the package, the user needs to use the names of the arguments in a function call. In this case, the function in the source code needs to get a single argument named `data`. For instance:
 
