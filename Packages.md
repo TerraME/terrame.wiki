@@ -258,15 +258,15 @@ the parameters is by using `<table>.<attribute>` as name for the parameter. See 
 argument `attrs` is a named table with four fields.
 
 ```lua
---- A second order function to numerically solve ordinary differential equations with a given 
--- initial value.
--- @arg attrs.method the name of a numeric algorithm to solve the ordinary differential 
--- equations in a given [a,b[ interval. See the options below.
+--- A second order function to numerically solve ordinary 
+-- differential equations with a given initial value.
+-- @arg attrs.method the name of a numeric algorithm to 
+-- solve the ordinary differential equations.
 -- @arg attrs.equation A differential equation or a vector of differential equations.
 -- @arg attrs.a The beginning of the interval.
 -- @arg attrs.b The end of the interval.
 -- @usage v = integrate {
--- ...
+--     -- ...
 -- }
 function integrate(attrs)
     -- ...
@@ -277,8 +277,11 @@ The documentation of this function is shown as follows. Note that `attrs.` is no
 
 ![integrate](http://www.leg.ufpr.br/~pedro/tme-git/integrate.png)
 
-###Types and Models
-When the arguments are named, which is the case of types, Models, and possibly other functions in the package, the user needs to use the names of the arguments in a function call. In this case, the function in the source code needs to get a single argument named `data`. For instance:
+###Types
+
+When a file defines a type, the function with the name of the type documents the type. It will be shown in the
+beginning of the webpage of the type, followed by the other functions in alphabetical order.
+For instance:
 
 ```lua
 --- Type to generate random numbers.
@@ -295,9 +298,9 @@ end
 The arguments are then described as `<argument-name>`. In the HTML, we have the following documentation:
 ![Random](http://www.leg.ufpr.br/~pedro/tme-git/random.png)
 
-The function with the same name of the file (removing ".lua") will be shown on the top of the HTML. Then the other functions are described in alphabetical order.
-
-In the case of new types, the first argument of all functions (which is `self`) must not be documented, as it will comes from the element in the left of the `:` in the function call. For example:
+The first argument of all functions of the type must be named `self`. It means that it will 
+not be documented, as it will come from the element in the left of the `:` in the function call. 
+For example:
 
 ```lua
 --- Reset the seed to generate random numbers.
@@ -320,6 +323,11 @@ Files without type are documented with `@header`:
 ```
 
 The `<text>` describes the content of a file. This argument does not require the `---` in the beginning of the comment.
+
+###Models
+
+Models are documented as if they were types. However, as they do not have additional functions, all the
+models of a package will be placed in a single webpage.
 
 ###Data files
 
