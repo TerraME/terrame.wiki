@@ -63,15 +63,15 @@ Thus, the steps to build TerraME on Mac OSX are:
     15.2. Build TerraME using `make`. If you want to compile it in parallel, to make it fastar, use the command `make -j k`, where k is the number of cores to be used in the compilation. If k is not passed, it will use all the cores available.
 16. After TerraME is successfully built, you must set some environment variables needed to run TerraME. Open the file `~/.profile` (if it does not exist, create it) and add set the environment variables through the addition of the following code in the end of the file:
 
-``` shell
-    # Environment Variables needed by TerraME
-    TME_PATH=<path_to_TerraME_bin_folder>
-    PATH=$PATH:$TME_PATH
-    DYLD_FRAMEWORK_PATH=$DYLD_FRAMEWORK_PATH:<path_to_qwt_library>
-    DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:<path_to_QtLua_library>:<path_to_QtLua-extras_folder>
-    export TME_PATH PATH DYLD_FRAMEWORK_PATH DYLD_LIBRARY_PATH
-```
-The TME_PATH variable is used by TerraME to find it's Lua sources. The variable PATH is used by the system to find the TerraME executable, when it is called from any other folder or program. The variable DYLD_FRAMEWORK_PATH is used by the system to found qwt framework and others frameworks and link it with TerraME when executing it. Thus, if Qt or any other framework used by TerraME is installed in a folder that is not the system default, you must add its path to this variable. The variable DYLD_LIBRARY_PATH is used by the system to find any library that is not installed in the system's default folder. Thus, if you install any other dependence in a folder that is not the system's default, you must add its path to this variable. After the addition of the environment variables, you must reload the file `~/.profile`. There are two ways for doing that: closing Terminal and opening it again or executing the command `source ~/.profile`.
+   ``` shell
+       # Environment Variables needed by TerraME
+       TME_PATH=<path_to_TerraME_bin_folder>
+       PATH=$PATH:$TME_PATH
+       DYLD_FRAMEWORK_PATH=$DYLD_FRAMEWORK_PATH:<path_to_qwt_library>
+       DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:<path_to_QtLua_library>:<path_to_QtLua-extras_folder>
+       export TME_PATH PATH DYLD_FRAMEWORK_PATH DYLD_LIBRARY_PATH
+   ```
+   The TME_PATH variable is used by TerraME to find it's Lua sources. The variable PATH is used by the system to find the TerraME executable, when it is called from any other folder or program. The variable DYLD_FRAMEWORK_PATH is used by the system to found qwt framework and others frameworks and link it with TerraME when executing it. Thus, if Qt or any other framework used by TerraME is installed in a folder that is not the system default, you must add its path to this variable. The variable DYLD_LIBRARY_PATH is used by the system to find any library that is not installed in the system's default folder. Thus, if you install any other dependence in a folder that is not the system's default, you must add its path to this variable. After the addition of the environment variables, you must reload the file `~/.profile`. There are two ways for doing that: closing Terminal and opening it again or executing the command `source ~/.profile`.
 
 After these steps, if the building and configuration processes were sucessful, TerraME must execute without problems in the command line. To ensure that it is running fine, execute the tests through the command `terrame -test`. If there is no fails in the test, TerraME is working fine. If any of the tests fails, please report it to the development team. 
 
@@ -85,99 +85,88 @@ This tutorial was developed using Ubuntu 14.04. Different linux distributions ma
 1. Download cmake 3.2 or greater, available in http://www.cmake.org/download/, build and install it. The instructions for building and install cmake can be found in the file `<cmake_directory>/README.txt`;
 2. Install Lua language and libraries (packages _liblua5.2-0_, _liblua5.2-dev_ and _lua5.2_) through the command:
 `sudo apt-get install liblua5.2-0 liblua5.2-dev lua5.2`;
-3. Build and install TerraLib 4.2 through the following steps: 
-    
-3.1. Create a directory to compile TerraLib and download its src and build folders inside it from svn repository through the following commands: 
-```shell
-> svn co https://svn.dpi.inpe.br/terralib/tags/v-4-2-0/src
-> svn co https://svn.dpi.inpe.br/terralib/tags/v-4-2-0/build
-```
+3. Build and install TerraLib 4.2 through the following steps:
+ 
+  3.1. Create a directory to compile TerraLib and download its src and build folders inside it from svn repository through the following commands: 
+   ```shell
+   > svn co https://svn.dpi.inpe.br/terralib/tags/v-4-2-0/src
+   > svn co https://svn.dpi.inpe.br/terralib/tags/v-4-2-0/build
+   ```
+  3.2. Install the _zlib_ library (package _zlib1g_) through the command `sudo apt-get install zlib1g`;
 
-3.2. Install the _zlib_ library (package _zlib1g_) through the command `sudo apt-get install zlib1g`;
+  3.3. In the file `build/cmake/common/FindZLIB.cmake`, replace the line: 
+   ```cmake
+       SET( ZLIB LIBRARY NAMES zlibclient zlibclient_r )
+   ```
+   by
+   ```cmake
+       SET( ZLIB LIBRARY NAMES z )
+   ```
+  3.4. Install the _libjpeg_ library (package _libjpeg8_) through the command `sudo apt-get install libjpeg8`;
 
-3.3. In the file `build/cmake/common/FindZLIB.cmake`, replace the line: 
+  3.5. Install the _libtiff_ library (package _libtiff5_) through the command `sudo apt-get install libtiff5`;
 
-```cmake
-    SET( ZLIB LIBRARY NAMES zlibclient zlibclient_r )
-```
-by
+  3.6. Install the _libgeotiff_ library (package _libgeotiff-dev_) through the command `sudo apt-get install libgeotiff-dev`;
 
-```cmake
-    SET( ZLIB LIBRARY NAMES z )
-```
+  3.7. Install the _libgdal_ library (package _libgdal-dev_) through the command `sudo apt-get install libgdal-dev`;
 
-3.4. Install the _libjpeg_ library (package _libjpeg8_) through the command `sudo apt-get install libjpeg8`;
+  3.8. Install _mysql_ database (packages _mysql-common_, _libmysqlclient-dev_ and _libmysqlclient18_) through the commands `sudo apt-get install mysql-common`, `sudo apt-get install libmysqlclieng-dev` and `sudo apt-get install libmysqlclient18`;
 
-3.5. Install the _libtiff_ library (package _libtiff5_) through the command `sudo apt-get install libtiff5`;
+  3.9. In the file `build/cmake/CMakeLists.txt`, replace the following line
+   ```cmake
+   OPTION (BUILD_TERRAVIEW "Build also terraView?" ON )
+   ```
+   by
+   ```cmake
+   OPTION (BUILD_TERRAVIEW "Build also terraView?" OFF )
+   ```
+  3.10. In the file `build/cmake/tlib_projs/terralib/CMakeLists.txt`, replace the following lines: 
+   ```cmake
+   OPTION (TE_DXF_ENABLED "Add dxf support?" ON)
+   ```
+   by
+   ```cmake
+   OPTION (TE_DXF_ENABLED "Add dxf support?" OFF)
+   ```
+   and
+   ```cmake
+   OPTION (TE_SPL_ENABLED "Add spl support?" ON)
+   ```
+   by
+   ```cmake
+   OPTION (TE_SPL_ENABLED "Add spl support?" OFF)
+   ```
+   and
+   ```cmake
+   OPTION (TE_QT3_DRIVERS_ENABLED "Add qt3 drivers support?" ON)
+   ```
+   by
+   ```cmake
+   OPTION (TE_QT3_DRIVERS_ENABLED "Add qt3 drivers support?" OFF)
+   ```
+   and
+   ```cmake
+   OPTION (TE_QWT3_DRIVERS_ENABLED "Add qwt-qt3 drivers support?" ON)
+   ```
+   by
+   ```cmake
+   OPTION (TE_QWT3_DRIVERS_ENABLED "Add qwt-qt3 drivers support?" OFF)
+   ```
+  3.11. In the file `/src/terralib/kernel/yyTemporal.cpp`, add the following line after all the includes: 
+   ```c++
+   #include <unistd.h>
+   ```
+  3.12. In the file `/src/terralib/kernel/TeConnectionPool.cpp`, add the following line after all the includes: 
+   ```c++
+   #include <unistd.h>
+   ```
+  3.13. Generate the builder for building TerraLib. The default builder generated by cmake is "Unix Makefile", but you can chose another builder through the option -G. In this tutorial, we will use the default option. Thus, to generate the Makefile, execute the command `cmake -DCMAKE_BUILD_TYPE:STRING="Release" <path_to_TerraLib_cmake_sources>`.
 
-3.6. Install the _libgeotiff_ library (package _libgeotiff-dev_) through the command `sudo apt-get install libgeotiff-dev`;
+  3.14. Build TerraLib using `make`. If you want to compile it in parallel, to make it fastar, use the command `make -j k`, where k is the number of cores to be used in the compilation. If k is not passed, it will use all the cores available.
 
-3.7. Install the _libgdal_ library (package _libgdal-dev_) through the command `sudo apt-get install libgdal-dev`;
+  3.15. After TerraLib was successfully built, install it through the command `sudo make install`.
 
-3.8. Install _mysql_ database (packages _mysql-common_, _libmysqlclient-dev_ and _libmysqlclient18_) through the commands `sudo apt-get install mysql-common`, `sudo apt-get install libmysqlclieng-dev` and `sudo apt-get install libmysqlclient18`;
-
-3.9. In the file `build/cmake/CMakeLists.txt`, replace the following line
-
-```cmake
-OPTION (BUILD_TERRAVIEW "Build also terraView?" ON )
-```
-by
-```cmake
-OPTION (BUILD_TERRAVIEW "Build also terraView?" OFF )
-```
-
-3.10. In the file `build/cmake/tlib_projs/terralib/CMakeLists.txt`, replace the following lines: 
-```cmake
-OPTION (TE_DXF_ENABLED "Add dxf support?" ON)
-```
-by
-```cmake
-OPTION (TE_DXF_ENABLED "Add dxf support?" OFF)
-```
-and
-```cmake
-OPTION (TE_SPL_ENABLED "Add spl support?" ON)
-```
-by
-```cmake
-OPTION (TE_SPL_ENABLED "Add spl support?" OFF)
-```
-and
-```cmake
-OPTION (TE_QT3_DRIVERS_ENABLED "Add qt3 drivers support?" ON)
-```
-by
-```cmake
-OPTION (TE_QT3_DRIVERS_ENABLED "Add qt3 drivers support?" OFF)
-```
-and
-```cmake
-OPTION (TE_QWT3_DRIVERS_ENABLED "Add qwt-qt3 drivers support?" ON)
-```
-by
-```cmake
-OPTION (TE_QWT3_DRIVERS_ENABLED "Add qwt-qt3 drivers support?" OFF)
-```
-
-3.12. In the file `/src/terralib/kernel/yyTemporal.cpp`, add the following line after all the includes: 
-
-```c++
-#include <unistd.h>
-```
-
-3.13. In the file `/src/terralib/kernel/TeConnectionPool.cpp`, add the following line after all the includes: 
-
-```c++
-#include <unistd.h>
-```
-
-3.14. Generate the builder for building TerraLib. The default builder generated by cmake is "Unix Makefile", but you can chose another builder through the option -G. In this tutorial, we will use the default option. Thus, to generate the Makefile, execute the command `cmake -DCMAKE_BUILD_TYPE:STRING="Release" <path_to_TerraLib_cmake_sources>`.
-
-3.15. Build TerraLib using `make`. If you want to compile it in parallel, to make it fastar, use the command `make -j k`, where k is the number of cores to be used in the compilation. If k is not passed, it will use all the cores available.
-
-3.16. After TerraLib was successfully built, install it through the command `sudo make install`.
-
-4. Install Qt5 (packages _qt5-defaults_, _libqt5core5a_, _libqt5gui5_, _libqt5network5_, _libqt5designer5_, _libqt5designercomponents5_, _libqt5widgets5_, _libqt5svg5-dev_ and _qttools5-dev_) through the following command: `sudo apt-get install qt5-defaults libqt5core5a libqt5gui5 libqt5network5 libqt5designer5 libqt5designercomponents5 libqt5widgets5 libqt5svg5-dev qttools5-dev`;
+4. Install Qt5 (packages _qt5-default_, _libqt5core5a_, _libqt5gui5_, _libqt5network5_, _libqt5designer5_, _libqt5designercomponents5_, _libqt5widgets5_, _libqt5svg5-dev_ and _qttools5-dev_) through the following command: `sudo apt-get install qt5-default libqt5core5a libqt5gui5 libqt5network5 libqt5designer5 libqt5designercomponents5 libqt5widgets5 libqt5svg5-dev qttools5-dev`;
 
 5. Download qwt 6.1.2, available in http://sourceforge.net/projects/qwt/files/qwt/6.1.2/, build and install it. The instructions for building and install qwt 6.1.2 can be found in the file qwt-6.1.2/doc/html/qwtinstall.html, and in the web page http://qwt.sourceforge.net/qwtinstall.html;
 
@@ -213,13 +202,13 @@ OPTION (TE_QWT3_DRIVERS_ENABLED "Add qwt-qt3 drivers support?" OFF)
 
 12. After TerraME is successfully built, you must set some environment variables needed to run it. Open the file `~/.bashrc` and add set the environment variables through addition of the following code in the end of the file:
 
-``` shell
-    # Environment Variables needed by TerraME
-    TME_PATH=<path_to_TerraME_bin_folder>
-    PATH=$PATH:$TME_PATH
-    LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<path_to_qwt_library>:<path_to_QtLua_library>:<path_to_QtLua-extras_folder>
-    export TME_PATH PATH LD_LIBRARY_PATH
-```
-The TME_PATH variable is used by TerraME to find it's Lua sources. The variable PATH is used by the system to find the TerraME executable, when it is called from any other folder or program. The variable DYLD_LIBRARY_PATH is used by the system to find any library that is not installed in the system's default folder. Thus, if you install any other dependence in a folder that is not the system's default, you must add its path to this variable. After the addition of the environment variables, you must reload the file `~/.bashrc`. There are two ways for doing that: closing Terminal and opening it again or executing the command `source ~/.bashrc`.
+   ``` shell
+       # Environment Variables needed by TerraME
+       TME_PATH=<path_to_TerraME_bin_folder>
+       PATH=$PATH:$TME_PATH
+       LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<path_to_qwt_library>:<path_to_QtLua_library>:<path_to_QtLua-extras_folder>
+       export TME_PATH PATH LD_LIBRARY_PATH
+   ```
+   The TME_PATH variable is used by TerraME to find it's Lua sources. The variable PATH is used by the system to find the TerraME executable, when it is called from any other folder or program. The variable DYLD_LIBRARY_PATH is used by the system to find any library that is not installed in the system's default folder. Thus, if you install any other dependence in a folder that is not the system's default, you must add its path to this variable. After the addition of the environment variables, you must reload the file `~/.bashrc`. There are two ways for doing that: closing Terminal and opening it again or executing the command `source ~/.bashrc`.
 
 After these steps, if the building and configuration processes were sucessful, TerraME must execute without problems in the command line. To ensure that it is running fine, execute the tests through the command `terrame -test`. If there is no fails in the test, TerraME is working fine. If any of the tests fails, please report it to the development team. 
