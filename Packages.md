@@ -231,34 +231,47 @@ function round(num, idp)
 end 
 ```
 
-The first sentence (until the first period) will be the resume. The last two, which begins with `-- @arg`, will compound the arguments section. The other lines will complete the description of the function. The corresponding documentation will be something like:
-
-![round](http://www.leg.ufpr.br/~pedro/tme-git/round.png)
-
-Note that the function gets arguments using names in the source code, but the arguments are described as positions in the HTML documentation. It is necessary to differentiate named from non-named arguments. In the case of non-named arguments (as above), the user does not use the name of the arguments, only their position, to call a function. 
-
-### Basic tags
+The first sentence between `---` and the first period will be the resume. The other sentences until the first tag `@` belong to the description of the function. This documentation uses two tags:
 
 ```lua
--- @arg <word> <text>
+-- @arg <argument> <text>
 ```
 
-Describe function arguments. It requires the name of the argument (`<word>`) and its description (`<text>`).
+Describe function arguments. It requires the name of the `argument` and its description (`<text>`).
 
 ```lua
 -- @usage <text>
 ```
 
 Describe the usage of the function or variable.
+The corresponding HTML documentation for this function will be:
+
+![round](http://www.leg.ufpr.br/~pedro/tme-git/round.png)
+
+Note that the function gets arguments using names in the source code, but the arguments are described as positions in the HTML documentation. It is necessary to differentiate named from non-named arguments. In the case of non-named arguments (as above), the user does not use the name of the arguments, only their position, to call a function. 
+
+When the function gets named parameters, it has a single table as argument. In this case, the way to document
+the parameters is by using `<table>.<attribute>` as name for the parameter. See an example below, where the 
+argument `attrs` is a named table with four documented parameters.
 
 ```lua
--- @deprecated <link>
+--- A second order function to numerically solve ordinary differential equations with a given 
+-- initial value.
+-- @arg attrs.method the name of a numeric algorithm to solve the ordinary differential 
+-- equations in a given [a,b[ interval. See the options below.
+-- @arg attrs.equation A differential equation or a vector of differential equations.
+-- @arg attrs.a The beginning of the interval.
+-- @arg attrs.b The end of the interval.
+-- @usage v = integrate {
+-- ...
+-- }
+function integrate(attrs)
+    -- ...
+end
 ```
 
-Indicates that a given function is deprecated and will be removed in the next versions. The `<link>` describes the function that can be used instead of the deprecated one.
-
 ###Types, Models, and functions with named arguments
-When the arguments are named, which is the case of types, Models, and possibly other functions in the package, the user needs to use the names explicitly. In this case, the function in the source code needs to get a single argument named `data`. For instance:
+When the arguments are named, which is the case of types, Models, and possibly other functions in the package, the user needs to use the names of the arguments in a function call. In this case, the function in the source code needs to get a single argument named `data`. For instance:
 
 ```lua
 --- Type to generate random numbers.
@@ -363,7 +376,19 @@ It is possible to create internal links in the documentation. They can be create
 -- @see <text>
 ```
 
-Refers to te documentation of other functions. Every reference in `@see` must also follow the standard `<file-without-.lua>:<function-name>`.
+Refers to the documentation of other functions. Every reference in `@see` must also follow the standard `<file-without-.lua>:<function-name>`.
+
+###Deprecated functions
+
+Deprecated functions are going to be removed from the package in the next versions. It is useful to 
+have them to guarantee back compatibility and warn the user without producing any error at all.
+
+```lua
+-- @deprecated <link>
+```
+
+The `<link>` describes the function that can be used instead of the deprecated one. It can be an internal
+link or a description of what the user should use instead of the deprecated function.
 
 ###Examples
 Examples are documented using the tag `@example`.
