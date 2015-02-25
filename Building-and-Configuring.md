@@ -3,10 +3,10 @@
 This small tutorial is a guide that describes the steps to build and configure TerraME from its source code. In all the platforms, TerraME depends on the external packages and libraries listed bellow, that should be installed separately:
 
 * cmake (http://www.cmake.org)
-* lua 5.2 (http://www.lua.org)
+* Lua 5.2 (http://www.lua.org)
 * TerraLib 4.2 (http://www.terralib.org)
 * MySQL 5.0 or greater (http://www.mysql.com)
-* libJpeg (http://libjpeg.sourceforge.net)
+* LibJpeg (http://libjpeg.sourceforge.net)
 * Qwt 5.1.1 (http://qwt.sourceforge.net)
 * QT 5.3 (http://qt-project.org/qt5)
 * RandomLib (http://randomlib.sourceforge.net)
