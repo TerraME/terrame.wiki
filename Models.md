@@ -14,7 +14,8 @@ An example of `Model` is shown below:
 Tube = Model{
     initialWater = 100,
     flow = 10,
-	checkZero = false,
+    checkZero = false,
+    finalTime = 10
     check = function(model) ... end,
     init = function(model) ... end
 }
@@ -22,25 +23,23 @@ Tube = Model{
 type(Tube) -- "Model"
 ```
 
-When we execute the command above, we create a `Model` called `Tube`. It has three arguments (`initialWater` and `flow`, numbers, and `checkZero`, boolean), and describes how an instance of model will be checked and initialized. Using `Tube`, we can create model instances by selecting values for its parameters, such as:
+When we execute the command above, we create a `Model` called `Tube`. It has four arguments (`initialWater`, `flow`, and `finalTime`, numbers, and `checkZero`, boolean), and describes how an instance of model will be checked and initialized. Using `Tube`, we can create model instances using `Tube` and simulate the model instance using `execute`:
 
 ```lua
 instance1 = Tube{} -- do not change any attribute value
 
+type(instance1) -- "Tube"
+
+instance1:execute()
+```
+
+The object `instance1` contains all the attribute values defined in the definition of `Tube`. It is also posible to select values for its parameters, such as:
+
+```lua
 instance2 = Tube{
     initialWater = 200,
     checkZero = true
 }
-
-type(instance1) -- "Tube"
-
-```
-
-The values 
-We can then simulate an instance by calling `execute`:
-
-```lua
-instance1:execute(20)
 ```
 
 This tutorial describes how to create models and how they can be used.
