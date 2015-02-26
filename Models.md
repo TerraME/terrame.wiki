@@ -57,7 +57,7 @@ Number and boolean are the most basic arguments for a model. Whenever a model co
 MyModel = Model{
     par1 = 3,
     par2 = true,
-    init = function() end
+    -- ...
 }
 ```
 
@@ -70,16 +70,16 @@ m3 = MyModel{par1 = 0, par2 = false}
 m4 = MyModel{par1 = 2, par2 = 7}
 ```
 
-###Strings
+###String
 
-Strings works just like numbers and boolean. They define the type and the default value. Additionally, if the string is in the format "*.a;*.b;...", it describes a set of file extensions ([#167](https://github.com/pedro-andrade-inpe/terrame/issues/167)). The modeler then has to use a filename as argument with one of the extensions defined by this string. In this case, the argument becomes compulsory. For example, using the model below:
+String works just like number and boolean. They define the type and the default value. Additionally, if the string is in the format `"*.a;*.b;..."`, it describes a set of file extensions ([#167](https://github.com/pedro-andrade-inpe/terrame/issues/167)). The modeler then has to use a filename as argument with one of the extensions defined by this string. In this case, the argument becomes compulsory. For example, using the model below:
 
 ```lua
 MyModel = Model{
     par1 = "data",
     par2 = "*.csv",
     par3 = "*.txt;*.dat",
-    init = function() end
+    -- ...
 }
 ```
 
@@ -97,31 +97,32 @@ m1 = MyModel{}
 m2 = MyModel{par2 = "data.csv", par3 = "file.csv"}
 ```
 
-### choice
+### Choice
 
-The type `choice` allows the modeler to define a set of possible values for a given argument. It can be described as a vector of elements with the same type (number or string), or as a named table defining `min`, `max` (optional), and `step` (optional, but requires `max`). There is also an optional parameter `default` that defines the default value. The default default value is `min` or the first element of the vector. The value of this argument in the model instance should belong to the same type of these elements. For instance, in the code below: 
--  `par1` has five numbers as options, with `1` as default.
-- `par2` has three strings as options, with `"medium"` as default.
-- `par3` requires a number greater than or equal to `0`, with `0` as default.
-- `par4` requires a number between `5` and `10`, with `7` as default.
-- `par5` has five numbers as options (`1`, `3`, `5`, `7`, `9`).
+The type `Choice` allows the modeler to define a set of possible values for a given argument. It can be described as a vector of elements with the same type (number or string), or as a named table defining `min` and/or `max` (both are optional, but at least one must be used), `step` (optional, but requires `min` and `max`), and `default` (optional). The default default value is `min` if it exists, otherwise `max` if it exists, otherwise the first element of the vector. The value of this argument in the model instance should belong to the same type of the elements of the `Choice`. For instance, in the code below: 
 
 ```lua
 MyModel = Model{
-    par1 = choice{1, 2, 3, 4, 5},
-    par2 = choice{"low", "medium", "high", default = "medium"},
-    par3 = choice{min = 0},
-    par4 = choice{min = 5, max = 10, default = 7},
-    par5 = choice{min = 1, max = 9, step = 2}
+    par1 = Choice{1, 2, 3, 4, 5},
+    par2 = Choice{"low", "medium", "high", default = "medium"},
+    par3 = Choice{min = 0},
+    par4 = Choice{max = 10, default = 7},
+    par5 = Choice{min = 1, max = 9, step = 2}
 }
 ```
+we have the following possibilities for the parameters:
+-  `par1` has five numbers as options, with `1` as default.
+- `par2` has three strings as options, with `"medium"` as default.
+- `par3` requires a number greater than or equal to `0`, with `0` as default.
+- `par4` requires a number lower than `10`, with `7` as default.
+- `par5` has five numbers as options (`1`, `3`, `5`, `7`, `9`).
 
-See some examples below. The first three instances are valid. However, `m4` and `m5` have errors. The first one has an invalid value for `par1` (`6`), while the second one has a wrong type for `par2` (`number`).
+Some examples of creating instances of `MyModel` are shown below. The first three instances are valid. However, `m4` and `m5` have errors. The first one has an invalid value for `par1` (`6`), while the second one has a wrong type for `par2` (`number`).
 
 ```lua
 m1 = MyModel{}
-m2 = MyModel{par1 = 2}
-m3 = MyModel{par1 = 3, par2 = "medium"}
+m2 = MyModel{par1 = 2, par4 = 5}
+m3 = MyModel{par1 = 3, par2 = "high", par3 = 10}
 m4 = MyModel{par1 = 6, par2 = "high"}
 m5 = MyModel{par1 = 2, par2 = 7}
 ```
