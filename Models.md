@@ -126,15 +126,15 @@ m3 = MyModel{par1 = 3, par2 = "high", par3 = 10}
 m4 = MyModel{par1 = 6, par2 = "high"}
 m5 = MyModel{par1 = 2, par2 = 7}
 ```
-###compulsory
+###Compulsory
 
-Type `compulsory` defines a parameter that belongs to a given type but does not have a default value, and should be described by the modeler in the model instance. For example:
+Type `Compulsory` defines a parameter that belongs to a given type but does not have a default value, and must be described by the modeler in the model instance. For example:
 
 ```lua
 MyModel = Model{
-    par1 = compulsory("number"),
-    par2 = compulsory("function"),
-    par3 = compulsory("CellularSpace")
+    par1 = Compulsory("number"),
+    par2 = Compulsory("function"),
+    par3 = Compulsory("CellularSpace")
 }
 ```
 
