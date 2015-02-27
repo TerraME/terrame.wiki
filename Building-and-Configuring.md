@@ -75,6 +75,21 @@ Thus, the steps to build TerraME on Mac OSX are:
 
 After these steps, if the building and configuration processes were sucessful, TerraME must execute without problems in the command line. To ensure that it is running fine, execute the tests through the command `terrame -test`. If there is no fails in the test, TerraME is working fine. If any of the tests fails, please report it to the development team. 
 
+<a name='InstallerMac'/>
+### Generating installer package
+
+Currently, TerraME installer for Mac OSX is generated through the use of cpack and PackageMaker. These tools are automatically installed with cmake and Xcode, respectively. To generate TerraME installer, you should follow the steps bellow:
+
+1. Through cpack, create the install tree through the following command: `cpack <path_to_TerraME_cmake_sources>`. This command will create a directory with the same structure that will be installed in the user's system, in `terrame/build/cmake/_CPack_Packages/Mac-OSX/PackageMaker/TerraME-2.0-Mac-OSX/usr/local/`. 
+
+2. To make TerraME installer self-contained, you need to correct the path where TerraME search for its dependencies. It is done through `install_name_tools` command to TerraME executable and to each dependence of it. To make it easier, the shell script `set_install_names_MAC.sh` was created. Must of TerraME dependencies changed, than probably the paths in the script must be updated. 
+
+3. After execution of cpack, open a project in PackageMaker and add the folder `terrame/build/cmake/_CPack_Packages/Mac-OSX/PackageMaker/TerraME-2.0-Mac-OSX/usr/local/terrame` to the project. This project already contain all TerraME files. Add as "PostInstall script" the shell script `setenv_install_MAC.sh`. This script will set the environment variables in the user's Environment.
+
+4. Build the package.
+
+This process was used in TerraME 1.3.0. Several dependencies changed in this version, thus some adjusts may be needed. To make this process better, some improvements are needed in the cpack script (CMakeLists.txt) to execute through it the processes that currently are executed through shell scripts. Thus, only cpack command will be needed. 
+
 ***
 
 <a name='Linux-Environment'/>
