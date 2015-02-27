@@ -76,9 +76,9 @@ Thus, the steps to build TerraME on Mac OSX are:
 After these steps, if the building and configuration processes were sucessful, TerraME must execute without problems in the command line. To ensure that it is running fine, execute the tests through the command `terrame -test`. If there is no fails in the test, TerraME is working fine. If any of the tests fails, please report it to the development team. 
 
 <a name='InstallerMac'/>
-### Generating installer package
+### Building installer package
 
-Currently, TerraME installer for Mac OSX is generated through the use of cpack and PackageMaker. These tools are automatically installed with cmake and Xcode, respectively. To generate TerraME installer, you should follow the steps bellow:
+Currently, TerraME installer for Mac OSX is built through the use of cpack and PackageMaker. These tools are automatically installed with cmake and Xcode, respectively. To generate TerraME installer, you should follow the steps bellow:
 
 1. Through cpack, create the install tree through the following command: `cpack <path_to_TerraME_cmake_sources>`. This command will create a directory with the same structure that will be installed in the user's system, in `terrame/build/cmake/_CPack_Packages/Mac-OSX/PackageMaker/TerraME-2.0-Mac-OSX/usr/local/`. 
 
