@@ -140,7 +140,7 @@ MyModel = Model{
 
 ### Named tables
 
-Named tables group a set of arguments that have a  similar context in the model. They are useful when the model has many arguments, grouping them. As an example, one can put arguments relative to properties of a given `Society` inside of a named table, and properties relative to a given `CellularSpace` in another. The elements inside of a named table can follow any of the rules defined above. For instance:
+Named tables group a set of arguments that have a  similar context in the model. They are useful when the model has many arguments. As an example, one can put arguments relative to properties of a given `Society` inside of a named table, and properties relative to a given `CellularSpace` in another. The elements inside of a named table follow the same rules defined above (but they cannot be a named table). For instance:
 
 ```lua
 MyModel = Model{
@@ -189,16 +189,17 @@ m3 = MyModel{par1 = 3.7}
 
 ###finalTime
 
-When the Model has a numeric argument ```finalTime```, it means that it has a default final time for the simulation. The final time can always be chosen in the Model instance, even if it was not defined in the Model. When ```finalTime``` is used in a Model or a Model instance,  function ```execute``` **must** be called without any argument. When using automatic graphical interfaces, the Model should have ```finalTime``` as argument or set it in its ```init()```.
+Every model instance needs to have a numeric attribute `finalTime`. This attribute might be created internally or be a parameter of the `Model`. 
+When the Model has a numeric argument `finalTime`, it means that it has a default final time for the simulation.
 
 ###seed
 
-When the Model has a numeric argument ```seed```, it means that two runs of the model should produce the same final outcomes. The seed can always be set in the Model instance, even if it was not defined in the Model. If it is not defined, all Model instances will automatically create a random initial seed to be used by Random. In any case, the model instance will always have a variable ```seed```.
+When the Model has a numeric argument `seed`, it means that two runs of the model should produce the same final outcomes. The seed can always be set in the Model instance, even if it was not defined in the Model. If it is not defined, all Model instances will automatically create a random initial seed to be used by Random. In any case, the model instance will always have a variable `seed`.
 
 <a name='Check'/>
 ## Check and Init
 
-Models have two functions: `check` and `init`. Both functions take as single argument the model instance itself, with all arguments passed by the modeler. Function `check` verifies whether the model instance has the correct arguments. It is an optional function. It can check if the values follow some rules that cannot be determined by the rules of the arguments as stated above. For example, it can check whether a given argument is greater than zero. This function is executed when the model instance is being build, therefore if there is some inconsistency in the arguments then the model instance will not be built.
+Models have two functions: `check` (optional) and `init`. Both functions take as single argument the model instance itself, with all arguments passed by the modeler. Function `check` verifies whether the model instance has the correct arguments. It is an optional function. It can check if the values follow some rules that cannot be determined by the rules of the arguments as stated above. For example, it can check whether a given argument is greater than zero. This function is executed when the model instance is being build, therefore if there is some inconsistency in the arguments then the model instance will not be built.
 
 ```lua
 Tube = Model{
@@ -288,6 +289,10 @@ choice with step | Slider
 other choices | Edit box
 compulsory | Graphical component of its element
 named table | Box with its elements as above
+
+If `Model` finds an argument that cannot be added to the graphical interface, such as a `CellularSpace`, then it will stop TerraME with an error. If the user wants to build a graphical interface in this case, it is necessary to add the parameters of the argument that does not have a graphical interface directly to the model. For example, in the case of the `CellularSpace`, one can add the parameters `xdim` and `ydim` to the `Model` and then create the `CellularSpace` internally.
+
+When using automatic graphical interfaces, the Model should have `finalTime` as argument or create it in `init()`, otherwise the model cannot be simulated.
 
 The argument names will be used in the interface. Capital letters will be replaced by a space in the label referencing to the given argument in the graphical interface. Therefore, it is very important to define good argument names for the model. The graphical elements will be displayed in the command line using the option `-model`:
 
