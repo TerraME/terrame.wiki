@@ -284,14 +284,26 @@ terrame -package tube
 
 It is possible to describe the order of each argument of the model using function `interface()`, within the description of a `Model`. If this function is not implemented in the Model, the components will be distributed automatically. This function should return a table with tables composed by strings. Each position of the table describes a column for the interface. The columns contain the name of the arguments of the model. When using a named table, all its elements will be placed together within a box. For example, in the code below, the graphical interface will have two columns. The first will have attributes `mapFile`, `distFile`, and a box will the attributes of `block`. The second one will have a box with the attributes of `agents`. Attributes with `math.huge` or `-math.huge` will be shown as `inf` and `-inf` in the respective box.
 
+Two examples of models and their graphical interfaces are shown below
+
+```lua
+Tube = Model{
+    initialWater    = Choice{min = 10, default = 200},
+    finalTime       = Choice{min = 1, default = 10},
+    flow            = Choice{min = 1, default = 20},
+    observingStep   = Choice{min = 0.1, max = 1, step = 0.1, default = 1},
+    checkZero       = false,
+```
+
+![tube](http://www.leg.ufpr.br/~pedro/tme-git/tube-interface.png)
+
 ```lua
 Sugarscape = Model{
-    mapFile        = {"sugar-map.csv"},
-    distFile       = "sugarscape_dist",
+    mapFile        = "sugar-map.csv",
     agents = {
         quantity   = 10,
-        wealth     = choice{min = 5, max = 25},
-        metabolism = choice{min = 1, max = 4},
+        wealth     = Choice{min = 5, max = 25},
+        metabolism = Choice{min = 1, max = 4},
     },
     block = {
         xmin       = 0,
@@ -301,13 +313,16 @@ Sugarscape = Model{
     },
     interface = function()
         return {
-            {"mapFile", "distFile", "block"},
-            {"agents"}
+            {"string", "agents"},
+            {"block"}
         }
     end,
     -- ...
 }
 ```
 
-Note that the elements that do not belong to the table will not be shown in the graphical interface.
+![sugarscape](http://www.leg.ufpr.br/~pedro/tme-git/sugarscape-interface.png)
+
+
+Note that the elements that do not belong to the table of `interface()` will not be shown in the graphical interface.
 
