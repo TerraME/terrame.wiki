@@ -262,7 +262,7 @@ argument `attrs` is a named table with four fields.
 -- differential equations with a given initial value.
 -- @arg attrs.method the name of a numeric algorithm to 
 -- solve the ordinary differential equations.
--- @arg attrs.equation A differential equation or a vector of differential equations.
+-- @arg attrs.equation A differential equation or a vector of equations.
 -- @arg attrs.a The beginning of the interval.
 -- @arg attrs.b The end of the interval.
 -- @usage v = integrate {
@@ -385,9 +385,7 @@ Tag `@tabular` builds a table for a given `<argument>` of a function with named 
 
 The table below will then be created:
 
-![@tabular](http://www.leg.ufpr.br/~pedro/tme-git/table-createNeighborhood.png)
-
-
+![tabular](http://www.leg.ufpr.br/~pedro/tme-git/table-createNeighborhood.png)
 
 ###Internal links
 
