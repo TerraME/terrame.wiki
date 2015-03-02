@@ -323,6 +323,7 @@ Sugarscape = Model{
     -- ...
 }
 ```
+The string value ending with `".csv"` will have a button to select a csv file stored in the computer. The two tables will be shown in separated boxes, each one with its own parameters.
 
 ![sugarscape](http://www.leg.ufpr.br/~pedro/tme-git/sugarscape-interface.png)
 
