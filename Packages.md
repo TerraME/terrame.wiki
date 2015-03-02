@@ -34,7 +34,7 @@ content = "Detailed description of the package"
 ##File Types
 
 In a package, source code files group functions with similar purposes. There are three types of files in TerraME:
-*  **Model:** File with the definition of a [[Model|Models]]. The name of the file must have the same name of the model, plus ".lua". Each Model of a package must be implemented in a different file. Instances of the model can then be implemented in the examples of the package. 
+*  **Model:** File with the definition of a Model. The name of the file must have the same name of the model, plus ".lua". Each Model of a package must be implemented in a different file. Instances of the model can then be implemented in the examples of the package. 
 *  **Type:** Define a new type. Files with a function with the same name of the file will be considered as a new type by the package. This function is called _constructor_. All functions inside this file will be considered as functions related to the objects returned as result of calling the constructor. It means that the first argument of each function will be considered the instance of the new type. Every function belonging to a type must have the first argument named `self` for documentation purposes.
 *  **Functions:** Describe a set of functions. The name of the file is independent from the names of the functions it contains, but in some way it should summarize its internal content. 
 
