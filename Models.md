@@ -189,67 +189,40 @@ m3 = MyModel{par1 = 3.7}
 
 ###finalTime
 
-Every model instance needs to have a numeric attribute `finalTime`. This attribute might be created internally or be a parameter of the `Model`. 
-When the Model has a numeric argument `finalTime`, it means that it has a default final time for the simulation.
+Every model instance needs to have a numeric attribute `finalTime`. This attribute must be created inside `init()` or be a parameter of the `Model`. 
+When the Model has an argument `finalTime`, it means that it has a default final time for the simulation.
 
 ###seed
 
-When the Model has a numeric argument `seed`, it means that two runs of the model should produce the same final outcomes. The seed can always be set in the Model instance, even if it was not defined in the Model. If it is not defined, all Model instances will automatically create a random initial seed to be used by Random. In any case, the model instance will always have a variable `seed`.
+In the same way of `finalTime`, the `seed` has a semantic when it is a parameter of a `Model`. This parameter is useful when the model works with random numbers, selecting the initial seed to the random number generator. When the Model has a numeric argument `seed`, it means that the user can configure two runs of the model to produce the same final outcomes. 
+This attribute might be created inside `init()` or be a parameter of the `Model`. 
+If it is not defined in the `Model`, all instances will automatically create a random initial seed to be used by `Random`. In any case, any instance will always have a variable `seed`.
 
 <a name='Check'/>
 ## Check and Init
 
-Models have two functions: `check` (optional) and `init`. Both functions take as single argument the model instance itself, with all arguments passed by the modeler. Function `check` verifies whether the model instance has the correct arguments. It is an optional function. It can check if the values follow some rules that cannot be determined by the rules of the arguments as stated above. For example, it can check whether a given argument is greater than zero. This function is executed when the model instance is being build, therefore if there is some inconsistency in the arguments then the model instance will not be built.
+Models have two functions: `check` (optional) and `init`. Both functions take as single argument the model instance itself, with all arguments set by the modeler. Function `check` verifies whether the model instance has the correct arguments. It is an optional function. It can check if the values follow some rules that cannot be determined by the rules of the arguments as stated above. For example, it can check whether a given numeric argument is greater than another argument. This function is executed before building the model instance. If there is some inconsistency in the arguments then the model instance will not be built.
 
 ```lua
 Tube = Model{
     initialWater = 200,
     flow = 20,
-    observingStep = 1,
     checkZero = false,
     init = function(model)
         model.cell = TubeCell(model)
         model.timer = TubeTimer(model)
-        TubeObserver(model)
+        model.chart = TubeChart(model)
     end,
     check = function(model)
-        verify(model.flow > 0, "Flow should be greater than zero.")
-        verify(model.initialWater > 0, "Initial water should be greater than zero.")
-        verify(model.observingStep > 0, "Observing step should be greater than zero.")
+        verify(model.flow < model.initialWater, "Flow should be less than initial water.")
     end
 }
-```
-
-The declaration of a `Model` returns a constructor for that model.
-
-```lua
-scenario0 = Tube{}
-```
-
-```lua
-scenario2 = Tube{
-    initialWater = 250,
-    flow = 25
-}
-```
-
-###Init
-
-An instance of a Model should contain only one `Timer` xor an `Environment` with at least one `Timer`. This is necessary because otherwise TerraME does not know how the model instance can be executed.
-
-###Executing
-
-An instance of a model can be executed using `execute`.
-
-```lua
-scenario0 = Tube{}
-scenario0:execute(20)
 ```
 
 <a name='Simulations'/>
 ##Multiple simulations
 
-It is possible to run multiple simulations of a given `Model` using type `MultipleRuns` from package calibration.
+It is possible to run multiple simulations of a given `Model` using type `MultipleRuns` from package calibration. An example is shown below:
 
 ```lua
 require("calibration")
@@ -287,7 +260,8 @@ file string | Read only edit box and a button to select the file
 choice with vector | List box
 choice with step | Slider
 other choices | Edit box
-compulsory | Graphical component of its element
+compulsory number | Edit box
+compulsory Model | Graphical component of its element
 named table | Box with its elements as above
 
 If `Model` finds an argument that cannot be added to the graphical interface, such as a `CellularSpace`, then it will stop TerraME with an error. If the user wants to build a graphical interface in this case, it is necessary to add the parameters of the argument that does not have a graphical interface directly to the model. For example, in the case of the `CellularSpace`, one can add the parameters `xdim` and `ydim` to the `Model` and then create the `CellularSpace` internally.
@@ -303,7 +277,7 @@ terrame -package tube -model Tube
 A simpler option works when the package has only one Model. In this case, it is possible to write simply:
 
 ```
-terrame -package
+terrame -package tube
 ```
 
 ###Interface
