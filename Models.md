@@ -284,7 +284,7 @@ terrame -package tube
 
 It is possible to describe the order of each argument of the model using function `interface()`, within the description of a `Model`. If this function is not implemented in the Model, the components will be distributed automatically. This function should return a table with tables composed by strings. Each position of the table describes a column for the interface. The columns contain the name of the arguments of the model. When using a named table, all its elements will be placed together within a box. For example, in the code below, the graphical interface will have two columns. The first will have attributes `mapFile`, `distFile`, and a box will the attributes of `block`. The second one will have a box with the attributes of `agents`. Attributes with `math.huge` or `-math.huge` will be shown as `inf` and `-inf` in the respective box.
 
-Two examples of models and their graphical interfaces are shown below
+Two examples of models and their graphical interfaces are shown below:
 
 ```lua
 Tube = Model{
@@ -294,6 +294,9 @@ Tube = Model{
     observingStep   = Choice{min = 0.1, max = 1, step = 0.1, default = 1},
     checkZero       = false,
 ```
+
+The `Choice` values will be shown together, with the one having `step` in the end. 
+After them we have the `boolean` value.
 
 ![tube](http://www.leg.ufpr.br/~pedro/tme-git/tube-interface.png)
 
