@@ -201,7 +201,7 @@ If it is not defined in the `Model`, all instances will automatically create a r
 <a name='Check'/>
 ## Check and Init
 
-Models have two functions: `check` (optional) and `init`. Both functions take as single argument the model instance itself, with all arguments set by the modeler. Function `check` verifies whether the model instance has the correct arguments. It is an optional function. It can check if the values follow some rules that cannot be determined by the rules of the arguments as stated above. For example, it can check whether a given numeric argument is greater than another argument. This function is executed before building the model instance. If there is some inconsistency in the arguments then the model instance will not be built.
+Models have two functions: `check` (optional) and `init`. Both functions take as single argument the model instance itself, with all arguments set by the user. Function `check` verifies whether the model instance has the correct arguments. It is an optional function. It can check if the values follow some rules that cannot be determined by the rules of the arguments as stated above. For example, it can check whether a given numeric argument is greater than another argument. This function is executed before building the model instance. If there is some inconsistency in the arguments then the model instance will not be built. Function `init` creates the model instance given its parameters. All the created objects need to belong to the model instance. In the end, the model instance should have a Timer or an Environment with at least one Timer to be able to run the simulation. The returning value of this function (if any) will be ignored. An example is shown below:
 
 ```lua
 Tube = Model{
@@ -264,6 +264,8 @@ compulsory number | Edit box
 compulsory Model | Graphical component of its element
 named table | Box with its elements as above
 
+Attributes with values `math.huge` or `-math.huge` will be shown as `inf` and `-inf` in the respective box.
+
 If `Model` finds an argument that cannot be added to the graphical interface, such as a `CellularSpace`, then it will stop TerraME with an error. If the user wants to build a graphical interface in this case, it is necessary to add the parameters of the argument that does not have a graphical interface directly to the model. For example, in the case of the `CellularSpace`, one can add the parameters `xdim` and `ydim` to the `Model` and then create the `CellularSpace` internally.
 
 When using automatic graphical interfaces, the Model should have `finalTime` as argument or create it in `init()`, otherwise the model cannot be simulated.
@@ -282,7 +284,7 @@ terrame -package tube
 
 ###Interface
 
-It is possible to describe the order of each argument of the model using function `interface()`, within the description of a `Model`. If this function is not implemented in the Model, the components will be distributed automatically. This function should return a table with tables composed by strings. Each position of the table describes a column for the interface. The columns contain the name of the arguments of the model. When using a named table, all its elements will be placed together within a box. For example, in the code below, the graphical interface will have two columns. The first will have attributes `mapFile`, `distFile`, and a box will the attributes of `block`. The second one will have a box with the attributes of `agents`. Attributes with `math.huge` or `-math.huge` will be shown as `inf` and `-inf` in the respective box.
+It is possible to describe the order of each argument of the model using function `interface()`, within the description of a `Model`. If this function is not implemented in the Model, the components will be distributed automatically. This function should return a table with tables composed by strings. Each position of the table describes a column for the interface. The columns contain the name of the arguments of the model. When using a named table, all its elements will be placed together within a box. For example, in the code below, the graphical interface will have two columns. The first will have attributes `mapFile`, `distFile`, and a box will the attributes of `block`. The second one will have a box with the attributes of `agents`.
 
 Two examples of models and their graphical interfaces are shown below:
 
