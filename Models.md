@@ -49,7 +49,7 @@ This tutorial describes how to create models and how they can be used.
 
 Each model has a set of arguments. This section describe how to describe the arguments of a model in order to allow the user to create instances of the model.
 
-###Number and boolean
+###number and boolean
 
 Number and boolean are the most basic arguments for a model. Whenever a model contains a variable number or boolean it means that the model has such argument with the respective default values. Additionally, any instance of the model that does not use the default values will need to have the same type of the default value. For example,  the model below (`MyModel`) has two arguments, `par1` and `par2`. The fist one is a number and has `3` as default value, while the second is a boolean, with `true` as default value (It is a convention that a `Model` should start with a capital letter to differentiate it from common functions).
 
@@ -70,7 +70,7 @@ m3 = MyModel{par1 = 0, par2 = false}
 m4 = MyModel{par1 = 2, par2 = 7}
 ```
 
-###String
+###string
 
 String works just like number and boolean. They define the type and the default value. Additionally, if the string is in the format `"*.a;*.b;..."`, it describes a set of file extensions ([#167](https://github.com/pedro-andrade-inpe/terrame/issues/167)). The modeler then has to use a filename as argument with one of the extensions defined by this string. In this case, the argument becomes compulsory. For example, using the model below:
 
