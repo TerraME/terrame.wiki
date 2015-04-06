@@ -72,7 +72,7 @@ m4 = MyModel{par1 = 2, par2 = 7}
 
 ###string
 
-String works just like number and boolean. They define the type and the default value. Additionally, if the string is in the format `"*.a;*.b;..."`, it describes a set of file extensions ([#167](https://github.com/pedro-andrade-inpe/terrame/issues/167)). The modeler then has to use a filename as argument with one of the extensions defined by this string. In this case, the argument becomes compulsory. For example, using the model below:
+String works just like number and boolean. They define the type and the default value. Additionally, if the string is in the format `"*.a;*.b;..."`, it describes a set of file extensions. The modeler then has to use a filename as argument with one of the extensions defined by this string. In this case, the argument becomes mandatory. For example, using the model below:
 
 ```lua
 MyModel = Model{
