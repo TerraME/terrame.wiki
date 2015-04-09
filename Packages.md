@@ -10,12 +10,13 @@ Contributions to TerraME can be made in the form of packages. A package encapsul
 
 A package is stored as a folder. It might contain the following internal folders and files:
 
-* **description.lua:** Compulsory Lua file that describes the package. It must have the following string variables: `package`, `title` (optional title for the HTML documentation), `version`, `date`, `authors`, `contact`, `content`, `license`, and `url` (optional). For example:
+* **description.lua:** Compulsory Lua file that describes the package. It must have the following string variables: `package`, `title` (optional title for the HTML documentation), `version`, `date`, `authors`, `depends`, `contact`, `content`, `license`, and `url` (optional). For example:
 ```lua
 version = "2.0"
 date = "17 October 2014"
 package = "base"
 license = "LGPL 3.0"
+depends = "terrame (>= 1.2), tube (>= 0.1)"
 title = "TerraME Types and Functions"
 url = "http://www.terrame.org"
 authors = "INPE and TerraLAB/UFOP"
