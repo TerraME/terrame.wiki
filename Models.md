@@ -90,7 +90,7 @@ m1 = MyModel{par2 = "data.csv", par3 = "file.txt"}
 m2 = MyModel{par1 = "mydata", par2 = "data.csv", par3 = "file.txt"}
 ```
 
-However, the instances below are not valid. The first one does not use compulsory arguments `par2` and `par3`, while the second one uses a wrong file extension for `par3`.
+However, the instances below are not valid. The first one does not use mandatory arguments `par2` and `par3`, while the second one uses a wrong file extension for `par3`.
 
 ```lua
 m1 = MyModel{}
@@ -126,15 +126,15 @@ m3 = MyModel{par1 = 3, par2 = "high", par3 = 10}
 m4 = MyModel{par1 = 6, par2 = "high"}
 m5 = MyModel{par1 = 2, par2 = 7}
 ```
-###Compulsory
+###Mandatory
 
-Type `Compulsory` defines a parameter that belongs to a given type but does not have a default value, and must be described by the modeler in the model instance. For example:
+Type `Mandatory` defines a parameter that belongs to a given type but does not have a default value, and must be described by the modeler in the model instance. For example:
 
 ```lua
 MyModel = Model{
-    par1 = Compulsory("number"),
-    par2 = Compulsory("function"),
-    par3 = Compulsory("CellularSpace")
+    par1 = Mandatory("number"),
+    par2 = Mandatory("function"),
+    par3 = Mandatory("CellularSpace")
 }
 ```
 
@@ -257,11 +257,11 @@ boolean  | Check box
 number   | Edit box
 string   | Edit box
 file string | Read only edit box and a button to select the file
-choice with vector | List box
-choice with step | Slider
-other choices | Edit box
-compulsory number | Edit box
-compulsory Model | Graphical component of its element
+Choice with vector | List box
+Choice with step | Slider
+other Choice | Edit box
+Mandatory number | Edit box
+Mandatory Model | Graphical component of its element
 named table | Box with its elements as above
 
 Attributes with values `math.huge` or `-math.huge` will be shown as `inf` and `-inf` in the respective box.
