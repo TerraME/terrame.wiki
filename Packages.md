@@ -10,11 +10,36 @@ Contributions to TerraME can be made in the form of packages. A package encapsul
 
 A package is stored as a folder. It might contain the following internal folders and files:
 
-* **description.lua:** Compulsory Lua file that describes the package. It must have the following string variables: `package`, `title` (optional title for the HTML documentation), `version`, `date`, `authors`, `depends`, `contact`, `content`, `license`, and `url` (optional). For example:
+* **description.lua:** Compulsory Lua file that describes the package. See section _Package Description_ for more details.
+* **license.txt:** A file with the license of the package. See some options in http://www.r-project.org/Licenses/.
+* **lua:** Folder with the source code of the package. The functions in the files of this folder will be available for the simulation when the user loads the package using `require()`. See section _Types, Models, and Functions_ for more details.
+* **load.lua:** Optional file that describes the order that the files in lua folder will be loaded. If this file does not exist, the files will be loaded in alphabetical order. If lua folder contains internal folders with Lua files, they will not be loaded unless explicitly described in load.lua.
+*  **tests:** Folder with unit tests for the package. See section _Tests_ for more details.
+*  **examples:** Folder with examples of the package. See section _Tests_ and _Documentation_ for more details.
+*  **data:** Folder with files storing data that can be used by tests or examples of the package. These files are typically used to build CellularSpaces, Societies, Neighborhoods, SocialNetworks, or placements, but can have any other usage. 
+*  **data.lua:** A lua file that documents all data files. See section _Documentation_ for more details.
+
+
+<a name='Description'/>
+##Package Description
+All the information about the package is documented in file description.lua. It is a common Lua file that defines some string variables, with the following semantics:
+*  `package`: Name of the package.
+*  `title`: Optional title for the HTML documentation of the package.
+*  `version`: Current version of the package. It must be in the form `<number>[.<number>]*`. For example, `1`, `0.2`, `2.5.2`, etc.
+*  `date`: Date of the current version. If this argument does not exist, then TerraME will automatically create it when building the package.
+*  `authors`: Name of the author(s) of the package.
+* `depends`: A comma-separated list of package names which this package depends on. Those packages will be loaded before the current package when require is called. Each package name may be optionally followed by a comment in parentheses specifying a version requirement. The comment should contain a comparison operator, whitespace and a valid version number. For example: `"terrame (>= 1.2)"`. 
+* `contact`: E-mail of one or more authors.
+* `content`: A description of the package.
+* `license`: Name of the package's license.
+* `url`: An optional variable with a webpage of the package.
+
+An example of description.lua is shown below.
+
 ```lua
+package = "base"
 version = "2.0"
 date = "17 October 2014"
-package = "base"
 license = "LGPL 3.0"
 depends = "terrame (>= 1.2), tube (>= 0.1)"
 title = "TerraME Types and Functions"
@@ -23,13 +48,6 @@ authors = "INPE and TerraLAB/UFOP"
 contact = "pedro.andrade@inpe.br, tiago@iceb.ufop.br"
 content = "Detailed description of the package"
 ```
-* **license.txt:** A file with the license of the package. See some options in http://www.r-project.org/Licenses/.
-* **lua:** Folder with the source code of the package. The functions in the files of this folder will be available for the simulation when the user loads the package using `require()`. See section _Types, Models, and Functions_ for more details.
-* **load.lua:** Optional file that describes the order that the files in lua folder will be loaded. If this file does not exist, the files will be loaded in alphabetical order. If lua folder contains internal folders with Lua files, they will not be loaded unless explicitly described in load.lua.
-*  **tests:** Folder with unit tests for the package. See section _Tests_ for more details.
-*  **examples:** Folder with examples of the package. See section _Tests_ and _Documentation_ for more details.
-*  **data:** Folder with files storing data that can be used by tests or examples of the package. These files are typically used to build CellularSpaces, Societies, Neighborhoods, SocialNetworks, or placements, but can have any other usage. 
-*  **data.lua:** A lua file that documents all data files. See section _Documentation_ for more details.
 
 <a name='Types'/>
 ##File Types
