@@ -28,7 +28,7 @@ All the information about the package is documented in file description.lua. It 
 *  `version`: Current version of the package. It must be in the form `<number>[.<number>]*`. For example, `1`, `0.2`, `2.5.2`, etc.
 *  `date`: Date of the current version. If this argument does not exist, then TerraME will automatically create it when building the package.
 *  `authors`: Name of the author(s) of the package.
-* `depends`: A comma-separated list of package names which this package depends on. Those packages will be loaded before the current package when require is called. Each package name may be optionally followed by a comment in parentheses specifying a version requirement. The comment should contain a comparison operator, whitespace and a valid version number. For example: `"terrame (>= 1.2)"`. 
+* `depends`: A comma-separated list of package names which this package depends on. Those packages will be loaded before the current package when require is called. Each package name must be followed by a comment in parentheses specifying a version requirement. The comment must contain a comparison operator, whitespace and a valid version number. For example: `"terrame (>= 1.2)"`. 
 * `contact`: E-mail of one or more authors.
 * `content`: A description of the package.
 * `license`: Name of the package's license.
