@@ -219,6 +219,25 @@ Tube = Model{
 }
 ```
 
+## Accessing the Arguments of a Model
+
+It is possible to access the arguments of a Model directly in Lua. When the model is executed without any argument (using only parenthesis) then it returns its parameters. For example:
+
+```lua
+Tube = Model{
+    initialWater = 200,
+    flow = 20,
+    checkZero = false,
+    init = function(model)
+        -- ...
+    end
+}
+
+forEachElement(Tube(), function(idx, _, mtype)
+    print(idx, mtype)
+end)
+```
+
 <a name='Simulations'/>
 ##Multiple simulations
 
