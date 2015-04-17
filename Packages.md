@@ -111,33 +111,7 @@ Unit tests are run in the debug mode. It means that all warnings will be conside
 
 ###Random numbers
 
-The internal random number generator of TerraME uses a seed with the current simulation time. It means that, as default, random numbers of two different simulations will not be the same. However, in the tests, it is necessary to have exactly the same random numbers to ensure that the asserts will not fail. Because of that, it is recommended to set the seed to a constant value in the beginning of each test that use random numbers. An example is shown in the code below.
-
-```lua
-Society = function(unitTest)
-    Random{seed = 0}
-
-    local nonFooAgent = Agent{
-        name = "nonfoo",
-        init = function(self)
-            self.age = Random():integer(10)
-        end
-    }
-    local nonFooSociety = Society{
-        instance = nonFooAgent,
-        quantity = 50
-    }
-
-    local sum = 0
-    forEachAgent(nonFooSociety, function(ag)
-        sum = sum + ag.age
-    end)
-
-    unitTest:assert_equal(239, sum)
-end
-```
-
-Note that, as we do not know previously the result of a test computed from random values, it is necessary to set the correct value after running the test for the first time and then run the test again to check if the same value is recomputed.
+The internal random number generator of TerraME uses a seed with the current simulation time. It means that, as default, random numbers of two different simulations will not be the same. However, in the tests, it is necessary to have exactly the same random numbers to ensure that the asserts will not fail. Because of that, TerraME automatically sets the seed to zero before any test, to avoid that one test that uses random numbers affects the next ones. In any case, it is possible to set another seed along any test.
 
 ###Databases
 
