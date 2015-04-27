@@ -327,7 +327,7 @@ Sugarscape = Model{
     agents = {
         quantity   = 10,
         wealth     = Choice{min = 5, max = 25},
-        metabolism = Choice{min = 1, max = 4},
+        metabolism = Choice{min = 1, max = 4}
     },
     block = {
         xmin       = 0,
