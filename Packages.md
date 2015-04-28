@@ -25,7 +25,7 @@ A package is stored as a folder. It might contain the following internal folders
 All the information about the package is documented in file description.lua. It is a common Lua file that defines some string variables, with the following semantics:
 *  `package`: Name of the package.
 *  `title`: Optional title for the HTML documentation of the package.
-*  `version`: Current version of the package. It must be in the form `<number>[.<number>]*`. For example, `1`, `0.2`, `2.5.2`, etc.
+*  `version`: Current version of the package. It must be in the form `<number>[.<number>]*`. For example: `1`, `0.2`, `2.5.2`.
 *  `date`: Date of the current version. If this argument does not exist, then TerraME will automatically create it when building the package.
 *  `authors`: Name of the author(s) of the package.
 * `depends`: A comma-separated list of package names which this package depends on. Those packages will be loaded before the current package when require is called. Each package name must be followed by a comment in parentheses specifying a version requirement. The comment must contain a comparison operator, whitespace and a valid version number. For example: `"terrame (>= 1.2)"`. 
