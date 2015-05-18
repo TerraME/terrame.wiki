@@ -191,6 +191,8 @@ The command to test a package is:
 terrame -package pkg -test
 ```
 
+If folder tests does not exist when this command is run then TerraME will automatically create the folder and files according to the source code of the package. It fills each file with test functions, indicating where the modeler should define the tests.
+
 The configuration file can be used as optional argument, in the following way:
 
 ```
