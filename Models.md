@@ -15,8 +15,7 @@ Tube = Model{
     initialWater = 100,
     flow = 10,
     checkZero = false,
-    finalTime = 10
-    check = function(model) ... end,
+    finalTime = 10,
     init = function(model) ... end
 }
 
@@ -198,10 +197,10 @@ In the same way of `finalTime`, the `seed` has a semantic when it is a parameter
 This attribute might be created inside `init()` or be a parameter of the `Model`. 
 If it is not defined in the `Model`, all instances will automatically create a random initial seed to be used by `Random`. In any case, any instance will always have a variable `seed`.
 
-<a name='Check'/>
-## Check and Init
+<a name='Init'/>
+## Init
 
-Models have two functions: `check` (optional) and `init`. Both functions take as single argument the model instance itself, with all arguments set by the user. Function `check` verifies whether the model instance has the correct arguments. It is an optional function. It can check if the values follow some rules that cannot be determined by the rules of the arguments as stated above. For example, it can check whether a given numeric argument is greater than another argument. This function is executed before building the model instance. If there is some inconsistency in the arguments then the model instance will not be built. Function `init` creates the model instance given its parameters. All the created objects need to belong to the model instance. In the end, the model instance should have a Timer or an Environment with at least one Timer to be able to run the simulation. The returning value of this function (if any) will be ignored. An example is shown below:
+Models have only one compulsory function: `init()`. It takes as single argument the model instance itself, with all arguments set by the user. It might verifiy whether the model instance has the correct arguments, checking if the values follow some rules that cannot be determined by the rules of the arguments as stated above. For example, it can check whether a given numeric argument is greater than another argument. Then it can create the model instance given its parameters. All the created objects need to belong to the model instance. In the end, the model instance should have a Timer or an Environment with at least one Timer to be able to run the simulation. The returning value of this function (if any) will be ignored. An example is shown below:
 
 ```lua
 Tube = Model{
@@ -209,12 +208,10 @@ Tube = Model{
     flow = 20,
     checkZero = false,
     init = function(model)
+        verify(model.flow < model.initialWater, "Flow should be less than initial water.")
         model.cell = TubeCell(model)
         model.timer = TubeTimer(model)
         model.chart = TubeChart(model)
-    end,
-    check = function(model)
-        verify(model.flow < model.initialWater, "Flow should be less than initial water.")
     end
 }
 ```
