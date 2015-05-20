@@ -2,7 +2,7 @@
 
 * [[Models]]
   * [[Arguments|Models#Arguments]]
-  * [[Check and Setup|Models#Check]]
+  * [[Init|Models#Init]]
   * [[Multiple Simulations|Models#Simulations]]
   * [[Graphical Interface|Models#Interface]]
 
