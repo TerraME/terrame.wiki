@@ -85,7 +85,7 @@ switch(data, "strategy"): caseof {
 
 **XXIV:** After a line that stops the simulation with one error there should not exist any command but an `end`.
 
-**XXV:** Every line that contains an `end` should be follwed by an empty line, or by a line with another `end`. Every line that contains an `}` should be follwed by an empty line, or by a line with another `}`. 
+**XXV:** Every line that contains an `end` should be follwed by an empty line, or by a line with another `end`. Every line that contains an `}` should be follwed by an empty line, or by a line with another `}` (unless the table was started in the same line).
 
 **XXVI:** An empty line should be used in the _end_ of a group of commands, not in the _beginning_. For example, there should not exist an empty line just after the declaration of a function, or between a comment and the source code it refers.
 
