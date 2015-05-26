@@ -1,9 +1,9 @@
 # Useful Lua Functions
 
-The descriptions described in this document were extracted from [[http://www.lua.org/pil/]].
+The descriptions described in this document were extracted from [[Programming in Lua|http://www.lua.org/pil/]].
 
 
-* `setfenv`:
+* `setfenv`: Useful to work with [[non-global environments|http://www.lua.org/pil/14.3.html]].
 * `loadlib`: 
 * `setmetatable`:
   * `__index`:
