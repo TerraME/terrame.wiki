@@ -20,4 +20,6 @@
     * [[Building Installer|Building-and-Configuring#InstallerMac]]
   * [[Linux (Ubunutu) Environment|Building-and-Configuring#Linux-Environment]]
 
+* [[Useful Lua functions|functions]]
+
 * [[Pdf versions]]
