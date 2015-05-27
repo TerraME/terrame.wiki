@@ -31,3 +31,4 @@ The descriptions described in this document were extracted from [[Programming in
       return f()
     end
    ```
+* `string.match`: add the special characters to the description of this function.
