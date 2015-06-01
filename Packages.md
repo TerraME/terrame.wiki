@@ -73,9 +73,9 @@ return{
         unitTest:assert(not belong("e", mvector))
     end,
     levenshtein = function(unitTest)
-        unitTest:assert_equal(levenshtein("abv", "abc"), 1)
-        unitTest:assert_equal(levenshtein("bvaacc", "bcaacac"), 2)
-        unitTest:assert_equal(levenshtein("xwtaacc", "caacac"), 4)
+        unitTest:assertEquals(levenshtein("abv", "abc"), 1)
+        unitTest:assertEquals(levenshtein("bvaacc", "bcaacac"), 2)
+        unitTest:assertEquals(levenshtein("xwtaacc", "caacac"), 4)
     end
 }
 ```
@@ -86,7 +86,7 @@ Each test function takes as argument an instance of `UnitTest`. This argument ca
 
 Functions usually require specific types or values in their arguments. If such requirements are not followed, they must stop the simulation with an error. In the documentation of `Package`, there are some useful functions to verify arguments of functions and to produce errors and warnings, such as `customError()`, `verify()`, and `invalidFileExtensionError()`.
 
-It might be interesting to test errors in your package to ensure that the package produces the right error messages. The way to do so is by generating the error in the source code functions and then use `UnitTest:assert_error` to check the error message. For example, the first argument of `forEachElement()` is mandatory:
+It might be interesting to test errors in your package to ensure that the package produces the right error messages. The way to do so is by generating the error in the source code functions and then use `UnitTest:assertError` to check the error message. For example, the first argument of `forEachElement()` is mandatory:
 
 ```lua
 function forEachElement(obj, func)
@@ -103,11 +103,11 @@ return{
         local error_func = function()
             forEachElement()
         end
-        unitTest:assert_error(error_func, mandatoryArgumentMsg(1))
+        unitTest:assertError(error_func, mandatoryArgumentMsg(1))
     end
 }
 ```
-Unit tests are run in the debug mode. It means that all warnings will be considered errors, being captured by `assert_error`.
+Unit tests are run in the debug mode. It means that all warnings will be considered errors, being captured by `assertError`.
 
 ###Random numbers
 
@@ -122,8 +122,8 @@ cs = CellularSpace{
     sep = ";"
 }
 
-unitTest:assert_type(cs, "CellularSpace")
-unitTest:assert_equal(2500, #cs)
+unitTest:assertType(cs, "CellularSpace")
+unitTest:assertEquals(2500, #cs)
 ```
 
 When the tests use a database connection, they might use file config.lua through `getConfig()` (see `Utils`) to get information about how to connect to a database. Note that config.lua must be placed in the same directory TerraME will be executed for testing the package. Using this strategy guarantees that the tests could be run in different DBMSs or even in different machines without needing to change the test files. An example of config.lua is shown below:
@@ -191,7 +191,7 @@ The command to test a package is:
 terrame -package pkg -test
 ```
 
-If folder tests does not exist when this command is run then TerraME will automatically create the folder and files according to the source code of the package. It fills each file with test functions, indicating where the modeler should define the tests.
+If package `pkg` is installed then TerraME runs its tests. If not, then TerraME checks if there is a local folder with this name storing the package. If folder tests does not exist when this command is run then TerraME will automatically create the folder and files according to the source code of the package. It fills each file with test functions, indicating where the modeler should define the tests.
 
 The configuration file can be used as optional argument, in the following way:
 
@@ -420,7 +420,7 @@ The command to build the documentation of a package is:
 ```
 terrame -package pkg -doc
 ```
-
+If package `pkg` is installed then TerraME builds its documentation. If not, then TerraME checks if there is a local folder with this name storing the package. 
 The tool to build the documentation executes the following verifications:
 
 1. Check if every global function of the package is documented, as well as functions inside of global tables.
@@ -449,5 +449,5 @@ To build a package, we need to use the option -build:
 terrame -build pkg
 ```
 
-When this option is executed, TerraME will first check if the folder contains the required information, then it builds the documentation, executes all the tests, and finally creates  a zip file with the content of the package.
+If package `pkg` is installed then TerraME builds the package. If not, then TerraME checks if there is a local folder with this name storing the package. When `-build` is executed, TerraME will first check if the folder contains the required information, then it builds the documentation, executes all the tests, and finally creates  a zip file with the content of the package.
 
