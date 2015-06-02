@@ -1,3 +1,6 @@
+http://www.lua.org/pil/13.4.2.html
+
+
 # Useful Lua Functions
 
 The descriptions described in this document were extracted from [[Programming in Lua|http://www.lua.org/pil/]].
