@@ -5,6 +5,7 @@ The descriptions described in this document were extracted from [[Programming in
 
 * `setfenv`: Useful to work with [[non-global environments|http://www.lua.org/pil/14.3.html]].
 * `loadlib`: 
+* `rawset(t, k, v)`: sets the value `v` in key `k` of table `t` without invoking any metamethod. 
 * `setmetatable`:
   * `__index`:
   * `__newindex`:
