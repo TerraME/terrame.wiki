@@ -95,7 +95,7 @@ The descriptions described in this document were extracted from [[Programming in
     function multiple_args(...)
       local arguments = {...}  -- pack the arguments in a table
       -- do something --
-      return unpack(arguments) -- return multiple arguments from a table (unpack)
+      return unpack(arguments) -- multiple arguments from a table
     end
     ```
 * `setfenv`: Change the environment of a function. It receives the function and the new environment. Instead of the function itself, you can also give a number, meaning the active function at that given stack level. Number 1 means the current function, number 2 means the function calling the current function, and so on. You can populate your new environment using inheritance also:
