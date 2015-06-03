@@ -1,6 +1,3 @@
-http://www.lua.org/pil/13.4.2.html
-
-
 # Useful Lua Functions
 
 The descriptions described in this document were extracted from [[Programming in Lua|http://www.lua.org/pil/]].
@@ -74,23 +71,44 @@ The descriptions described in this document were extracted from [[Programming in
   * `__eq`: Check for equality. This method is invoked when `myTable1 == myTable2` is evaluated, but only if both tables have the exact same metamethod for `__eq`. For example, see the following code: 
 
      ```lua
-        t1a = {}
-        t1b = {}
-        t2  = {}
-        mt1 = {__eq = function(o1, o2) return 'whee' end}
-        mt2 = {__eq = function(o1, o2) return 'whee' end}
+      t1a = {}
+      t1b = {}
+      t2  = {}
+      mt1 = {__eq = function(o1, o2) return 'whee' end}
+      mt2 = {__eq = function(o1, o2) return 'whee' end}
 
-        setmetatable(t1a, mt1)
-        setmetatable(t1b, mt1)
-        setmetatable(t2,  mt2)
+      setmetatable(t1a, mt1)
+      setmetatable(t1b, mt1)
+      setmetatable(t2,  mt2)
 
-        print(t1a == t1b) --> true
-        print(t1a == t2)  --> false
+      print(t1a == t1b) --> true
+      print(t1a == t2)  --> false
      ```
 
      If the function returns nil or false, the result of the comparison is false; otherwise, the result is true. If `t1` and `t2` are referencing the same table, `__eq` is not invoked for `t1 == t2` (the result will automatically be `true`).
   * `__lt`: Check for less-than. Similar to equality, using `<`. Greater-than is evaluated by reversing the order of the operands passed to the `__lt` function.
   * `__le`: Check for less-than-or-equal. Similar to equality, using `<=`. Greater-than-or-equal is evaluated by reversing the order of the operands passed to `__le`.
+* `getmetatable`: Return the metatable of a given object.
+* `unpack`: Split a table into multiple arguments.
+
+    ```lua
+    function multiple_args(...)
+      local arguments = {...}  -- pack the arguments in a table
+      -- do something --
+      return unpack(arguments) -- return multiple arguments from a table (unpack)
+    end
+    ```
+* `setfenv`: Change the environment of a function. It receives the function and the new environment. Instead of the function itself, you can also give a number, meaning the active function at that given stack level. Number 1 means the current function, number 2 means the function calling the current function, and so on. You can populate your new environment using inheritance also:
+
+    ```lua
+    a = 1
+    local newgt = {}        -- create new environment
+    setmetatable(newgt, {__index = _G})
+    setfenv(1, newgt)       -- set it
+    print(a)                --> 1
+    ```
+    In this code, the new environment inherits both print and a from the old one. Nevertheless, any assignment goes to the new table. 
+
 
 ##Patterns
 
