@@ -152,17 +152,17 @@ The definitions of letter, space, and other character groups depend on the curre
 A pattern item can be
 
 *    a single character class, which matches any single character in the class;
-*    a single character class followed by '*', which matches 0 or more repetitions of characters in the class. These repetition items will always match the longest possible sequence;
-*    a single character class followed by '+', which matches 1 or more repetitions of characters in the class. These repetition items will always match the longest possible sequence;
-*    a single character class followed by '-', which also matches 0 or more repetitions of characters in the class. Unlike '*', these repetition items will always match the shortest possible sequence;
-*    a single character class followed by '?', which matches 0 or 1 occurrence of a character in the class;
-*    %n, for n between 1 and 9; such item matches a substring equal to the n-th captured string (see below);
-*    %bxy, where x and y are two distinct characters; such item matches strings that start with x, end with y, and where the x and y are balanced. This means that, if one reads the string from left to right, counting +1 for an x and -1 for a y, the ending y is the first y where the count reaches 0. For instance, the item %b() matches expressions with balanced parentheses.
-*    %f[set], a frontier pattern; such item matches an empty string at any position such that the next character belongs to set and the previous character does not belong to set. The set set is interpreted as previously described. The beginning and the end of the subject are handled as if they were the character '\0'.
+*    a single character class followed by `'*'`, which matches 0 or more repetitions of characters in the class. These repetition items will always match the longest possible sequence;
+*    a single character class followed by `'+'`, which matches 1 or more repetitions of characters in the class. These repetition items will always match the longest possible sequence;
+*    a single character class followed by `'-'`, which also matches 0 or more repetitions of characters in the class. Unlike `'*'`, these repetition items will always match the shortest possible sequence;
+*    a single character class followed by `'?'`, which matches 0 or 1 occurrence of a character in the class;
+*    `%n`, for n between 1 and 9; such item matches a substring equal to the n-th captured string;
+*    `%bxy`, where x and y are two distinct characters; such item matches strings that start with x, end with y, and where the x and y are balanced. This means that, if one reads the string from left to right, counting +1 for an x and -1 for a y, the ending y is the first y where the count reaches 0. For instance, the item %b() matches expressions with balanced parentheses.
+*    `%f[set]`, a frontier pattern; such item matches an empty string at any position such that the next character belongs to set and the previous character does not belong to set. The set set is interpreted as previously described. The beginning and the end of the subject are handled as if they were the character '\0'.
 
 A pattern is a sequence of pattern items. A caret `'^'` at the beginning of a pattern anchors the match at the beginning of the subject string. A `'$'` at the end of a pattern anchors the match at the end of the subject string. At other positions, `'^'` and `'$'` have no special meaning and represent themselves.
 
-A pattern can contain sub-patterns enclosed in parentheses; they describe captures. When a match succeeds, the substrings of the subject string that match captures are stored (captured) for future use. Captures are numbered according to their left parentheses. For instance, in the pattern `"(a*(.)%w(%s*))"`, the part of the string matching `"a*(.)%w(%s*)"` is stored as the first capture (and therefore has number 1); the character matching `"."` is captured with number 2, and the part matching "%s*" has number 3.
+A pattern can contain sub-patterns enclosed in parentheses; they describe captures. When a match succeeds, the substrings of the subject string that match captures are stored (captured) for future use. Captures are numbered according to their left parentheses. For instance, in the pattern `"(a*(.)%w(%s*))"`, the part of the string matching `"a*(.)%w(%s*)"` is stored as the first capture (and therefore has number 1); the character matching `"."` is captured with number 2, and the part matching `"%s*"` has number 3.
 
 As a special case, the empty capture `()` captures the current string position (a number). For instance, if we apply the pattern `"()aa()"` on the string `"flaaap"`, there will be two captures: 3 and 5.
 
