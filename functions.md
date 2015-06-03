@@ -5,34 +5,92 @@ http://www.lua.org/pil/13.4.2.html
 
 The descriptions described in this document were extracted from [[Programming in Lua|http://www.lua.org/pil/]].
 
-* `dofile`: Loads a given file, adding all the global objects to `_G`. It works as an auxiliary function for `loadfile`.
+* `dofile`: Loads a given file, adding all the global objects to `_G`. It works as an auxiliary function for `loadfile`, as in the example below:
+
    ```lua
-    function dofile (filename)
+    function dofile(filename)
       local f = assert(loadfile(filename))
       return f()
     end
    ```
-* `loadlib`: 
+* `loadlib`: provides all the functionality of dynamic linking in a single function. Its has two string arguments: the complete path of the library and the name of an initialization function. So, a typical call to it looks like:
+
+   ```lua
+    local path = "/usr/local/lua/lib/libluasocket.so"
+    local f = loadlib(path, "luaopen_socket")
+   ```
+   `loadlib()` loads the given library and links Lua to it. However, it does not open the library (that is, it does not call the initialization function); instead, it returns the initialization function as a Lua function, so that we can call it directly from Lua. If there is any error loading the library or finding the initialization function, loadlib returns `nil` plus an error message. We can improve our previous fragment so that it checks for errors and calls the initialization function:
+
+   ```lua
+   local path = "/usr/local/lua/lib/libluasocket.so"
+   -- or path = "C:\\windows\\luasocket.dll"
+   local f = assert(loadlib(path, "luaopen_socket"))
+   f()  -- actually open the library
+   ```
+   Typically, we could expect a library distribution to include a stub file similar to that previous code fragment. Then, to install the library, we put the actual binary shared library anywhere, edit the stub to reflect the real path, and then add the stub file in a directory in our `LUA_PATH`. With this setting, we can use `require()` to open the C library. 
 * `loadfile`: loads a Lua chunk from a file, compiles it and returns the compiled chunk as a function.
 * `loadstring`: similar to `loadfile`, except that it reads its chunk from a string, not from a file.
+
    ```lua
-    f = loadstring("i = i + 1")
-    i = 0
-    f(); print(i)   --> 1
-    f(); print(i)   --> 2
+   f = loadstring("i = i + 1")
+   i = 0
+   f(); print(i)   --> 1
+   f(); print(i)   --> 2
    ```
 * `rawget(t, k, v)`: gets the value `v` in key `k` of table `t` without invoking any metamethod. 
 * `rawset(t, k, v)`: sets the value `v` in key `k` of table `t` without invoking any metamethod. 
 * `setfenv`: Useful to work with [[non-global environments|http://www.lua.org/pil/14.3.html]].
-* `setmetatable`:
-  * `__index`:
-  * `__newindex`:
+* `setmetatable`: Metatables are ordinary Lua tables that define the behavior of a value under certain special operations. The keys in a metatable are derived from event names; the corresponding values are called metamethods. Metatables control the operations listed next. Each operation is identified by its corresponding name.
+  * `__call`: When a table executed as a function, such as `myTable( 'foo' )` and the metatable has a function `__call`, such function is invoked (passing the table as the first argument, followed by any specified arguments) and the return value is returned.
+  * `__index`: A mechanism for inheritance-like methods. When accessing `myTable[key]` and `key` does not belong to the table, `__index` is activated. If `__index` is a function, it is called with the table and the key as arguments; the return value of such function is returned as the result. If `__index` is another table, the value of the key in that table is returned (and if it doesn't exist in that table, but that table's metatable has an `__index`, then it continues on up). `rawget` can be used to skip this metamethod.
+  * `__mode`: Control weak references. A string value with one or both of the characters `'k'` and `'v'` which specifies that the the `k`eys and/or `values in the table are weak references. 
+  * `__newindex`:  Metamethod called when one tries to assign to a key that does not exist in a table. If the key exists, the metamethod is not triggered. If `__newindex` does not set the key on the table (using `rawset`) then the value is not added to the table.
+
+      ```lua
+    local t = {}
+
+    local m = setmetatable({}, {__newindex = function (table, key, value)
+      t[key] = value
+    end})
+
+    m[123] = 456
+    print(m[123]) --> nil
+    print(t[123]) --> 456
+      ```
+
+  * `__metatable`: protects metatables. If one do not want a program to change the contents of a metatable, you set its __metatable field. With that, the program cannot access the metatable (and therefore cannot change it). 
+
   * `__tostring`:  When formatting an object, `tostring()` first checks whether the object has a metatable with a `__tostring` field. If this is the case, `tostring()` calls the corresponding value (which must be a function) to do its job, passing the object as argument. Whatever this metamethod returns is the result of `tostring()`. Note that `print()` always calls `tostring()` to format its output.
   * `__gc`: This metamethod only works for userdata values. When a userdatum is about to be collected and its metatable has a `__gc` field, Lua calls the value of this field (which should be a function), passing as an argument the userdatum itself. This function can then release any resource associated with that userdatum. 
   * `__len`: a function to define length operator `#`. It gets the object itself as argument.
-  * `__add`, `__sub`, `__mul`, `__div`, `__mod`, `__pow`,  `__unm`:
-  * `__concat`:
-  * `__eq`, `__lt`, `__le`
+  * `__unm`: Unary minus. When writing `-myTable`, if the metatable has a `__unm` key pointing to a function, that function is invoked (passing the table), and the return value used as the value of `-myTable`.
+  * `__add`: Addition. When writing `myTable + object` or `object + myTable`, if myTable's metatable has an `__add` key pointing to a function, that function is invoked (passing the left and right operators in order) and the return value used. If both operands are tables, the left table is checked before the right table for the presence of an `__add` metaevent. 
+  * `__sub`: Subtraction. Similar to addition, using the '-' operator.
+  * `__mul`: Multiplication. Similar to addition, using the '*' operator.
+  * `__div`: Division. Similar to addition, using the '/' operator.
+  * `__mod`: Modulo. Similar to addition, using the '%' operator.
+  * `__pow`: Involution. Similar to addition, using the '^' operator.
+  * `__concat`: Concatenation. Similar to addition, using the '..' operator.
+  * `__eq`: Check for equality. This method is invoked when `myTable1 == myTable2` is evaluated, but only if both tables have the exact same metamethod for `__eq`. For example, see the following code: 
+
+     ```lua
+        t1a = {}
+        t1b = {}
+        t2  = {}
+        mt1 = {__eq = function(o1, o2) return 'whee' end}
+        mt2 = {__eq = function(o1, o2) return 'whee' end}
+
+        setmetatable(t1a, mt1)
+        setmetatable(t1b, mt1)
+        setmetatable(t2,  mt2)
+
+        print(t1a == t1b) --> true
+        print(t1a == t2)  --> false
+     ```
+
+     If the function returns nil or false, the result of the comparison is false; otherwise, the result is true. If `t1` and `t2` are referencing the same table, `__eq` is not invoked for `t1 == t2` (the result will automatically be `true`).
+  * `__lt`: Check for less-than. Similar to equality, using `<`. Greater-than is evaluated by reversing the order of the operands passed to the `__lt` function.
+  * `__le`: Check for less-than-or-equal. Similar to equality, using `<=`. Greater-than-or-equal is evaluated by reversing the order of the operands passed to `__le`.
 
 ##Patterns
 
