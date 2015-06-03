@@ -108,8 +108,22 @@ The descriptions described in this document were extracted from [[Programming in
     print(a)                --> 1
     ```
     In this code, the new environment inherits both print and a from the old one. Nevertheless, any assignment goes to the new table. 
-* 
+* `require`: A higher-level function to load and run libraries. Roughly, it does the same job as `dofile`, but with two important differences. First, `require` searches for the file in a path; second, require controls whether a file has already been run to avoid duplicating the work. Because of these features, require is the preferred function in Lua for loading libraries. For instance, if the path is
 
+    ```
+    ?;?.lua;c:\windows\?;/usr/local/lua/?/?.lua
+    ```
+
+    then the call require"lili" will try to open the following files:
+
+    ```
+    lili
+    lili.lua
+    c:\windows\lili
+    /usr/local/lua/lili/lili.lua
+    ```
+
+    The only things that `require` fixes is the semicolon (as the component separator) and the interrogation mark; everything else (such as directory separators or file extensions) is defined in the path. To determine its path, `require` first checks the global variable `LUA_PATH`. If the value of `LUA_PATH` is a string, that string is the path. Otherwise, require checks the environment variable `LUA_PATH`. Finally, if both checks fail, require uses a fixed path (typically `"?;?.lua"`, although it is easy to change that when you compile Lua). 
 
 ##Patterns
 
