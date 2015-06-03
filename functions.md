@@ -49,7 +49,7 @@ The descriptions described in this document were extracted from [[Programming in
       ```lua
     local t = {}
 
-    local m = setmetatable({}, {__newindex = function (table, key, value)
+    local m = setmetatable({}, {__newindex = function(table, key, value)
       t[key] = value
     end})
 
