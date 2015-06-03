@@ -108,6 +108,7 @@ The descriptions described in this document were extracted from [[Programming in
     print(a)                --> 1
     ```
     In this code, the new environment inherits both print and a from the old one. Nevertheless, any assignment goes to the new table. 
+* 
 
 
 ##Patterns
