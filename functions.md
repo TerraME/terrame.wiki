@@ -5,10 +5,25 @@ http://www.lua.org/pil/13.4.2.html
 
 The descriptions described in this document were extracted from [[Programming in Lua|http://www.lua.org/pil/]].
 
-
-* `setfenv`: Useful to work with [[non-global environments|http://www.lua.org/pil/14.3.html]].
+* `dofile`: Loads a given file, adding all the global objects to `_G`. It works as an auxiliary function for `loadfile`.
+   ```lua
+    function dofile (filename)
+      local f = assert(loadfile(filename))
+      return f()
+    end
+   ```
 * `loadlib`: 
+* `loadfile`: loads a Lua chunk from a file, compiles it and returns the compiled chunk as a function.
+* `loadstring`: similar to `loadfile`, except that it reads its chunk from a string, not from a file.
+   ```lua
+    f = loadstring("i = i + 1")
+    i = 0
+    f(); print(i)   --> 1
+    f(); print(i)   --> 2
+   ```
+* `rawget(t, k, v)`: gets the value `v` in key `k` of table `t` without invoking any metamethod. 
 * `rawset(t, k, v)`: sets the value `v` in key `k` of table `t` without invoking any metamethod. 
+* `setfenv`: Useful to work with [[non-global environments|http://www.lua.org/pil/14.3.html]].
 * `setmetatable`:
   * `__index`:
   * `__newindex`:
@@ -18,23 +33,6 @@ The descriptions described in this document were extracted from [[Programming in
   * `__add`, `__sub`, `__mul`, `__div`, `__mod`, `__pow`,  `__unm`:
   * `__concat`:
   * `__eq`, `__lt`, `__le`
-* `loadfile`: loads a Lua chunk from a file, compiles it and returns the compiled chunk as a function.
-* `loadstring`: similar to `loadfile`, except that it reads its chunk from a string, not from a file.
-
-   ```lua
-    f = loadstring("i = i + 1")
-    i = 0
-    f(); print(i)   --> 1
-    f(); print(i)   --> 2
-   ```
-* `dofile`: Loads a given file, adding all the global objects to `_G`. It works as an auxiliary function for `loadfile`.
-
-   ```lua
-    function dofile (filename)
-      local f = assert(loadfile(filename))
-      return f()
-    end
-   ```
 
 ##Patterns
 
