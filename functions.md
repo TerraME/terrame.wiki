@@ -65,12 +65,12 @@ The descriptions described in this document were extracted from [[Programming in
   * `__len`: a function to define length operator `#`. It gets the object itself as argument.
   * `__unm`: Unary minus. When writing `-myTable`, if the metatable has a `__unm` key pointing to a function, that function is invoked (passing the table), and the return value used as the value of `-myTable`.
   * `__add`: Addition. When writing `myTable + object` or `object + myTable`, if myTable's metatable has an `__add` key pointing to a function, that function is invoked (passing the left and right operators in order) and the return value used. If both operands are tables, the left table is checked before the right table for the presence of an `__add` metaevent. 
-  * `__sub`: Subtraction. Similar to addition, using the '-' operator.
-  * `__mul`: Multiplication. Similar to addition, using the '*' operator.
-  * `__div`: Division. Similar to addition, using the '/' operator.
-  * `__mod`: Modulo. Similar to addition, using the '%' operator.
-  * `__pow`: Involution. Similar to addition, using the '^' operator.
-  * `__concat`: Concatenation. Similar to addition, using the '..' operator.
+  * `__sub`: Subtraction. Similar to addition, using the `-` operator.
+  * `__mul`: Multiplication. Similar to addition, using the `*` operator.
+  * `__div`: Division. Similar to addition, using the `/` operator.
+  * `__mod`: Modulo. Similar to addition, using the `%` operator.
+  * `__pow`: Involution. Similar to addition, using the `^` operator.
+  * `__concat`: Concatenation. Similar to addition, using the `..` operator.
   * `__eq`: Check for equality. This method is invoked when `myTable1 == myTable2` is evaluated, but only if both tables have the exact same metamethod for `__eq`. For example, see the following code: 
 
      ```lua
