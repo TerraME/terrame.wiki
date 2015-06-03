@@ -125,14 +125,7 @@ The descriptions described in this document were extracted from [[Programming in
 
     The only things that `require` fixes is the semicolon (as the component separator) and the interrogation mark; everything else (such as directory separators or file extensions) is defined in the path. To determine its path, `require` first checks the global variable `LUA_PATH`. If the value of `LUA_PATH` is a string, that string is the path. Otherwise, require checks the environment variable `LUA_PATH`. Finally, if both checks fail, require uses a fixed path (typically `"?;?.lua"`, although it is easy to change that when you compile Lua). 
 
-##Patterns
-
-http://www.lua.org/manual/5.2/manual.html#6.4.1
-
-* `string.match`: add the special characters to the description of this function.
-* `string.gmatch`: add the special characters to the description of this function.
-
-Character Class:
+##String patterns
 
 A character class is used to represent a set of characters. The following combinations are allowed in describing a character class:
 
@@ -147,34 +140,85 @@ A character class is used to represent a set of characters. The following combin
 *    `%s`: represents all space characters.
 *    `%u`: represents all uppercase letters.
 *    `%w`: represents all alphanumeric characters.
-*    `%x`: represents all hexadecimal digits.
-*    `%x`: (where x is any non-alphanumeric character) represents the character x. This is the standard way to escape the magic characters. Any punctuation character (even the non magic) can be preceded by a '%' when used to represent itself in a pattern.
-*    `[set]`: represents the class which is the union of all characters in set. A range of characters can be specified by separating the end characters of the range, in ascending order, with a '-', All classes %x described above can also be used as components in set. All other characters in set represent themselves. For example, [%w_] (or [_%w]) represents all alphanumeric characters plus the underscore, [0-7] represents the octal digits, and [0-7%l%-] represents the octal digits plus the lowercase letters plus the '-' character.
+*    `%x`: represents all hexadecimal digits. 
+*    `%x`: (where `x` is any non-alphanumeric character) represents the character `x`. This is the standard way to escape the magic characters. Any punctuation character (even the non magic) can be preceded by a `%` when used to represent itself in a pattern.
+*    `[set]`: represents the class which is the union of all characters in set. A range of characters can be specified by separating the end characters of the range, in ascending order, with a `-`. All classes `%x` described above can also be used as components in set. All other characters in set represent themselves. For example, `[%w_]` (or `[_%w]`) represents all alphanumeric characters plus the underscore, `[0-7]` represents the octal digits, and `[0-7%l%-]` represents the octal digits plus the lowercase letters plus the `-` character. The interaction between ranges and classes is not defined. Therefore, patterns like`[%a-z]` or `[a-%%]` have no meaning.
+*  `[^set]`: represents the complement of set, where set is interpreted as above.
 
-    The interaction between ranges and classes is not defined. Therefore, patterns like [%a-z] or [a-%%] have no meaning.
-    [^set]: represents the complement of set, where set is interpreted as above.
+For all classes represented by single letters (`%a`, `%c`, etc.), the corresponding uppercase letter represents the complement of the class. For instance, `%S` represents all non-space characters.
 
-For all classes represented by single letters (%a, %c, etc.), the corresponding uppercase letter represents the complement of the class. For instance, %S represents all non-space characters.
-
-The definitions of letter, space, and other character groups depend on the current locale. In particular, the class [a-z] may not be equivalent to %l.
-Pattern Item:
+The definitions of letter, space, and other character groups depend on the current locale. In particular, the class `[a-z]` may not be equivalent to `%l`.
 
 A pattern item can be
 
-    a single character class, which matches any single character in the class;
-    a single character class followed by '*', which matches 0 or more repetitions of characters in the class. These repetition items will always match the longest possible sequence;
-    a single character class followed by '+', which matches 1 or more repetitions of characters in the class. These repetition items will always match the longest possible sequence;
-    a single character class followed by '-', which also matches 0 or more repetitions of characters in the class. Unlike '*', these repetition items will always match the shortest possible sequence;
-    a single character class followed by '?', which matches 0 or 1 occurrence of a character in the class;
-    %n, for n between 1 and 9; such item matches a substring equal to the n-th captured string (see below);
-    %bxy, where x and y are two distinct characters; such item matches strings that start with x, end with y, and where the x and y are balanced. This means that, if one reads the string from left to right, counting +1 for an x and -1 for a y, the ending y is the first y where the count reaches 0. For instance, the item %b() matches expressions with balanced parentheses.
-    %f[set], a frontier pattern; such item matches an empty string at any position such that the next character belongs to set and the previous character does not belong to set. The set set is interpreted as previously described. The beginning and the end of the subject are handled as if they were the character '\0'.
+*    a single character class, which matches any single character in the class;
+*    a single character class followed by '*', which matches 0 or more repetitions of characters in the class. These repetition items will always match the longest possible sequence;
+*    a single character class followed by '+', which matches 1 or more repetitions of characters in the class. These repetition items will always match the longest possible sequence;
+*    a single character class followed by '-', which also matches 0 or more repetitions of characters in the class. Unlike '*', these repetition items will always match the shortest possible sequence;
+*    a single character class followed by '?', which matches 0 or 1 occurrence of a character in the class;
+*    %n, for n between 1 and 9; such item matches a substring equal to the n-th captured string (see below);
+*    %bxy, where x and y are two distinct characters; such item matches strings that start with x, end with y, and where the x and y are balanced. This means that, if one reads the string from left to right, counting +1 for an x and -1 for a y, the ending y is the first y where the count reaches 0. For instance, the item %b() matches expressions with balanced parentheses.
+*    %f[set], a frontier pattern; such item matches an empty string at any position such that the next character belongs to set and the previous character does not belong to set. The set set is interpreted as previously described. The beginning and the end of the subject are handled as if they were the character '\0'.
 
-Pattern:
+A pattern is a sequence of pattern items. A caret `'^'` at the beginning of a pattern anchors the match at the beginning of the subject string. A `'$'` at the end of a pattern anchors the match at the end of the subject string. At other positions, `'^'` and `'$'` have no special meaning and represent themselves.
 
-A pattern is a sequence of pattern items. A caret '^' at the beginning of a pattern anchors the match at the beginning of the subject string. A '$' at the end of a pattern anchors the match at the end of the subject string. At other positions, '^' and '$' have no special meaning and represent themselves.
-Captures:
+A pattern can contain sub-patterns enclosed in parentheses; they describe captures. When a match succeeds, the substrings of the subject string that match captures are stored (captured) for future use. Captures are numbered according to their left parentheses. For instance, in the pattern `"(a*(.)%w(%s*))"`, the part of the string matching `"a*(.)%w(%s*)"` is stored as the first capture (and therefore has number 1); the character matching `"."` is captured with number 2, and the part matching "%s*" has number 3.
 
-A pattern can contain sub-patterns enclosed in parentheses; they describe captures. When a match succeeds, the substrings of the subject string that match captures are stored (captured) for future use. Captures are numbered according to their left parentheses. For instance, in the pattern "(a*(.)%w(%s*))", the part of the string matching "a*(.)%w(%s*)" is stored as the first capture (and therefore has number 1); the character matching "." is captured with number 2, and the part matching "%s*" has number 3.
+As a special case, the empty capture `()` captures the current string position (a number). For instance, if we apply the pattern `"()aa()"` on the string `"flaaap"`, there will be two captures: 3 and 5.
 
-As a special case, the empty capture () captures the current string position (a number). For instance, if we apply the pattern "()aa()" on the string "flaaap", there will be two captures: 3 and 5. 
+Even with character classes this is still very limiting, because we can only match strings with a fixed length. To solve this, patterns support these four repetition operators: 
+
+*    `*`: Match the previous character (or class) zero or more times, as many times as possible.
+*    `+`: Match the previous character (or class) one or more times, as many times as possible.
+*    `-`: Match the previous character (or class) zero or more times, as few times as possible.
+*    `?`: Make the previous character (or class) optional. 
+
+There are some functions that use patterns in Lua:
+
+* `string.match (s, pattern [, init])`: Looks for the first match of pattern in the string `s`. If it finds one, then match returns the captures from the pattern; otherwise it returns `nil`. If pattern specifies no captures, then the whole match is returned. A third, optional numerical argument init specifies where to start the search; its default value is `1` and can be negative. 
+* `string.gmatch (s, pattern)`: Returns an iterator function that, each time it is called, returns the next captures from pattern over the string s. If pattern specifies no captures, then the whole match is produced in each call. As an example, the following loop will iterate over all the words from string s, printing one per line:
+
+    ```lua
+     s = "hello world from Lua"
+     for w in string.gmatch(s, "%a+") do
+       print(w)
+     end
+    ```
+
+    The next example collects all pairs key=value from the given string into a table:
+
+    ```lua
+     t = {}
+     s = "from=world, to=Lua"
+     for k, v in string.gmatch(s, "(%w+)=(%w+)") do
+       t[k] = v
+     end
+    ```
+
+    For this function, a caret `'^'` at the start of a pattern does not work as an anchor, as this would prevent the iteration. 
+* `string.gsub (s, pattern, repl [, n])`: Returns a copy of `s` in which all (or the first `n`, if given) occurrences of the pattern have been replaced by a replacement string specified by `repl`, which can be a `string`, a `table`, or a `function`. `string.gsub` also returns, as its second value, the total number of matches that occurred. The name gsub comes from `G`lobal `SUB`stitution. If `repl` is a `string`, then its value is used for replacement. If `repl` is a `table`, then the table is queried for every match, using the first capture as the key. If `repl` is a `function`, then this function is called every time a match occurs, with all captured substrings passed as arguments, in order. In any case, if the pattern specifies no captures, then it behaves as if the whole pattern was inside a capture. If the value returned by the table query or by the function call is a `string` or a `number`, then it is used as the replacement string; otherwise, if it is `false` or `nil`, then there is no replacement (that is, the original match is kept in the string).
+
+    Here are some examples:
+
+    ```lua
+     x = string.gsub("hello world", "(%w+)", "%1 %1")
+     --> x="hello hello world world"
+     
+     x = string.gsub("hello world", "%w+", "%0 %0", 1)
+     --> x="hello hello world"
+     
+     x = string.gsub("hello world from Lua", "(%w+)%s*(%w+)", "%2 %1")
+     --> x="world hello Lua from"
+     
+     x = string.gsub("home = $HOME, user = $USER", "%$(%w+)", os.getenv)
+     --> x="home = /home/roberto, user = roberto"
+     
+     x = string.gsub("4+5 = $return 4+5$", "%$(.-)%$", function (s)
+           return load(s)()
+         end)
+     --> x="4+5 = 9"
+     
+     local t = {name="lua", version="5.2"}
+     x = string.gsub("$name-$version.tar.gz", "%$(%w+)", t)
+     --> x="lua-5.2.tar.gz"
+    ```
