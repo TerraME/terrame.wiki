@@ -14,7 +14,7 @@ The descriptions described in this document were extracted from [[Programming in
   * `__newindex`:
   * `__tostring`:  When formatting an object, `tostring()` first checks whether the object has a metatable with a `__tostring` field. If this is the case, `tostring()` calls the corresponding value (which must be a function) to do its job, passing the object as argument. Whatever this metamethod returns is the result of `tostring()`. Note that `print()` always calls `tostring()` to format its output.
   * `__gc`: This metamethod only works for userdata values. When a userdatum is about to be collected and its metatable has a `__gc` field, Lua calls the value of this field (which should be a function), passing as an argument the userdatum itself. This function can then release any resource associated with that userdatum. 
-  * `__len`:
+  * `__len`: a function to define length operator `#`. It gets the object itself as argument.
   * `__add`, `__sub`, `__mul`, `__div`, `__mod`, `__pow`,  `__unm`:
   * `__concat`:
   * `__eq`, `__lt`, `__le`
