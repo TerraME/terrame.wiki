@@ -7,7 +7,7 @@ This small tutorial is a guide that describes the steps to build and configure T
 * TerraLib 4.2 (http://www.terralib.org)
 * MySQL 5.0 or greater (http://www.mysql.com)
 * LibJpeg (http://libjpeg.sourceforge.net)
-* Qwt 5.1.1 (http://qwt.sourceforge.net)
+* Qwt 6.1.2 (http://qwt.sourceforge.net)
 * QT 5.3 (http://qt-project.org/qt5)
 * RandomLib (http://randomlib.sourceforge.net)
 * Protocol Buffers Library (https://developers.google.com/protocol-buffers/)
