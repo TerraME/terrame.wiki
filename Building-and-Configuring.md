@@ -29,7 +29,7 @@ Thus, the steps to build TerraME on Mac OSX are:
 4. Through the following command, install cmake tool: `sudo port install cmake`
 5. Through the following command, install Lua language and libraries:
 `sudo port install lua`;
-6. Build and install TerraLib 4.2. If you prefer, the compiled binaries of TerraLib for Mac OSX 10.9 or greater can be found in (https://drive.google.com/open?id=0B_6-KQGSEgMVenhpVFA3S2ZWNVk&authuser=0). Just copy the contents of the folder 'include' to '/usr/local/include' and the contents of the folder 'lib' to the folder '/usr/local/lib'.
+6. Build and install TerraLib 4.2. If you prefer, the compiled binaries of TerraLib for Mac OSX 10.9 or greater can be found in (https://drive.google.com/file/d/0B_6-KQGSEgMVR3ZSV2NkQUhGd1k/view?usp=sharing). Just copy the contents of the folder 'include' to '/usr/local/include' and the contents of the folder 'lib' to the folder '/usr/local/lib'.
 7. Through the following command, install mysql: `sudo port install mysql56+server`;
 8. Through the following command, install libJpeg: `sudo port install jpeg`;
 9. Through the following command, install Qt5: `sudo port install qt5-mac`;
