@@ -78,17 +78,18 @@ After these steps, if the building and configuration processes were sucessful, T
 <a name='InstallerMac'/>
 ### Building installer package
 
-Currently, TerraME installer for Mac OSX is built through the use of cpack and PackageMaker. These tools are automatically installed with cmake and Xcode, respectively. To generate TerraME installer, you should follow the steps bellow:
+Currently, TerraME installer for Mac OSX is built through the use of cpack and PackageMaker. CPack is automatically installed with cmake. PackageMaker needs the "auxiliary tools for Xcode", which you can download by opening XCode, and selecting the menu "XCode > Open Developer Tool > More Developer Tools...". Its important to know that PackageMaker was discontinued after XCode 4.2. Thus you will need an older version of the auxiliary tools. After the download, open the .dmg file and drag "PackageMaker.app" to the application folder. 
+To generate TerraME installer, you should follow the steps bellow:
 
-1. Through cpack, create the install tree through the following command: `cpack <path_to_TerraME_cmake_sources>`. This command will create a directory with the same structure that will be installed in the user's system, in `terrame/build/cmake/_CPack_Packages/Mac-OSX/PackageMaker/TerraME-2.0-Mac-OSX/usr/local/`. 
+1. Through cpack, create the install tree through the following command: `cpack <path_to_TerraME_cmake_sources>`. This command will create a directory with the same structure that will be installed in the user's system, in `terrame/build/cmake/_CPack_Packages/Mac-OSX/PackageMaker/TerraME-2.0-Mac-OSX/usr/local/`. It will create a .dmg file with an installer of TerraME too, but this installer is not correct, needing to fix some features of the libraries, in order to make the installer self-contained. 
 
-2. To make TerraME installer self-contained, you need to correct the path where TerraME search for its dependencies. It is done through `install_name_tools` command to TerraME executable and to each dependence of it. To make it easier, the shell script `set_install_names_MAC.sh` was created. Must of TerraME dependencies changed, than probably the paths in the script must be updated. 
+2. To make TerraME installer self-contained, you need to correct the path where TerraME search for its dependencies. It is done through `install_name_tools` command to TerraME executable and to each dependence of it. To make it easier, the shell script `set_install_names_MAC.sh` was created. Probably the paths in the script must be updated before the execution. 
 
 3. After execution of cpack, open a project in PackageMaker and add the folder `terrame/build/cmake/_CPack_Packages/Mac-OSX/PackageMaker/TerraME-2.0-Mac-OSX/usr/local/terrame` to the project. This project already contain all TerraME files. Add as "PostInstall script" the shell script `setenv_install_MAC.sh`. This script will set the environment variables in the user's Environment.
 
 4. Build the package.
 
-This process was used in TerraME 1.3.0. Several dependencies changed in this version, thus some adjusts may be needed. To make this process better, some improvements are needed in the cpack script (CMakeLists.txt) to execute through it the processes that currently are executed through shell scripts. Thus, only cpack command will be needed. 
+In different machines, there may be some differences in the libraries, thus some adjusts will be needed. To make this process better, some improvements are needed in the cpack script (CMakeLists.txt) to execute through it the processes that currently are executed through shell scripts. Thus, only cpack command will be needed. 
 
 ***
 
