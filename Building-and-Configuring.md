@@ -33,7 +33,7 @@ Thus, the steps to build TerraME on Mac OSX are:
 7. Through the following command, install mysql: `sudo port install mysql55+server`;
 8. Through the following command, install libJpeg: `sudo port install jpeg`;
 9. Through the following command, install Qt5: `sudo port install qt5-mac`;
-10. Download qwt 6.1, available in http://sourceforge.net/projects/qwt/files/qwt/6.1.1/, build and install it. The instructions for building and install qwt 6.1 can be found in the file qwt-6.1.x/doc/html/qwtinstall.html, and in the web page http://qwt.sourceforge.net/qwtinstall.html;
+10. Download qwt 6.1, available in http://sourceforge.net/projects/qwt/files/qwt/, build and install it. The instructions for building and install qwt 6.1 can be found in the file qwt-6.1.x/doc/html/qwtinstall.html, and in the web page http://qwt.sourceforge.net/qwtinstall.html;
 11. Download RandomLib, available in http://sourceforge.net/projects/randomlib/files/distrib/, build and install it. The instructions for building and install RandomLib can be found in the web page http://randomlib.sourceforge.net/html/install.html;
 12. Through the following command, install Protocol buffers library and compiler: `sudo port install protobuf-cpp`;
 13. The customized QtLua needed by TerraME can be found in TerraME workspace, in the folder terrame/dependencies/libqtlua-2.0. To build and install it, follow the steps below: 
