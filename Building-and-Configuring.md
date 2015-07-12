@@ -52,7 +52,7 @@ Thus, the steps to build TerraME on Mac OSX are:
 
     13.4. Create the folder where Lua searches for libraries: `mkdir -p /opt/local/lib/lua/5.2`
 
-    13.5. Create a symbolic link for libqtluae `ln -s /usr/local/lib/libqtluae.dylib /opt/local/lib/lua/5.2/qtluae.so`
+    13.5. Create a symbolic link for libqtluae `ln -s /usr/local/lib/libqtluae.dylib /opt/local/lib/lua/5.2/qtluae.so`. If folder `/opt/local/lib/lua/5.2/` does not exist create it before the link.
 
 14. After the installation of all the dependencies, you must generate the builder for building TerraME through cmake and then build it. Follow the steps bellow:
     
