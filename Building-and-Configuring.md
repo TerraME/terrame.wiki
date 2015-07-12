@@ -9,7 +9,6 @@ This small tutorial is a guide that describes the steps to build and configure T
 * LibJpeg (http://libjpeg.sourceforge.net)
 * Qwt 6.1 (http://qwt.sourceforge.net)
 * QT 5.3 (http://qt-project.org/qt5)
-* RandomLib (http://randomlib.sourceforge.net)
 * Protocol Buffers Library (https://developers.google.com/protocol-buffers/)
 * QtLua 2.0 (Customized version Found in dependencies folder, in TerraME workspace)
 * QtLua-Extras (https://github.com/gqueiroz/qtluae)
@@ -34,34 +33,33 @@ Thus, the steps to build TerraME on Mac OSX are:
 8. Through the following command, install libJpeg: `sudo port install jpeg`;
 9. Through the following command, install Qt5: `sudo port install qt5-mac`;
 10. Download qwt 6.1, available in http://sourceforge.net/projects/qwt/files/qwt/, build and install it. The instructions for building and install qwt 6.1 can be found in the file qwt-6.1.x/doc/html/qwtinstall.html, and in the web page http://qwt.sourceforge.net/qwtinstall.html;
-11. Download RandomLib, available in http://sourceforge.net/projects/randomlib/files/distrib/, build and install it. The instructions for building and install RandomLib can be found in the web page http://randomlib.sourceforge.net/html/install.html;
-12. Through the following command, install Protocol buffers library and compiler: `sudo port install protobuf-cpp`;
-13. The customized QtLua needed by TerraME can be found in TerraME workspace, in the folder terrame/dependencies/libqtlua-2.0. To build and install it, follow the steps below: 
+11. Through the following command, install Protocol buffers library and compiler: `sudo port install protobuf-cpp`;
+12. The customized QtLua needed by TerraME can be found in TerraME workspace, in the folder terrame/dependencies/libqtlua-2.0. To build and install it, follow the steps below: 
 
-    13.1. Set the cmake variable CMAKE_BUILD_TYPE to 'Release' and CMAKE_INSTALL_PREFIX to the path where you want to install the QtLua Library. It can be done through the CMake User Interface or through the command line, when you run the cmake. The cmake sources (CMakeLists.txt) of QtLua can be found in the folder root folder libqtlua-2.0/. Thus, the command to set these variables and run cmake through the command line is: `cmake -DCMAKE_BUILD_TYPE:STRING="Release" -DCMAKE_INSTALL_PREFIX:PATH="<path_to_install_destination>" <path_to_qtluae_cmake_sources>`;
+    12.1. Set the cmake variable CMAKE_BUILD_TYPE to 'Release' and CMAKE_INSTALL_PREFIX to the path where you want to install the QtLua Library. It can be done through the CMake User Interface or through the command line, when you run the cmake. The cmake sources (CMakeLists.txt) of QtLua can be found in the folder root folder libqtlua-2.0/. Thus, the command to set these variables and run cmake through the command line is: `cmake -DCMAKE_BUILD_TYPE:STRING="Release" -DCMAKE_INSTALL_PREFIX:PATH="<path_to_install_destination>" <path_to_qtluae_cmake_sources>`;
 
-    13.2. Build QtLua library using `make`. If you want to compile it in parallel, to make it fastar, use the command `make -j k`, where k is the number of cores to be used in the compilation. If k is not passed, it will use all the cores available;
+    12.2. Build QtLua library using `make`. If you want to compile it in parallel, to make it fastar, use the command `make -j k`, where k is the number of cores to be used in the compilation. If k is not passed, it will use all the cores available;
 
-    13.3. Install QtLua library through the command `make install`.
+    12.3. Install QtLua library through the command `make install`.
 
-14. The QtLua-extras library can be found in the github repository https://github.com/gqueiroz/qtluae. Download it, build and install through the following steps:
+13. The QtLua-extras library can be found in the github repository https://github.com/gqueiroz/qtluae. Download it, build and install through the following steps:
 
-    14.1. Set the cmake variable CMAKE_BUILD_TYPE to 'Release' and CMAKE_INSTALL_PREFIX to the path where you want to install QtLua-extras. It can be done through the CMake User Interface or through the command line, when you run the cmake. The cmake sources (CMakeLists.txt) of QtLua-extras can be found in the folder qtluae/build/cmake. Thus, the command to set these variables and run cmake through the command line is: `cmake -DCMAKE_BUILD_TYPE:STRING="Release" -DCMAKE_INSTALL_PREFIX:PATH="<path_to_install_destination>" <path_to_qtluae_cmake_sources>`;
+    13.1. Set the cmake variable CMAKE_BUILD_TYPE to 'Release' and CMAKE_INSTALL_PREFIX to the path where you want to install QtLua-extras. It can be done through the CMake User Interface or through the command line, when you run the cmake. The cmake sources (CMakeLists.txt) of QtLua-extras can be found in the folder qtluae/build/cmake. Thus, the command to set these variables and run cmake through the command line is: `cmake -DCMAKE_BUILD_TYPE:STRING="Release" -DCMAKE_INSTALL_PREFIX:PATH="<path_to_install_destination>" <path_to_qtluae_cmake_sources>`;
 
-    14.2. Build QtLua-extras using `make`. If you want to compile it in parallel, to make it fastar, use the command `make -j k`, where k is the number of cores to be used in the compilation. If k is not passed, it will use all the cores available;
+    13.2. Build QtLua-extras using `make`. If you want to compile it in parallel, to make it fastar, use the command `make -j k`, where k is the number of cores to be used in the compilation. If k is not passed, it will use all the cores available;
 
-    14.3. Install QtLua-extras through the command `make install`.
+    13.3. Install QtLua-extras through the command `make install`.
 
-    14.3. Create the folder where Lua searches for libraries: `mkdir -p /opt/local/lib/lua/5.2`
+    13.4. Create the folder where Lua searches for libraries: `mkdir -p /opt/local/lib/lua/5.2`
 
-    14.4. Create a symbolic link for libqtluae `ln -s /usr/local/lib/libqtluae.dylib /opt/local/lib/lua/5.2/qtluae.so`
+    13.5. Create a symbolic link for libqtluae `ln -s /usr/local/lib/libqtluae.dylib /opt/local/lib/lua/5.2/qtluae.so`
 
-15. After the installation of all the dependencies, you must generate the builder for building TerraME through cmake and then build it. Follow the steps bellow:
+14. After the installation of all the dependencies, you must generate the builder for building TerraME through cmake and then build it. Follow the steps bellow:
     
-    15.1. Generate the builder for building TerraME. The default builder generated by cmake is "Unix Makefile", but you can chose another builder through the option -G. In this tutorial, we will use the default option. Thus, to generate the Makefile, execute the command `cmake -DCMAKE_BUILD_TYPE:STRING="Release" <path_to_TerraME_cmake_sources>`.
+    14.1. Generate the builder for building TerraME. The default builder generated by cmake is "Unix Makefile", but you can chose another builder through the option -G. In this tutorial, we will use the default option. Thus, to generate the Makefile, execute the command `cmake -DCMAKE_BUILD_TYPE:STRING="Release" <path_to_TerraME_cmake_sources>`.
     
-    15.2. Build TerraME using `make`. If you want to compile it in parallel, to make it fastar, use the command `make -j k`, where k is the number of cores to be used in the compilation. If k is not passed, it will use all the cores available.
-16. After TerraME is successfully built, you must set some environment variables needed to run TerraME. Open the file `~/.profile` (if it does not exist, create it) and add set the environment variables through the addition of the following code in the end of the file:
+    14.2. Build TerraME using `make`. If you want to compile it in parallel, to make it fastar, use the command `make -j k`, where k is the number of cores to be used in the compilation. If k is not passed, it will use all the cores available.
+15. After TerraME is successfully built, you must set some environment variables needed to run TerraME. Open the file `~/.profile` (if it does not exist, create it) and add set the environment variables through the addition of the following code in the end of the file:
 
    ``` shell
        # Environment Variables needed by TerraME
@@ -188,35 +186,33 @@ This tutorial was developed using Ubuntu 14.04. Different linux distributions ma
 
     5.1. When you compile TerraME, if it can not find qwt, verify the directories where TerraME is searching it in the file `/terrame_project/build/cmake/Find/Findqwt-qt5.cmake`. If qwt is installed in another directory in your computer, add the paths to the file and TerraME will find qwt successfully. 
 
-6. Download RandomLib, available in http://sourceforge.net/projects/randomlib/files/distrib/, build and install it. The instructions for building and install RandomLib can be found in the web page http://randomlib.sourceforge.net/html/install.html;
+6. Install Protocol buffers (packages _libprotobuf-dev_, _libprotoc-dev_ and _protobuf-compiler_) through the following command: `sudo apt-get install libprotobuf-dev libprotoc-dev protobuf-compiler`;
 
-7. Install Protocol buffers (packages _libprotobuf-dev_, _libprotoc-dev_ and _protobuf-compiler_) through the following command: `sudo apt-get install libprotobuf-dev libprotoc-dev protobuf-compiler`;
+7. Install mysql (packages _mysql-client-5.6_, _mysql-server-5.6_ and _libmysqlclient-dev_) through the following command: `sudo apt-get install mysql-client-5.6 mysql-server-5.6 libmysqlclient-dev`
 
-8. Install mysql (packages _mysql-client-5.6_, _mysql-server-5.6_ and _libmysqlclient-dev_) through the following command: `sudo apt-get install mysql-client-5.6 mysql-server-5.6 libmysqlclient-dev`
+8. The customized QtLua needed by TerraME can be found in TerraME workspace, in the folder terrame/dependencies/libqtlua-2.0. To build and install it, follow the steps below: 
 
-9. The customized QtLua needed by TerraME can be found in TerraME workspace, in the folder terrame/dependencies/libqtlua-2.0. To build and install it, follow the steps below: 
+    8.1. Set the cmake variable CMAKE_BUILD_TYPE to 'Release' and CMAKE_INSTALL_PREFIX to the path where you want to install the QtLua Library. It can be done through the CMake User Interface or through the command line, when you run the cmake. The cmake sources (CMakeLists.txt) of QtLua can be found in the folder root folder libqtlua-2.0/. Thus, the command to set these variables and run cmake through the command line is: `cmake -DCMAKE_BUILD_TYPE:STRING="Release" -DCMAKE_INSTALL_PREFIX:PATH="<path_to_install_destination>" <path_to_qtluae_cmake_sources>`;
 
-    9.1. Set the cmake variable CMAKE_BUILD_TYPE to 'Release' and CMAKE_INSTALL_PREFIX to the path where you want to install the QtLua Library. It can be done through the CMake User Interface or through the command line, when you run the cmake. The cmake sources (CMakeLists.txt) of QtLua can be found in the folder root folder libqtlua-2.0/. Thus, the command to set these variables and run cmake through the command line is: `cmake -DCMAKE_BUILD_TYPE:STRING="Release" -DCMAKE_INSTALL_PREFIX:PATH="<path_to_install_destination>" <path_to_qtluae_cmake_sources>`;
+    8.2. Build QtLua library using `make`. If you want to compile it in parallel, to make it fastar, use the command `make -j k`, where k is the number of cores to be used in the compilation. If k is not passed, it will use all the cores available;
 
-    9.2. Build QtLua library using `make`. If you want to compile it in parallel, to make it fastar, use the command `make -j k`, where k is the number of cores to be used in the compilation. If k is not passed, it will use all the cores available;
+    8.3. Install QtLua library through the command `sudo make install`.
 
-    9.3. Install QtLua library through the command `sudo make install`.
+9. The QtLua-extras library can be found in the github repository https://github.com/gqueiroz/qtluae. Download it, build and install through the following steps:
 
-10. The QtLua-extras library can be found in the github repository https://github.com/gqueiroz/qtluae. Download it, build and install through the following steps:
+    9.1. Set the cmake variable CMAKE_BUILD_TYPE to 'Release' and CMAKE_INSTALL_PREFIX to the path where you want to install QtLua-extras. It can be done through the CMake User Interface or through the command line, when you run the cmake. The cmake sources (CMakeLists.txt) of QtLua-extras can be found in the folder qtluae/build/cmake. Thus, the command to set these variables and run cmake through the command line is: `cmake -DCMAKE_BUILD_TYPE:STRING="Release" -DCMAKE_INSTALL_PREFIX:PATH="<path_to_install_destination>" <path_to_qtluae_cmake_sources>`;
 
-    10.1. Set the cmake variable CMAKE_BUILD_TYPE to 'Release' and CMAKE_INSTALL_PREFIX to the path where you want to install QtLua-extras. It can be done through the CMake User Interface or through the command line, when you run the cmake. The cmake sources (CMakeLists.txt) of QtLua-extras can be found in the folder qtluae/build/cmake. Thus, the command to set these variables and run cmake through the command line is: `cmake -DCMAKE_BUILD_TYPE:STRING="Release" -DCMAKE_INSTALL_PREFIX:PATH="<path_to_install_destination>" <path_to_qtluae_cmake_sources>`;
+    9.2. Build QtLua-extras using `make`. If you want to compile it in parallel, to make it fastar, use the command `make -j k`, where k is the number of cores to be used in the compilation. If k is not passed, it will use all the cores available;
 
-    10.2. Build QtLua-extras using `make`. If you want to compile it in parallel, to make it fastar, use the command `make -j k`, where k is the number of cores to be used in the compilation. If k is not passed, it will use all the cores available;
+    9.3. Install QtLua-extras through the command `sudo make install`.
 
-    10.3. Install QtLua-extras through the command `sudo make install`.
-
-11. After the installation of all the dependencies, you must generate the builder for building TerraME through cmake and then build it. Follow the steps bellow:
+10. After the installation of all the dependencies, you must generate the builder for building TerraME through cmake and then build it. Follow the steps bellow:
     
-    11.1. Generate the builder for building TerraME. The default builder generated by cmake is "Unix Makefile", but you can chose another builder through the option -G. In this tutorial, we will use the default option. Thus, to generate the Makefile, execute the command `cmake -DCMAKE_BUILD_TYPE:STRING="Release" <path_to_TerraME_cmake_sources>`.
+    10.1. Generate the builder for building TerraME. The default builder generated by cmake is "Unix Makefile", but you can chose another builder through the option -G. In this tutorial, we will use the default option. Thus, to generate the Makefile, execute the command `cmake -DCMAKE_BUILD_TYPE:STRING="Release" <path_to_TerraME_cmake_sources>`.
     
-    11.2. Build TerraME using `make`. If you want to compile it in parallel, to make it fastar, use the command `make -j k`, where k is the number of cores to be used in the compilation. If k is not passed, it will use all the cores available.
+    10.2. Build TerraME using `make`. If you want to compile it in parallel, to make it fastar, use the command `make -j k`, where k is the number of cores to be used in the compilation. If k is not passed, it will use all the cores available.
 
-12. After TerraME is successfully built, you must set some environment variables needed to run it. Open the file `~/.bashrc` and add set the environment variables through addition of the following code in the end of the file:
+11. After TerraME is successfully built, you must set some environment variables needed to run it. Open the file `~/.bashrc` and add set the environment variables through addition of the following code in the end of the file:
 
    ``` shell
        # Environment Variables needed by TerraME
