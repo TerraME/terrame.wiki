@@ -81,13 +81,13 @@ To generate TerraME installer, you should follow the steps bellow:
 
 1. Through cpack, create the install tree through the following command: `cpack <path_to_TerraME_cmake_sources>`. This command will create a directory with the same structure that will be installed in the user's system, in `terrame/build/cmake/_CPack_Packages/Mac-OSX/PackageMaker/TerraME-2.0-Mac-OSX/usr/local/`. It will create a .dmg file with an installer of TerraME too, but this installer is not correct, needing to fix some features of the libraries, in order to make the installer self-contained. 
 
-2. To make TerraME installer self-contained, you need to correct the path where TerraME search for its dependencies. It is done through `install_name_tools` command to TerraME executable and to each dependence of it. To make it easier, the shell script `set_install_names_MAC.sh` was created. Probably the paths in the script must be updated before the execution. 
+2. To make TerraME installer self-contained, you need to correct the path where TerraME search for its dependencies. It is done through `install_name_tools` command to TerraME executable and to each dependence of it. To make it easier, the shell script `set_install_names_MAC.sh` was created. The paths in the script must be updated if there are some warnings along the the execution. 
 
-3. After execution of cpack, open a project in PackageMaker and add the folder `terrame/build/cmake/_CPack_Packages/Mac-OSX/PackageMaker/TerraME-2.0-Mac-OSX/usr/local/terrame` to the project. This project already contain all TerraME files. Add as "PostInstall script" the shell script `setenv_install_MAC.sh`. This script will set the environment variables in the user's Environment.
+3. After execution of cpack, open a project in PackageMaker and add the folder `terrame/build/cmake/_CPack_Packages/Mac-OSX/PackageMaker/TerraME-2.0-Mac-OSX/` to the project. This project already contain all TerraME files. Add as "PostInstall script" the shell script `setenv_install_MAC.sh`. This script will set the environment variables in the user's Environment.
 
 4. Build the package.
 
-In different machines, there may be some differences in the libraries, thus some adjusts will be needed. To make this process better, some improvements are needed in the cpack script (CMakeLists.txt) to execute through it the processes that currently are executed through shell scripts. Thus, only cpack command will be needed. 
+In different machines, there may be some differences in the libraries, thus some adjusts will be needed. To make this process better, some improvements are needed in the cpack script (CMakeLists.txt) to execute through it the processes that currently are executed through shell scripts. Thus, only cpack command will be needed. You might verify the libraries using `otool -L` if there is some error in the dependencies of the packages.
 
 ***
 
