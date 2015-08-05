@@ -18,7 +18,8 @@ A package is stored as a folder. It might contain the following internal folders
 *  **examples:** Folder with examples of the package. See section _Tests_ and _Documentation_ for more details.
 *  **data:** Folder with files storing data that can be used by tests or examples of the package. These files are typically used to build CellularSpaces, Societies, Neighborhoods, SocialNetworks, or placements, but can have any other usage. 
 *  **data.lua:** A lua file that documents all data files. See section _Documentation_ for more details.
-
+*  **font:** Folder with files storing fonts that can be used to draw Agents in Maps.
+*  **font.lua:** A lua file that documents all fonts of the package. See section _Documentation_ for more details.
 
 <a name='Description'/>
 ##Package Description
@@ -357,6 +358,43 @@ data{
 }
 ```
 
+###Font files
+
+Font files are documented in a file called `font.lua`. This file must have only calls to `font{}`, which gets the following named arguments:
+
+*  `name`: The name of the font to be used as argument `font` for `Map`.
+*  `file`: A string with the name of the file for the font in folder `font`.
+*  `source`: Where the data was taken from.
+*  `symbol`: A table mapping symbol names to their values in the font. The names can be used as value to argument `symbol` for `Map`.
+
+An example of a font.lua is shown below:
+
+```lua
+font {
+    name = "Pet Animals",
+    file = "Pet Animals.ttf",
+    source = "http://www.dafont.com/pet-animals.font",
+    symbol = {
+        fish   = 66,
+        bird   = 77,
+        horse  = 78,
+        pig    = 80
+    }
+}
+
+font {
+    name = "JLS Smiles Sampler",
+    file = "JLS Smiles Sampler.ttf",
+    source = "http://www.dafont.com/jls-smiles-sampler.font",
+    symbol = {
+        smile = 65,
+        pirate = 74,
+        skeleton = 86,
+        mustache = 99
+    }
+}
+```
+
 ###HTML tables
 
 Every function with named arguments can have HTML tables. It is useful to describe arguments that represent strategies or options, described as strings.
@@ -450,4 +488,3 @@ terrame -build pkg
 ```
 
 If package `pkg` is installed then TerraME builds the package. If not, then TerraME checks if there is a local folder with this name storing the package. When `-build` is executed, TerraME will first check if the folder contains the required information, then it builds the documentation, executes all the tests, and finally creates  a zip file with the content of the package.
-
