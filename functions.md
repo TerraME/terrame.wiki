@@ -34,7 +34,7 @@ The descriptions described in this document were extracted from [[Programming in
    f(); print(i)   --> 1
    f(); print(i)   --> 2
    ```
-* `rawget(t, k, v)`: gets the value `v` in key `k` of table `t` without invoking any metamethod. 
+* `rawget(t, k)`: gets the value in key `k` of table `t` without invoking any metamethod. 
 * `rawset(t, k, v)`: sets the value `v` in key `k` of table `t` without invoking any metamethod. 
 * `setfenv`: Useful to work with [[non-global environments|http://www.lua.org/pil/14.3.html]].
 * `setmetatable`: Metatables are ordinary Lua tables that define the behavior of a value under certain special operations. The keys in a metatable are derived from event names; the corresponding values are called metamethods. Metatables control the operations listed next. Each operation is identified by its corresponding name.
