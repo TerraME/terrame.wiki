@@ -365,6 +365,7 @@ Font files are documented in a file called `font.lua`. This file must have only 
 *  `name`: The name of the font to be used as argument `font` for `Map`.
 *  `file`: A string with the name of the file for the font in folder `font`.
 *  `source`: Where the data was taken from.
+*  `summary`: A description for the font.
 *  `symbol`: A table mapping symbol names to their values in the font. The names can be used as value to argument `symbol` for `Map`.
 
 An example of a font.lua is shown below:
@@ -374,6 +375,7 @@ font {
     name = "Pet Animals",
     file = "Pet Animals.ttf",
     source = "http://www.dafont.com/pet-animals.font",
+    summary = "Pet animals by Zdravko Andreev, aka Z-Designs.",
     symbol = {
         fish   = 66,
         bird   = 77,
