@@ -388,6 +388,7 @@ font {
     name = "JLS Smiles Sampler",
     file = "JLS Smiles Sampler.ttf",
     source = "http://www.dafont.com/jls-smiles-sampler.font",
+    summary = "Font by Michael Adkins & James Stirling.",
     symbol = {
         smile = 65,
         pirate = 74,
