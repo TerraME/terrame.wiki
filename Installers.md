@@ -5,7 +5,8 @@
 * In the directory `terrame/bin` run:
 ```sh
 install_name_tool -change /usr/local/lib/libterralib.dylib @executable_path/../lib/libterralib.dylib terrame
-install_name_tool -change /opt/local/lib/libjpeg.9.dylib @executable_path/../lib/libjpeg.9.dylib terrame install_name_tool -change qwt.framework/Versions/6/qwt @executable_path/../lib/qwt terrame
+install_name_tool -change /opt/local/lib/libjpeg.9.dylib @executable_path/../lib/libjpeg.9.dylib terrame 
+install_name_tool -change qwt.framework/Versions/6/qwt @executable_path/../lib/qwt terrame
 install_name_tool -change /opt/local/lib/liblua.dylib @executable_path/../lib/liblua.dylib terrame
 install_name_tool -change /opt/local/lib/libprotobuf.8.dylib @executable_path/../lib/libprotobuf.8.dylib terrame
 install_name_tool -change /usr/lib/libc++.1.dylib @executable_path/../lib/libc++.1.dylib terrame
