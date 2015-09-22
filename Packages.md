@@ -20,6 +20,7 @@ A package is stored as a folder. It might contain the following internal folders
 *  **data.lua:** A lua file that documents all data files. See section _Documentation_ for more details.
 *  **font:** Folder with files storing fonts that can be used to draw Agents in Maps.
 *  **font.lua:** A lua file that documents all fonts of the package. See section _Documentation_ for more details.
+* **images:** A folder that store image files related to the documentation.
 
 <a name='Description'/>
 ##Package Description
@@ -335,6 +336,7 @@ Data files are documented in a file called data.lua. This file must have only ca
 *  `file`: A string (or vector of strings) with the name(s) of the documented file(s).
 *  `summary`: A string describing the data. 
 *  `source`: Where the data was taken from.
+*  `image`: A string with a file name (stored in `images` folder of the package) to be displayed in the documentation.
 *  `attributes`: A vector of strings, with the name of each attribute of the file.
 *  `types`: A vector of strings, with the types of each attribute. It must have the same size of `attributes`.
 *  `description`: A vector of strings, with the description of each attribute. It also must have the same size of `attributes`.
@@ -433,6 +435,16 @@ It is possible to create internal links in the documentation. They can be create
 ```
 
 Refers to the documentation of other functions. Every reference in `@see` must also follow the standard `<file-without-.lua>:<function-name>`.
+
+###Images
+
+It is possible to add images to the documentation of examples and models.
+
+```lua
+-- @image file.bmp
+```
+
+The file needs to be stored in the `images` folder of the package.
 
 ###Deprecated functions
 
