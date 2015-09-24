@@ -242,7 +242,11 @@ The function above has two arguments, `num` and `idp`.
 -- @usage <text>
 ```
 
-Describe the usage of the function or variable. The usage must call the documented function.
+Describe an example on how to use the function. It must be a piece of code that can be executed alone. For
+instance, when writing a package, it must import the package in the beginning of each usage. It is possible
+to avoid running such script when building the documentation if the source code contains the text `NOTRUN`. 
+The usage must also call the documented function, otherwise
+an error will be prompted while building the documentation. Usage is optional for deprecated functions.
 
 The corresponding HTML documentation for this function will be:
 
