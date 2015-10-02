@@ -24,4 +24,7 @@
 
 * [[Useful Lua functions|functions]]
 
+* [[Useful curl functions|curl]]
+
+
 * [[Pdf versions]]
