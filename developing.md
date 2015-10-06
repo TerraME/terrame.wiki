@@ -1,8 +1,49 @@
 # Developing TerraME
 
+## Downloading
+
+
+## Committing
+
+Commits must refer to a given issue by including #.
+
+## Issues
+
+Every issue must be written in English. As TerraME uses American english, it is recommended to use its grammar. Each issue must belong to one of the four labels below:
+
+1. Enhancement: Something that increases the functionalities of TerraME, such as a new type, function, or parameter.
+2. Bug: An error that must be removed. Usually errors are related to the source code, but they are not limited to. We can have bugs related to data, tests, as well as documentation.
+3. Task: Something that needs to be done but will not create a new functionality or remove an error. For example, adding a new example or database, adding new tests, improving an algorithm, compiling a new library, building an installer, or updating the documentation.
+4. Question: An idea that might become a new requisite for the system. Questions cannot belong to the next version to be released: they must belong to a future version.
+
+Each issue might also be associated to one or more development labels:
+
+1. C++: It involves C++ and/or compilation.
+2. Lua: It involves files in `base/lua` or `src/lua`.
+3. Test: It involves files in `base/tests` or `test`.
+4. Data: It involves files in `base/data` and/or `base/data.lua`.
+5. Documentation: It involves files in `ludoc`, wiki issues, as well as documentation tags in `base/lua`, including `@usage`.
+
+Priority (optional):
+
+1. High priority: This issues must be solved before others that does not have high priority.
+2. BLOCKING: The developer cannot solve any issue but this one.
+
+Issues that will not be closed by a commit must have one of the following labels:
+
+1. Invalid
+2. Duplicate
+3. Wontfix
+
 ## Testing
 
-There are three commands that need to be executed in order to test TerraME.
+The protocol to test TerraME includes three steps:
+
+1. Unit tests,
+2. Documentation, and
+3. Execution tests.
+
+They are described as follows.
 
 ### Unit Tests
 
@@ -37,7 +78,6 @@ This will fill the MySQL databases necessary to run all tests.
 If it is the first time running these tests, and if there is no config.lua file, before database tests TerraME will open a window where the user can fill database connection parameters that will be saved into a file called `config.lua` in the current folder.
 
 If everything runs fine there will be no red line in the final report. For more information about configuration files
-
 
 ### Documentation
 
