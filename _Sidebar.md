@@ -22,6 +22,8 @@
 
 * [[Creating installers|Installers]]
 
+* [[Developing TerraME|developing]]
+
 * [[Useful Lua functions|functions]]
 
 * [[Useful curl functions|curl]]
