@@ -3,19 +3,17 @@
 ## Downloading
 
 
-## Committing
-
-Commits must refer to a given issue by including #.
-
 ## Issues
 
 Every issue must be written in English. As TerraME uses American english, it is recommended to use its grammar. Each issue must belong to one of the four labels below:
+
 1. **Enhancement**: Something that increases the functionalities of TerraME, such as a new type, function, or parameter.
 2. **Bug**: An error that must be removed. Usually errors are related to the source code, but they are not limited to. We can have bugs related to data, tests, as well as documentation.
 3. **Task**: Something that needs to be done but will not create a new functionality or remove an error. For example, adding a new example or database, adding new tests, improving an algorithm, compiling a new library, building an installer, or updating the documentation.
 4. **Question**: An idea that might become a new requisite for the system. Questions cannot belong to the next version to be released: they must belong to a future version.
 
 Each non-question issue must be associated to one or more development labels:
+
 1. **C++**: It involves C++ and/or compilation.
 2. **Lua**: It involves files in `base/lua` or `src/lua`.
 3. **Test**: It involves files in `base/tests` or `test`.
@@ -23,13 +21,19 @@ Each non-question issue must be associated to one or more development labels:
 5. **Documentation**: It involves files in `ludoc`, wiki issues, as well as documentation tags in `base/lua`, including `@usage`.
 
 Finally, every issue might have a priority:
+
 1. **High priority**: This issues must be solved before others that does not have high priority.
 2. **BLOCKING**: The developer cannot solve any issue but this one.
 
 Non-task and non-question issues that will not be closed by a commit must have one of the following labels:
+
 1. **Invalid**: A wrong issue that should not be created.
 2. **Duplicate**: There is another issue with the same objective.
 3. **Wontfix**: Something that is not an error anymore.
+
+## Committing
+
+Commits must refer to a given issue by including #.
 
 ## Testing
 
