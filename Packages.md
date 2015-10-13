@@ -412,7 +412,7 @@ Every function with named arguments can have HTML tables. It is useful to descri
 -- @tabular <argument>
 ```
 
-Tag `@tabular` builds a table for a given `<argument>` of a function with named arguments. Tables are placed in the same order of its declaration. Values of tables are separated by `&` (columns) or `\` (lines). The first line of a table is recognised as titles, so they will be displayed in bold font. If any of these names have the word `arguments` (not case sensitive) then all the elements of the column need to be an argument of the function. Additionally, LuaDoc will check if all arguments of the function are used in this column at least once. The example below describes a `@tabular`:
+Tag `@tabular` builds a table for a given `<argument>` of a function with named arguments. It is possible to avoid referring to an argument by using `NONE` instead of an argument name. Tables are placed in the same order of its declaration. Values of tables are separated by `&` (columns) or `\` (lines). The first line of a table is recognised as titles, so they will be displayed in bold font. If any of these names have the word `arguments` (not case sensitive) then all the elements of the column need to be an argument of the function. Additionally, LuaDoc will check if all arguments of the function are used in this column at least once. The example below describes a `@tabular`:
 
 ```lua
 -- @tabular strategy
