@@ -15,7 +15,8 @@ TerraME has the following folder structure:
 * `res`: A package with the application icon.
 * `src`: The internal source code of TerraME.
 * `test`: Folder with packages and scripts for execution tests.
-* `.gitignore`: A file with a list of files that will be ignored by git.
+
+The root folder also has a file called `.gitignore`. It contains a list of files and folders that will be ignored by git.
 
 ## Issues
 
