@@ -2,11 +2,25 @@
 
 ## Downloading
 
+In order to work with Github, we recommend to use a client that helps a lot the development. We recomment two:
+
+- [Source tree](https://www.sourcetreeapp.com): A free client for Mac and Windows. After some time it asks you 
+to register but it is still free.
+- [Smartgit](http://www.syntevo.com/smartgit/): A non-free client for all operational systems. Although not
+free, we used it sucessfully without registering.
+
+To download TerraME, add the following HTTPS address to the client:
+
+```
+https://github.com/TerraME/terrame.git
+```
+
 ## Folder structure
 
 TerraME has the following folder structure:
 
-* `base`: The basic package, implementing all Lua types (Agent, Cell, CellularSpace, and so one).
+* `base`: The basic package, implementing all Lua types (Agent, Cell, CellularSpace, and so one). See
+how this folder is organized in the documentation of [[Packages]].
 * `build`: Folder with scripts to compile TerraME.
 * `dependencies`: Source code of some dependencies.
 * `installer`: Scripts to build installers.
@@ -27,7 +41,7 @@ Every issue must be written in English. As TerraME uses American english, it is 
 3. **Task**: Something that needs to be done but will not create a new functionality or remove an error. For example, adding a new example or database, adding new tests, improving an algorithm, compiling a new library, building an installer, or updating the documentation.
 4. **Question**: An idea that might become a new requisite for the system. Questions cannot belong to the next version to be released: they must belong to a future version.
 
-Each non-question issue must be associated to one or more development labels:
+Each issue must be associated to one or more development labels:
 
 1. **C++**: It involves C++ and/or compilation.
 2. **Lua**: It involves files in `base/lua` or `src/lua`.
@@ -42,13 +56,9 @@ Finally, every issue might have a priority:
 
 Non-task and non-question issues that will not be closed by a commit must have one of the following labels:
 
-1. **Invalid**: A wrong issue that should not be created.
+1. **Invalid**: A wrong issue that should not have been created.
 2. **Duplicate**: There is another issue with the same objective.
 3. **Wontfix**: Something that is not an error anymore.
-
-## Committing
-
-Commits must refer to a given issue by including #.
 
 ## Testing
 
@@ -62,13 +72,19 @@ They are described as follows.
 
 ### Unit Tests
 
-Unit tests execute all the functions of TerraME and check if all source code lines were executed at least once (in fact, it does not check all lines because there are some source code lines that are ignored by the interpreted and so they need to be ignored by this check also - See [#470](https://github.com/TerraME/terrame/issues/470)). To run Unit tests, add a configuration Lua file to your current folder with the information about database connection (user, host, and so on), as well 
+Unit tests execute all the functions of TerraME and check if all source code lines were executed at least once (in fact, it does not check all lines because there are some source code lines that are ignored by the interpreted and so they need to be ignored by this check also - See [#470](https://github.com/TerraME/terrame/issues/470)). 
+These tests are stored in `base/tests`. It contains four folders:
 
-These tests are stored in `base/tests`. This folder contains four folders:
 1. core: Basic tests to all functions that do not use database nor graphical interface.
 2. database: Tests that need to access external files or databases. For instance, tests that read CSV files need to be stored in this folder.
 3. internal: Contains tests related to folder `src/lua`, that do not belong to base package and cannot have source code lines verified.
 4. observer: Stores all tests that use observers.
+
+Each of these folders contains two folders, `basic`, with tests that should successfully run, and `alternative`, with tests that should produce errors.
+
+[[Tests|Packages#Tests]]
+
+To run Unit tests, add a configuration Lua file to your current folder with the information about database connection (user, host, and so on), as well 
 
 Create a file to indicate that the test will check if all source code lines were executed. For example, a given file `t.lua` contains:
 
@@ -92,7 +108,10 @@ This will fill the MySQL databases necessary to run all tests.
 
 If it is the first time running these tests, and if there is no config.lua file, before database tests TerraME will open a window where the user can fill database connection parameters that will be saved into a file called `config.lua` in the current folder.
 
-If everything runs fine there will be no red line in the final report. For more information about configuration files
+If everything runs fine there will be no red line in the final report. 
+
+
+For more information about configuration files
 
 ### Documentation
 
@@ -154,9 +173,29 @@ When comparing the outputs with log files, some lines can be ignored according t
 
 If everything runs fine there will be no red line in the final report.
 
-#Rules for Writing TerraME Source Code
+## Writing code and Commiting
 
-This small report describes some rules to write source code in TerraME. Its main usage is for TerraME developers, but it can also be used by modelers in general or package developers.
+Whenever one or more lines of a source code file is changed, the client
+shows them as uncommited.
+
+Every commit is local. It means that if you remove the root folder after some commits you will loose all the implementation.
+After finishing a set of commits that conclude a given job, it is possible to _push_ the commits to Github. It is mandatory
+that **only code that passes in all tests should be pushed to Github**.
+
+Commits must refer to a given issue by including #. For example, if one writes:
+
+```
+Function '+' implemented. Close #1234.
+```
+
+When this commit is pushed into Github, the issue will be automatically closed, and a link in the issue will be created
+so one can see the changes in the source code to finish such task.
+
+##Rules for Writing TerraME Source Code
+
+### Lua code
+
+This section describes some rules to write Lua source code in TerraME. Its main usage is for TerraME developers, but it can also be used by modelers in general or package developers.
 
 **I:** Source code should use tabs instead of spaces.
 
@@ -255,5 +294,9 @@ function round(...) end
 ```
 
 **XXVIII:** Functions of a file should be declared in alphabetical order whenever possible.
+
+### C++ Code
+
+
 
 
