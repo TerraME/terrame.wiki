@@ -195,6 +195,26 @@ so one can see the changes in the source code to finish such task.
 
 ### Lua code
 
+Whenever one or more lines of a source code file is changed, the client
+shows them as uncommited.
+
+Every commit is local. It means that if you remove the root folder after some commits you will loose all the implementation.
+After finishing a set of commits that conclude a given job, it is possible to _push_ the commits to Github. It is mandatory
+that **only code that passes in all tests should be pushed to Github**.
+
+Commits must refer to a given issue by including #. For example, if one writes:
+
+```
+Function '+' implemented. Close #1234.
+```
+
+When this commit is pushed into Github, the issue will be automatically closed, and a link in the issue will be created
+so one can see the changes in the source code to finish such task.
+
+##Rules for Writing TerraME Source Code
+
+# Lua code
+
 This section describes some rules to write Lua source code in TerraME. Its main usage is for TerraME developers, but it can also be used by modelers in general or package developers.
 
 **I:** Source code should use tabs instead of spaces.
