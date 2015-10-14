@@ -73,25 +73,31 @@ They are described as follows.
 
 ### Unit Tests
 
-Unit tests execute all the functions of TerraME and check if all source code lines were executed at least once (in fact, it does not check all lines because there are some source code lines that are ignored by the interpreted and so they need to be ignored by this check also - See [#470](https://github.com/TerraME/terrame/issues/470)). 
+Unit tests execute all the functions of TerraME and check if all source code lines were executed at least once (in fact, it does not check all lines because there are some source code lines that are ignored by the interpreted and so they need to be ignored by this check also). 
 These tests are stored in `base/tests`. It contains four folders:
 
-1. core: Basic tests to all functions that do not use database nor graphical interface.
-2. database: Tests that need to access external files or databases. For instance, tests that read CSV files need to be stored in this folder.
-3. internal: Contains tests related to folder `src/lua`, that do not belong to base package and cannot have source code lines verified.
-4. observer: Stores all tests that use observers.
+1. `core`: Basic tests to all functions that do not use database nor graphical interface.
+2. `database`: Tests that need to access external files or databases. For instance, tests that read CSV files need to be stored in this folder.
+3. `internal`: Contains tests related to folder `src/lua`, that do not belong to base package and cannot have source code lines verified.
+4. `observer`: Stores all tests that use observers.
 
-Each of these folders contains two folders, `basic`, with tests that should successfully run, and `alternative`, with tests that should produce errors.
+Each of them have two internal folders, `basic`, with tests that run correctlu, and `alternative`, with tests that produce errors.
 
+Before running Unit tests, you will need to create two files in your current folder. The first file must be called `config.lua`, with information about database connection (user, host, and so on). An example of a file is shown below:
 
+```lua
+password = ""
+drop = true
+dbType = "mysql"
+```
 
-Before running Unit tests, you will need to create two files in your current folder. The first file must be called `config.lua`, with information about database connection (user, host, and so on). With this file, you can import the databases of base package, filling all the MySQL databases necessary to run all tests:
+With this file, you can import the databases of base package, filling all the databases necessary to run all tests:
 
 ```
 terrame -import
 ```
 
-The second file to be created indicates that the test will check if all source code lines were executed at least one. For example, a given file `t.lua` contains:
+The second file to be created indicates that the test will check if all source code lines were executed at least one. You can choose the name for this file, and use it in the command to run the tests. For example, a given file `t.lua` contains:
 
 ```lua
 lines = true
@@ -139,7 +145,7 @@ the number of files in the `data` folder:
 
 - `tests/core/basics/Utils.lua`, in function `forEachFile()`,
 - `tests/core/basics/FileSystem.lua`, in functions `dir()` and `runCommand()`, and
-- `tests/core/basics/Package.lua`, in function `filesByExtension()` (if it is a csv file).
+- `tests/core/basics/Package.lua`, in function `filesByExtension()` (only if it is a csv file).
 
 ### Documentation
 
@@ -221,9 +227,8 @@ mode = {
 
 will use four log files: `log/mode-normal.log`, `log/mode-debug.log`, `log/mode-strict.log`, and `log/mode-quiet.log`. If some of these log files do not exist, the script will create it in the `log` folder and ask you to run the execution tests again. 
 When comparing the outputs with log files, some lines can be ignored according to their content. These lines are described in function `approximateLine()` in `run.lua`, where it allows an error of a given amount of characters according to some patterns. For example, lines that contain `seconds` might have five different characters.
-If some significant change was made in the source code of TerraME, such as adding new functions, some updates on the reports, or new verifications, some of the log files should be removed in order to be updated. Then, it is possible to use Source tree to see the changes in each log file.
+If some significant change was made in the source code of TerraME, such as adding new functions, some updates on the reports, or new verifications, some of the log files should be removed in order to be updated. Then, it is possible to use your favorite Github client to see the changes in each log file.
 Note that the lines that should be ignored will be shown as different. Just discard the lines that should be ignored before commiting the changes.
-
 To run execution tests, use the following command:
 
 ```
@@ -390,7 +395,4 @@ function round(...) end
 **XXVIII:** Functions of a file should be declared in alphabetical order whenever possible.
 
 ### C++ Code
-
-
-
 
