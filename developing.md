@@ -1,4 +1,5 @@
 # Developing TerraME
+_Pedro R. Andrade, Rodrigo Avancini_
 
 ## Downloading
 
@@ -82,36 +83,63 @@ These tests are stored in `base/tests`. It contains four folders:
 
 Each of these folders contains two folders, `basic`, with tests that should successfully run, and `alternative`, with tests that should produce errors.
 
-[[Tests|Packages#Tests]]
 
-To run Unit tests, add a configuration Lua file to your current folder with the information about database connection (user, host, and so on), as well 
 
-Create a file to indicate that the test will check if all source code lines were executed. For example, a given file `t.lua` contains:
-
-```lua
-lines = true
-```
-
-Then run:
-
-```
-terrame -color -test t.lua
-```
-
-Before running the tests for the first time, it is necessary to import the databases:
+Before running Unit tests, you will need to create two files in your current folder. The first file must be called `config.lua`, with information about database connection (user, host, and so on). With this file, you can import the databases of base package, filling all the MySQL databases necessary to run all tests:
 
 ```
 terrame -import
 ```
 
-This will fill the MySQL databases necessary to run all tests. 
+The second file to be created indicates that the test will check if all source code lines were executed at least one. For example, a given file `t.lua` contains:
 
-If it is the first time running these tests, and if there is no config.lua file, before database tests TerraME will open a window where the user can fill database connection parameters that will be saved into a file called `config.lua` in the current folder.
+```lua
+lines = true
+```
 
-If everything runs fine there will be no red line in the final report. 
+Then run the tests:
 
+```
+terrame -color -test t.lua
+```
 
-For more information about configuration files
+If everything runs fine there will be no red line in the final report. It will be something like:
+
+```
+Unit test report:
+Tests were executed in 797.51 seconds.
+Snapshots were saved in '.terrametmp_KBh7R'.
+No print() calls were found when loading the package.
+No variable is overwritten when loading the package.
+There are no invalid files or folders in folder 'tests'.
+All asserts were executed at least once.
+All 494972 asserts were executed successfully.
+All 492 tested functions do not have any unexpected execution error.
+All 492 tested functions have at least one assert.
+All 492 tested functions exist in the source code of the package.
+No tested function creates or updates any global variable.
+No function prints any text on the screen.
+No assertError() calls have error messages pointing to internal files.
+All 308 functions of the package were tested.
+All lines from the source code were executed.
+No new snapshot file was created.
+All snapshot files were used in the tests.
+All 22 examples were successfully executed.
+No new log file was created.
+Summing up, all tests were successfully executed.
+```
+
+For more information about configuration files and the test structure, see the document [[Building TerraME Packages|Packages#Tests]].
+
+During the implementation of an issue, if some function was added or removed, 
+you will need to change `tests/core/basics/Package.lua`, in `getPackage()`, which 
+counts the number of functions in base package.
+If some data file was added or removed, you will need to change the following functions, that count
+the number of files in the `data` folder:
+
+- `tests/core/basics/Utils.lua`, in function `forEachFile()`,
+- `tests/core/basics/FileSystem.lua`, in functions `dir()` and `runCommand()`, and
+- `tests/core/basics/Package.lua`, in function `filesByExtension()` (if it is a csv file).
 
 ### Documentation
 
@@ -121,21 +149,51 @@ Build the documentation again. It will check if all the functions and parameters
 terrame -color -doc
 ```
 
-If everything runs fine there will be no red line in the final report.
+If everything runs fine there will be no red line in the final report. The output will be something like:
+
+```
+Dcumentation report:
+Documentation was built in 9.65 seconds.
+35 HTML files were created.
+All files are documented.
+All fields of 'description.lua' are correct.
+No problems were found in the documentation of data.
+No problems were found in the documentation of fonts.
+All source code lines starting with --- are valid.
+There are no Models in the package.
+All 292 global functions of the package are documented.
+All functions of each file are declared only once.
+All descriptions end with a correct character.
+There is no duplicated tag in the documentation.
+All tags with compulsory arguments were correctly used.
+All 316 non-named arguments are documented.
+No undefined arguments were found.
+All available arguments of functions are used in their HTML tables.
+All arguments used in the HTML tables are documented.
+All non-deprecated functions have @usage.
+All 292 functions call themselves in their @usage.
+All 292 functions do not have any error in their @usage.
+All @tabular are correctly described.
+No invalid tags were found in the documentation.
+All images are correctly used.
+All 305 links were correctly built.
+All 22 examples are correctly documented.
+Summing up, all the documentation was successfully built.
+```
 
 ### Execution Tests
 
-Execution tests ensure that individual runs of TerraME work properly. It execute TerraME with different arguments and redirect the output to a log file that needs to be compared with a ...
+Execution tests ensure that individual runs of TerraME work properly. 
+It basically verifies if the files in `src/lua` are correctly implemented, testing TerraME with options like `-doc`, `-test`, `-build`, traceback in scripts with error, and so one.
+To do so, it executes TerraME with different arguments and redirect the output to a temporary file that needs to be compared with a log file.
 
-Execution tests basically verify if the files in `src/lua` are correctly implemented, testing TerraME with options like `-doc`, `-test`, `-build`, traceback in scripts with error, and so one.
-
-These tests are stored in folder `test`. This folder contains the following files and folders:
+Execution tests are stored in folder `test`. This folder contains the following files and folders:
 
 * `commands.lua`: Script that describe all tests to be executed. See below.
 * `config`: A set of config files to be used in tests for `-test`.
-* `config.lua`: A file with information to connect to a database.
+* `config.lua`: A file with information to connect to a database. You should edit it with your own information.
 * `log`: Folder with all log files created by the tests.
-* `packages`: Folder with a set of packages to be tested. The objective of each package is described in its `description.lua`.
+* `packages`: Folder with a set of packages to be tested. The objective of each package is described in its `description.lua`. 
 * `remove.lua`: A Lua file that describes the files that need to be removed before executing the tests.
 * `run.lua`: A script to run all execution tests.
 * `scripts`: A folder with a set of scripts to be executed.
@@ -144,11 +202,11 @@ File `commands.lua` contains a set of tables. Each table has another set of tabl
 
 * `arg`: Additional arguments to the command line.
 * `config`: File in folder `config` that will be used in the tests.
-* `package`: Name of the package in folder `packages` that will be used.
+* `package`: Name of the package in folder `packages` that will be used. Each test that uses packages is executed twice. First with the package installed (`terrame/bin/packages/...`), and then as package stored in the current directory. Both tests will share the same log file.
 * `quantity`: Number of observers that will be created in the execution of a script.
 * `script`: Refers to a file in the folder `scripts`.
 
-`commands.lua` can also have a boolean variable called `show`. If it is true, then all command lines are shown when executing the tests.
+`commands.lua` can also have a boolean variable called `show`. If it is `true`, then all command lines are shown when executing the tests.
 
 When executing individual tests, the outputs are matched with log files, according to the name of the table. For example, table
 
@@ -161,17 +219,33 @@ mode = {
 }
 ```
 
-will use four log files: `log/mode-normal.log`, `log/mode-debug.log`, `log/mode-strict.log`, and `log/mode-quiet.log`.
+will use four log files: `log/mode-normal.log`, `log/mode-debug.log`, `log/mode-strict.log`, and `log/mode-quiet.log`. If some of these log files do not exist, the script will create it in the `log` folder and ask you to run the execution tests again. 
+When comparing the outputs with log files, some lines can be ignored according to their content. These lines are described in function `approximateLine()` in `run.lua`, where it allows an error of a given amount of characters according to some patterns. For example, lines that contain `seconds` might have five different characters.
+If some significant change was made in the source code of TerraME, such as adding new functions, some updates on the reports, or new verifications, some of the log files should be removed in order to be updated. Then, it is possible to use Source tree to see the changes in each log file.
+Note that the lines that should be ignored will be shown as different. Just discard the lines that should be ignored before commiting the changes.
+
+To run execution tests, use the following command:
 
 ```
 terrame -color run.lua
 ```
 
-Each test that uses packages is executed twice. First with the package installed (terrame/bin/packages/...), and then as package stored in the current directory. Both tests will use the same log file.
+If everything runs fine there will be no red line in the final report. The output will be something like:
 
-When comparing the outputs with log files, some lines can be ignored according to their content. These lines are described in function `approximateLine()` in `run.lua`, where it allows an error of a given amount of characters according to some patterns. For example, lines that contain `seconds` might have five different characters.
-
-If everything runs fine there will be no red line in the final report.
+```
+Execution test report:
+Tests were executed in 244 seconds.
+Results were saved in '.terramerun_ps11y'.
+All 104 commands were successfully executed.
+All 6 builds for installed packages were successfully executed.
+All 6 builds for local packages were successfully executed.
+All logs for installed packages are correct.
+All logs for local packages are correct.
+No log file was created.
+All observers are saved correctly.
+All files and packages are used at least once in the tests.
+Summing up, all tests were successfully executed.
+```
 
 ## Writing code and Commiting
 
