@@ -11,9 +11,34 @@ According with our references:
 
 ## Lets go to The Rules
 Only customized and mandatory rules will be described here. The others, feel free to use them.
+## Google C++ Style Guide
 ### Header Files
 #### Self-contained Headers
 Mandatory, Equal.
 #### The #define Guard 
 Mandatory, Customized.
-The format of the symbol name should be CLASSNAME_H, if name is composite CLASS_NAME_H.
+
+The format of the symbol name should be CLASSNAME_H, composite name CLASS_NAME_H.
+
+#### Inline Functions
+Mandatory, Equal.
+
+#### Function Parameter Ordering
+Mandatory, Equal.
+
+#### Names and Order of Includes
+Mandatory, Equal.
+
+### Scoping
+#### Namespace
+Mandatory, Equal.
+
+#### Nested Classes
+Mandatory, Equal.
+
+#### Nonmember, Static Member, and Global Functions
+Mandatory, Equal.
+
+#### Local Variable
+Mandatory, Equal.
+
