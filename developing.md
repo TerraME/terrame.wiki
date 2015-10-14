@@ -273,7 +273,8 @@ Function '+' implemented. Close #1234.
 ```
 
 When this commit is pushed into Github, the issue will be automatically closed, and a link in the issue will be created
-so one can see the changes in the source code to finish such task.
+so one can see the changes in the source code to finish such task. It is also possible to refer to an issue without closing
+it by ommiting `Close` before the issue number.
 
 <a name='Code'/>
 ##Rules for Writing TerraME Source Code
