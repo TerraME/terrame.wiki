@@ -1,6 +1,7 @@
 # Developing TerraME
 _Pedro R. Andrade, Rodrigo Avancini_
 
+<a name='Downloading'/>
 ## Downloading
 
 In order to work with Github, we recommend to use a client that helps a lot the development. We recomment two:
@@ -16,6 +17,7 @@ To download TerraME, add the following HTTPS address to the client:
 https://github.com/TerraME/terrame.git
 ```
 
+<a name='Folder'/>
 ## Folder structure
 
 TerraME has the following folder structure:
@@ -33,6 +35,7 @@ how this folder is organized in the documentation of [[Packages]].
 
 The root folder also has a file called `.gitignore`. It contains a list of files and folders that will be ignored by git.
 
+<a name='Issues'/>
 ## Issues
 
 Every issue must be written in English. As TerraME uses American english, it is recommended to use its grammar. Each issue must belong to one of the four labels below:
@@ -61,6 +64,7 @@ Non-task and non-question issues that will not be closed by a commit must have o
 2. **Duplicate**: There is another issue with the same objective.
 3. **Wontfix**: Something that is not an error anymore.
 
+<a name='Testing'/>
 ## Testing
 
 The protocol to test TerraME includes three steps:
@@ -252,14 +256,15 @@ All files and packages are used at least once in the tests.
 Summing up, all tests were successfully executed.
 ```
 
-## Writing code and Commiting
+<a name='Committing'/>
+## Committing
 
-Whenever one or more lines of a source code file is changed, the client
+Whenever one or more lines of a source code file is changed, the Github client
 shows them as uncommited.
 
-Every commit is local. It means that if you remove the root folder after some commits you will loose all the implementation.
+Every commit using Git is local. It means that if you remove the root folder after some commits you will loose all the implementation.
 After finishing a set of commits that conclude a given job, it is possible to _push_ the commits to Github. It is mandatory
-that **only code that passes in all tests should be pushed to Github**.
+that **only code that passes in all tests should be in a pull request**.
 
 Commits must refer to a given issue by including #. For example, if one writes:
 
@@ -270,29 +275,10 @@ Function '+' implemented. Close #1234.
 When this commit is pushed into Github, the issue will be automatically closed, and a link in the issue will be created
 so one can see the changes in the source code to finish such task.
 
+<a name='Code'/>
 ##Rules for Writing TerraME Source Code
 
 ### Lua code
-
-Whenever one or more lines of a source code file is changed, the client
-shows them as uncommited.
-
-Every commit is local. It means that if you remove the root folder after some commits you will loose all the implementation.
-After finishing a set of commits that conclude a given job, it is possible to _push_ the commits to Github. It is mandatory
-that **only code that passes in all tests should be pushed to Github**.
-
-Commits must refer to a given issue by including #. For example, if one writes:
-
-```
-Function '+' implemented. Close #1234.
-```
-
-When this commit is pushed into Github, the issue will be automatically closed, and a link in the issue will be created
-so one can see the changes in the source code to finish such task.
-
-##Rules for Writing TerraME Source Code
-
-# Lua code
 
 This section describes some rules to write Lua source code in TerraME. Its main usage is for TerraME developers, but it can also be used by modelers in general or package developers.
 

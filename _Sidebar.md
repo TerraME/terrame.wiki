@@ -13,8 +13,6 @@
   * [[Documentation|Packages#Documentation]]
   * [[Build Command|Packages#Build]]
 
-* [[Source Code Rules|Source-code]] 
-
 * [[Building and Configuring]]
   * [[Mac OSX Environment|Building-and-Configuring#mac-osx-environment]]
     * [[Building Installer|Building-and-Configuring#InstallerMac]]
@@ -23,6 +21,12 @@
 * [[Creating installers|Installers]]
 
 * [[Developing TerraME|developing]]
+  * [[Downloading|developing#Downloading]]
+  * [[Folder structure|developing#Folder]]
+  * [[Issues|developing#Issues]]
+  * [[Testing|developing#Testing]]
+  * [[Committing|developing#Committing]]
+  * [[Source code rules|developing#Code]]
 
 * [[Useful Lua functions|functions]]
 
