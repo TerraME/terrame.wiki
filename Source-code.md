@@ -1,5 +1,5 @@
 # TerraME C++ Style Guide
-TerraME C++ code uses [Google C++ Style Guide](https://google-styleguide.googlecode.com/svn/trunk/cppguide.html) with some clearance, not all rules are mandatory and some are cutomized. The TerraME is build in OO paradigm, so another style that help is [Code Conventions for the Java Programming Language](http://www.oracle.com/technetwork/java/javase/documentation/codeconventions-139411.html#16711), although other programming language the rules are almost the same.
+TerraME C++ code uses [Google C++ Style Guide](https://google-styleguide.googlecode.com/svn/trunk/cppguide.html) with some clearance, not all rules are mandatory and some are cutomized. The TerraME is build in OO paradigm, so another style that help is [Code Conventions for the Java Programming Language](http://www.oracle.com/technetwork/java/javase/documentation/codeconventions-139411.html#16711), although other programming language the rules are almost the same.  
 
 ## Why should use Style and Conventions
 According with our references:
@@ -10,35 +10,32 @@ According with our references:
 * Code conventions improve the readability of the software, allowing engineers to understand new code more quickly and thoroughly.
 
 ## Lets go to The Rules
-Only customized and mandatory rules will be described here. The others, feel free to use them.
+Only customized and not mandatory rules will be described here. The rest is mandatory. Just one rule isn't present in references, however it is the most used, all code should be written in English, don't forget this.
+
 ## Google C++ Style Guide
 ### Header Files
-#### Self-contained Headers
-Mandatory, Equal.
 #### The #define Guard 
-Mandatory, Customized.
+Customized.
 
 The format of the symbol name should be CLASSNAME_H, composite name CLASS_NAME_H.
 
-#### Inline Functions
-Mandatory, Equal.
+### Classes
+#### Explicit Constructors
+Not mandatory.
 
-#### Function Parameter Ordering
-Mandatory, Equal.
+#### Interfaces
+Use Interf suffix instead Interface. Note that the suffix not is mandatory.
 
-#### Names and Order of Includes
-Mandatory, Equal.
+### Google-Specific Magic
+#### Ownership and Smart Pointers
+Not mandatory.
 
-### Scoping
-#### Namespace
-Mandatory, Equal.
+### Other C++ Features
+#### Exceptions
+Not mandatory.
 
-#### Nested Classes
-Mandatory, Equal.
+#### Preincrement and Predecrement
+Not mandatory.
 
-#### Nonmember, Static Member, and Global Functions
-Mandatory, Equal.
-
-#### Local Variable
-Mandatory, Equal.
-
+#### Use of constexpr
+Not mandatory.
