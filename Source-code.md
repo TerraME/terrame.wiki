@@ -21,9 +21,11 @@ Java has others cool things that you can use in C++, read up all stuff and free 
 
 ## Google C++ Style Guide
 
-### Header Files
-#### The #define Guard 
-The format of the symbol name should be CLASSNAME_H, composite name CLASS_NAME_H.
+
+| Section     | Rule    |
+| --------|---------|
+| Header Files| The #define Guard (The format of the symbol name should be CLASSNAME_H, composite name CLASS_NAME_H.)|
+
 
 ### Classes
 #### Explicit Constructors
