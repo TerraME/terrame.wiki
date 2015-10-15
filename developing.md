@@ -77,6 +77,8 @@ They are described as follows.
 
 ### Unit Tests
 
+For basic information about test files, the verifications made in each test, and configuration files, see the document [[Building TerraME Packages|Packages#Tests]].
+
 Unit tests execute all the functions of TerraME and check if all source code lines were executed at least once (in fact, it does not check all lines because there are some source code lines that are ignored by the interpreted and so they need to be ignored by this check also). 
 These tests are stored in `base/tests`. It contains four folders:
 
@@ -139,8 +141,6 @@ No new log file was created.
 Summing up, all tests were successfully executed.
 ```
 
-For more information about configuration files and the test structure, see the document [[Building TerraME Packages|Packages#Tests]].
-
 During the implementation of an issue, if some function was added or removed, 
 you will need to change `tests/core/basics/Package.lua`, in `getPackage()`, which 
 counts the number of functions in base package.
@@ -153,7 +153,9 @@ the number of files in the `data` folder:
 
 ### Documentation
 
-Build the documentation again. It will check if all the functions and parameters are correctly documented, as well as run all the examples.
+For basic information about how to document each function and the verifications made, see the tutorial [[Building TerraME Packages|Packages#Documentation]].
+
+Build the documentation again is also a way to test TerraME. It will check if all the functions and parameters are correctly documented, as well as run all the examples.
 
 ```
 terrame -color -doc
