@@ -1,21 +1,15 @@
 # Developing TerraME
 _Pedro R. Andrade, Rodrigo Avancini_
 
-<a name='Downloading'/>
-## Downloading
+<a name='GitHub'/>
+## GitHub
+
+Before starting, we strongly recommend you to see videos about [GitHub](https://www.youtube.com/watch?v=U8GBXvdmHT4) and [Pull Requests](https://www.youtube.com/watch?v=81uKcXZoQ2A) and practice a little bit with one of the available projects in [githubschool](https://github.com/githubschool). The idea is to work with forks in your own GitHub account and create pull requests that will be accepted by the project manager.
 
 In order to work with Github, we recommend to use a client that helps a lot the development. We recomment two:
 
-- [Source tree](https://www.sourcetreeapp.com): A free client for Mac and Windows. After some time it asks you 
-to register but it is still free.
-- [Smartgit](http://www.syntevo.com/smartgit/): A non-free client for all operational systems. Although not
-free, we used it sucessfully without registering.
-
-To download TerraME, add the following HTTPS address to the client:
-
-```
-https://github.com/TerraME/terrame.git
-```
+- [Source tree](https://www.sourcetreeapp.com): A free client for Mac and Windows. After some time it asks you to register but it is still free.
+- [Smartgit](http://www.syntevo.com/smartgit/): A non-free client for all operational systems. Although not free, we used it sucessfully without registering.
 
 <a name='Folder'/>
 ## Folder structure
@@ -67,7 +61,7 @@ Non-task and non-question issues that will not be closed by a commit must have o
 <a name='Testing'/>
 ## Testing
 
-The protocol to test TerraME includes three steps:
+Once you have implemented something that worth to be verified, you will need to execute tests to make sure your changes work and it does not have some side effect. The protocol to test TerraME includes three steps:
 
 1. Unit tests,
 2. Documentation, and
@@ -258,26 +252,6 @@ All files and packages are used at least once in the tests.
 Summing up, all tests were successfully executed.
 ```
 
-<a name='Committing'/>
-## Committing
-
-Whenever one or more lines of a source code file is changed, the Github client
-shows them as uncommited.
-
-Every commit using Git is local. It means that if you remove the root folder after some commits you will loose all the implementation.
-After finishing a set of commits that conclude a given job, it is possible to _push_ the commits to Github. It is mandatory
-that **only code that passes in all tests should be in a pull request**.
-
-Commits must refer to a given issue by including #. For example, if one writes:
-
-```
-Function '+' implemented. Close #1234.
-```
-
-When this commit is pushed into Github, the issue will be automatically closed, and a link in the issue will be created
-so one can see the changes in the source code to finish such task. It is also possible to refer to an issue without closing
-it by ommiting `Close` before the issue number.
-
 <a name='Code'/>
 ## TerraME Style Guide
 
@@ -406,3 +380,22 @@ Coming back to Google C++ Style Guide, only customized and not mandatory rules w
 |**Naming** |_Use [Java Code Conventions](http://www.oracle.com/technetwork/java/javase/documentation/codeconventions-139411.html) instead_|
 |**Comments** | _Use the comments rules but together the syntax rules of the tool of documentation generator [to be defined]_|
 |**Formatting** |_Feel free to use Google or Java, both are cool._ **Line Length** (_Use 80 columns but with tolerance 90 at worst 100_) **Spaces vs. Tabs** (_Use tabs for indentation. Beware with fonts non-monospaced in IDE_) **Function Calls** (_Adjust with tabs and space not use only space_) **Conditionals** (_You must use also brace "{" in line below if_). **Loops and Switch Statements** (_Same as before also to for, while, switch, etc._) **Class Format** (_Do not use space before the keywords. You can use the same rule of brace "{" here too_) **Constructor Initializer Lists** (_Use tab and space not only spaces._) **Namespace Formatting** (_You can use the same rule of brace "{" here too_)|
+
+<a name='Committing'/>
+## Committing
+
+Whenever one or more lines of a source code file is changed, the Github client
+shows them as uncommited.
+
+Every commit using Git is local. It means that if you remove the root folder after some commits you will loose all the implementation.
+After finishing a set of commits that conclude a given job, it is possible to _push_ the commits to Github. It is mandatory
+that **only code that passes in all tests should be in a pull request**.
+
+Commits must refer to a given issue by including #. For example, if one writes:
+
+```
+Function '+' implemented. Close #1234.
+```
+
+When this commit is pushed into Github, the issue will be automatically closed when the pull request is accepted. A link in the issue will also be created
+so one can see the changes in the source code to finish such task. It is also possible to refer to an issue without closing it by ommiting `Close` before the issue number.
