@@ -26,12 +26,10 @@
   * [[Issues|developing#Issues]]
   * [[Testing|developing#Testing]]
   * [[Committing|developing#Committing]]
-  * [[Source code rules|developing#Code]]
+  * [[Source code style|developing#Code]]
 
 * [[Useful Lua functions|functions]]
 
 * [[Useful curl functions|curl]]
-
-* [[Source code|Source-code]]
 
 * [[Pdf versions]]
