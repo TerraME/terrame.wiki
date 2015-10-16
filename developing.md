@@ -369,7 +369,7 @@ function round(...) end
 
 TerraME C++ code uses [Google C++ Style Guide](https://google-styleguide.googlecode.com/svn/trunk/cppguide.html) with some clearance. Not all rules are mandatory and some are cutomized. The TerraME is build in OO paradigm, so another style that help is [Code Conventions for the Java Programming Language](http://www.oracle.com/technetwork/java/javase/documentation/codeconventions-139411.html). There are similar rules for other programming languages. Although Google Style is our main reference, the naming rules aren't cool. We prefer Java, just remember that Java has its peculiarities, so you will not to need them. Java has others cool things that you can use in C++. So read up all stuff and free your mind!
 
-Coming back to Google C++ Style Guide, only customized and not mandatory rules will be described here. The rest is mandatory. Remember all code must be written in English, don't forget this. The customised and not mandatory rules are as follows:
+Coming back to Google C++ Style Guide, only customized and not mandatory rules will be described here. **The rest is mandatory.** Remember all code must be written in English, don't forget this. The customised and not mandatory rules are as follows:
 
 | Section     | Rule    |
 | --------|---------|
