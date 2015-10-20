@@ -64,8 +64,9 @@ Non-task and non-question issues that will not be closed by a commit must have o
 Once you have implemented something that worth to be verified, you will need to execute tests to make sure your changes work and it does not have some side effect. The protocol to test TerraME includes three steps:
 
 1. Unit tests,
-2. Documentation, and
-3. Execution tests.
+2. Documentation,
+3. Execution tests, and (possibly)
+4. Repository tests.
 
 They are described as follows.
 
@@ -187,13 +188,17 @@ All 22 examples are correctly documented.
 Summing up, all the documentation was successfully built.
 ```
 
-### Execution Tests
+### Execution and Repository Tests
 
 Execution tests ensure that individual runs of TerraME work properly. 
 It basically verifies if the files in `src/lua` are correctly implemented, testing TerraME with options like `-doc`, `-test`, `-build`, traceback in scripts with error, and so one.
 To do so, it executes TerraME with different arguments and redirect the output to a temporary file that needs to be compared with a log file.
 
-Execution tests are stored in folder `test`. This folder contains the following files and folders:
+Repository tests make sure that all the [official packages](http://www.terrame.org/packages) work properly. 
+It downloads, installs, and tests all those packages. Note that this kind of test should be executed only when the 
+implemented changes guarantee backward compatibility.
+
+Execution tests as well as repository tests are stored in folder `test`. This folder contains the following files and folders:
 
 * `commands.lua`: Script that describe all tests to be executed. See below.
 * `config`: A set of config files to be used in tests for `-test`.
@@ -201,6 +206,8 @@ Execution tests are stored in folder `test`. This folder contains the following 
 * `log`: Folder with all log files created by the tests.
 * `packages`: Folder with a set of packages to be tested. The objective of each package is described in its `description.lua`. 
 * `remove.lua`: A Lua file that describes the files that need to be removed before executing the tests.
+* `repos`: Folder with all log files created by repository tests.
+* `repository.lua`: A script to run all repository tests.
 * `run.lua`: A script to run all execution tests.
 * `scripts`: A folder with a set of scripts to be executed.
 
@@ -249,6 +256,30 @@ All logs for local packages are correct.
 No log file was created.
 All observers are saved correctly.
 All files and packages are used at least once in the tests.
+Summing up, all tests were successfully executed.
+```
+
+To run repository tests, use the following command:
+
+```
+terrame -color repository.lua
+```
+
+This test executes the following steps:
+1. Copy the already installed packages to a separate folder;
+2. Download, install, and verify the packages (`-test` and `-doc`);
+3. Rolls back the original installed packages.
+
+If everything runs fine there will be no red line in the final report. 
+The output will be something like:
+
+```
+Repository test report:
+Tests were executed in 794 seconds.
+The repository has 4 packages.
+Results were saved in '.terramerepository_HoJkO'.
+No repos log file was created.
+All verifications were successfully executed.
 Summing up, all tests were successfully executed.
 ```
 
