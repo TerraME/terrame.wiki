@@ -266,10 +266,13 @@ terrame -color repository.lua
 ```
 
 This test executes the following steps:
+
 1. Copy the already installed packages to a separate folder;
 2. Download, install, and verify the packages (`-test` and `-doc`);
 3. Rolls back the original installed packages.
 
+Repository tests have the same strategy of log files from execution tests. If some
+verification does not match the log files then an error will be shown.
 If everything runs fine there will be no red line in the final report. 
 The output will be something like:
 
