@@ -65,8 +65,9 @@ Once you have implemented something that worth to be verified, you will need to 
 
 1. Unit tests,
 2. Documentation,
-3. Execution tests, and (possibly)
-4. Repository tests.
+3. Execution tests,
+4. Repository tests (possibly), and
+5. Visual tests.
 
 They are described as follows.
 
@@ -285,6 +286,30 @@ No repos log file was created.
 All verifications were successfully executed.
 Summing up, all tests were successfully executed.
 ```
+
+### Visual tests
+
+Visual tests are the last step to guarantee that a release is correct. These tests need to be executed manually with the graphical
+interface to handle packages. Execute the following tests:
+
+|Test procedure| Expected results|
+|Install TerraME.|TerraME should be successfully installed.|
+|Run the graphical interface.| A graphical interface should be shown with eight buttons (one disabled) and three comboboxes (one disabled).|
+|Click in `About`.|A message should be shown with the description of base package.|`
+|Click in `Documentation`.|A web browser should be open with the main documentation of TerraME.|
+|Select example `sir-basic` and then click `Run`.|A chart should be shown with three lines. The graphical interface should not be able to get any commands.|
+|Close the chart.|The graphical interface should be able again to get commands.|
+|Make sure that MySQL is installed and running in your machine. Click in `Databases`. Confirm installation. Select database connection parameters and click ok. |After some time, you will get a message "Databases succesfully installed". In the mean time, the graphical interface should not be able to get any commands.|
+|Click in `Install package`. Select package `sysdyn` and press `Install`.| A message will be shown: `Package 'sysdyn' successfully installed. Additional packages were also installed: - 'sci'.`|
+|Download [package ca version 0.1](https://github.com/pedro-andrade-inpe/ca/releases/download/0.1/ca_0.1.zip). Click in `Install local package`, select the downloaded package and then click in `Open`.| A message will be shown: `Package 'ca' successfully installed.` After pressing ok package ca will be selected and `Configure` button will be enabled.|
+|Click in `Install package`. Select package `ca` and press `Install`.| A message will be shown: `Package 'ca' successfully installed.`
+|Click in `About`.|A message should be shown with the description of ca package.|`
+|Click in `Documentation`.|A web browser should be open with the main documentation of ca package.|
+|Select one package and repeat the two previous commands.|The same results for such package.|
+|Click in `Install package`. Select package `ca`.| `Install` button will be disabled.|
+|Select package `sysdyn`. Select Model `Predator Prey`. Click in `Configure`. Change `Final Time` to 200. Click in `Time Series`. Click in `Run`.|A single chart will be shown with a circular shape.|
+|Close the wireless connection (if any) and remove the network cable (if connected). Press `Install package`.|An error message will be shown: `Could not download the package list. [...]`.|
+|Press `Quit` button. | TerraME should exit without any error.|
 
 <a name='Code'/>
 ## TerraME Style Guide
