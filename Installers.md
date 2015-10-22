@@ -23,6 +23,8 @@ If `libqtluae` was updated, execute:
 install_name_tool -id @executable_path/../lib/libqtluae.0.1.dylib libqtluae.0.1.dylib 
 install_name_tool -change ../lib/libqtlua.dylib @executable_path/../lib/libqtlua.dylib libqtluae.0.1.dylib 
 install_name_tool -change /usr/lib/libSystem.B.dylib @executable_path/../lib/libSystem.B.dylib libqtluae.0.1.dylib
+install_name_tool -change /opt/local/Library/Frameworks/QtCore.framework/Versions/5/QtCore /usr/local/opt/qt5/lib/QtCore.framework/QtCore libqtluae.0.1.dylib
+
 ```
 
 * Copy the content of `src/lua` folder to `terrame/bin/lua`
