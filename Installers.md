@@ -16,6 +16,15 @@ install_name_tool -change /opt/local/Library/Frameworks/QtCore.framework/Version
 install_name_tool -change /opt/local/Library/Frameworks/QtGui.framework/Versions/5/QtGui /usr/local/opt/qt5/lib/QtGui.framework/QtGui terrame
 install_name_tool -change /opt/local/Library/Frameworks/QtWidgets.framework/Versions/5/QtWidgets /usr/local/opt/qt5/lib/QtWidgets.framework/QtWidgets terrame
 ```
+
+If `libqtluae` was updated, execute:
+
+```
+install_name_tool -id @executable_path/../lib/libqtluae.0.1.dylib libqtluae.0.1.dylib 
+install_name_tool -change ../lib/libqtlua.dylib @executable_path/../lib/libqtlua.dylib libqtluae.0.1.dylib 
+install_name_tool -change /usr/lib/libSystem.B.dylib @executable_path/../lib/libSystem.B.dylib libqtluae.0.1.dylib
+```
+
 * Copy the content of `src/lua` folder to `terrame/bin/lua`
 * Copy `src/base` folder to `terrame/bin/packages`
 * Remove `terrame/bin/packages/base/snapshots/*`
