@@ -302,7 +302,7 @@ interface to handle packages. Execute the following tests:
 |Close the chart.|The graphical interface should be able again to get commands.|
 |Make sure that MySQL is installed and running in your machine. Click in `Databases`. Confirm installation. Select **wrong** database connection parameters and click ok. |A message will be shown: `Error: Wrong database connection parameters!`|
 |Click in `Databases`. Confirm installation. Select database connection parameters and click ok. |After some time, you will get a message `Databases successfully installed`. In the mean time, the graphical interface should not be able to get any commands.|
-|Click in `Install package`. Select package `sysdyn` and press `Install`.| A message will be shown: `Package 'sysdyn' successfully installed. Additional packages were also installed: - 'sci'.`|
+|Click in `Install package`. Select package `sysdyn` and press `Install`.| A message will be shown: `Package 'sysdyn' successfully installed. One additional dependency package was installed: - 'sci'.`|
 |Download [package ca version 0.1](https://github.com/pedro-andrade-inpe/ca/releases/download/0.1/ca_0.1.zip). Click in `Install local package`, select the downloaded package and then click in `Open`.| A message will be shown: `Package 'ca' successfully installed.` After pressing ok package ca will be selected and `Configure` button will be enabled.|
 |Click in `Install package`. Select package `ca` and press `Install`.| A message will be shown: `Package 'ca' successfully installed.`
 |Click in `About`.|A message should be shown with the description of ca package.|`
