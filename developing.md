@@ -305,11 +305,12 @@ interface to handle packages. Execute the following tests:
 |Click in `Install package`. Select package `sysdyn` and press `Install`.| A message will be shown: `Package 'sysdyn' successfully installed. One additional dependency package was installed: - 'sci'.`|
 |Download [package ca version 0.1](https://github.com/pedro-andrade-inpe/ca/releases/download/0.1/ca_0.1.zip). Click in `Install local package`, select the downloaded package and then click in `Open`.| A message will be shown: `Package 'ca' successfully installed.` After pressing ok package ca will be selected and `Configure` button will be enabled.|
 |Click in `Install package`. Select package `ca` and press `Install`.| A message will be shown: `Package 'ca' successfully installed.`
+|Click in `Install package`. Select package `ca`.| `Install` button will be disabled. The main screen will be disabled.|
+|Click in `Cancel`.|The main screen will be enabled again.|
 |Click in `About`.|A message should be shown with the description of ca package.|`
 |Click in `Documentation`.|A web browser should be open with the main documentation of ca package.|
 |Select one package and repeat the two previous commands.|The same results for such package.|
-|Click in `Install package`. Select package `ca`.| `Install` button will be disabled.|
-|Select package `sysdyn`. Select Model `Predator Prey`. Click in `Configure`. Change `Final Time` to 200. Click in `Time Series`. Click in `Run`.|A single chart will be shown with a circular shape.|
+|Select package `sysdyn`. Select Model `Predator Prey`. Click in `Configure`. Change `Final Time` to 200. Click to disable `Time Series`. Click in `Run`.|A single chart will be shown with a circular shape.|
 |Close the wireless connection (if any) and remove the network cable (if connected). Press `Install package`.|An error message will be shown: `Could not download the package list. [...]`.|
 |Press `Quit` button. | TerraME should exit without any error.|
 
