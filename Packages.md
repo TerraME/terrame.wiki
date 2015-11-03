@@ -471,7 +471,7 @@ Examples are documented using the tag `@example`.
 -- @example <text>
 ```
 
-The `<text>` describes the example. This argument does not require the `---` in the beginning of the comment. Examples can also have tags `@arg`, describing global values that could be used as arguments for the script. 
+The `<text>` describes the example. This argument does not require the `---` in the beginning of the comment. It is possible to use character `\` to separate paragraphs in the description of an example. Examples can also have tags `@arg`, describing global values that could be used as arguments for the script. 
 
 ###Building documentation
 The command to build the documentation of a package is:
