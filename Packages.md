@@ -229,7 +229,9 @@ function round(num, idp)
 end 
 ```
 
-The first sentence between `---` and the first period will be the resume. The other sentences until the first tag `@` belong to the description of the function. This documentation uses two tags:
+The first sentence between `---` and the first period will be the resume. The other sentences until the first tag `@` belong to the description of the function. It is possible to use character `\` to separate paragraphs in the description of a function.
+
+The documentation above uses two tags:
 
 ```lua
 -- @arg <argument> <text>
