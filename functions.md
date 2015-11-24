@@ -2,6 +2,32 @@
 
 The descriptions described in this document were extracted from [[Programming in Lua|http://www.lua.org/pil/]].
 
+* `debug.getinfo`: The main introspective function in the debug library is the `debug.getinfo` function. Its first parameter may be a function or a stack level. When you call `debug.getinfo(foo)` for some function `foo`, you get a table with some data about that function. The table may have the following fields:
+  * `source`: Where the function was defined. If the function was defined in a string (through `loadstring`), source is that string. If the function was defined in a file, source is the file name prefixed with a `@`.
+  * `short_src`: A short version of source (up to 60 characters), useful for error messages.
+  * `linedefined`: The line of the source where the function was defined.
+  * `what:` What this function is. Options are `"Lua"` if foo is a regular Lua function, `"C"` if it is a C function, or `"main"` if it is the main part of a Lua chunk.
+  * `name`: A reasonable name for the function.
+  * `namewhat`: What the previous field means. This field may be `"global"`, `"local"`, `"method"`, `"field"`, or `""` (the empty string). The empty string means that Lua did not find a name for the function.
+  * `nups`: Number of upvalues of that function.
+  * `func`: The function itself that is active at that level.
+
+   When foo is a C function, Lua does not have much data about it. For such functions, only the fields `what`, `name`, and `namewhat` are relevant.
+   When you call `debug.getinfo(n)` for some number `n`, you get data about the function active at that stack level. For instance, if `n` is `1`, you get data about the function doing the call. (When `n` is `0`, you get data about getinfo itself, a C function). If n is larger than the number of active functions in the stack, `debug.getinfo` returns `nil`. When you query an active function, calling `debug.getinfo` with a number, the result table has an extra field, `currentline`, with the line where the function is at that moment.
+
+* `debug.sethook`: The hook mechanism of the debug library allows us to register a function that will be called at specific events as your program runs. There are four kinds of events that can trigger a hook:
+  1. call events happen every time Lua calls a function; 
+  2. return events happen every time a function returns; 
+  3. line events happen when Lua starts executing a new line of code; and 
+  4. count events happen after a given number of instructions.
+   Lua calls hooks with a single argument, a string describing the event that generated the call: `"call"`, `"return"`, `"line"`, or `"count"`. Moreover, for line events, it also passes a second argument, the new line number. We can always use `debug.getinfo` to get more information inside a hook.
+
+   To register a hook, we call `debug.sethook` with two or three arguments:
+
+  1. a user-defined hook function, that gets the event activated (first argument) and the line number (second argument);
+  2. a string that describes the events we want to monitor; and 
+  3. an optional argument is a number that describes at what frequency we want to get count events. To monitor the call, return, and line events, we add their first letters (`c`, `r`, or `l`) in the mask string. To monitor the count event, we simply supply a counter as the third argument. To turn off hooks, we call `debug.sethook` with no arguments.
+
 * `dofile`: Loads a given file, adding all the global objects to `_G`. It works as an auxiliary function for `loadfile`, as in the example below:
 
    ```lua
