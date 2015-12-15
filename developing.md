@@ -413,11 +413,17 @@ switch(data, "strategy"): caseof {
 
 **XXIV:** After a line that stops the simulation with one error there should not exist any command but an `end`.
 
-**XXV:** Every line that contains an `end` should be follwed by an empty line, or by a line with `elseif`, `else`, or another `end`. Every line that contains an `}` should be follwed by an empty line, or by a line with another `}` (unless the table was started in the same line).
+**XXV:** Every line that contains an `end` should obey one and only one of the rules below:
 
-**XXVI:** An empty line should be used in the _end_ of a group of commands, not in the _beginning_. For example, there should not exist an empty line just after the declaration of a function, or between a comment and the source code it refers.
+* end with a comma (`,`)
+* be followed by an empty line, 
+*  be followed by a line with `elseif`, `else`, or another `end`.
 
-**XXVII:** Global functions should be declared without using `=`. This way, code below:
+**XXVI:** Every line that contains a `}` should be follwed by an empty line, or by a line that ends with another `}` (unless the table was started in the same line).
+
+**XXVII:** An empty line should be used in the _end_ of a group of commands, not in the _beginning_. For example, there should not exist an empty line just after the declaration of a function, or between a comment and the source code it refers.
+
+**XXVIII:** Global functions should be declared without using `=`. This way, code below:
 ```lua
 round = function(...) end
 ```
@@ -426,7 +432,7 @@ should be:
 function round(...) end
 ```
 
-**XXVIII:** Functions of a file should be declared in alphabetical order whenever possible.
+**XXIX:** Functions of a file should be declared in alphabetical order whenever possible.
 
 ### C++
 
