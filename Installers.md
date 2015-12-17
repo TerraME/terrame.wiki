@@ -28,10 +28,10 @@ install_name_tool -change /opt/local/Library/Frameworks/QtWidgets.framework/Vers
 install_name_tool -change /opt/local/Library/Frameworks/QtGui.framework/Versions/5/QtGui /usr/local/opt/qt5/lib/QtGui.framework/QtGui libqtluae.0.1.dylib
 ```
 
-* Copy the content of `src/lua` folder to `terrame/bin/lua`
-* Copy `src/base` folder to `terrame/bin/packages`
+* Copy the content of `src/lua` directory to `terrame/bin/lua`
+* Copy `src/base` directory to `terrame/bin/packages`
 * Remove `terrame/bin/packages/base/snapshots/*`
-* Copy `src/luadoc` folder to `terrame/bin/packages`
+* Copy `src/luadoc` directory to `terrame/bin/packages`
 * Copy `libqtluae.0.1.dylib` to `terrame/bin`
 * Update link `qtluae.so` to `libqtluae.0.1.dylib` in `terrame/bin`
 * Tar again with the new version name.

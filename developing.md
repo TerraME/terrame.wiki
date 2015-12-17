@@ -14,10 +14,10 @@ In order to work with Github, we recommend to use a client that helps a lot the 
 <a name='Folder'/>
 ## Folder structure
 
-TerraME has the following folder structure:
+TerraME has the following directory structure:
 
 * `base`: The basic package, implementing all Lua types (Agent, Cell, CellularSpace, and so one). See
-how this folder is organized in the documentation of [[Packages]].
+how this directory is organized in the documentation of [[Packages]].
 * `build`: Folder with scripts to compile TerraME.
 * `dependencies`: Source code of some dependencies.
 * `installer`: Scripts to build installers.
@@ -27,7 +27,7 @@ how this folder is organized in the documentation of [[Packages]].
 * `src`: The internal source code of TerraME.
 * `test`: Folder with packages and scripts for execution tests.
 
-The root folder also has a file called `.gitignore`. It contains a list of files and folders that will be ignored by git.
+The root directory also has a file called `.gitignore`. It contains a list of files and directories that will be ignored by git.
 
 <a name='Issues'/>
 ## Issues
@@ -76,16 +76,16 @@ They are described as follows.
 For basic information about test files, the verifications made in each test, and configuration files, see the document [[Building TerraME Packages|Packages#Tests]].
 
 Unit tests execute all the functions of TerraME and check if all source code lines were executed at least once (in fact, it does not check all lines because there are some source code lines that are ignored by the interpreted and so they need to be ignored by this check also). 
-These tests are stored in `base/tests`. It contains four folders:
+These tests are stored in `base/tests`. It contains four directories:
 
 1. `core`: Basic tests to all functions that do not use database nor graphical interface.
-2. `database`: Tests that need to access external files or databases. For instance, tests that read CSV files need to be stored in this folder.
-3. `internal`: Contains tests related to folder `src/lua`, that do not belong to base package and cannot have source code lines verified.
+2. `database`: Tests that need to access external files or databases. For instance, tests that read CSV files need to be stored in this directory.
+3. `internal`: Contains tests related to directory `src/lua`, that do not belong to base package and cannot have source code lines verified.
 4. `observer`: Stores all tests that use observers.
 
-Each of them have two internal folders, `basic`, with tests that run correctlu, and `alternative`, with tests that produce errors.
+Each of them have two internal directories, `basic`, with tests that run correctlu, and `alternative`, with tests that produce errors.
 
-Before running Unit tests, you will need to create two files in your current folder. The first file must be called `config.lua`, with information about database connection (user, host, and so on). An example of a file is shown below:
+Before running Unit tests, you will need to create two files in your current directory. The first file must be called `config.lua`, with information about database connection (user, host, and so on). An example of a file is shown below:
 
 ```lua
 password = ""
@@ -119,7 +119,7 @@ Tests were executed in 797.51 seconds.
 Snapshots were saved in '.terrametmp_KBh7R'.
 No print() calls were found when loading the package.
 No variable is overwritten when loading the package.
-There are no invalid files or folders in folder 'tests'.
+There are no invalid files or directories in directory 'tests'.
 All asserts were executed at least once.
 All 494972 asserts were executed successfully.
 All 492 tested functions do not have any unexpected execution error.
@@ -141,7 +141,7 @@ During the implementation of an issue, if some function was added or removed,
 you will need to change `tests/core/basics/Package.lua`, in `getPackage()`, which 
 counts the number of functions in base package.
 If some data file was added or removed, you will need to change the following functions, that count
-the number of files in the `data` folder:
+the number of files in the `data` directory:
 
 - `tests/core/basics/Utils.lua`, in function `forEachFile()`,
 - `tests/core/basics/FileSystem.lua`, in functions `dir()` and `runCommand()`, and
@@ -199,7 +199,7 @@ Repository tests make sure that all the [official packages](http://www.terrame.o
 It downloads, installs, and tests all those packages. Note that this kind of test should be executed only when the 
 implemented changes guarantee backward compatibility.
 
-Execution tests as well as repository tests are stored in folder `test`. This folder contains the following files and folders:
+Execution tests as well as repository tests are stored in directory `test`. This directory contains the following files and directories:
 
 * `commands.lua`: Script that describe all tests to be executed. See below.
 * `config`: A set of config files to be used in tests for `-test`.
@@ -210,15 +210,15 @@ Execution tests as well as repository tests are stored in folder `test`. This fo
 * `repos`: Folder with all log files created by repository tests.
 * `repository.lua`: A script to run all repository tests.
 * `run.lua`: A script to run all execution tests.
-* `scripts`: A folder with a set of scripts to be executed.
+* `scripts`: A directory with a set of scripts to be executed.
 
 File `commands.lua` contains a set of tables. Each table has another set of tables that describe individual tests. These internal tables might contain a set of parameters:
 
 * `arg`: Additional arguments to the command line.
-* `config`: File in folder `config` that will be used in the tests.
-* `package`: Name of the package in folder `packages` that will be used. Each test that uses packages is executed twice. First with the package installed (`terrame/bin/packages/...`), and then as package stored in the current directory. Both tests will share the same log file.
+* `config`: File in directory `config` that will be used in the tests.
+* `package`: Name of the package in directory `packages` that will be used. Each test that uses packages is executed twice. First with the package installed (`terrame/bin/packages/...`), and then as package stored in the current directory. Both tests will share the same log file.
 * `quantity`: Number of observers that will be created in the execution of a script.
-* `script`: Refers to a file in the folder `scripts`.
+* `script`: Refers to a file in the directory `scripts`.
 
 `commands.lua` can also have a boolean variable called `show`. If it is `true`, then all command lines are shown when executing the tests.
 
@@ -233,7 +233,7 @@ mode = {
 }
 ```
 
-will use four log files: `log/mode-normal.log`, `log/mode-debug.log`, `log/mode-strict.log`, and `log/mode-quiet.log`. If some of these log files do not exist, the script will create it in the `log` folder and ask you to run the execution tests again. 
+will use four log files: `log/mode-normal.log`, `log/mode-debug.log`, `log/mode-strict.log`, and `log/mode-quiet.log`. If some of these log files do not exist, the script will create it in the `log` directory and ask you to run the execution tests again. 
 When comparing the outputs with log files, some lines can be ignored according to their content. These lines are described in function `approximateLine()` in `run.lua`, where it allows an error of a given amount of characters according to some patterns. For example, lines that contain `seconds` might have five different characters.
 If some significant change was made in the source code of TerraME, such as adding new functions, some updates on the reports, or new verifications, some of the log files should be removed in order to be updated. Then, it is possible to use your favorite Github client to see the changes in each log file.
 Note that the lines that should be ignored will be shown as different. Just discard the lines that should be ignored before commiting the changes.
@@ -268,7 +268,7 @@ terrame -color repository.lua
 
 This test executes the following steps:
 
-1. Copy the already installed packages to a separate folder;
+1. Copy the already installed packages to a separate directory;
 2. Download, install, and verify the packages (`-test` and `-doc`);
 3. Rolls back the original installed packages.
 
@@ -456,7 +456,7 @@ Coming back to Google C++ Style Guide, only customized and not mandatory rules w
 Whenever one or more lines of a source code file is changed, the Github client
 shows them as uncommited.
 
-Every commit using Git is local. It means that if you remove the root folder after some commits you will loose all the implementation.
+Every commit using Git is local. It means that if you remove the root directory after some commits you will loose all the implementation.
 After finishing a set of commits that conclude a given job, it is possible to _push_ the commits to Github. It is mandatory
 that **only code that passes in all tests should be in a pull request**.
 

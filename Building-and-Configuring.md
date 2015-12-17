@@ -10,7 +10,7 @@ This small tutorial is a guide that describes the steps to build and configure T
 * Qwt 6.1 (http://qwt.sourceforge.net)
 * QT 5.3 (http://qt-project.org/qt5)
 * Protocol Buffers Library (https://developers.google.com/protocol-buffers/)
-* QtLua 2.0 (Customized version Found in dependencies folder, in TerraME workspace)
+* QtLua 2.0 (Customized version Found in dependencies directory, in TerraME workspace)
 * QtLua-Extras (https://github.com/gqueiroz/qtluae)
 
 ***
@@ -28,15 +28,15 @@ Thus, the steps to build TerraME on Mac OSX are:
 4. Through the following command, install cmake tool: `sudo port install cmake`
 5. Through the following command, install Lua language and libraries:
 `sudo port install lua`;
-6. Build and install TerraLib 4.2. If you prefer, the compiled binaries of TerraLib for Mac OSX 10.9 or greater can be found in (https://drive.google.com/file/d/0B_6-KQGSEgMVR3ZSV2NkQUhGd1k/view?usp=sharing). Just copy the contents of the folder 'include' to '/usr/local/include' and the contents of the folder 'lib' to the folder '/usr/local/lib'.
+6. Build and install TerraLib 4.2. If you prefer, the compiled binaries of TerraLib for Mac OSX 10.9 or greater can be found in (https://drive.google.com/file/d/0B_6-KQGSEgMVR3ZSV2NkQUhGd1k/view?usp=sharing). Just copy the contents of the directory 'include' to '/usr/local/include' and the contents of the directory 'lib' to the directory '/usr/local/lib'.
 7. Through the following command, install mysql: `sudo port install mysql55-server`;
 8. Through the following command, install libJpeg: `sudo port install jpeg`;
 9. Through the following command, install Qt5: `sudo port install qt5-mac`;
 10. Download qwt 6.1, available in http://sourceforge.net/projects/qwt/files/qwt/, build and install it. The instructions for building and install qwt 6.1 can be found in the file qwt-6.1.x/doc/html/qwtinstall.html, and in the web page http://qwt.sourceforge.net/qwtinstall.html;
 11. Through the following command, install Protocol buffers library and compiler: `sudo port install protobuf-cpp`;
-12. The customized QtLua needed by TerraME can be found in TerraME workspace, in the folder terrame/dependencies/libqtlua-2.0. To build and install it, follow the steps below: 
+12. The customized QtLua needed by TerraME can be found in TerraME workspace, in the directory terrame/dependencies/libqtlua-2.0. To build and install it, follow the steps below: 
 
-    12.1. Set the cmake variable CMAKE_BUILD_TYPE to 'Release' and CMAKE_INSTALL_PREFIX to the path where you want to install the QtLua Library. It can be done through the CMake User Interface or through the command line, when you run the cmake. The cmake sources (CMakeLists.txt) of QtLua can be found in the folder root folder libqtlua-2.0/. Thus, the command to set these variables and run cmake through the command line is: `cmake -DCMAKE_BUILD_TYPE:STRING="Release" -DCMAKE_INSTALL_PREFIX:PATH="<path_to_install_destination>" <path_to_qtluae_cmake_sources>`;
+    12.1. Set the cmake variable CMAKE_BUILD_TYPE to 'Release' and CMAKE_INSTALL_PREFIX to the path where you want to install the QtLua Library. It can be done through the CMake User Interface or through the command line, when you run the cmake. The cmake sources (CMakeLists.txt) of QtLua can be found in the directory root directory libqtlua-2.0/. Thus, the command to set these variables and run cmake through the command line is: `cmake -DCMAKE_BUILD_TYPE:STRING="Release" -DCMAKE_INSTALL_PREFIX:PATH="<path_to_install_destination>" <path_to_qtluae_cmake_sources>`;
 
     12.2. Build QtLua library using `make`. If you want to compile it in parallel, to make it fastar, use the command `make -j k`, where k is the number of cores to be used in the compilation. If k is not passed, it will use all the cores available;
 
@@ -44,15 +44,15 @@ Thus, the steps to build TerraME on Mac OSX are:
 
 13. The QtLua-extras library can be found in the github repository https://github.com/gqueiroz/qtluae. Download it, build and install through the following steps:
 
-    13.1. Set the cmake variable CMAKE_BUILD_TYPE to 'Release' and CMAKE_INSTALL_PREFIX to the path where you want to install QtLua-extras. It can be done through the CMake User Interface or through the command line, when you run the cmake. The cmake sources (CMakeLists.txt) of QtLua-extras can be found in the folder qtluae/build/cmake. Thus, the command to set these variables and run cmake through the command line is: `cmake -DCMAKE_BUILD_TYPE:STRING="Release" -DCMAKE_INSTALL_PREFIX:PATH="<path_to_install_destination>" <path_to_qtluae_cmake_sources>`;
+    13.1. Set the cmake variable CMAKE_BUILD_TYPE to 'Release' and CMAKE_INSTALL_PREFIX to the path where you want to install QtLua-extras. It can be done through the CMake User Interface or through the command line, when you run the cmake. The cmake sources (CMakeLists.txt) of QtLua-extras can be found in the directory qtluae/build/cmake. Thus, the command to set these variables and run cmake through the command line is: `cmake -DCMAKE_BUILD_TYPE:STRING="Release" -DCMAKE_INSTALL_PREFIX:PATH="<path_to_install_destination>" <path_to_qtluae_cmake_sources>`;
 
     13.2. Build QtLua-extras using `make`. If you want to compile it in parallel, to make it fastar, use the command `make -j k`, where k is the number of cores to be used in the compilation. If k is not passed, it will use all the cores available;
 
     13.3. Install QtLua-extras through the command `make install`.
 
-    13.4. Create the folder where Lua searches for libraries: `mkdir -p /opt/local/lib/lua/5.2`
+    13.4. Create the directory where Lua searches for libraries: `mkdir -p /opt/local/lib/lua/5.2`
 
-    13.5. Create a symbolic link for libqtluae `ln -s /usr/local/lib/libqtluae.dylib /opt/local/lib/lua/5.2/qtluae.so`. If folder `/opt/local/lib/lua/5.2/` does not exist create it before the link.
+    13.5. Create a symbolic link for libqtluae `ln -s /usr/local/lib/libqtluae.dylib /opt/local/lib/lua/5.2/qtluae.so`. If directory `/opt/local/lib/lua/5.2/` does not exist create it before the link.
 
 14. After the installation of all the dependencies, you must generate the builder for building TerraME through cmake and then build it. Follow the steps bellow:
     
@@ -63,27 +63,27 @@ Thus, the steps to build TerraME on Mac OSX are:
 
    ``` shell
        # Environment Variables needed by TerraME
-       TME_PATH=<path_to_TerraME_bin_folder>
+       TME_PATH=<path_to_TerraME_bin_directory>
        PATH=$PATH:$TME_PATH
        DYLD_FRAMEWORK_PATH=$DYLD_FRAMEWORK_PATH:<path_to_qwt_library>
-       DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:<path_to_QtLua_library>:<path_to_QtLua-extras_folder>
+       DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:<path_to_QtLua_library>:<path_to_QtLua-extras_directory>
        export TME_PATH PATH DYLD_FRAMEWORK_PATH DYLD_LIBRARY_PATH
    ```
-   The TME_PATH variable is used by TerraME to find it's Lua sources. The variable PATH is used by the system to find the TerraME executable, when it is called from any other folder or program. The variable DYLD_FRAMEWORK_PATH is used by the system to found qwt framework and others frameworks and link it with TerraME when executing it. Thus, if Qt or any other framework used by TerraME is installed in a folder that is not the system default, you must add its path to this variable. The variable DYLD_LIBRARY_PATH is used by the system to find any library that is not installed in the system's default folder. Thus, if you install any other dependence in a folder that is not the system's default, you must add its path to this variable. After the addition of the environment variables, you must reload the file `~/.profile`. There are two ways for doing that: closing Terminal and opening it again or executing the command `source ~/.profile`.
+   The TME_PATH variable is used by TerraME to find it's Lua sources. The variable PATH is used by the system to find the TerraME executable, when it is called from any other directory or program. The variable DYLD_FRAMEWORK_PATH is used by the system to found qwt framework and others frameworks and link it with TerraME when executing it. Thus, if Qt or any other framework used by TerraME is installed in a directory that is not the system default, you must add its path to this variable. The variable DYLD_LIBRARY_PATH is used by the system to find any library that is not installed in the system's default directory. Thus, if you install any other dependence in a directory that is not the system's default, you must add its path to this variable. After the addition of the environment variables, you must reload the file `~/.profile`. There are two ways for doing that: closing Terminal and opening it again or executing the command `source ~/.profile`.
 
 After these steps, if the building and configuration processes were sucessful, TerraME must execute without problems in the command line. To ensure that it is running fine, execute the tests through the command `terrame -test`. If there is no fails in the test, TerraME is working fine. If any of the tests fails, please report it to the development team. 
 
 <a name='InstallerMac'/>
 ### Building installer package
 
-Currently, TerraME installer for Mac OSX is built through the use of cpack and PackageMaker. CPack is automatically installed with cmake. PackageMaker belongs to the "auxiliary tools for Xcode", which you can download by opening XCode, and selecting the menu "XCode > Open Developer Tool > More Developer Tools...". Its important to know that PackageMaker was discontinued after XCode 4.2. Thus you will need an older version of the auxiliary tools (Version Late July 2012). After the download, open the .dmg file and drag "PackageMaker.app" to the Applications folder. 
+Currently, TerraME installer for Mac OSX is built through the use of cpack and PackageMaker. CPack is automatically installed with cmake. PackageMaker belongs to the "auxiliary tools for Xcode", which you can download by opening XCode, and selecting the menu "XCode > Open Developer Tool > More Developer Tools...". Its important to know that PackageMaker was discontinued after XCode 4.2. Thus you will need an older version of the auxiliary tools (Version Late July 2012). After the download, open the .dmg file and drag "PackageMaker.app" to the Applications directory. 
 To generate TerraME installer, you should follow the steps bellow:
 
 1. Through cpack, create the install tree through the following command: `cpack <path_to_TerraME_cmake_sources>`. This command will create a directory with the same structure that will be installed in the user's system, in `terrame/build/cmake/_CPack_Packages/Mac-OSX/PackageMaker/TerraME-2.0-Mac-OSX/usr/local/`. It will create a .dmg file with an installer of TerraME too, but this installer is not correct, needing to fix some features of the libraries, in order to make the installer self-contained. 
 
 2. To make TerraME installer self-contained, you need to correct the path where TerraME search for its dependencies. It is done through `install_name_tools` command to TerraME executable and to each dependence of it. To make it easier, the shell script `set_install_names_MAC.sh` was created. The paths in the script must be updated if there are some warnings along the the execution. 
 
-3. After execution of cpack, open a project in PackageMaker and add the folder `terrame/build/cmake/_CPack_Packages/Mac-OSX/PackageMaker/TerraME-2.0-Mac-OSX/` to the project. This project already contain all TerraME files. Add as "PostInstall script" the shell script `setenv_install_MAC.sh`. This script will set the environment variables in the user's Environment. Add also the license file for TerraME, available in `terrame/licenses`.
+3. After execution of cpack, open a project in PackageMaker and add the directory `terrame/build/cmake/_CPack_Packages/Mac-OSX/PackageMaker/TerraME-2.0-Mac-OSX/` to the project. This project already contain all TerraME files. Add as "PostInstall script" the shell script `setenv_install_MAC.sh`. This script will set the environment variables in the user's Environment. Add also the license file for TerraME, available in `terrame/licenses`.
 
 4. Build the package.
 
@@ -101,7 +101,7 @@ This tutorial was developed using Ubuntu 14.04. Different linux distributions ma
 `sudo apt-get install liblua5.2-0 liblua5.2-dev lua5.2`;
 3. Build and install TerraLib 4.2 through the following steps:
  
-  3.1. Create a directory to compile TerraLib and download its src and build folders inside it from svn repository through the following commands: 
+  3.1. Create a directory to compile TerraLib and download its src and build directories inside it from svn repository through the following commands: 
    ```shell
    > svn co https://svn.dpi.inpe.br/terralib/tags/v-4-2-0/src
    > svn co https://svn.dpi.inpe.br/terralib/tags/v-4-2-0/build
@@ -190,9 +190,9 @@ This tutorial was developed using Ubuntu 14.04. Different linux distributions ma
 
 7. Install mysql (packages _mysql-client-5.6_, _mysql-server-5.6_ and _libmysqlclient-dev_) through the following command: `sudo apt-get install mysql-client-5.6 mysql-server-5.6 libmysqlclient-dev`
 
-8. The customized QtLua needed by TerraME can be found in TerraME workspace, in the folder terrame/dependencies/libqtlua-2.0. To build and install it, follow the steps below: 
+8. The customized QtLua needed by TerraME can be found in TerraME workspace, in the directory terrame/dependencies/libqtlua-2.0. To build and install it, follow the steps below: 
 
-    8.1. Set the cmake variable CMAKE_BUILD_TYPE to 'Release' and CMAKE_INSTALL_PREFIX to the path where you want to install the QtLua Library. It can be done through the CMake User Interface or through the command line, when you run the cmake. The cmake sources (CMakeLists.txt) of QtLua can be found in the folder root folder libqtlua-2.0/. Thus, the command to set these variables and run cmake through the command line is: `cmake -DCMAKE_BUILD_TYPE:STRING="Release" -DCMAKE_INSTALL_PREFIX:PATH="<path_to_install_destination>" <path_to_qtluae_cmake_sources>`;
+    8.1. Set the cmake variable CMAKE_BUILD_TYPE to 'Release' and CMAKE_INSTALL_PREFIX to the path where you want to install the QtLua Library. It can be done through the CMake User Interface or through the command line, when you run the cmake. The cmake sources (CMakeLists.txt) of QtLua can be found in the directory root directory libqtlua-2.0/. Thus, the command to set these variables and run cmake through the command line is: `cmake -DCMAKE_BUILD_TYPE:STRING="Release" -DCMAKE_INSTALL_PREFIX:PATH="<path_to_install_destination>" <path_to_qtluae_cmake_sources>`;
 
     8.2. Build QtLua library using `make`. If you want to compile it in parallel, to make it fastar, use the command `make -j k`, where k is the number of cores to be used in the compilation. If k is not passed, it will use all the cores available;
 
@@ -200,7 +200,7 @@ This tutorial was developed using Ubuntu 14.04. Different linux distributions ma
 
 9. The QtLua-extras library can be found in the github repository https://github.com/gqueiroz/qtluae. Download it, build and install through the following steps:
 
-    9.1. Set the cmake variable CMAKE_BUILD_TYPE to 'Release' and CMAKE_INSTALL_PREFIX to the path where you want to install QtLua-extras. It can be done through the CMake User Interface or through the command line, when you run the cmake. The cmake sources (CMakeLists.txt) of QtLua-extras can be found in the folder qtluae/build/cmake. Thus, the command to set these variables and run cmake through the command line is: `cmake -DCMAKE_BUILD_TYPE:STRING="Release" -DCMAKE_INSTALL_PREFIX:PATH="<path_to_install_destination>" <path_to_qtluae_cmake_sources>`;
+    9.1. Set the cmake variable CMAKE_BUILD_TYPE to 'Release' and CMAKE_INSTALL_PREFIX to the path where you want to install QtLua-extras. It can be done through the CMake User Interface or through the command line, when you run the cmake. The cmake sources (CMakeLists.txt) of QtLua-extras can be found in the directory qtluae/build/cmake. Thus, the command to set these variables and run cmake through the command line is: `cmake -DCMAKE_BUILD_TYPE:STRING="Release" -DCMAKE_INSTALL_PREFIX:PATH="<path_to_install_destination>" <path_to_qtluae_cmake_sources>`;
 
     9.2. Build QtLua-extras using `make`. If you want to compile it in parallel, to make it fastar, use the command `make -j k`, where k is the number of cores to be used in the compilation. If k is not passed, it will use all the cores available;
 
@@ -216,11 +216,11 @@ This tutorial was developed using Ubuntu 14.04. Different linux distributions ma
 
    ``` shell
        # Environment Variables needed by TerraME
-       TME_PATH=<path_to_TerraME_bin_folder>
+       TME_PATH=<path_to_TerraME_bin_directory>
        PATH=$PATH:$TME_PATH
-       LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<path_to_qwt_library>:<path_to_QtLua_library>:<path_to_QtLua-extras_folder>
+       LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<path_to_qwt_library>:<path_to_QtLua_library>:<path_to_QtLua-extras_directory>
        export TME_PATH PATH LD_LIBRARY_PATH
    ```
-   The TME_PATH variable is used by TerraME to find it's Lua sources. The variable PATH is used by the system to find the TerraME executable, when it is called from any other folder or program. The variable DYLD_LIBRARY_PATH is used by the system to find any library that is not installed in the system's default folder. Thus, if you install any other dependence in a folder that is not the system's default, you must add its path to this variable. After the addition of the environment variables, you must reload the file `~/.bashrc`. There are two ways for doing that: closing Terminal and opening it again or executing the command `source ~/.bashrc`.
+   The TME_PATH variable is used by TerraME to find it's Lua sources. The variable PATH is used by the system to find the TerraME executable, when it is called from any other directory or program. The variable DYLD_LIBRARY_PATH is used by the system to find any library that is not installed in the system's default directory. Thus, if you install any other dependence in a directory that is not the system's default, you must add its path to this variable. After the addition of the environment variables, you must reload the file `~/.bashrc`. There are two ways for doing that: closing Terminal and opening it again or executing the command `source ~/.bashrc`.
 
 After these steps, if the building and configuration processes were sucessful, TerraME must execute without problems in the command line. To ensure that it is running fine, execute the tests through the command `terrame -test`. If there is no fails in the test, TerraME is working fine. If any of the tests fails, please report it to the development team. 

@@ -8,19 +8,19 @@ Contributions to TerraME can be made in the form of packages. A package encapsul
 <a name='Structure'/>
 ##General Structure
 
-A package is stored as a folder. It might contain the following internal folders and files:
+A package is stored as a directory. It might contain the following internal directories and files:
 
 * **description.lua:** Compulsory Lua file that describes the package. See section _Package Description_ for more details.
 * **license.txt:** A file with the license of the package. See some options in http://www.r-project.org/Licenses/.
-* **lua:** Folder with the source code of the package. The functions in the files of this folder will be available for the simulation when the user loads the package using `require()`. See section _Types, Models, and Functions_ for more details.
-* **load.lua:** Optional file that describes the order that the files in lua folder will be loaded. If this file does not exist, the files will be loaded in alphabetical order. If lua folder contains internal folders with Lua files, they will not be loaded unless explicitly described in load.lua.
+* **lua:** Folder with the source code of the package. The functions in the files of this directory will be available for the simulation when the user loads the package using `require()`. See section _Types, Models, and Functions_ for more details.
+* **load.lua:** Optional file that describes the order that the files in lua directory will be loaded. If this file does not exist, the files will be loaded in alphabetical order. If lua directory contains internal directories with Lua files, they will not be loaded unless explicitly described in load.lua.
 *  **tests:** Folder with unit tests for the package. See section _Tests_ for more details.
 *  **examples:** Folder with examples of the package. See section _Tests_ and _Documentation_ for more details.
 *  **data:** Folder with files storing data that can be used by tests or examples of the package. These files are typically used to build CellularSpaces, Societies, Neighborhoods, SocialNetworks, or placements, but can have any other usage. 
 *  **data.lua:** A lua file that documents all data files. See section _Documentation_ for more details.
 *  **font:** Folder with files storing fonts that can be used to draw Agents in Maps.
 *  **font.lua:** A lua file that documents all fonts of the package. See section _Documentation_ for more details.
-* **images:** A folder that store image files related to the documentation.
+* **images:** A directory that store image files related to the documentation.
 
 <a name='Description'/>
 ##Package Description
@@ -64,7 +64,7 @@ In any of the files above, if it contains internal functions that should not be 
 <a name='Tests'/>
 ##Tests
 
-Every global function of the source code must be tested in order to validate the package. In the folder `tests`, each file tests the functions of the file with the same name in the source code. Test files must return a table containing functions with names equal to the names of the functions of the respective file in the source code. Each of these functions get a `UnitTest` as argument and must have at least one assert. For example, the code below implements tests for functions `belong()` and `levenshtein()`, declared in the source code.
+Every global function of the source code must be tested in order to validate the package. In the directory `tests`, each file tests the functions of the file with the same name in the source code. Test files must return a table containing functions with names equal to the names of the functions of the respective file in the source code. Each of these functions get a `UnitTest` as argument and must have at least one assert. For example, the code below implements tests for functions `belong()` and `levenshtein()`, declared in the source code.
 
 ```lua
 return{
@@ -117,7 +117,7 @@ The internal random number generator of TerraME uses a seed with the current sim
 
 ###Databases
 
-Database tests require external files or connections to a DBMS. When the tests use files available in folder `data`, it is possible to implement tests using `file()`, available in TerraME (see its documentation in `Package`). For example, the following command creates a `CellularSpace` from a CSV file available in the package `base`, the core package of TerraME.
+Database tests require external files or connections to a DBMS. When the tests use files available in directory `data`, it is possible to implement tests using `file()`, available in TerraME (see its documentation in `Package`). For example, the following command creates a `CellularSpace` from a CSV file available in the package `base`, the core package of TerraME.
 ```lua
 cs = CellularSpace{
     database = file("cs.csv", "base"),
@@ -163,15 +163,15 @@ CellularSpace = function(unitTest)
 
 Examples describe the main functionalities of a package. They are scripts that must run stand alone, needing to `require()` the package itself explicitly. 
 
-Examples can contain calls to `print()`. During the tests, in the first time TerraME finds a print call in an example, it tries to find a file with the same name of the example but with the extension ".log", within the same folder. 
+Examples can contain calls to `print()`. During the tests, in the first time TerraME finds a print call in an example, it tries to find a file with the same name of the example but with the extension ".log", within the same directory. 
 If it does not exist, TerraME creates the log file, fills it with the output of the simulation, and show an error in the report pointing out that the tests must be run again to check if the same output will be produced again.
 If the log file exists, TerraME compares the simulation outputs with its log. 
 
 ###Configuration file
 
 It is possible to run only part of the tests, or configure parts of its execution, using a file that might contain at lease one of the following optional variables:
-*  `folder`: When the package contains lots of functions, it might be interesting to have an internal structure of folders, grouping tests into classes. This argument contains a string or a vector of strings describing the folder(s) to be tested. These strings can describe the name or part of the name of the folder to be tested. For instance, if folder is "basic" then folders such as "basic/core" or "alternative/displaybasic" will be tested. If folder is nil, then all folders will be tested.
-*  `file`: A string or vector of strings with the files to be tested. If nil, all files within the selected folders will be tested.
+*  `directory`: When the package contains lots of functions, it might be interesting to have an internal structure of directories, grouping tests into classes. This argument contains a string or a vector of strings describing the directory(s) to be tested. These strings can describe the name or part of the name of the directory to be tested. For instance, if directory is "basic" then directories such as "basic/core" or "alternative/displaybasic" will be tested. If directory is nil, then all directories will be tested.
+*  `file`: A string or vector of strings with the files to be tested. If nil, all files within the selected directories will be tested.
 *  `test`: A string or vector of strings with the name of the function(s) to be tested. If nil, all tests within the selected files will be tested.
 *  `examples`: A boolean value, indicating whether the examples should be executed. As default, examples are executed only when all tests are executed.
 *  `sleep`: A number indicating how long should the tests sleep when needed. Usually it is necessary to delay the tests when they plot charts or maps, in order to check the results visually. In the source code of the tests, every time the modeller needs to pause the execution for some time it is necessary to call `UnitTest:delay()`. As default, tests will never sleep.
@@ -181,7 +181,7 @@ The code below shows an example of a config file:
 
 ```lua
 examples = false
-folder = "core"
+directory = "core"
 file = {"CellularSpace.lua", "Society.lua"}
 test = {"synchronize", "add"}
 sleep = 2
@@ -193,7 +193,7 @@ The command to test a package is:
 terrame -package pkg -test
 ```
 
-If package `pkg` is installed then TerraME runs its tests. If not, then TerraME checks if there is a local folder with this name storing the package. If folder tests does not exist when this command is run then TerraME will automatically create the folder and files according to the source code of the package. It fills each file with test functions, indicating where the modeler should define the tests.
+If package `pkg` is installed then TerraME runs its tests. If not, then TerraME checks if there is a local directory with this name storing the package. If directory tests does not exist when this command is run then TerraME will automatically create the directory and files according to the source code of the package. It fills each file with test functions, indicating where the modeler should define the tests.
 
 The configuration file can be used as optional argument, in the following way:
 
@@ -342,7 +342,7 @@ Data files are documented in a file called data.lua. This file must have only ca
 *  `file`: A string (or vector of strings) with the name(s) of the documented file(s).
 *  `summary`: A string describing the data. 
 *  `source`: Where the data was taken from.
-*  `image`: A string with a file name (stored in `images` folder of the package) to be displayed in the documentation.
+*  `image`: A string with a file name (stored in `images` directory of the package) to be displayed in the documentation.
 *  `attributes`: A vector of strings, with the name of each attribute of the file.
 *  `types`: A vector of strings, with the types of each attribute. It must have the same size of `attributes`.
 *  `description`: A vector of strings, with the description of each attribute. It also must have the same size of `attributes`.
@@ -371,7 +371,7 @@ data{
 Font files are documented in a file called `font.lua`. This file must have only calls to `font{}`, which gets the following named arguments:
 
 *  `name`: The name of the font to be used as argument `font` for `Map`.
-*  `file`: A string with the name of the file for the font in folder `font`.
+*  `file`: A string with the name of the file for the font in directory `font`.
 *  `source`: Where the data was taken from.
 *  `summary`: A description for the font.
 *  `symbol`: A table mapping symbol names to their values in the font. The names can be used as value to argument `symbol` for `Map`.
@@ -450,7 +450,7 @@ It is possible to add images to the documentation of examples and models.
 -- @image file.bmp
 ```
 
-The file needs to be stored in the `images` folder of the package.
+The file needs to be stored in the `images` directory of the package.
 
 ###Deprecated functions
 
@@ -479,7 +479,7 @@ The command to build the documentation of a package is:
 ```
 terrame -package pkg -doc
 ```
-If package `pkg` is installed then TerraME builds its documentation. If not, then TerraME checks if there is a local folder with this name storing the package. 
+If package `pkg` is installed then TerraME builds its documentation. If not, then TerraME checks if there is a local directory with this name storing the package. 
 The tool to build the documentation executes the following verifications:
 
 1. Check if every global function of the package is documented, as well as functions inside of global tables.
@@ -491,10 +491,10 @@ The tool to build the documentation executes the following verifications:
 7. Check if all data files are documented.
 8. Check if every internal link is valid.
 
-TerraME will automatically create a folder `doc` in the respective package and save the HTML documentation in such folder. It will create the following HTML webpages:
+TerraME will automatically create a directory `doc` in the respective package and save the HTML documentation in such directory. It will create the following HTML webpages:
 
 1. An index.html, the main webpage describing the package using the content of description.lua. It also contains links to the other webpages.
-2. One webpage for each file in the folder that contain a type. The beginning of such webpages will describe the constructor of the type. Such files will be put in the group "Types" in the menu bar.
+2. One webpage for each file in the directory that contain a type. The beginning of such webpages will describe the constructor of the type. Such files will be put in the group "Types" in the menu bar.
 3. One webpage for each file that contains functions (with `@header`).
 3. One webpage for the `Models`.
 4. One webpage for all examples.
@@ -508,4 +508,4 @@ To build a package, we need to use the option -build:
 terrame -build pkg
 ```
 
-If package `pkg` is installed then TerraME builds the package. If not, then TerraME checks if there is a local folder with this name storing the package. When `-build` is executed, TerraME will first check if the folder contains the required information, then it builds the documentation, executes all the tests, and finally creates  a zip file with the content of the package.
+If package `pkg` is installed then TerraME builds the package. If not, then TerraME checks if there is a local directory with this name storing the package. When `-build` is executed, TerraME will first check if the directory contains the required information, then it builds the documentation, executes all the tests, and finally creates  a zip file with the content of the package.
