@@ -32,4 +32,6 @@
 
 * [[Useful curl functions|curl]]
 
+* [[Dictionary|dictionary]]
+
 * [[Pdf versions]]
