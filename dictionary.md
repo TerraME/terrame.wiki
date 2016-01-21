@@ -14,11 +14,11 @@ This wiki page describes the words extensively used in TerraME and their meaning
 * `id:` The unique identifier of a given object. It is only necessary when the object has a `parent`, to differentiate it from the other ones when interfacing data or when it is necessary to connect objects within or between sets.
 * `index:` Lua uses this name to define a metatable. In TerraME it should not be used with another meaning. Use `name`, `element`, or `attribute` instead.
 * `key:` This word has no meaning. Use `name`, `element`, or `attribute` instead.
+* `message:` (i) Something that is passed between Agents: an information, or any kind of matter, along a simulation. (ii) A text related to an error, in functions available in ErrorHandling.
 * `name:` A value used to index the values of a table.
 * `named:` A property of a table indicating that its `elements` have strings in their names.
-* `non-named:` A property of a table indicating that its `elements` have numbers in their names.
-* `message:` (i) Something that is passed between Agents: an information, or any kind of matter, along a simulation. (ii) A text related to an error, in functions available in ErrorHandling.
 * `node:` This word has no meaning. Use `Agent` or `Cell` instead.
+* `non-named:` A property of a table indicating that its `elements` have numbers in their names.
 * `object:` An instance of a `type`.
 * `parameter:` Something passed to create an instance of a `Model`. See also `argument`.
 * `parent:` A TerraME type that represents a set (`CellularSpace`, `Environment`, `Society`, `Timer`), that is pointed by a given object that belongs to the set.
