@@ -12,8 +12,8 @@ This wiki page describes the words extensively used in TerraME and their meaning
 * `element:` Anything inside a table. Lua uses its term in its [documentation](http://www.lua.org/pil/2.5.html): _"you can add as many elements as you want to a table dynamically"_. See `attribute`.
 * `folder:` This word has no meaning in TerraME. Use `directory` instead.
 * `id:` The unique identifier of a given object. It is only necessary when the object has a `parent`, to differentiate it from the other ones when interfacing data or when it is necessary to connect objects within or between sets.
-* `index:` Name for the Neighborhood of a a given Cell or the SocialNetwork of a given Agent. **Inconsistency: the argument used to create a Neighborhood/SocialNetwork is called name!**
-* `key:` This word has no meaning. Use `name` instead.
+* `index:` Lua uses this name to define a metatable. In TerraME it should not be used with another meaning. Use `name`, `element`, or `attribute` instead.
+* `key:` This word has no meaning. Use `name`, `element`, or `attribute` instead.
 * `name:` A value used to describe the values of a table.
 * `message:` (i) Something that is passed between Agents: an information, or any kind of matter, along a simulation. (ii) A text related to an error, in functions available in ErrorHandling.
 * `node:` This word has no meaning. Use `Agent` or `Cell` instead.
