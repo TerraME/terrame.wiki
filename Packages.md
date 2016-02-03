@@ -212,7 +212,8 @@ The tool to test packages executes the following verifications:
 7. Check if the tests execute some `print()`. It is possible to `print()` only in the examples. 
 8. Check if error messages point to the test files. This kind of error can occur when the package uses Lua functions `error()` or `assert()` directly, instead of the ones available in `Package`, or when there is some unexpected internal error in the package.
 9. Check if all functions of the source code have at least one test.
-10. Check if all examples execute correctly. A package must have at least one example to be validated.
+10. Check if every `assert` was executed at least once. It is possible to ignore this verification for specific asserts by adding the word `SKIP` within a comment in such line. All `asserts` within comments must also have `SKIP` to be ignored, as it is understood that in principle asserts should not be commented.
+11. Check if all examples execute correctly. A package must have at least one example to be validated.
 
 <a name='Documentation'/>
 ##Documentation
@@ -246,7 +247,7 @@ The function above has two arguments, `num` and `idp`.
 
 Describe an example on how to use the function. It must be a piece of code that can be executed alone. For
 instance, when writing a package, it must import the package in the beginning of each usage. It is possible
-to avoid running such script when building the documentation if the source code contains the text `NOTRUN`. 
+to avoid running such script when building the documentation if the source code contains the text `DONTRUN`. 
 The usage must also call the documented function, otherwise
 an error will be prompted while building the documentation. Usage is optional for deprecated functions.
 
