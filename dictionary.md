@@ -3,6 +3,7 @@
 This wiki page describes the words extensively used in TerraME and their meanings. It is under development and does not represent the official view of TerraME yet.
 
 * `argument:` Something passed to a function call. See also `parameter`.
+* `array:` TerraME does not use this term. Use `vector` instead.
 * `attribute:` Values within TerraME types (Agent, Cell, etc.). Note that, when using these objects as simple tables, the name is `element` instead.
 * `class:` TerraME does not use this term. Use `type` instead.
 * `connection:` The link between two Agents.
@@ -18,7 +19,6 @@ This wiki page describes the words extensively used in TerraME and their meaning
 * `name:` A value used to index the values of a table.
 * `named:` A property of a table indicating that its `elements` have strings in their names.
 * `node:` This word has no meaning. Use `Agent` or `Cell` instead.
-* `non-named:` A property of a table indicating that its `elements` have numbers in their names.
 * `object:` An instance of a `type`.
 * `parameter:` Something passed to create an instance of a `Model`. See also `argument`.
 * `parent:` A TerraME type that represents a set (`CellularSpace`, `Environment`, `Society`, `Timer`), that is pointed by a given object that belongs to the set.
@@ -26,3 +26,4 @@ This wiki page describes the words extensively used in TerraME and their meaning
 * `type:` Every value in TerraME has a type.
 * `value:` The object represented by an element of a given table.
 * `variable:` An object whose value belongs to a basic Lua type, which are `boolean`, `number`, or `string`.
+* `vector:` A table whose `elements` have numbers in their names.
