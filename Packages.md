@@ -12,7 +12,7 @@ A package is stored as a directory. It might contain the following internal dire
 
 * **description.lua:** Compulsory Lua file that describes the package. See section _Package Description_ for more details.
 * **license.txt:** A file with the license of the package. See some options in http://www.r-project.org/Licenses/.
-* **lua:** Folder with the source code of the package. The functions in the files of this directory will be available for the simulation when the user loads the package using `require()`. See section _Types, Models, and Functions_ for more details.
+* **lua:** Folder with the source code of the package. The functions in the files of this directory will be available for the simulation when the user loads the package using `import()` or `getPackage()`. See section _Types, Models, and Functions_ for more details.
 * **load.lua:** Optional file that describes the order that the files in lua directory will be loaded. If this file does not exist, the files will be loaded in alphabetical order. If lua directory contains internal directories with Lua files, they will not be loaded unless explicitly described in load.lua.
 *  **tests:** Folder with unit tests for the package. See section _Tests_ for more details.
 *  **examples:** Folder with examples of the package. See section _Tests_ and _Documentation_ for more details.
@@ -117,10 +117,10 @@ The internal random number generator of TerraME uses a seed with the current sim
 
 ###Databases
 
-Database tests require external files or connections to a DBMS. When the tests use files available in directory `data`, it is possible to implement tests using `file()`, available in TerraME (see its documentation in `Package`). For example, the following command creates a `CellularSpace` from a CSV file available in the package `base`, the core package of TerraME.
+Database tests require external files or connections to a DBMS. When the tests use files available in directory `data`, it is possible to implement tests using `filePath()`, available in TerraME (see its documentation in `Package`). For example, the following command creates a `CellularSpace` from a CSV file available in the package `base`, the core package of TerraME.
 ```lua
 cs = CellularSpace{
-    database = file("cs.csv", "base"),
+    database = filePath("cs.csv", "base"),
     sep = ";"
 }
 
@@ -161,7 +161,7 @@ CellularSpace = function(unitTest)
 
 ###Examples
 
-Examples describe the main functionalities of a package. They are scripts that must run stand alone, needing to `require()` the package itself explicitly. 
+Examples describe the main functionalities of a package. They are scripts that must run stand alone, needing to `import()` the package itself explicitly. 
 
 Examples can contain calls to `print()`. During the tests, in the first time TerraME finds a print call in an example, it tries to find a file with the same name of the example but with the extension ".log", within the same directory. 
 If it does not exist, TerraME creates the log file, fills it with the output of the simulation, and show an error in the report pointing out that the tests must be run again to check if the same output will be produced again.
