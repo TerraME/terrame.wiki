@@ -1,1 +1,1 @@
-Welcome to the terrame wiki!
+Welcome to TerraME wiki! See the links in the right tab.
