@@ -51,7 +51,7 @@ The descriptions described in this document were extracted from [[Programming in
    f()  -- actually open the library
    ```
    Typically, we could expect a library distribution to include a stub file similar to that previous code fragment. Then, to install the library, we put the actual binary shared library anywhere, edit the stub to reflect the real path, and then add the stub file in a directory in our `LUA_PATH`. With this setting, we can use `require()` to open the C library. 
-* `loadfile`: loads a Lua chunk from a file, compiles it and returns the compiled chunk as a function.
+* `loadfile`: loads a Lua chunk from a file, compiles it and returns the compiled chunk as a function. If there is any error while loading the file, it returns nil plus the error instead.
 * `loadstring`: similar to `loadfile`, except that it reads its chunk from a string, not from a file.
 
    ```lua
