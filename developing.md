@@ -189,17 +189,13 @@ All 22 examples are correctly documented.
 Summing up, all the documentation was successfully built.
 ```
 
-### Execution and Repository Tests
+### Execution Tests
 
 Execution tests ensure that individual runs of TerraME work properly. 
 It basically verifies if the files in `src/lua` are correctly implemented, testing TerraME with options like `-doc`, `-test`, `-build`, traceback in scripts with error, and so one.
 To do so, it executes TerraME with different arguments and redirect the output to a temporary file that needs to be compared with a log file.
 
-Repository tests make sure that all the [official packages](http://www.terrame.org/packages) work properly. 
-It downloads, installs, and tests all those packages. Note that this kind of test should be executed only when the 
-implemented changes guarantee backward compatibility.
-
-Execution tests as well as repository tests are stored in directory `test`. This directory contains the following files and directories:
+Execution tests are stored in directory `test`. This directory contains the following files and directories:
 
 * `commands.lua`: Script that describe all tests to be executed. See below.
 * `config`: A set of config files to be used in tests for `-test`.
@@ -207,8 +203,6 @@ Execution tests as well as repository tests are stored in directory `test`. This
 * `log`: Folder with all log files created by the tests.
 * `packages`: Folder with a set of packages to be tested. The objective of each package is described in its `description.lua`. 
 * `remove.lua`: A Lua file that describes the files that need to be removed before executing the tests.
-* `repos`: Folder with all log files created by repository tests.
-* `repository.lua`: A script to run all repository tests.
 * `run.lua`: A script to run all execution tests.
 * `scripts`: A directory with a set of scripts to be executed.
 
@@ -259,6 +253,18 @@ All observers are saved correctly.
 All files and packages are used at least once in the tests.
 Summing up, all tests were successfully executed.
 ```
+
+### Repository Tests
+
+Repository tests make sure that all the [official packages](http://www.terrame.org/packages) work properly. 
+It downloads, installs, and tests all those packages. Note that this kind of test should be executed only when the 
+implemented changes guarantee backward compatibility.
+
+Repository tests are stored in directory `repository`. This directory contains the following files and directories:
+
+* `log`: Folder with all log files created by repository tests.
+* `test.lua`: A script to run all repository tests.
+* `packageList.lua`:  A script to create a summary of all available packages to be downloaded by TerraME when searching for new packages.
 
 To run repository tests, use the following command:
 
