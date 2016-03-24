@@ -166,7 +166,7 @@ The directory `log` stores all files that can be used as signatures for some tes
 
 1. `UnitTest:assertSnapshot()`
 2. `UnitTest:assertFile()`, or
-3. examples that `print` some output. 
+3. examples that `print()` some output. 
 
 In each of these three cases, the tests verify if the file exist in the `log` directory. If yes, it will compara the
 output of the test with the signature within the `log` directory. Otherwise, it will copy the output to `log` and
