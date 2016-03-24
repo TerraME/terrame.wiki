@@ -88,7 +88,7 @@ Each test function takes as argument an instance of `UnitTest`. This argument ca
 
 Functions usually require specific types or values in their arguments. If such requirements are not followed, they must stop the simulation with an error. In the documentation of `Package`, there are some useful functions to verify arguments of functions and to produce errors and warnings, such as `customError()`, `verify()`, and `invalidFileExtensionError()`.
 
-It might be interesting to test errors in your package to ensure that the package produces the right error messages. The way to do so is by generating the error in the source code functions and then use `UnitTest:assertError` to check the error message. For example, the first argument of `forEachElement()` is mandatory:
+It might be interesting to test errors in your package to ensure that the package produces the right error messages. The way to do so is by generating the error in the source code functions and then use `UnitTest:assertError()` to check the error message. For example, the first argument of `forEachElement()` is mandatory:
 
 ```lua
 function forEachElement(obj, func)
@@ -163,9 +163,11 @@ CellularSpace = function(unitTest)
 
 Examples describe the main functionalities of a package. They are scripts that must run stand alone, needing to `import()` the package itself explicitly. 
 
-Examples can contain calls to `print()`. During the tests, in the first time TerraME finds a print call in an example, it tries to find a file with the same name of the example but with the extension ".log", within the same directory. 
-If it does not exist, TerraME creates the log file, fills it with the output of the simulation, and show an error in the report pointing out that the tests must be run again to check if the same output will be produced again.
-If the log file exists, TerraME compares the simulation outputs with its log. 
+Examples can contain calls to `print()`.
+During the tests, some print call in an example, it redirects its output to a file with the same name of the example plus an extension `.log`.
+After that, it tries to find a file with the same name in the log directory.
+If it exists, it checks if both have the same content.
+Otherwise, it will copy the file to log directory and show an error in the report pointing out that the tests must be run again to check if the same output will be produced again.
 
 ###Configuration file
 
@@ -175,6 +177,7 @@ It is possible to run only part of the tests, or configure parts of its executio
 *  `test`: A string or vector of strings with the name of the function(s) to be tested. If nil, all tests within the selected files will be tested.
 *  `examples`: A boolean value, indicating whether the examples should be executed. As default, examples are executed only when all tests are executed.
 *  `sleep`: A number indicating how long should the tests sleep when needed. Usually it is necessary to delay the tests when they plot charts or maps, in order to check the results visually. In the source code of the tests, every time the modeller needs to pause the execution for some time it is necessary to call `UnitTest:delay()`. As default, tests will never sleep.
+* `log`: A directory name within the `log` directory of the package. This directory is necessary whenever the package has some print in the examples, or use `UnitTest:assertSnapshot()` or `UnitTest:assertFile()`. The idea is to allow having different directories within the log directory with files specific to different operational systems. For example, one could have `win` directory within the log directory and set `log = "win"` in the configuration file to run tests under Microsoft Windows.
 * `lines`: A boolean indicating whether TerraME should check if all the source code lines are executed along the tests. As default, it will not execute this check because it adds too many verifications to the tests. In any case, if there is a test function that the modeler wants to avoid such verification, it is possible to write `debug.sethook()` to avoid source code  verification along the execution of such function. TerraME verifies the lines of code only when executing the test functions. Everything declared as global in the test scripts will not be taken into account.
 
 The code below shows an example of a config file:
@@ -506,7 +509,13 @@ TerraME will automatically create a directory `doc` in the respective package an
 To build a package, we need to use the option -build:
 
 ```
-terrame -build pkg
+terrame -package <pkg> -build <config> [-clean]
 ```
 
 If package `pkg` is installed then TerraME builds the package. If not, then TerraME checks if there is a local directory with this name storing the package. When `-build` is executed, TerraME will first check if the directory contains the required information, then it builds the documentation, executes all the tests, and finally creates  a zip file with the content of the package.
+It is possible to have a `config` file written in Lua to be used by the tests. This file can have at most two values: `log` and `lines`.
+There is also an option in the command to build a package called `-clean`, to remove unnecessary files in the output, such as the
+directory `log`.
+It is possible to have a `config` file written in Lua to be used by the tests. This file can have at most two values: `log` and `lines`.
+There is also an option in the command to build a package called `-clean`, to remove unnecessary files in the output, such as the
+directory `log`.
