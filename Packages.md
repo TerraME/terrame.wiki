@@ -21,7 +21,7 @@ A package is stored as a directory. It might contain the following internal dire
 *  **font:** Folder with files storing fonts that can be used to draw Agents in Maps.
 *  **font.lua:** A lua file that documents all fonts of the package. See section _Documentation_ for more details.
 * **images:** A directory that store image files related to the documentation.
-* **log:** A directory where signatures for the outputs of `UnitTest:assertImage()`, `UnitTest:assertFile()`,  and prints from examples are stored.
+* **log:** A directory where signatures for the outputs of `UnitTest:assertSnapshot()`, `UnitTest:assertFile()`, and prints from examples are stored.
 
 <a name='Description'/>
 ##Package Description
@@ -159,6 +159,23 @@ CellularSpace = function(unitTest)
     }
 }
 ```
+
+###Log
+
+The directory `log` stores all files that can be used as signatures for some tests. Three situations use such directory:
+
+1 - `UnitTest:assertSnapshot()`
+2 - `UnitTest:assertFile()`, or
+3 - examples that `print` some output. 
+
+In each of these three cases, the tests verify if the file exist in the `log` directory. If yes, it will compara the
+output of the test with the signature within the `log` directory. Otherwise, it will copy the output to `log` and
+show an error indicating that the test should be executed again.
+
+The `log` directory must have at least one internal directory where the files will be stored. This is useful as
+outputs from tests usually have some differences depending on the operational system. Because of that, every
+time a test that uses `log` directory is run, it must also use a configuration file that describe which
+internal directory will be used.
 
 ###Examples
 
