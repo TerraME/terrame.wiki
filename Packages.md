@@ -21,6 +21,7 @@ A package is stored as a directory. It might contain the following internal dire
 *  **font:** Folder with files storing fonts that can be used to draw Agents in Maps.
 *  **font.lua:** A lua file that documents all fonts of the package. See section _Documentation_ for more details.
 * **images:** A directory that store image files related to the documentation.
+* **log:** A directory where signatures for the outputs of `UnitTest:assertImage()`, `UnitTest:assertFile()`,  and prints from examples are stored.
 
 <a name='Description'/>
 ##Package Description
