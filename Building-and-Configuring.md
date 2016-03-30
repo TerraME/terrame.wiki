@@ -18,78 +18,35 @@ This small tutorial is a guide that describes the steps to build and configure T
 <a name='Mac-Environment'/>
 ## Mac OSX environment
 
-To build TerraME in Mac OSX environment, first, you must install Xcode (found in AppStore) and the Xcode command-line tools (https://developer.apple.com/downloads/index.action?=command%20line%20tools). Most of the dependencies can be found in the MacPorts (https://www.macports.org) repository, thus you can install them by this way (and we strongly encourage it), or you can download and build them manually. In this tutorial, we will use the libraries found in MacPorts repository whenever possible.
+### Download
 
-Thus, the steps to build TerraME on Mac OSX are: 
+Download TerraLib from git. If you are using Sourcetree, go to `Sourcetree`, `Preferences`, `Git`, and then check _Disable SSL certificate validation (note: potentially insecure)_ to allow downloading TerraLib.
 
-1. Install Xcode;
-2. Install Xcode command line tools;
-3. Install MacPorts;
-4. Through the following command, install cmake tool: `sudo port install cmake`
-5. Through the following command, install Lua language and libraries:
-`sudo port install lua`;
-6. Build and install TerraLib 4.2. If you prefer, the compiled binaries of TerraLib for Mac OSX 10.9 or greater can be found in (https://drive.google.com/file/d/0B_6-KQGSEgMVR3ZSV2NkQUhGd1k/view?usp=sharing). Just copy the contents of the directory 'include' to '/usr/local/include' and the contents of the directory 'lib' to the directory '/usr/local/lib'.
-7. Through the following command, install mysql: `sudo port install mysql55-server`;
-8. Through the following command, install libJpeg: `sudo port install jpeg`;
-9. Through the following command, install Qt5: `sudo port install qt5-mac`;
-10. Download qwt 6.1, available in http://sourceforge.net/projects/qwt/files/qwt/, build and install it. The instructions for building and install qwt 6.1 can be found in the file qwt-6.1.x/doc/html/qwtinstall.html, and in the web page http://qwt.sourceforge.net/qwtinstall.html;
-11. Through the following command, install Protocol buffers library and compiler: `sudo port install protobuf-cpp`;
-12. The customized QtLua needed by TerraME can be found in TerraME workspace, in the directory terrame/dependencies/libqtlua-2.0. To build and install it, follow the steps below: 
+Download TerraLib from the following Git repository:
 
-    12.1. Set the cmake variable CMAKE_BUILD_TYPE to 'Release' and CMAKE_INSTALL_PREFIX to the path where you want to install the QtLua Library. It can be done through the CMake User Interface or through the command line, when you run the cmake. The cmake sources (CMakeLists.txt) of QtLua can be found in the directory root directory libqtlua-2.0/. Thus, the command to set these variables and run cmake through the command line is: `cmake -DCMAKE_BUILD_TYPE:STRING="Release" -DCMAKE_INSTALL_PREFIX:PATH="<path_to_install_destination>" <path_to_qtluae_cmake_sources>`;
+```
+https://tester:terralibdpi@git.dpi.inpe.br/terralib5
+```
 
-    12.2. Build QtLua library using `make`. If you want to compile it in parallel, to make it fastar, use the command `make -j k`, where k is the number of cores to be used in the compilation. If k is not passed, it will use all the cores available;
+For more information, visit [[here|http://www.dpi.inpe.br/terralib5/wiki/doku.php?id=wiki:documentation:devguide:cloning]].
 
-    12.3. Install QtLua library through the command `make install`.
+### Install dependencies
 
-13. The QtLua-extras library can be found in the github repository https://github.com/gqueiroz/qtluae. Download it, build and install through the following steps:
+To build TerraME in Mac OSX environment, first, you must install Xcode (found in AppStore) and the Xcode command-line tools (https://developer.apple.com/downloads/index.action?=command%20line%20tools).
 
-    13.1. Set the cmake variable CMAKE_BUILD_TYPE to 'Release' and CMAKE_INSTALL_PREFIX to the path where you want to install QtLua-extras. It can be done through the CMake User Interface or through the command line, when you run the cmake. The cmake sources (CMakeLists.txt) of QtLua-extras can be found in the directory qtluae/build/cmake. Thus, the command to set these variables and run cmake through the command line is: `cmake -DCMAKE_BUILD_TYPE:STRING="Release" -DCMAKE_INSTALL_PREFIX:PATH="<path_to_install_destination>" <path_to_qtluae_cmake_sources>`;
+Download the TerraLib dependencies using the following command:
 
-    13.2. Build QtLua-extras using `make`. If you want to compile it in parallel, to make it fastar, use the command `make -j k`, where k is the number of cores to be used in the compilation. If k is not passed, it will use all the cores available;
+```
+wget --user=terralib5 --password=newterralib5 http://www.dpi.inpe.br/terralib5-devel/3rdparty-src/terralib-3rdparty-macosx-el-capitan.tar.gz
+```
 
-    13.3. Install QtLua-extras through the command `make install`.
+Copy `githubdir/terralib5/install/install-3rdparty-macosx-el-capitan.sh` to the directory where the targz file above was downloaded. Run this script to install all dependencies:
 
-    13.4. Create the directory where Lua searches for libraries: `mkdir -p /opt/local/lib/lua/5.2`
+```
+./install-3rdparty-macosx-el-capitan.sh
+```
 
-    13.5. Create a symbolic link for libqtluae `ln -s /usr/local/lib/libqtluae.dylib /opt/local/lib/lua/5.2/qtluae.so`. If directory `/opt/local/lib/lua/5.2/` does not exist create it before the link.
 
-14. After the installation of all the dependencies, you must generate the builder for building TerraME through cmake and then build it. Follow the steps bellow:
-    
-    14.1. Generate the builder for building TerraME. The default builder generated by cmake is "Unix Makefile", but you can chose another builder through the option -G. In this tutorial, we will use the default option. Thus, to generate the Makefile, execute the command `cmake -DCMAKE_BUILD_TYPE:STRING="Release" <path_to_TerraME_cmake_sources>`.
-    
-    14.2. Build TerraME using `make`. If you want to compile it in parallel, to make it fastar, use the command `make -j k`, where k is the number of cores to be used in the compilation. If k is not passed, it will use all the cores available.
-15. After TerraME is successfully built, you must set some environment variables needed to run TerraME. Open the file `~/.profile` (if it does not exist, create it) and add set the environment variables through the addition of the following code in the end of the file:
-
-   ``` shell
-       # Environment Variables needed by TerraME
-       TME_PATH=<path_to_TerraME_bin_directory>
-       PATH=$PATH:$TME_PATH
-       DYLD_FRAMEWORK_PATH=$DYLD_FRAMEWORK_PATH:<path_to_qwt_library>
-       DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:<path_to_QtLua_library>:<path_to_QtLua-extras_directory>
-       export TME_PATH PATH DYLD_FRAMEWORK_PATH DYLD_LIBRARY_PATH
-   ```
-   The TME_PATH variable is used by TerraME to find it's Lua sources. The variable PATH is used by the system to find the TerraME executable, when it is called from any other directory or program. The variable DYLD_FRAMEWORK_PATH is used by the system to found qwt framework and others frameworks and link it with TerraME when executing it. Thus, if Qt or any other framework used by TerraME is installed in a directory that is not the system default, you must add its path to this variable. The variable DYLD_LIBRARY_PATH is used by the system to find any library that is not installed in the system's default directory. Thus, if you install any other dependence in a directory that is not the system's default, you must add its path to this variable. After the addition of the environment variables, you must reload the file `~/.profile`. There are two ways for doing that: closing Terminal and opening it again or executing the command `source ~/.profile`.
-
-After these steps, if the building and configuration processes were sucessful, TerraME must execute without problems in the command line. To ensure that it is running fine, execute the tests through the command `terrame -test`. If there is no fails in the test, TerraME is working fine. If any of the tests fails, please report it to the development team. 
-
-<a name='InstallerMac'/>
-### Building installer package
-
-Currently, TerraME installer for Mac OSX is built through the use of cpack and PackageMaker. CPack is automatically installed with cmake. PackageMaker belongs to the "auxiliary tools for Xcode", which you can download by opening XCode, and selecting the menu "XCode > Open Developer Tool > More Developer Tools...". Its important to know that PackageMaker was discontinued after XCode 4.2. Thus you will need an older version of the auxiliary tools (Version Late July 2012). After the download, open the .dmg file and drag "PackageMaker.app" to the Applications directory. 
-To generate TerraME installer, you should follow the steps bellow:
-
-1. Through cpack, create the install tree through the following command: `cpack <path_to_TerraME_cmake_sources>`. This command will create a directory with the same structure that will be installed in the user's system, in `terrame/build/cmake/_CPack_Packages/Mac-OSX/PackageMaker/TerraME-2.0-Mac-OSX/usr/local/`. It will create a .dmg file with an installer of TerraME too, but this installer is not correct, needing to fix some features of the libraries, in order to make the installer self-contained. 
-
-2. To make TerraME installer self-contained, you need to correct the path where TerraME search for its dependencies. It is done through `install_name_tools` command to TerraME executable and to each dependence of it. To make it easier, the shell script `set_install_names_MAC.sh` was created. The paths in the script must be updated if there are some warnings along the the execution. 
-
-3. After execution of cpack, open a project in PackageMaker and add the directory `terrame/build/cmake/_CPack_Packages/Mac-OSX/PackageMaker/TerraME-2.0-Mac-OSX/` to the project. This project already contain all TerraME files. Add as "PostInstall script" the shell script `setenv_install_MAC.sh`. This script will set the environment variables in the user's Environment. Add also the license file for TerraME, available in `terrame/licenses`.
-
-4. Build the package.
-
-In different machines, there may be some differences in the libraries, thus some adjusts will be needed. To make this process better, some improvements are needed in the cpack script (CMakeLists.txt) to execute through it the processes that currently are executed through shell scripts. Thus, only cpack command will be needed. You might verify the libraries using `otool -L` if there is some error in the dependencies of the packages.
-
-***
 
 <a name='Linux-Environment'/>
 ## Linux (Ubuntu) environment
