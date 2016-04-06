@@ -216,7 +216,15 @@ terrame -package pkg -test
 
 If package `pkg` is installed then TerraME runs its tests. If not, then TerraME checks if there is a local directory with this name storing the package. If directory tests does not exist when this command is run then TerraME will automatically create the directory and files according to the source code of the package. It fills each file with test functions, indicating where the modeler should define the tests.
 
-The configuration file can be used as optional argument, in the following way:
+It is also possible to add `-color` in order to have a coloured output, which helps to find errors:
+
+```
+terrame -color -package pkg -test
+```
+
+Under Mac and Linux, such colors are automatic in the terminal. Under Windows, you must install a software such as [ansicon](https://github.com/adoxa/ansicon/releases). To install it, just download, enter in the directory `x64` or `x86`, according to your computer spec, and then run `ansicon -i`.
+
+A configuration file can be used as optional argument, in the following way:
 
 ```
 terrame -package pkg -test test-file.lua
