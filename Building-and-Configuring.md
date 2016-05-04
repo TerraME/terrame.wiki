@@ -25,6 +25,9 @@ Download CMake and put cmake command in the PATH environment variable:
 export PATH=$PATH:/path/to/cmake/bin  
 ```
 
+### Xcode (ref. 7.3)
+To build TerraME and TerraLib components in Mac OSX environment you must install Xcode (found in AppStore) and the Xcode command-line tools (https://developer.apple.com/downloads/index.action?=command%20line%20tools).
+
 ### TerraME 2.X 
 Clone TerraME from git:
 ```
@@ -65,9 +68,8 @@ Recomendated to create a structure of directories like:
                  |
                   -- terralib (clone here)
 ```
-To build TerraLib dependencies in Mac OSX environment you must install Xcode (found in AppStore) and the Xcode command-line tools (https://developer.apple.com/downloads/index.action?=command%20line%20tools).
 
-Compile the libraries dependencies of the TerraLib folowing the instructions on [Mac OS X foud here](http://www.dpi.inpe.br/terralib5/wiki/doku.php?id=wiki:documentation:devguide:dependencies). 
+Compile the libraries dependencies of the TerraLib folowing the instructions on [Mac OS X found here](http://www.dpi.inpe.br/terralib5/wiki/doku.php?id=wiki:documentation:devguide:dependencies). 
 
 Recomendated to use the structure of directories created:
 ```
@@ -97,7 +99,7 @@ wget --user=terralib5 --password=newterralib5 http://www.dpi.inpe.br/terralib5-d
 
 Run `install-3rdparty-macosx-el-capitan.sh` to compile and install the TerraLib dependencies.
 
-Copy the scripts `terralib-conf.cmake` and `terralib-conf.sh` located in `someplace/terrame/git/terrame/install` to `someplace/terralib/build-cmake`
+Copy the scripts `terralib-conf.cmake` and `terralib-conf.sh` located in `someplace/terrame/git/terrame/build/scripts` to `someplace/terralib/build-cmake`
 
 ```
 -- someplace
@@ -135,7 +137,7 @@ After that, is created the build directory that contains the TerraLib Xcode proj
 
 Enter in build directory and open `terralib.xcodeproj`.
 
-Now in Xcode, firstly, build `ALL_BUILD`. Second build `install`.
+Now in Xcode, firstly, build `ALL_BUILD` and after build `install`.
 
 In this point is created the direcroty `/install` that contains all libraries of TerraLib.
 ```
@@ -216,7 +218,7 @@ Recomendated to use the structure of directories created:
              -- git 
 ```
 
-Copy the script `terrame-deps-conf.sh` located in `someplace/terrame/git/terrame/install` to `someplace/terrame/depends/build`.
+Copy the script `terrame-deps-conf.sh` located in `someplace/terrame/git/terrame/build/scripts` to `someplace/terrame/depends`.
 ```
 -- someplace
       |
@@ -237,12 +239,17 @@ Put Qt5 in the PATH environment variable:
 export PATH=$PATH:/path/to/qt5/version/bin
 ```
 
+Open `terrame-deps-conf.sh` and set LUA_PATH variable to where Lua is located, like:
+```
+LUA_PATH=someplace/terralib/3rdparty/libs
+```
+
 Run `terrame-deps-conf.sh`.
 
 After run, is created the `/install` directory that contains the necessary libraries to compile TerraME. 
 
 ### TerraME 2.X (ref. 2.0)
-Copy the scripts `terrame-conf.cmake` and `terrame-conf.sh` located in `someplace/terrame/git/terrame/install` to `someplace/terrame/build-cmake`
+Copy the scripts `terrame-conf.cmake` and `terrame-conf.sh` located in `someplace/terrame/git/terrame/build/scripts` to `someplace/terrame/build-cmake`
 ```
 -- someplace
       |
@@ -341,6 +348,373 @@ With bundle enabled, it is only necessary run the command in `/build` directory:
 ```bash
 cd /someplace/terrame/build-cmake/build && /Applications/CMake.app/Contents/bin/cpack -G DragNDrop -C Release --config ./CPackConfig.cmake
 ```
+
+<a name='Windows-Environment'/>
+## Ms Windows (ref. 8.1 x64)
+
+### CMake 3.X (ref. 3.3.2)
+Download CMake and put cmake command in the PATH environment variable:
+```
+set PATH=%PATH%;path\to\cmake\bin  
+```
+
+### Ms Visual Studio (ref. 2013)
+To build TerraME and TerraLib components in Windows environment you must install Ms Visual Studio 2013.
+
+### TerraME 2.X 
+Clone TerraME from git:
+```
+https://github.com/TerraME/terrame.git
+```
+Recomendated to create a structure of directories like:
+```
+-- someplace
+      |
+       -- terrame
+            |
+             -- depends
+             -- build-cmake
+             -- git
+                 |
+                  -- terrame (clone here)
+```
+
+### TerraLib 5.X (ref. release-5.1)
+
+Clone TerraLib from git. If you are using Sourcetree, go to `Sourcetree`, `Preferences`, `Git`, and then check _Disable SSL certificate validation (note: potentially insecure)_ to allow downloading TerraLib.
+
+Clone TerraLib from the following Git repository:
+
+```
+https://tester:terralibdpi@git.dpi.inpe.br/terralib5
+```
+
+Recomendated to create a structure of directories like:
+```
+-- someplace
+      |
+       -- terralib
+            |
+             -- 3rdparty
+             -- build-cmake
+             -- git
+                 |
+                  -- terralib (clone here)
+```
+
+Compile the libraries dependencies of the TerraLib folowing the instructions on [Ms Windows found here](http://www.dpi.inpe.br/terralib5/wiki/doku.php?id=wiki:documentation:devguide:dependencies). 
+
+Recomendated to use the structure of directories created:
+```
+-- someplace
+      |
+       -- terralib
+            |
+             -- 3rdparty
+                 |
+                  -- terralib5-3rdparty-msvc-2013-win64 (extract here)
+             -- build-cmake
+             -- git 
+```
+
+If to need credentials to download the TerraLib dependencies, put this:
+```
+user = terralib5 
+password = newterralib5
+```
+
+### SWIG (3.0.8)
+SWIG is an interface compiler that connects programs written in C and C++ with scripting languages such as Lua, Perl, Python, etc. [Download SWIG for Windows here](http://www.swig.org/download.html).
+
+Recomendated to use the structure of directories created:
+```
+-- someplace
+      |
+       -- terralib
+            |
+             -- 3rdparty
+                 |
+                  -- terralib5-3rdparty-msvc-2013-win64
+                  -- swigwin (extract here and rename)
+             -- build-cmake
+             -- git 
+```
+
+Copy the scripts `terralib-conf.cmake` and `terralib-conf.bat` located in `someplace/terrame/git/terrame/build/scripts` to `someplace/terralib/build-cmake`
+
+```
+-- someplace
+      |
+       -- terralib
+            |
+             -- 3rdparty
+             -- build-cmake
+                 |
+                  -- terralib-conf.cmake (put here)
+                  -- terralib-conf.bat (put here)
+             -- git 
+```
+
+In `terralib-conf.bat` set the variable:
+```bash
+export _TERRALIB_3RDPARTY_DIR=/someplace/terralib/3rdparty/terralib5-3rdparty-msvc-2013-win64
+```
+Go to `someplace/terralib/build-cmake` and run `terralib-conf.bat`.
+
+After that, is created the build directory that contains the TerraLib MSVC solution `terralib.sln`:
+```
+-- someplace
+      |
+       -- terralib
+            |
+             -- 3rdparty
+             -- build-cmake
+                 |
+                  -- terralib-conf.cmake
+                  -- terralib-conf.bat
+                  -- build (created)
+             -- git 
+```
+
+Enter in build directory and open `terralib.sln`.
+
+Now in Visual Studio, firstly, build `ALL_BUILD` and after build `INSTALL`.
+
+In this point is created the direcroty `/install` that contains all libraries of TerraLib.
+```
+-- someplace
+      |
+       -- terralib
+            |
+             -- 3rdparty
+             -- build-cmake
+                 |
+                  -- terralib-conf.cmake
+                  -- terralib-conf.bat
+                  -- build
+                  -- install (created)
+             -- git 
+``` 
+
+### libqtlua 2.0 (fork in TerraME repository)
+Download zip libqtlua from the following Git repository, do not need to clone:
+
+```
+https://github.com/TerraME/libqtlua
+```
+
+Recomendated to use the structure of directories created:
+```
+-- someplace
+      |
+       -- terrame
+            |
+             -- depends
+                 |
+                  -- libqtlua (put here)
+             -- build-cmake
+             -- git 
+```
+
+### qtluae (fork in TerraME repository)
+Download zip qtluae from the following Git repository, do not need to clone:
+
+```
+https://github.com/TerraME/qtluae
+```
+
+Recomendated to use the structure of directories created:
+```
+-- someplace
+      |
+       -- terrame
+            |
+             -- depends
+                 |
+                  -- libqtlua
+                  -- qtluae (put here)
+             -- build-cmake
+             -- git 
+```
+
+Copy the script `terrame-deps-conf.bat` located in `someplace/terrame/git/terrame/build/scripts` to `someplace/terrame/depends`.
+```
+-- someplace
+      |
+       -- terrame
+            |
+             -- depends
+                 |
+                  -- libqtlua
+                  -- qtluae
+                  -- terrame-deps-conf.bat (put here)
+             -- build-cmake
+             -- git 
+```
+Open `terrame-deps-conf.bat` and set the variables:
+```
+set LUA_PATH=someplace\terralib\3rdparty\terralib5-3rdparty-msvc-2013-win64
+set Qt5_DIR=Qt\5.X\msvc2013_64
+```
+
+Run `terrame-deps-conf.bat`.
+
+After run, is created the `/build` directory that contains the soluctions to compile QtLua and QtLua-Extras. 
+
+Open `qtlua.sln` in Visual Studio, to build is necessary some configuration.
+
+1. build only qtlua;
+
+1. in `qtlua > Properties > Configuration Properties > General`change `Target Extension` to `.lib` and `Configuration Type` to `Static library (.lib)`;
+
+1. in `qtlua_app > Properties > System` change `SubSystem` to `Console (/SUBSYSTEM:CONSOLE)`.
+
+Build `ALL_BUILD` and next build `INSTALL`.      
+
+Open `qtlua-extras.sln` in Visual Studio, to build is necessary the follow configuration: in `qtluae > Properties > Linker > Input > Additional Dependencies > edit` put the full path of Lua library, like:
+```
+D:\terralib\3rdparty\terralib5-3rdparty-msvc-2013-win64\lib\lua.lib  
+```
+
+Build `ALL_BUILD` and next build `INSTALL`. 
+
+After that is created the `/install` directory that contains QtLua and QtLua-Extras dependencies.
+
+### Protobuf (ref. 2.6.1)
+Download zip protobuf from the following Git repository, do not need to clone:
+
+```
+https://github.com/google/protobuf/releases/tag/v2.6.1
+```
+
+Recomendated to use the structure of directories created:
+```
+-- someplace
+      |
+       -- terrame
+            |
+             -- depends
+                 |
+                  -- libqtlua
+                  -- qtluae
+                  -- terrame-deps-conf.bat
+                  -- protobuf (extract here and rename)
+             -- build-cmake
+             -- git 
+```
+
+Protobuf already contains Visual Studio Solution located in `protobuf/vsprojects`, open the solution `protobuf.sln`. If the configuration is Win32, change to x64.
+
+Build **libprotobuf**, **libprotobuf-lite**, **libprotoc** and **protoc**. 
+
+Run `extract_includes.bat` in `/vsprojects` to generate `include` directory.
+Copy the libs libprotobuf.lib, libprotobuf-lite.lib, libprotoc.lib to `someplace/terrame/depends/install/lib`.
+Copy the `google` directory located in `include` to `someplace/terrame/depends/install/include`.
+Copy the protoc.exe to `someplace/terrame/depends/install/bin`.
+
+### MinGW 
+Download [mingw-get-setup.exe](http://www.mingw.org/wiki/getting_started). Install MinGW, open **MinGW installation Manager** and install msys-base and msys-unzip.
+
+### TerraME 2.X (ref. 2.0)
+Copy the scripts `terrame-conf.cmake` and `terrame-conf.bat` located in `someplace/terrame/git/terrame/build/scripts` to `someplace/terrame/build-cmake`
+```
+-- someplace
+      |
+       -- terrame
+            |
+             -- depends
+             -- build-cmake
+                 |
+                  -- terrame-conf.cmake (put here)
+                  -- terrame-conf.bat (put here)
+             -- git 
+```
+
+In `terrame-conf.bat` set the variables:
+```bash
+set _TERRALIB_3RDPARTY_DIR=someplace\terralib\3rdparty\terralib5-3rdparty-msvc-2013-win64
+set _TERRAME_DEPENDS_DIR=someplace\terrame\depends\install
+set _TERRALIB_MODULES_DIR=someplace\terralib\build-cmake\install
+set _QT5_DIR=path\to\qt5\version\msvc2013_64
+set _MSYS_DIR=MinGW\msys\1.0\bin
+```
+
+Go to `someplace/terrame/build-cmake` and run `terrame-conf.bat`.
+
+After that, is created the build directory that contains the TerraME Visual Studio soluction `terrame.sln`:
+```
+-- someplace
+      |
+       -- terrame
+            |
+             -- depends
+             -- build-cmake
+                 |
+                  -- terrame-conf.cmake
+                  -- terrame-conf.bat
+                  -- build (created here)
+             -- git 
+```
+
+Enter in build directory and open `terrame.sln`.
+
+Now in Visual Studio, firstly, build `ALL_BUILD` and next build `INSTALL`.
+
+In this point is created the direcroty `/install` that contains all libraries and executable of TerraME.
+```
+-- someplace
+      |
+       -- terrame
+            |
+             -- depends
+             -- build-cmake
+                 |
+                  -- terrame-conf.cmake
+                  -- terrame-conf.bat
+                  -- build
+                  -- install (created here)
+             -- git 
+```
+
+For run the TerraME is necessary set some paths in environment like:
+```bash
+set TME_PATH=someplace/terrame/build-cmake/install/bin
+set PATH=%PATH%;%TME_PATH%
+```
+
+Run terrame command in terminal for test:
+```
+terrame -version
+```
+
+### Compile TerraME as Bundle
+Bundle copy everything necessary to run TerraME in `someplace/terrame/build-cmake/install/bin`. 
+
+In `terrame-conf.cmake` set `TERRAME_BUILD_AS_BUNDLE` to `ON`. 
+
+Go to `someplace/terrame/build-cmake` and run `terrame-conf.bat`.
+    
+Enter in build directory and open `terrame.sln`.
+
+Build `INSTALL` in Visual Studio.
+
+For run the TerraME is necessary set some paths in environment like:
+```bash
+set TME_PATH=someplace/terrame/build-cmake/install/bin
+set PATH=%PATH%;%TME_PATH%
+```
+
+Run terrame command in terminal for test:
+```
+terrame -version
+```
+
+### Create TerraME installer
+Firtly, download end install [NSYS (ref. 2.50)](http://nsis.sourceforge.net/Download).
+
+With bundle enabled, it is only necessary build `PACKAGE` in Visual Studio:
+
+The installer is generated in `someplace/terrame/build-cmake/build` directory.
 
 <a name='Linux-Environment'/>
 ## Linux (Ubuntu) environment
