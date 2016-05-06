@@ -150,7 +150,7 @@ Download zip libqtlua from the following Git repository (you do not need to clon
 https://github.com/TerraME/libqtlua
 ```
 
-It is recommended to use the automatically created structure of directories:
+It is recommended to use the structure of directories created:
 ```
 -- terrame
      |
@@ -168,7 +168,7 @@ Download zip file with qtluae from the following Git repository (you do not need
 https://github.com/TerraME/qtluae
 ```
 
-It is recommended to use the automatically created structure of directories:
+It is recommended to use the structure of directories created:
 ```
 -- terrame
      |
@@ -625,8 +625,6 @@ terrame -version
 ```
 
 ### Compile TerraME as Bundle
-To create a bundle is it necessary to copy everything necessary to run TerraME in `.../terrame/build-cmake/install/bin`. 
-
 In `terrame-conf.cmake`, set `TERRAME_BUILD_AS_BUNDLE` to `ON`. 
 
 Go to `.../terrame/build-cmake` and run `terrame-conf.bat`.
