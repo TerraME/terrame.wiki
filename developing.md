@@ -319,6 +319,7 @@ interface to handle packages. Execute the following tests:
 |Select one package and repeat the two previous commands.|The same results for such package.|
 |Select package `sysdyn`. Select Model `Predator Prey`. Click in `Configure`. Change `Final Time` to 200. Click to disable `Time Series`. Click in `Run`.|A single chart will be shown with a circular shape.|
 |Close the wireless connection (if any) and remove the network cable (if connected). Press `Install package`.|An error message will be shown: `Could not download the package list. [...]`.|
+|Select package `terralib`. Click in `Documentation`.|A web browser should be open with the main documentation of TerraLib package.|
 |Press `Quit` button. | TerraME should exit without any error.|
 
 <a name='Code'/>
