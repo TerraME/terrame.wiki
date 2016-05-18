@@ -1,5 +1,7 @@
 * [[Home]] 
 
+* [[PostGIS installation|Postgis]]
+
 * [[Models]]
   * [[Arguments|Models#Arguments]]
   * [[Init|Models#Init]]
