@@ -14,7 +14,7 @@ First you need to install Homebrew. Open a terminal and execute:
 /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
-Still in the terminal, execute the following commands:
+Still in the terminal, execute the following commands to install PostgreSQL and PostGIS:
 
 ```sh
 brew install postgresql
@@ -22,7 +22,17 @@ mkdir -p ~/Library/LauchAgents
 ln -sfv /usr/local/opt/postgresql/*.plist ~/Library/LauchAgents
 launchctl load ~/Library/LauchAgents
 brew install postgis
+```
+
+Add a new user to manage the service to be started. You will be asked for a password.
+
+```sh
 createuser -s postgres -P
+```
+
+Start PostgreSQL as a service:
+
+```sh
 brew services start postgresql
 ```
 
