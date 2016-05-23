@@ -512,11 +512,11 @@ Open `qtlua.sln` in Visual Studio and execute the following steps:
 
 1. build only qtlua;
 2. in `qtlua > Properties > Configuration Properties > General`change `Target Extension` to `.lib` and `Configuration Type` to `Static library (.lib)`;
-3. in `qtlua_app > Properties > System` change `SubSystem` to `Console (/SUBSYSTEM:CONSOLE)`.
+3. in `qtlua_app > Properties > Linker > System` change `SubSystem` to `Console (/SUBSYSTEM:CONSOLE)`.
 
 Build `ALL_BUILD` and next build `INSTALL`.      
 
-Open `qtlua-extras.sln` in Visual Studi. To build it, it is necessary the follow configuration: in `qtluae > Properties > Linker > Input > Additional Dependencies > edit` put the full path of Lua library, like:
+Open `qtlua-extras.sln` in Visual Studio. To build it, it is necessary the follow configuration: in `qtluae > Properties > Linker > Input > Additional Dependencies > edit` put the full path of Lua library, like:
 ```
 D:\terralib\3rdparty\terralib5-3rdparty-msvc-2013-win64\lib\lua.lib  
 ```
