@@ -37,3 +37,5 @@
 * [[Dictionary|dictionary]]
 
 * [[Pdf versions]]
+
+* [[Continuous Integration]]
