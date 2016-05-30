@@ -1,6 +1,12 @@
 ## Overview
 TODO
 
+Current implementation can be viewed in http://www.dpi.inpe.br/jenkins 
+
+**NOTE**
+There is a problem with broken static files url in apache. If you are inside INPE DPI network, you can access working implementation in http://jenkins-master.dpi.inpe.br:8080/
+
+
 ## Jenkins
 
 Jenkins is a continuous integration and continuous delivery platform that increases productivity, building and running software applications continuously, providing easier project changes. Jenkins has written in Java, providing a multi-platform and a huge community support.
@@ -74,11 +80,20 @@ With this purpose, we will create a GitHub account called terrame-bot to guarant
 9. Save settings.
 
 
-#### 4. Jobs
+#### 4. Creating new node
+1. Go to Jenkins Dashboard and click in "Manage Jenkins";
+2. Click in "Manage Nodes" and click "New Node";
+3. Type a name and select "Dumb Slave".
+4. Insert a number of executors - Number of jobs jenkins can perform;
+5. Set remote repository folds. (folder where sources code can be found) (/home/jenkins/build-projects)
+6. Give a host and credential. Jenkins connects via SSH, and confirm
+
+
+#### 5. Jobs
 To make Jenkins working with TerraME for building and running application tests, we should separate them into specific jobs: a semantics analysis of code, a build job and test job. It will provides to GitHub a easily way for representing jenkins feedback’s.
 Follow below commands to create a new job for TerraME:
 
-##### 4.1. Semantics Analysis
+##### 5.1. Semantics Analysis
 * Go to Dashboard;
 * New Item;
 * Give a name TerraME-Semantics-Analysis and select Free-style project;
@@ -90,8 +105,8 @@ Follow below commands to create a new job for TerraME:
   * Add the Build STEP (TODO)
 * After all, we should response to GitHub the finished job with error or success.
 
-##### 4.2. Build
+##### 5.2. Build
 TODO:
 
-##### 4.3. Test
+##### 5.3. Test
 TODO:
