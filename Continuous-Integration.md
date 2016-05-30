@@ -1,4 +1,5 @@
 ## Overview
+TODO
 
 ## Jenkins
 
@@ -6,12 +7,39 @@ Jenkins is a continuous integration and continuous delivery platform that increa
 
 ### Terminology
 
-* Job is a runnable task that are handled by jenkins.
-* Build is a job execution;
-* Workspace is a current directory used by a job.
-* Node or Slave is a computer that are set up to build projects. Jenkins handles each one node distributing loads to slave.
+* **Job** is a runnable task that are handled by jenkins.
+* **Build** is a job execution;
+* **Workspace** is a current directory used by a job.
+* **Node or Slave** is a computer that are set up to build projects. Jenkins handles each one node distributing loads to slave.
 
 ### Installation
+#### Linux Ubuntu
+Jenkins has a auto bash script that add repository where it has a compiled version. Open a terminal and type below commands:
+```bash
+$ wget -q -O - https://jenkins-ci.org/debian/jenkins-ci.org.key | sudo apt-key add -
+$ sudo sh -c 'echo deb http://pkg.jenkins-ci.org/debian-stable binary/ > /etc/apt/sources.list.d/jenkins.list'
+$ sudo apt-get update
+$ sudo apt-get install jenkins
+```
+After that, start Jenkins service:
+```bash
+sudo /etc/init.d/jenkins start
+```
+
+#### Mac OS
+
+Go to Jenkins site and download stable .pkg: 
+
+Direct Link: <https://jenkins.io/content/thank-you-downloading-os-x-installer/#stable>
+
+#### Windows
+
+Go to Jenkins site and download stable .exe: 
+
+Direct Link: <https://jenkins.io/content/thank-you-downloading-windows-installer/#stable>
+
+#### Test application
+Open a browser and check http://localhost:8080
 
 ### Configuration
 
@@ -47,3 +75,23 @@ With this purpose, we will create a GitHub account called terrame-bot to guarant
 
 
 #### 4. Jobs
+To make Jenkins working with TerraME for building and running application tests, we should separate them into specific jobs: a semantics analysis of code, a build job and test job. It will provides to GitHub a easily way for representing jenkins feedback’s.
+Follow below commands to create a new job for TerraME:
+
+##### 4.1. Semantics Analysis
+* Go to Dashboard;
+* New Item;
+* Give a name TerraME-Semantics-Analysis and select Free-style project;
+* Fill out github project.
+* In Source Management, select GitHub and type Project GitHub URL;
+* In GitHub Pull Request Builder, click in Advanced and fill name as origin and refspec as "+refs/pull/*:refs/remotes/origin/pr/*". This refspec identifies how Jenkins will trigger build. In this case, whatever new pull request will be built.
+* In Build Steps, we should configure in two steps:
+  * First of all, select GitHub pending status. It will reply a feedback to GitHub describing that there is a task running;
+  * Add the Build STEP (TODO)
+* After all, we should response to GitHub the finished job with error or success.
+
+##### 4.2. Build
+TODO:
+
+##### 4.3. Test
+TODO:
