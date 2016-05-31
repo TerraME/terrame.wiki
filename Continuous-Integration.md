@@ -120,3 +120,20 @@ TODO:
 
 ##### 5.3. Test
 TODO:
+
+
+## Extra tools
+
+### LuaCheck
+
+#### Installation
+
+#### Configuration
+
+TODO: ~~
+Luacheck uses a configuration file
+Description: http://luacheck.readthedocs.io/en/0.5.0/module.html#opts
+Config file: http://luacheck.readthedocs.io/en/0.5.0/config.html
+
+### Google Style Guide: Cpplint
+TODO:
