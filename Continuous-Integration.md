@@ -79,6 +79,16 @@ With this purpose, we will create a GitHub account called terrame-bot to guarant
   3. In "Description", type a description of key: "TerraME Bot Jenkins Token" and confirm.
 9. Save settings.
 
+Now, we must configure a URL for Jenkins receive Github requests. Whenever a change is made in repository, GitHub can send change details via Http POST method. 
+
+1. Go to GitHub project and click in Settings
+2. In "Webhooks & Services", add a new service "Jenkins GitHub plugin". Type a Jenkins hook url: http://www.dpi.inpe.br/jenkins/github-webhook/ and confirm.
+3. Add new WebHook with same POST url:
+  1. Payload URL: http://www.dpi.inpe.br/jenkins/github-webhook/
+  2. Content type: application/json
+  3. Which events would you like to trigger this webhook?: Just the push event.
+  4. Mark as Active and confirm.
+
 
 #### 4. Creating new node
 1. Go to Jenkins Dashboard and click in "Manage Jenkins";
