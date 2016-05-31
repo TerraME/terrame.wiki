@@ -55,6 +55,7 @@ Plugins aggregate extensibility providing extra features created by third-party 
 * GitHub Plugin - It integrates with GitHub API to provide a communication between Jenkins and GitHub platform.
 * GitHub Pull Request Builder - It provides a integration with GitHub pull requests, allowing jenkins to build pull requests and delivery a build status.
 * Embeddable Build Status - Plugin responsible for show build status icon. 
+* AnsiColor - Plugin that adds support ANSI escape sequences, including color to Console Output. 
 
 #### 2. Security
 Jenkins has several security ways to handle and protect user configuration. By default, the Jenkins Dashboard does not have passport security, allowing anonymous user access to configure event delete your jobs.
