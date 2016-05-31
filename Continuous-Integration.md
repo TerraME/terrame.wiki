@@ -133,8 +133,8 @@ TODO:
 
 TODO: ~~
 Luacheck uses a configuration file
-Description: http://luacheck.readthedocs.io/en/0.5.0/module.html#opts
-Config file: http://luacheck.readthedocs.io/en/0.5.0/config.html
+Description: http://luacheck.readthedocs.io/en/stable/module.html
+Config file: http://luacheck.readthedocs.io/en/stable/config.html
 
 ### Google Style Guide: Cpplint
 TODO:
