@@ -61,11 +61,13 @@ Plugins aggregate extensibility providing extra features created by third-party 
 Jenkins has several security ways to handle and protect user configuration. By default, the Jenkins Dashboard does not have passport security, allowing anonymous user access to configure event delete your jobs.
 In this project, we are envisoning to use Matrix Responsiblity View, which provides a user permission table, specifying who can build, configure even read only.
 
+Anonymous - Overall reading;
+
 TODO:
 
 #### 3. GitHub
 In order to integrate with GitHub, Jenkins uses GitHub API (available in https://developer.github.com/v3/) to authenticate through OAUTH concept to handle incomming operations of GitHub integration. That account should have a personal access token (https://github.com/blog/1509-personal-api-tokens) with specific features to trigger each one of builds and builds responses.
-With this purpose, we will create a GitHub account called terrame-bot to guaranteed him to build and to delivery GitHub pull request status.
+With this purpose, we will create a GitHub account called terrame-bot to build and to delivery GitHub pull request status.
 
 1. Create a new Github account.
 2. Add this new user to the repository with admin privilege;
@@ -73,12 +75,18 @@ With this purpose, we will create a GitHub account called terrame-bot to guarant
 4. Create a new personal access token
 5. Give a name of token and check: repo, admin:org, admin:public_key, admin:repo_hook
 6. Copy the generated token and go to Jenkins Dashboard;
-7. Click in "Manage Jenkins" and "Configure System";
-8. Go to "GitHub Pull Request Builder" section and add a new credential;
+7. Go to Jenkins Dashboard and click in "Credentials" and again in "Credentials";
+8. Click in "Add credentials" e fill out the form:
   1. In "Kind", select "Secret Text";
   2. In "Secret", paste the generated token;
   3. In "Description", type a description of key: "TerraME Bot Jenkins Token" and confirm.
-9. Save settings.
+  4. Save settings.
+9. Go to Job and configure;
+10. In "Build Triggers", mark GitHub Pull Request Builder:
+  1. In "GitHub API credentials", select the credential created before and confirm;
+  2. Click in "Advanced" and check "Use github hooks for build triggering" to true;
+  3. Click in "Trigger Setup" and select "Update commit status during build".
+  4. In "Commit Status Context", type "build". It will be a tittle of GitHub tasks waiting.
 
 Now, we must configure a URL for Jenkins receive Github requests. Whenever a change is made in repository, GitHub can send change details via Http POST method. 
 
