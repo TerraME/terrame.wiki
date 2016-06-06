@@ -75,18 +75,35 @@ With this purpose, we will create a GitHub account called terrame-bot to build a
 4. Create a new personal access token
 5. Give a name of token and check: repo, admin:org, admin:public_key, admin:repo_hook
 6. Copy the generated token and go to Jenkins Dashboard;
-7. Go to Jenkins Dashboard and click in "Credentials" and again in "Credentials";
+7. Go to Jenkins Dashboard and click in "Credentials" and again in " Global Credentials";
 8. Click in "Add credentials" e fill out the form:
   1. In "Kind", select "Secret Text";
   2. In "Secret", paste the generated token;
   3. In "Description", type a description of key: "TerraME Bot Jenkins Token" and confirm.
   4. Save settings.
-9. Go to Job and configure;
-10. In "Build Triggers", mark GitHub Pull Request Builder:
+9. Go To Jenkins Dashboard and click "Manage Jenkins" and then "Configure System";
+10. Under "GitHub Pull Request Builder":
+  1. Add new server configuration. This is a global configuration that determines how to connect in GitHub API.
+  2. In "GitHub Server API URL", fill out "https://api.github.com";
+  3. In "Credentials", select the credential created before (Step 8);
+  4. You can validate connection, clicking in "Test Credential", marking "Test basic connection to GitHub" and then "Connect to API".
+  5. Add description of global integration. i.e: "Jenkins - TerraME"
+  6. Save settings.
+
+Now, go to Job that will integrate with GitHub platform and configure:
+
+1. In "Source Code Management", mark "Git" and add repository URL. i.e https://github.com/TerraME/terrame.git. It is not necessary select a credential if you are using https
+2. In "Advanced" button:
+  1. Type name as "origin";
+  2. In "Refspec", type "+refs/pull/*:refs/remotes/origin/pr/*". This refspec determines how Jenkins will trigger the job through GitHub refspec system. See more in https://git-scm.com/book/be/v2/Git-Internals-The-Refspec.
+2. In "Build Triggers", mark GitHub Pull Request Builder:
   1. In "GitHub API credentials", select the credential created before and confirm;
   2. Click in "Advanced" and check "Use github hooks for build triggering" to true;
   3. Click in "Trigger Setup" and select "Update commit status during build".
   4. In "Commit Status Context", type "build". It will be a tittle of GitHub tasks waiting.
+3. In "Build" step, be aware about few things:
+  1. Check if "Set build status to "pending" on GitHub commit" is set as first command. This is recommended to notify GitHub that the job is started and running;
+  2. Under "Post-build Actions", check if "Set build status on GitHub commit" is set. This will notify GitHub that Jenkins finished job and delivered a status code.
 
 Now, we must configure a URL for Jenkins receive Github requests. Whenever a change is made in repository, GitHub can send change details via Http POST method. 
 
