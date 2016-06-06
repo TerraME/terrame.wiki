@@ -95,7 +95,7 @@ Now, go to Job that will integrate with GitHub platform and configure:
 1. In "Source Code Management", mark "Git" and add repository URL. i.e https://github.com/TerraME/terrame.git. It is not necessary select a credential if you are using https
 2. In "Advanced" button:
   1. Type name as "origin";
-  2. In "Refspec", type "+refs/pull/*:refs/remotes/origin/pr/*". This refspec determines how Jenkins will trigger the job through GitHub refspec system. See more in https://git-scm.com/book/be/v2/Git-Internals-The-Refspec.
+  2. In "Refspec", type "`+refs/pull/*:refs/remotes/origin/pr/*`". This refspec determines how Jenkins will trigger the job through GitHub refspec system. See more in https://git-scm.com/book/be/v2/Git-Internals-The-Refspec.
 2. In "Build Triggers", mark GitHub Pull Request Builder:
   1. In "GitHub API credentials", select the credential created before and confirm;
   2. Click in "Advanced" and check "Use github hooks for build triggering" to true;
