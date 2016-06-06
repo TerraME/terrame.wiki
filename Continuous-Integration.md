@@ -75,7 +75,7 @@ With this purpose, we will create a GitHub account called terrame-bot to build a
 4. Create a new personal access token
 5. Give a name of token and check: repo, admin:org, admin:public_key, admin:repo_hook
 6. Copy the generated token and go to Jenkins Dashboard;
-7. Go to Jenkins Dashboard and click in "Credentials" and again in " Global Credentials";
+7. Go to Jenkins Dashboard and click in "Credentials" and again in " Global Credentials (unrestricted)";
 8. Click in "Add credentials" e fill out the form:
   1. In "Kind", select "Secret Text";
   2. In "Secret", paste the generated token;
