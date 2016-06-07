@@ -93,6 +93,7 @@ With this purpose, we will create a GitHub account called terrame-bot to build a
 Now, go to Job that will integrate with GitHub platform and configure:
 
 1. In "Source Code Management", mark "Git" and add repository URL. i.e https://github.com/TerraME/terrame.git. It is not necessary select a credential if you are using https
+  1. In "Branch Specifier (blank for 'any')", type "${sha1}". It tells to Jenkins that will check last commit from tree list given from GitHub. 
 2. In "Advanced" button:
   1. Type name as "origin";
   2. In "Refspec", type "`+refs/pull/*:refs/remotes/origin/pr/*`". This refspec determines how Jenkins will trigger the job through GitHub refspec system. See more in https://git-scm.com/book/be/v2/Git-Internals-The-Refspec.
