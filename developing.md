@@ -317,7 +317,7 @@ interface to handle packages. Execute the following tests:
 |Click in `About`.|A message should be shown with the description of ca package.|`
 |Click in `Documentation`.|A web browser should be open with the main documentation of ca package.|
 |Select one package and repeat the two previous commands.|The same results for such package.|
-|Select package `sysdyn`. Select Model `Predator Prey`. Click in `Configure`. Change `Final Time` to 200. Click to disable `Time Series`. Click in `Run`.|A single chart will be shown with a circular shape.|
+|Select package `sysdyn`. Select Model `Predator Prey`. Click in `Configure`. Change `Final Time` to 200. Click in `Run`.|Two charts will be shown, one with a circular red shape and the other with two lines for rabbits (red) and wolves (green).|
 |Close the wireless connection (if any) and remove the network cable (if connected). Press `Install package`.|An error message will be shown: `Could not download the package list. [...]`.|
 |Select package `terralib`. Click in `Documentation`.|A web browser should be open with the main documentation of TerraLib package.|
 |Press `Quit` button. | TerraME should exit without any error.|
