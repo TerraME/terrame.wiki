@@ -82,8 +82,13 @@ With this purpose, we will create a GitHub account called terrame-bot to build a
   3. In "Description", type a description of key: "TerraME Bot Jenkins Token" and confirm.
   4. Save settings.
 9. Go To Jenkins Dashboard and click "Manage Jenkins" and then "Configure System";
-10. Under "GitHub Pull Request Builder":
-  1. Click in "Add" to create new server configuration. This is a global configuration that determines how to connect in GitHub API.
+10. Under "GitHub" section (Check if does not exists same configuration created before):
+  1. click in "Add new GitHub Server";
+  2. Fill out "API URL" as "https://api.github.com"
+  3. Select credentials created before (step 8).
+  4. Mark "Manage hooks" and click in "Test connection" to check if connection is valid.
+11. Under "GitHub Pull Request Builder":
+  1. Click in "Add" to create new server configuration. This is a global configuration that determines how to connect in GitHub API through this plugin.
   2. In "GitHub Server API URL", fill out "https://api.github.com";
   3. In "Credentials", select the credential created before (Step 8);
   4. You can validate connection, clicking in "Test Credential", marking "Test basic connection to GitHub" and then "Connect to API".
