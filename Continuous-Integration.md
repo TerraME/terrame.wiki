@@ -118,6 +118,8 @@ Now, we must configure a URL for Jenkins receive Github requests. Whenever a cha
   3. Which events would you like to trigger this webhook?: Just the push event.
   4. Mark as Active and confirm.
 
+**Note**
+Once you configured Jenkins for building Pull Requests, the option "Build Now" in interface will not work.
 
 #### 4. Creating new node
 1. Go to Jenkins Dashboard and click in "Manage Jenkins";
