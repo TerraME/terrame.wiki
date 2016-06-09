@@ -59,7 +59,33 @@ In this project, we are envisoning to use Matrix Responsiblity View, which provi
 
 Anonymous - Overall reading;
 
-TODO:
+##### 2.1 How to configure matrix of responsibility
+To enable Matrix Responsibility View as default security mode in Jenkins follow below steps:
+
+1. Go To Jenkins Dashboard and click in "Manage Jenkins";
+2. Click in "Configure Global Security";
+3. Check "Enable security" to true:
+  1. In "TCP port for JNLP slave agents" leave as "Random";
+  2. Under "Access Control", "Security Realm", check to true the "Jenkins’ own user database" and uncheck "Allow users to sign up" if would not like to sign up new users.
+  3. Under "Authorization", mark "Matrix-based security". (be aware in the next steps). By default, Jenkins has a anonymous user that can manage everything. You must unmark all checkboxes and check just "Overall - Read". Now, you should create a root account to manage jenkins.
+    * In "User/group to add", fill out a new user: "root";
+    * Check option "Administer" in "Overall" section.
+  4. (Optional) In "Markup Formatter", change "Plain text" to "Raw HTML" to enable Jenkins render html within job description. It may be useful for display direct property as github pull request link.
+  5. Save settings.
+
+Once you configured it, you will be redirected to login page. Fill out user and Jenkins will redirect to dashboard to you type a password.
+
+##### 2.2 Reset security
+
+If you setting Jenkins security and an exception occurs, Jenkins may lock you out. That is, you will not able to log in. To reset Jenkins security you need go to $JENKINS_HOME (/var/lib/jenkins) and follow that commands:
+
+1. Edit config.xml in $JENKINS_HOME
+2. Remove all elements authorizationStrategy and securityRealm;
+3. In "<useSecurity>true</useSecurity>", replace true to false.
+4. Restart Jenkins: ```sudo service jenkins restart```
+
+See more in [Jenkins Disable Security](https://wiki.jenkins-ci.org/display/JENKINS/Disable+security)
+
 
 #### 3. GitHub
 In order to integrate with GitHub, Jenkins uses GitHub API (available in https://developer.github.com/v3/) to authenticate through OAUTH concept to handle incomming operations of GitHub integration. That account should have a personal access token (https://github.com/blog/1509-personal-api-tokens) with specific features to trigger each one of builds and builds responses.
