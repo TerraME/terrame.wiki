@@ -3,10 +3,6 @@ TODO
 
 Current implementation can be viewed in http://www.dpi.inpe.br/jenkins 
 
-**NOTE**
-There is a problem with broken static files url in apache. If you are inside INPE DPI network, you can access working implementation in http://jenkins-master.dpi.inpe.br:8080/
-
-
 ## Jenkins
 
 Jenkins is a continuous integration and continuous delivery platform that increases productivity, building and running software applications continuously, providing easier project changes. Jenkins has written in Java, providing a multi-platform and a huge community support.
@@ -95,18 +91,6 @@ With this purpose, we will create a GitHub account called terrame-bot to build a
   5. Add description of global integration. i.e: "Jenkins - TerraME"
   6. Save settings.
 
-Now, go to Job that will integrate with GitHub platform and configure:
-
-1. In "Source Code Management", mark "Git" and add repository URL. i.e https://github.com/TerraME/terrame.git. It is not necessary select a credential if you are using https
-  1. In "Branch Specifier (blank for 'any')", type "${sha1}". It tells to Jenkins that will check last commit from tree list given from GitHub. 
-2. In "Advanced" button:
-  1. Type "name" as "origin";
-  2. In "Refspec", type "`+refs/pull/*:refs/remotes/origin/pr/*`". This refspec determines how Jenkins will trigger the job through GitHub refspec system. See more in https://git-scm.com/book/be/v2/Git-Internals-The-Refspec.
-2. In "Build Triggers", mark GitHub Pull Request Builder:
-  1. In "GitHub API credentials", select the credential created before and confirm;
-  2. Click in "Advanced" and check "Use github hooks for build triggering" to true;
-  3. Click in "Trigger Setup" and select "Update commit status during build".
-  4. In "Commit Status Context", type "build". It will be a tittle of GitHub tasks waiting.
 
 Now, we must configure a URL for Jenkins receive Github requests. Whenever a change is made in repository, GitHub can send change details via Http POST method. 
 
@@ -118,8 +102,6 @@ Now, we must configure a URL for Jenkins receive Github requests. Whenever a cha
   3. Which events would you like to trigger this webhook?: Just the push event.
   4. Mark as Active and confirm.
 
-**Note**
-Once you configured Jenkins for building Pull Requests, the option "Build Now" in interface will not work.
 
 #### 4. Creating new node
 1. Go to Jenkins Dashboard and click in "Manage Jenkins";
@@ -135,16 +117,50 @@ To make Jenkins working with TerraME for building and running application tests,
 Follow below commands to create a new job for TerraME:
 
 ##### 5.1. Semantics Analysis
-* Go to Dashboard;
-* New Item;
-* Give a name TerraME-Semantics-Analysis and select Free-style project;
-* Fill out github project.
-* In Source Management, select GitHub and type Project GitHub URL;
-* In GitHub Pull Request Builder, click in Advanced and fill name as origin and refspec as "+refs/pull/*:refs/remotes/origin/pr/*". This refspec identifies how Jenkins will trigger build. In this case, whatever new pull request will be built.
-* In Build Steps, we should configure in two steps:
-  * First of all, select GitHub pending status. It will reply a feedback to GitHub describing that there is a task running;
-  * Add the Build STEP (TODO)
-* After all, we should response to GitHub the finished job with error or success.
+1. Go to Dashboard;
+2. New Item;
+  1. Give a name of job:
+    * For Cpp check : "TerraME-Semantics-Analysis-cpp";
+    * For LUA check : "TerraME-Semantics-Analysis-lua". 
+  2. Select Free-style project;
+4. Fill out GitHub project.
+5. In "Source Code Management", mark "Git" and add repository URL. i.e https://github.com/TerraME/terrame.git. It is not necessary select a credential if you are using https.
+  1. In "Branch Specifier (blank for 'any')", type "${sha1}". It tells to Jenkins that will check last commit from tree list given from GitHub. 
+  2. In "Advanced" button:
+    * Type "name" as "origin";
+    * In "Refspec", type "`+refs/pull/*:refs/remotes/origin/pr/*`". This refspec determines how Jenkins will trigger the job through GitHub refspec system. See more in https://git-scm.com/book/be/v2/Git-Internals-The-Refspec.
+6. In "Build Triggers", mark GitHub Pull Request Builder:
+  1. In "GitHub API credentials", select the credential created before and confirm;
+  2. Click in "Advanced":
+    * Check "Use github hooks for build triggering" to true;
+    * Check "Build every pull request automatically without asking" to true.
+  3. Click in "Trigger Setup" and select "Update commit status during build".
+  4. In "Commit Status Context" defines a tittle of GitHub tasks waiting:
+    * Type "C++ syntax check";
+    * Type "LUA syntax check";
+7. In Build Steps:
+  1. Select "Execute Shell" and fill out text area with below command:
+
+  **For cpp check**
+  ```
+  python /home/jenkins/Programs/cpplint/cpplint.py --filter=-whitespace/comments,-whitespace/tab,-whitespace/indent,-whitespace/braces,-build/namespaces,-build/header_guard,-whitespace/line_length,-readability/casting,-runtime/references,-build/include,-runtime/printf,-whitespace/newline,-runtime/explicit,-whitespace/parens,-runtime/int,-runtime/threadsafe --extensions=c,h,cpp `find src/ -name *.h -o -name *.c*` 
+  ```
+
+  **For lua check**
+  ```
+/home/jenkins/Programs/luacheck/bin/luacheck src/lua/* `find packages -name "*.lua"` --config /home/jenkins/Configs/luachecker/configrc.lua
+  ```
+8. In "Post build actions" (Optional):
+  1. Configure to Jenkins send email from build result code. The recipients will receive a direct link to Build Status in Jenkins Dashboard.
+    * Select "E-mail Notification" in "Add post-build actions";
+    * Type recipients: "terrame.bot@gmail.com" (Use whitespace-separator for extra receivers).
+    * Mark true the "Send e-mail for every unstable build"
+
+9. Save settings
+
+**Note**
+Once you configured Jenkins for building Pull Requests, the option "Build Now" in interface will not work.
+
 
 ##### 5.2. Build
 TODO:
