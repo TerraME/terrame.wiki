@@ -46,7 +46,7 @@ Open a browser and check http://localhost:8080
 ### Configuration
 
 #### 1. Plugins
-Plugins aggregate extensibility providing extra features created by third-party developers. There are several plugins available for Jenkins to allow . In order to integrate with GitHub, we must install plugins described below:
+Plugins aggregate extensibility providing extra features created by third-party developers. There are several plugins available for Jenkins provided by huge Jenkins community. In order to integrate with GitHub, we must install plugins described below:
 
 * GitHub Plugin - It integrates with GitHub API to provide a communication between Jenkins and GitHub platform.  The current version installed is 2.4.4;
 * GitHub Pull Request Builder - It provides a integration with GitHub pull requests, allowing jenkins to build pull requests and delivery a build status. The current version installed is 1.32.3;
