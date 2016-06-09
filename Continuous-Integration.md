@@ -106,7 +106,7 @@ Now, we must configure a URL for Jenkins receive Github requests. Whenever a cha
 #### 4. Creating new node
 1. Go to Jenkins Dashboard and click in "Manage Jenkins";
 2. Click in "Manage Nodes" and click "New Node";
-3. Type a name and select "Dumb Slave".
+3. Type a name as "slave-ubuntu-14.04" and select "Dumb Slave".
 4. Insert a number of executors - Number of jobs jenkins can perform;
 5. Set remote repository folds. (folder where sources code can be found) (/home/jenkins/build-projects)
 6. Give a host and credential. Jenkins connects via SSH, and confirm
@@ -139,7 +139,9 @@ Follow below commands to create a new job for TerraME:
     * Type "C++ syntax check";
     * Type "LUA syntax check";
 7. In Build Steps:
-  1. Select "Execute Shell" and fill out text area with below command:
+  1. Click in "Add build step" and select "Conditional Step (single)" (for single command) or "Conditional Step (multiple)" (for multiple commands execution).
+  2. In "Run?", select "Execution Node" and mark "slave-ubuntu-14.04". 
+    * In "Add step to condition", select "Execute Shell" and paste below commands in text area:
 
   **For cpp check**
   ```
