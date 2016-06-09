@@ -81,7 +81,7 @@ If you setting Jenkins security and an exception occurs, Jenkins may lock you ou
 
 1. Edit config.xml in $JENKINS_HOME
 2. Remove all elements authorizationStrategy and securityRealm;
-3. In "<useSecurity>true</useSecurity>", replace true to false.
+3. In ```<useSecurity>true</useSecurity>```, replace true to false.
 4. Restart Jenkins: ```sudo service jenkins restart```
 
 See more in [Jenkins Disable Security](https://wiki.jenkins-ci.org/display/JENKINS/Disable+security)
