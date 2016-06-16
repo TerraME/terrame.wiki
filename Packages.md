@@ -16,7 +16,7 @@ A package is stored as a directory. It might contain the following internal dire
 * **load.lua:** Optional file that describes the order that the files in lua directory will be loaded. If this file does not exist, the files will be loaded in alphabetical order. If lua directory contains internal directories with Lua files, they will not be loaded unless explicitly described in load.lua.
 *  **tests:** Folder with unit tests for the package. See section _Tests_ for more details.
 *  **examples:** Folder with examples of the package. See section _Tests_ and _Documentation_ for more details.
-*  **data:** Folder with files storing data that can be used by tests or examples of the package. These files are typically used to build CellularSpaces, Societies, Neighborhoods, SocialNetworks, or placements, but can have any other usage. 
+*  **data:** Folder with files storing data that can be used by tests or examples of the package. These files are typically used to build CellularSpaces, Societies, Neighborhoods, SocialNetworks, or placements, but can have any other usage. It can also have Lua scripts to create TerraView projects.
 *  **data.lua:** A lua file that documents all data files. See section _Documentation_ for more details.
 *  **font:** Folder with files storing fonts that can be used to draw Agents in Maps.
 *  **font.lua:** A lua file that documents all fonts of the package. See section _Documentation_ for more details.
@@ -373,28 +373,39 @@ Data files are documented in a file called data.lua. This file must have only ca
 *  `summary`: A string describing the data. 
 *  `source`: Where the data was taken from.
 *  `image`: A string with a file name (stored in `images` directory of the package) to be displayed in the documentation.
-*  `attributes`: A vector of strings, with the name of each attribute of the file.
-*  `types`: A vector of strings, with the types of each attribute. It must have the same size of `attributes`.
-*  `description`: A vector of strings, with the description of each attribute. It also must have the same size of `attributes`.
 *  `reference`: A string describing a reference to be cited by those who want to use the file.
+*  `...`: Any other argument for data will describe an attribute of the file. These arguments have a string as value, with the description of the given attribute.
 
-An example of a data.lua is shown below:
+An example of a `data.lua` is shown below:
 
 ```lua
 data{
     file = "agents.csv",
     summary = "A simple set of four agents",
-    attributes = {"name", "age"},
-    types = {"string", "number"},
-    description = {"Name of the agent", "Age of the agent"}
+    name = "Name of the agent", 
+    age = "Age of the agent"
 }
 
 data{
-    file = {"db_emas.mdb"},
+    file = {"emas.tif"},
     reference = "Almeida, Rodolfo M., et al. (2008) ...",
-    summary = "Land cover data on Parque Nacional das Emas, Brazil"
+    summary = "Land cover data on Parque Nacional das Emas, Brazil",
+    [1] = "A band with the cover type. Zero means forest, one means deforested."
 }
 ```
+
+TerraME will automatically add more information from such files to the HTML documentation. They are:
+
+* The geometry of the data and the number of objects,
+* The spatial projection of the files, and
+* The type of each attribute or band available within the files.
+
+In data directory, it is also possible to have lua files to create TerraView projects and cellular
+layers using `terralib` package. One can run all Lua scripts of a package using argument `-project`,
+on in the button `Project` in the graphical interface.
+The automatically created files will be documented by TerraME, and must
+not belong to `data.lua`. Lua files within data directory must also not be documented in
+`data.lua`.
 
 ###Font files
 
