@@ -1,6 +1,6 @@
 
 
-* [Packages](https://gitprint.com/pedro-andrade-inpe/terrame/wiki/Packages)
+* [Packages](https://gitprint.com/TerraME/terrame/wiki/Packages)
 
 
-* [Models](https://gitprint.com/pedro-andrade-inpe/terrame/wiki/Models)
+* [Models](https://gitprint.com/TerraME/terrame/wiki/Models)
