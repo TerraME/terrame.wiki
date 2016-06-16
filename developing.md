@@ -304,11 +304,10 @@ interface to handle packages. Execute the following tests:
 |Run the graphical interface.| A graphical interface should be shown with eight buttons (one disabled) and three comboboxes (one disabled).|
 |Click in `About`.|A message should be shown with the description of base package.|`
 |Click in `Documentation`.|A web browser should be open with the main documentation of TerraME.|
-|Select example `sir-basic` and then click `Run`.|A chart should be shown with three lines. The graphical interface should not be able to get any commands.|
-|Close the chart.|The graphical interface should be able again to get commands.|
-|Make sure that MySQL is installed and running in your machine. Click in `Databases`. Confirm installation. Select **wrong** database connection parameters and click ok. |A message will be shown: `Error: Wrong database connection parameters!`.|
-|Click in ok. Select the right database connection parameters and click ok. |After some time, you will get a message `Databases successfully installed`. In the mean time, the graphical interface should not be able to get any commands.|
+|Select example `sir-basic` and then click `Run`.|A chart should be shown with three lines.|
+|Close the chart.|The focus will come back to the graphical interface.|
 |Select example `deforestation` and click in `Run`.| Amazonia will be shown as a Map simulating deforestation.|
+|Close the map.|The focus will come back to the graphical interface.|
 |Click in `Install package`. Select package `sysdyn` and press `Install`.| A message will be shown: `Package 'sysdyn' successfully installed. One additional dependency package was installed: - 'sci'.`|
 |Download [package ca version 0.1](https://github.com/pedro-andrade-inpe/ca/releases/download/0.1/ca_0.1.zip). Click in `Install local package`, select the downloaded package and then click in `Open`.| A message will be shown: `Package 'ca' successfully installed.` After pressing ok package ca will be selected and `Configure` button will be enabled.|
 |Click in `Install package`. Select package `ca` and press `Install`.| A message will be shown: `Package 'ca' successfully installed.`
@@ -316,7 +315,9 @@ interface to handle packages. Execute the following tests:
 |Click in `Cancel`.|The main screen will be enabled again.|
 |Click in `About`.|A message should be shown with the description of ca package.|`
 |Click in `Documentation`.|A web browser should be open with the main documentation of ca package.|
-|Select one package and repeat the two previous commands.|The same results for such package.|
+|Select package `terralib` and repeat the two previous commands.|The same results for such package.|
+|Click in `Projects` and then click `OK`.|After some time, a message pointing out that five projects were created will be shown.|
+|Click in `OK`.|The focus will come back to the graphical interface.|
 |Select package `sysdyn`. Select Model `Predator Prey`. Click in `Configure`. Change `Final Time` to 200. Click in `Run`.|Two charts will be shown, one with a circular red shape and the other with two lines for rabbits (red) and wolves (green).|
 |Close the wireless connection (if any) and remove the network cable (if connected). Press `Install package`.|An error message will be shown: `Could not download the package list. [...]`.|
 |Select package `terralib`. Click in `Documentation`.|A web browser should be open with the main documentation of TerraLib package.|
