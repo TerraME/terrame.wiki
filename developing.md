@@ -309,7 +309,7 @@ interface to handle packages. Execute the following tests:
 |Select example `deforestation` and click in `Run`.| Amazonia will be shown as a Map simulating deforestation.|
 |Close the map.|The focus will come back to the graphical interface.|
 |Click in `Install package`. Select package `sysdyn` and press `Install`.| A message will be shown: `Package 'sysdyn' successfully installed. One additional dependency package was installed: - 'sci'.`|
-|Download [package ca version 0.1](https://github.com/pedro-andrade-inpe/ca/releases/download/0.1/ca_0.1.zip). Click in `Install local package`, select the downloaded package and then click in `Open`.| A message will be shown: `Package 'ca' successfully installed.` After pressing ok package ca will be selected and `Configure` button will be enabled.|
+|Download the latest version of ca package from [here](http://www.terrame.org/packages). Click in `Install local package`, select the downloaded package and then click in `Open`.| A message will be shown: `Package 'ca' successfully installed.` After pressing ok package ca will be selected and `Configure` button will be enabled.|
 |Click in `Install package`. Select package `ca` and press `Install`.| A message will be shown: `Package 'ca' successfully installed.`
 |Click in `Install package`. Select package `ca`.| `Install` button will be disabled. The main screen will be disabled.|
 |Click in `Cancel`.|The main screen will be enabled again.|
@@ -320,7 +320,6 @@ interface to handle packages. Execute the following tests:
 |Click in `OK`.|The focus will come back to the graphical interface.|
 |Select package `sysdyn`. Select Model `Predator Prey`. Click in `Configure`. Change `Final Time` to 200. Click in `Run`.|Two charts will be shown, one with a circular red shape and the other with two lines for rabbits (red) and wolves (green).|
 |Close the wireless connection (if any) and remove the network cable (if connected). Press `Install package`.|An error message will be shown: `Could not download the package list. [...]`.|
-|Select package `terralib`. Click in `Documentation`.|A web browser should be open with the main documentation of TerraLib package.|
 |Press `Quit` button. | TerraME should exit without any error.|
 
 <a name='Code'/>
