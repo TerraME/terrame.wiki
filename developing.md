@@ -301,7 +301,7 @@ interface to handle packages. Execute the following tests:
 | Test procedure | Expected results |
 | --------|---------|
 |Install TerraME.|TerraME should be successfully installed.|
-|Run the graphical interface.| A graphical interface should be shown with eight buttons (one disabled) and three comboboxes (one disabled).|
+|Run the graphical interface.| A graphical interface should be shown with eight buttons (two disabled) and three comboboxes (one disabled).|
 |Click in `About`.|A message should be shown with the description of base package.|`
 |Click in `Documentation`.|A web browser should be open with the main documentation of TerraME.|
 |Select example `sir-basic` and then click `Run`.|A chart should be shown with three lines.|
