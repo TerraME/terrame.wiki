@@ -683,9 +683,6 @@ It is recommended to create a structure of directories like:
 ```
 
 ### TerraLib 5.X (ref. release-5.1)
-
-Clone TerraLib from git. If you are using Sourcetree, go to `Sourcetree`, `Preferences`, `Git`, and then check _Disable SSL certificate validation (note: potentially insecure)_ to allow downloading TerraLib.
-
 Clone TerraLib from the following Git repository:
 
 ```
@@ -703,7 +700,10 @@ It is recommended to create a structure of directories like:
            -- terralib (clone here)
 ```
 
-Compile the dependencies of TerraLib folowing the instructions available at [Mac OS X found here](http://www.dpi.inpe.br/terralib5/wiki/doku.php?id=wiki:documentation:devguide:dependencies). 
+Compile the dependencies of TerraLib folowing the instructions available at [Linux Ubuntu 14.04 found here](http://www.dpi.inpe.br/terralib5/wiki/doku.php?id=wiki:documentation:devguide:dependencies)*. 
+
+Get the `install-3rdparty-linux-ubuntu-14.04.sh` customized to TerraME in `.../terrame/git/terrame/build/scripts/linux`. 
+Get the `terralib-3rdparty-linux-ubuntu-14.04.tar.gz` customized to TerraME in <<TODO>>.
 
 It is recommended to use the structure of directories as follows:
 ```
@@ -711,8 +711,8 @@ It is recommended to use the structure of directories as follows:
      |
       -- 3rdparty
           |
-           -- terralib-3rdparty-macosx-el-capitan.tar.gz (put here)
-           -- install-3rdparty-macosx-el-capitan.sh (put here)
+           -- terralib-3rdparty-linux-ubuntu-14.04.tar.gz (put here)
+           -- install-3rdparty-linux-ubuntu-14.04.sh (put here)
            -- libs (here is TERRALIB_DEPENDENCIES_DIR)
       -- build-cmake
       -- git 
@@ -726,10 +726,10 @@ password = newterralib5
 Or use this command:
 
 ```
-wget --user=terralib5 --password=newterralib5 http://www.dpi.inpe.br/terralib5-devel/3rdparty-src/terralib-3rdparty-macosx-el-capitan.tar.gz
+wget --user=terralib5 --password=newterralib5 http://www.dpi.inpe.br/terralib5-devel/3rdparty-src/terralib-3rdparty-linux-ubuntu-14.04.tar.gz
 ```
 
-Run `install-3rdparty-macosx-el-capitan.sh` to compile and install all TerraLib dependencies.
+Run `TERRALIB_DEPENDENCIES_DIR="/home/developer/terralib/3rdparty/libs" ./install-3rdparty-linux-ubuntu-14.04.sh` to compile and install all TerraLib dependencies.
 
 Copy the scripts `terralib-conf.cmake` and `terralib-conf.sh` from `.../terrame/git/terrame/build/scripts` to `.../terralib/build-cmake`
 
@@ -750,7 +750,7 @@ export _TERRALIB_3RDPARTY_DIR=/.../terralib/3rdparty/libs
 ```
 Go to `.../terralib/build-cmake` and run `terralib-conf.sh`.
 
-After that, the build directory that contains the TerraLib Xcode project `terralib.xcodeproj` will be created:
+After that, the build and install directory that contains the project and all libraries of TerraLib will be created:
 ```
 -- terralib
      |
@@ -760,44 +760,9 @@ After that, the build directory that contains the TerraLib Xcode project `terral
            -- terralib-conf.cmake
            -- terralib-conf.sh
            -- build (created)
-      -- git 
-```
-
-Enter into build directory and open `terralib.xcodeproj`.
-
-Now in Xcode, firstly build `ALL_BUILD` and then build `install`.
-
-At this point the directory `/install` that contains all libraries of TerraLib will be created.
-```
--- terralib
-     |
-      -- 3rdparty
-      -- build-cmake
-          |
-           -- terralib-conf.cmake
-           -- terralib-conf.sh
-           -- build
            -- install (created)
       -- git 
 ``` 
-
-### libqtlua 2.0 (fork in TerraME repository)
-Download zip libqtlua from the following Git repository (you do not need to clone it):
-
-```
-https://github.com/TerraME/libqtlua
-```
-
-It is recommended to use the structure of directories created:
-```
--- terrame
-     |
-      -- depends
-          |
-           -- libqtlua (put here)
-           -- build-cmake
-           -- git 
-```
 
 ### qtluae (fork in TerraME repository)
 Download zip file with qtluae from the following Git repository (you do not need to clone it):
@@ -812,7 +777,6 @@ It is recommended to use the structure of directories created:
      |
       -- depends
           |
-           -- libqtlua
            -- qtluae (put here)
       -- build-cmake
            -- git 
@@ -831,20 +795,18 @@ It is recommended to use the structure of directories created:
      |
       -- depends
           |
-           -- libqtlua
            -- qtluae
            -- protobuf (put here)
       -- build-cmake
            -- git 
 ```
 
-Copy the script `terrame-deps-conf.sh` from `.../terrame/git/terrame/build/scripts` to `.../terrame/depends`.
+Copy the script `terrame-deps-conf.sh` from `.../terrame/git/terrame/build/scripts/linux` to `.../terrame/3rdparty`.
 ```
 -- terrame
      |
       -- depends
           |
-           -- libqtlua
            -- qtluae
            -- protobuf
            -- terrame-deps-conf.sh (put here)
