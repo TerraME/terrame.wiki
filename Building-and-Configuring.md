@@ -775,7 +775,7 @@ It is recommended to use the structure of directories created:
 ```
 -- terrame
      |
-      -- depends
+      -- 3rdparty
           |
            -- qtluae (put here)
       -- build-cmake
@@ -793,7 +793,7 @@ It is recommended to use the structure of directories created:
 ```
 -- terrame
      |
-      -- depends
+      -- 3rdparty
           |
            -- qtluae
            -- protobuf (put here)
@@ -805,18 +805,13 @@ Copy the script `terrame-deps-conf.sh` from `.../terrame/git/terrame/build/scrip
 ```
 -- terrame
      |
-      -- depends
+      -- 3rdparty
           |
            -- qtluae
            -- protobuf
            -- terrame-deps-conf.sh (put here)
       -- build-cmake
            -- git 
-```
-
-Put Qt5 in the PATH environment variable:
-```
-export PATH=$PATH:/path/to/qt5/version/bin
 ```
 
 Open `terrame-deps-conf.sh` and set LUA_PATH variable to where Lua is located, like:
@@ -831,7 +826,7 @@ Copy the scripts `terrame-conf.cmake` and `terrame-conf.sh` from `.../terrame/gi
 ```
 -- terrame
      |
-      -- depends
+      -- 3rdparty
       -- build-cmake
           |
            -- terrame-conf.cmake (put here)
