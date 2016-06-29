@@ -837,10 +837,12 @@ Copy the scripts `terrame-conf.cmake` and `terrame-conf.sh` from `.../terrame/gi
 In `terrame-conf.sh`, set the variables:
 ```bash
 export _TERRALIB_3RDPARTY_DIR=/.../terralib/3rdparty/libs
-export _TERRAME_DEPENDS_DIR=/.../terrame/depends/install
+export _TERRAME_DEPENDS_DIR=/.../terrame/3rdparty/install
 export _TERRALIB_MODULES_DIR=/.../terralib/build-cmake/install
 export _QT5_DIR=/path/to/qt5/version
 ```
+
+----------------------------------------- <<TODO>>
 
 Go to `.../terrame/build-cmake` and run `terrame-conf.sh`.
 
