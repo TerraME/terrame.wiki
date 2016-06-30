@@ -839,14 +839,12 @@ In `terrame-conf.sh`, set the variables:
 export _TERRALIB_3RDPARTY_DIR=/.../terralib/3rdparty/libs
 export _TERRAME_DEPENDS_DIR=/.../terrame/3rdparty/install
 export _TERRALIB_MODULES_DIR=/.../terralib/build-cmake/install
-export _QT5_DIR=/path/to/qt5/version
+export _QT5_DIR=/path/to/qt5
 ```
-
------------------------------------------ <<TODO>>
 
 Go to `.../terrame/build-cmake` and run `terrame-conf.sh`.
 
-After that, the build directory that contains the TerraME Xcode project `terrame.xcodeproj` will be created:
+After that, the build and install directory that contains the TerraME will be created:
 ```
 -- terrame
      |
@@ -856,30 +854,15 @@ After that, the build directory that contains the TerraME Xcode project `terrame
            -- terrame-conf.cmake
            -- terrame-conf.sh
            -- build (created here)
-      -- git 
-```
-
-Enter into `build` directory and open `terrame.xcodeproj`.
-
-Now in Xcode, firstly build `ALL_BUILD`. Second build `install`. At this point, the directory `install`, that contains all libraries and executable of TerraME, will be created.
-```
--- terrame
-     |
-      -- depends
-      -- build-cmake
-          |
-           -- terrame-conf.cmake
-           -- terrame-conf.sh
-           -- build
            -- install (created here)
       -- git 
 ```
 
-To run TerraME, it is necessary to set some paths in environment or to create a `~/.bash_profile` like:
+To run TerraME, it is necessary to set some paths in environment or append in `~/.bashrc` like:
 ```bash
-export TME_ROOT_PATH=/.../terrame/build-cmake/install
-export TME_PATH=$TME_ROOT_PATH/bin
-export DYLD_LIBRARY_PATH=$TME_ROOT_PATH/lib
+export TME_PATH=/.../terrame/build-cmake/install/bin
+export PATH=$PATH:$TME_PATH
+export LD_LIBRARY_PATH=$TME_PATH
 ```
 
 Run terrame command from the terminal to see if everything went fine:
@@ -887,31 +870,11 @@ Run terrame command from the terminal to see if everything went fine:
 terrame -version
 ```
 
-### Compile TerraME as Bundle
-See [Bundle Structures on Mac Page](https://developer.apple.com/library/mac/documentation/CoreFoundation/Conceptual/CFBundles/BundleTypes/BundleTypes.html) for details about Bundle.
-
-In `terrame-conf.cmake`, set `TERRAME_BUILD_AS_BUNDLE` to `ON`. Be careful not to have it defined as an environmental variable or in your `~/.bash_profile`.
-
-Go to `.../terrame/build-cmake` and run `terrame-conf.sh`.
-    
-Enter in `build` directory and open `terrame.xcodeproj`.
-
-Build `install` in Xcode.
-
-After that, a bundle of TerraME in `/install` directory will exist. To work with bundle, it is necessary to set `PATH` environment variable to `.../bin` within TerraME directory or set this command in `~/.bash_profile`:
+### Create TerraME installer <<TODO>>
+With everything built, it is only necessary to run the command in `build` directory:
+<<TEMPORARY SOLUTION>>
 ```bash
-export PATH=$PATH:/.../terrame/build-cmake/install/terrame.app/Contents/bin
-```
-
-Run `terrame` command in terminal for test:
-```
-terrame -version
-```
-
-### Create TerraME installer DMG
-With bundle enabled, it is only necessary to run the command in `build` directory:
-```bash
-cd /.../terrame/build-cmake/build && /Applications/CMake.app/Contents/bin/cpack -G DragNDrop -C Release --config ./CPackConfig.cmake
+cd /.../terrame/build-cmake/build && cpack -G TGZ -C Release --config ./CPackConfig.cmake
 ```
 
 
