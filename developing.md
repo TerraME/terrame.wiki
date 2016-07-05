@@ -469,8 +469,9 @@ that **only code that passes in all tests should be in a pull request**.
 Commits must refer to a given issue by including #. For example, if one writes:
 
 ```
-Function '+' implemented. Close #1234.
+Close #1234. Function '+' implemented.
 ```
 
 When this commit is pushed into Github, the issue will be automatically closed when the pull request is accepted. A link in the issue will also be created
-so one can see the changes in the source code to finish such task. It is also possible to refer to an issue without closing it by ommiting `Close` before the issue number.
+so one can see the changes in the source code to finish such task. It is also possible to refer to an issue without closing it by ommiting `Close` before the issue number. It is recommended to add a reference to the issue
+in the beginning of the text because it guarantees that the issue number will also be shown in github (large texts will have an "..." in Github's screen).
