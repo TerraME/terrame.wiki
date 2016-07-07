@@ -31,7 +31,7 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
 * [[Creating installers|Installers]]
 
 * [[Developing TerraME|developing]]
-  * [[Downloading|developing#Downloading]]
+  * [[Process|developing#Process]]
   * [[Folder structure|developing#Folder]]
   * [[Issues|developing#Issues]]
   * [[Testing|developing#Testing]]
