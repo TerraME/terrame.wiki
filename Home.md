@@ -31,12 +31,12 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
 * [[Creating installers|Installers]]
 
 * [[Developing TerraME|developing]]
-  * [[Process|developing#Process]]
   * [[Folder structure|developing#Folder]]
   * [[Issues|developing#Issues]]
   * [[Testing|developing#Testing]]
   * [[Committing|developing#Committing]]
   * [[Source code style|developing#Code]]
+  * [[Process|committing#Committing]]
 
 * [[Useful Lua functions|functions]]
 
