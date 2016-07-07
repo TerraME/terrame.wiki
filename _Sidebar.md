@@ -23,7 +23,7 @@
 * [[Creating installers|Installers]]
 
 * [[Developing TerraME|developing]]
-  * [[Downloading|developing#Downloading]]
+  * [[Downloading|developing#Process]]
   * [[Folder structure|developing#Folder]]
   * [[Issues|developing#Issues]]
   * [[Testing|developing#Testing]]
