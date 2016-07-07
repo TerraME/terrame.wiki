@@ -27,8 +27,8 @@
   * [[Folder structure|developing#Folder]]
   * [[Issues|developing#Issues]]
   * [[Testing|developing#Testing]]
-  * [[Committing|developing#Committing]]
   * [[Source code style|developing#Code]]
+  * [[Committing|developing#Committing]]
 
 * [[Useful Lua functions|functions]]
 
