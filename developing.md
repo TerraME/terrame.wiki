@@ -1,15 +1,17 @@
 # Developing TerraME
 _Pedro R. Andrade, Rodrigo Avancini_
 
-<a name='GitHub'/>
-## GitHub
+<a name='Github'/>
+## Github
 
 Before starting, we strongly recommend you to see videos about [GitHub](https://www.youtube.com/watch?v=U8GBXvdmHT4) and [Pull Requests](https://www.youtube.com/watch?v=81uKcXZoQ2A) and practice a little bit with one of the available projects in [githubschool](https://github.com/githubschool). The idea is to work with forks in your own GitHub account and create pull requests that will be accepted by the project manager.
 
 In order to work with Github, we recommend to use a client that helps a lot the development. We recomment two:
 
-- [Source tree](https://www.sourcetreeapp.com): A free client for Mac and Windows. After some time it asks you to register but it is still free.
+- [SourceTree](https://www.sourcetreeapp.com): A free client for Mac and Windows. After some time it asks you to register but it is still free.
 - [Smartgit](http://www.syntevo.com/smartgit/): A non-free client for all operational systems. Although not free, we used it sucessfully without registering.
+
+The process to develop TerraME requires each developer to create his or her own fork. In `TerraME/terrame`, click in `Fork` and create one into your own profile. Download this fork using SourceTree in your machine.
 
 <a name='Folder'/>
 ## Folder structure
@@ -464,7 +466,7 @@ shows them as uncommited.
 
 Every commit using Git is local. It means that if you remove the root directory after some commits you will loose all the implementation.
 After finishing a set of commits that conclude a given job, it is possible to _push_ the commits to Github. It is mandatory
-that **only code that passes in all tests should be in a pull request**.
+that **only code that passes in all tests should be commited**.
 
 Commits must refer to a given issue by including #. For example, if one writes:
 
@@ -472,6 +474,37 @@ Commits must refer to a given issue by including #. For example, if one writes:
 Close #1234. Function '+' implemented.
 ```
 
-When this commit is pushed into Github, the issue will be automatically closed when the pull request is accepted. A link in the issue will also be created
-so one can see the changes in the source code to finish such task. It is also possible to refer to an issue without closing it by ommiting `Close` before the issue number. It is recommended to add a reference to the issue
+It is also possible to refer to an issue without closing it by ommiting `Close` before the issue number. It is recommended to add a reference to the issue
 in the beginning of the text because it guarantees that the issue number will also be shown in github (large texts will have an "..." in Github's screen).
+
+After that, you can send the changes to you fork in Githun by clicking in `Push` in Sourcetree. Note that these changes will update only your fork, but not TerraME's master fork.
+
+### Pull request
+
+To put your changes into TerraME's master fork, it is necessary to create a Pull request. Go to your fork's webpage in Github. It will have a message such as `This branch is 12 commits ahead TerraME:master.` If it also has `[...] commits behind [...]`, you will need to update your fork (see below). Click in the `Pull request` button and configure the pull request with the following parameters:
+
+* The name of the pull request must contain your own name and the milestone version you are contributing to.
+* The milestone will be the same of the issues.
+* The assignee must be Pedro.
+
+When this pull request is created, it will automatically activate Jenkins to execute all verifications and tests to validate the pull request. After some time, you will see the results of each of them. If there is any errors, you will need to update your code and push it into your repository again. Once you push new code, Jenkins will be activated again by your pull request.
+
+Once everything is ok with your pull request, Pedro will merge it into Github. All issues with `Close #issue` will be automatically closed. A link in the issue will also be created
+so one can see the changes in the source code to finish such task. 
+
+### Updating your fork
+
+Whenever the master fork is updated through a merging pull request, you will need to update your fork to keep your pull request consistent. Follow the steps below:
+
+1. Open your forked repository in SourceTree.
+2. Select `Repository` and then `Repository Settings…` in the menu.
+3. In the `Remotes` pane, press `Add`.
+4. Enter any name you like (often `upstream` or `master`) and the URL/path to the parent repository (in this case, https://github.com/TerraME/terrame.git).
+5. Press `OK`, then `OK`.
+
+Now, to update:
+
+1. Select `Pull` in the toolbar.
+2. In the `Pull from repository` drop-down, switch from your fork to the repo you just added.
+3. Press `OK`.
+4. (Optional) Once you pull, you may want to push any new content up to the server.
