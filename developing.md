@@ -324,7 +324,7 @@ interface to handle packages. Execute the following tests:
 |Press `Quit` button. | TerraME should exit without any error.|
 
 <a name='Code'/>
-## TerraME Style Guide
+## Source code style
 
 ### Why Should We Use Style And Conventions
 According to our references:
