@@ -34,7 +34,6 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
   * [[Folder structure|developing#Folder]]
   * [[Issues|developing#Issues]]
   * [[Testing|developing#Testing]]
-  * [[Committing|developing#Committing]]
   * [[Source code style|developing#Code]]
   * [[Process|committing#Committing]]
 
