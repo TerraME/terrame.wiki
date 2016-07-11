@@ -73,11 +73,11 @@ To enable Matrix Responsibility View as default security mode in Jenkins follow 
   4. (Optional) In "Markup Formatter", change "Plain text" to "Raw HTML" to enable Jenkins render html within job description. It may be useful for display direct property as github pull request link.
   5. Save settings.
 
-Once you configured it, you will be redirected to login page. Fill out user and Jenkins will redirect to dashboard to you type a password.
+Once it configured, you will be redirected to login page. Fill out user and Jenkins will redirect to dashboard to you type a password.
 
 ##### 2.2 Reset security
 
-If you setting Jenkins security and an exception occurs, Jenkins may lock you out. That is, you will not able to log in. To reset Jenkins security you need go to $JENKINS_HOME (/var/lib/jenkins) and follow that commands:
+If you are setting Jenkins security and an exception occurs, Jenkins may lock you out. That is, you will not able to log in. To reset Jenkins security you need go to $JENKINS_HOME (/var/lib/jenkins) and follow that commands:
 
 1. Edit config.xml in $JENKINS_HOME
 2. Remove all elements authorizationStrategy and securityRealm;
@@ -146,8 +146,8 @@ Follow below commands to create a new job for TerraME:
 1. Go to Dashboard;
 2. New Item;
   1. Give a name of job:
-    * For Cpp check : "TerraME-Semantics-Analysis-cpp";
-    * For LUA check : "TerraME-Semantics-Analysis-lua". 
+    * For Cpp check : "terrame-syntaxcheck-cpp-linux-ubuntu-14.04";
+    * For LUA check : "terrame-semantics-analyzer-lua-linux-ubuntu-14.04". 
   2. Select Free-style project;
 4. Fill out GitHub project.
 5. In "Source Code Management", mark "Git" and add repository URL. i.e https://github.com/TerraME/terrame.git. It is not necessary select a credential if you are using https.
