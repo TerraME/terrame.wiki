@@ -142,7 +142,7 @@ Now, we must configure a URL for Jenkins receive Github requests. Whenever a cha
 To make Jenkins working with TerraME for building and running application tests, we should separate them into specific jobs: a semantics analysis of code, a build job and test job. It will provides to GitHub a easily way for representing jenkins feedback’s.
 Follow below commands to create a new job for TerraME:
 
-##### 5.1. Semantics Analysis
+##### 5.1. Syntax and semantics check
 1. Go to Dashboard;
 2. New Item;
   1. Give a name of job:
@@ -200,6 +200,7 @@ TODO:
 ## Extra tools
 
 ### LuaCheck
+### Cpplint
 
 #### Installation
 
