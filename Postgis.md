@@ -42,22 +42,22 @@ brew services start postgresql
 
 2- Launch exe to install PostgreSQL;
 
-3- Once PostgreSQL is installed, launch Application Stack Builder from (Start->Programs->PostgreSQL 9.x->Applciation Stackbuilder), and pick the version of PostgreSQL you want to install PostGIS on.
+3- Once PostgreSQL is installed, launch Application Stack Builder from (Start->Programs->PostgreSQL 9.x->Applciation Stackbuilder), and pick the version of PostgreSQL you want to install PostGIS on;
 
 
 ![PostgreSQL version](http://www.bostongis.com/images/snippets/app_stackbuilder_postgis22.png)
 
-4- Select the version of PostGIS to install.
+4- Select the version of PostGIS to install;
 
 ![PostGIS version](http://www.bostongis.com/images/snippets/app_stackbuilder_postgis22_02.png)
 
-5- Navigate to spatial extensions and pick PostGIS 2.x. Download and Install.
+5- Navigate to spatial extensions and pick PostGIS 2.x. Download and Install;
 
 
 ![PostGIS components](http://www.bostongis.com/images/snippets/app_stackbuilder_postgis22_03.png)
 
 
-6- Choose 'yes' to register the GDAL_DATA enviroment variable, enable raster drivers and enable out of database rasters. This is because in order to do operations that require raster transformations or other rater warping / clipping etc, PostGIS uses GDAL epsg files.
+6- Choose 'yes' to register the GDAL_DATA enviroment variable, enable raster drivers and enable out of database rasters. This is because in order to do operations that require raster transformations or other rater warping / clipping etc, PostGIS uses GDAL epsg files;
 
 
 ![Complements warning](http://www.bostongis.com/images/snippets/postgis22_gdaldata_prompt.png)
