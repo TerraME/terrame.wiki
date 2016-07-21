@@ -276,3 +276,8 @@ Replace to:
 ```python
 sys.exit(_cpplint_state.error_count if _cpplint_state.error_count < 255 else 255)
 ```
+
+### Bash scripts
+#### GitHub Statuses Notification
+
+
