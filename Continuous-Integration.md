@@ -200,16 +200,60 @@ TODO:
 ## Extra tools
 
 ### LuaCheck
-### Cpplint
+Luacheck is a static analyzer and a linter for Lua that detects various issues such as unused and undefined variables, unreachable code and so on. Luacheck works with a configuration file where there are options for defining custom project-related globals, for filtering warnings by type and name, etc. See more in [Official Luacheck Repository](https://github.com/mpeterv/luacheck)
 
 #### Installation
+For manual installation, clone [Official Luacheck Repository](https://github.com/mpeterv/luacheck) and go to luacheck directory.
+```bash
+git clone https://github.com/mpeterv/luacheck.git
+cd luacheck
+```
+Run ```./install.lua``` in order to work. If LUA is not in PATH, run with setting where it is. ```./install.lua LUAPATH```
 
 #### Configuration
 
-TODO: ~~
-Luacheck uses a configuration file
-Description: http://luacheck.readthedocs.io/en/stable/module.html
-Config file: http://luacheck.readthedocs.io/en/stable/config.html
+##### Modifying to retrieve errors as exit code status
+If you would like to Luacheck retrieve how many errors has been detected, you can manually change ```vim LUACHECKER_PATH/src/luacheck/main.lua``` file.
+In:
+```lua
+if report.fatals > 0 then
+    exit_code = 2
+elseif report.warnings > 0 or report.errors > 0 then
+    exit_code = 1
+else
+    exit_code = 0
+end
+```
+Replace to:
+```lua
+if report.fatals > 0 then
+   exit_code = report.fatals
+elseif report.warnings > 0 then
+   exit_code = report.warnings
+elseif report.errors > 0 then
+   exit_code = report.errors
+else
+   exit_code = 0
+end
+```
 
-### Google Style Guide: Cpplint
-TODO:
+### Cpplint
+Cpplint is an automated checker to make sure C++ files follows Google's C++ style guide. [Google Style Guide](https://google.github.io/styleguide/cppguide.html). See more in [Official Google Style guide Cpplint](https://github.com/google/styleguide/tree/gh-pages/cpplint)
+
+#### Installation
+In order to install cpplint is too simple. Just clone repository.
+```
+git clone https://github.com/google/styleguide.git
+cd styleguide/cpplint
+```
+
+#### Configuration
+##### Modifying to retrieve errors
+In cpplint.py, look for:
+```python
+sys.exit(_cpplint_state.error_count > 0)
+```
+Replace to:
+```python
+sys.exit(_cpplint_state.error_count)
+```
