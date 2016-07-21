@@ -223,6 +223,8 @@ elseif report.warnings > 0 or report.errors > 0 then
 else
     exit_code = 0
 end
+
+os.exit(exit_code)
 ```
 Replace to:
 ```lua
@@ -235,6 +237,7 @@ elseif report.errors > 0 then
 else
    exit_code = 0
 end
+os.exit(exit_code < 255 ? exit_code : 255)
 ```
 
 ### Cpplint
@@ -255,5 +258,5 @@ sys.exit(_cpplint_state.error_count > 0)
 ```
 Replace to:
 ```python
-sys.exit(_cpplint_state.error_count)
+sys.exit(_cpplint_state.error_count if _cpplint_state.error_count < 255 else 255)
 ```
