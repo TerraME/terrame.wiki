@@ -237,7 +237,11 @@ elseif report.errors > 0 then
 else
    exit_code = 0
 end
-os.exit(exit_code < 255 ? exit_code : 255)
+if exit_code >= 255 then
+   os.exit(255)
+else
+   os.exit(exit_code)
+end
 ```
 
 ### Cpplint
