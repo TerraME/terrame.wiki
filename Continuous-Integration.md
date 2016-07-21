@@ -211,6 +211,18 @@ cd luacheck
 Run ```./install.lua``` in order to work. If LUA is not in PATH, run with setting where it is. ```./install.lua LUAPATH```
 
 #### Configuration
+Luacheck provides several properties for handling the linter and analyzer. 
+
+TODO:
+
+See more in [Luacheck configuration](luacheck.readthedocs.io/en/stable/config.html).
+
+Currently, there is a config file in ```/home/jenkins/Configs/luachecker/configrc.lua``` with settings below:
+```
+std = "min"
+cache = true
+global = false
+```
 
 ##### Modifying to retrieve errors as exit code status
 If you would like to Luacheck retrieve how many errors has been detected, you can manually change ```vim LUACHECKER_PATH/src/luacheck/main.lua``` file.
