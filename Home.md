@@ -23,6 +23,8 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
 
 ## Useful links for developers
 
+* [[Setting up Windows Environment|Windows Environment]]
+
 * [[Building and Configuring]]
   * [[Mac OSX Environment|Building-and-Configuring#Mac-Environment]]
   * [[Ms Windows Environment|Building-and-Configuring#Windows-Environment]]
