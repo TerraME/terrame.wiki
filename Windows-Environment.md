@@ -8,9 +8,7 @@ After installing the TerraME, add `C:\TerraME\bin` to your PATH environment.
 
 ## 2) Install PostgreSQL/PostGIS
 
-PostGIS is a spatial database extension for PostgreSQL, a Database Management System (DBMS). TerraME allows working with PostGIS databases easily. This page describes how to install the PostGIS that is currently used for the automatic tests. Other installations might work but were not tested.
-
-See [PostGIS installation](https://github.com/TerraME/terrame/wiki/Postgis) for more details: 
+PostGIS is a spatial database extension for PostgreSQL, a Database Management System (DBMS). TerraME allows working with PostGIS databases easily. This page describes how to install the [PostGIS](https://github.com/TerraME/terrame/wiki/Postgis) that is currently used for the automatic tests. Other installations might work but were not tested.
 
 ## 3) Install ANSICON
 
