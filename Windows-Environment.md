@@ -20,7 +20,7 @@ Add x86 (if your OS is 32-bit) or x64 (if 64-bit) to your PATH, or copy the rele
 
 Alternatively, use option -i (or -I, if permitted) to install it permanently, by adding an entry to CMD.EXE's AutoRun registry value (current user or local machine, respectively).
 
-## 4) Add links to TerraME Repository
+## 4) Add links to TerraME repository
 
 A junction (soft link) can link directories located on different local volumes on the same computer. Any changes to that directory are instantly visible to applications that access it through the soft links that reference it. The code below is used to create a junction
 
