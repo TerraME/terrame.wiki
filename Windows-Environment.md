@@ -30,13 +30,17 @@ Note that the 'output directory' can't exist on disk.
 Assuming that installation of TerraME is already done (step 1), delete this following directories and create a link between installed TerraME and GitHub repository:
 
 * C:\TerraME\bin\lua
-* C:\TerraME\bin\packages
+* C:\TerraME\bin\packages\base
+* C:\TerraME\bin\packages\terralib
+* C:\TerraME\bin\packages\luadoc
 
 The following examples create a link between installed TerraME and GitHub repository:
 
 ```sh
 MKLINK /J "C:\TerraME\bin\lua" "C:\Users\Heitor\Documents\terrame\src\lua"
-MKLINK /J "C:\TerraME\bin\packages" "C:\Users\Heitor\Documents\terrame\packages"
+MKLINK /J "C:\TerraME\bin\packages\base" "C:\Users\Heitor\Documents\terrame\packages\base"
+MKLINK /J "C:\TerraME\bin\packages\terralib" "C:\Users\Heitor\Documents\terrame\packages\terralib"
+MKLINK /J "C:\TerraME\bin\packages\luadoc" "C:\Users\Heitor\Documents\terrame\packages\luadoc"
 ```
 
 ## 3) Tests 
