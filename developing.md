@@ -513,7 +513,7 @@ Configure the pull request with the following parameters:
 - [ ] [...]
 ```
 
-As an example, click [here](https://github.com/TerraME/terrame/pull/1268). Note that it is possible to edit the description, adding or removing issues if needed. Typically a pull request should long between one or two weeks, so add only a set of issues that can be solved in this period.
+As an example, click [here](https://github.com/TerraME/terrame/pull/1268). Note that it is possible to edit the description, adding or removing issues if needed. Typically a pull request should long between one or two weeks, so add only a set of issues that can be solved in this period. Once you get more experience with the pull request process, read [OpenUP](http://epf.eclipse.org/wikis/openup/) for more advanced strategies.
 
 When this pull request is created, it will automatically activate Jenkins to execute all verifications and tests to validate the pull request. After some time, you will see the results of each of them. If there is any errors, you will need to update your code and push it into your repository again. Once you push new code, Jenkins will be automatically activated again by your pull request.
 
