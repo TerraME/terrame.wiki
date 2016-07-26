@@ -38,6 +38,7 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
   * [[Testing|developing#Testing]]
   * [[Source code style|developing#Code]]
   * [[Committing|developing#Committing]]
+  * [[Pull Requests|developing#PR]]
 
 * [[Useful Lua functions|functions]]
 
