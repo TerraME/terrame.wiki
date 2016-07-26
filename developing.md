@@ -479,7 +479,8 @@ in the beginning of the text because it guarantees that the issue number will al
 
 After that, you can send the changes to you fork in Githun by clicking in `Push` in Sourcetree. Note that these changes will update only your fork, but not TerraME's master fork.
 
-### Pull request
+<a name='PR'/>
+## Pull request
 
 To put your changes into TerraME's master fork, it is necessary to create a Pull request. Go to your fork's webpage in Github. It will have a message such as `This branch is X commits ahead TerraME:master.` If it also has `Y commits behind [...]`, you will need to update your fork to keep your pull request consistent. Follow the steps below to configure SourceTree:
 
@@ -512,11 +513,11 @@ Configure the pull request with the following parameters:
 - [ ] [...]
 ```
 
+As an example, click [here](https://github.com/TerraME/terrame/pull/1268). Note that it is possible to edit the description, adding or removing issues if needed.
+
 When this pull request is created, it will automatically activate Jenkins to execute all verifications and tests to validate the pull request. After some time, you will see the results of each of them. If there is any errors, you will need to update your code and push it into your repository again. Once you push new code, Jenkins will be automatically activated again by your pull request.
 
 As long as you solve an issue, mark it as solved in the description of the pull request.
 Once everything is ok with your pull request, the project admin will merge it into Github. All issues with `Close #issue` will be automatically closed. A link in the issue will also be created
 so one can see the changes in the source code to finish such task. 
-
-### Updating your fork
 
