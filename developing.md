@@ -481,20 +481,7 @@ After that, you can send the changes to you fork in Githun by clicking in `Push`
 
 ### Pull request
 
-To put your changes into TerraME's master fork, it is necessary to create a Pull request. Go to your fork's webpage in Github. It will have a message such as `This branch is 12 commits ahead TerraME:master.` If it also has `[...] commits behind [...]`, you will need to update your fork (see below). Click in the `Pull request` button and configure the pull request with the following parameters:
-
-* The name of the pull request must contain your own name and the milestone version you are contributing to.
-* The milestone will be the same of the issues.
-* The assignee must be Pedro.
-
-When this pull request is created, it will automatically activate Jenkins to execute all verifications and tests to validate the pull request. After some time, you will see the results of each of them. If there is any errors, you will need to update your code and push it into your repository again. Once you push new code, Jenkins will be activated again by your pull request.
-
-Once everything is ok with your pull request, Pedro will merge it into Github. All issues with `Close #issue` will be automatically closed. A link in the issue will also be created
-so one can see the changes in the source code to finish such task. 
-
-### Updating your fork
-
-Whenever the master fork is updated through a merging pull request, you will need to update your fork to keep your pull request consistent. Follow the steps below:
+To put your changes into TerraME's master fork, it is necessary to create a Pull request. Go to your fork's webpage in Github. It will have a message such as `This branch is X commits ahead TerraME:master.` If it also has `Y commits behind [...]`, you will need to update your fork to keep your pull request consistent. Follow the steps below to configure SourceTree:
 
 1. Open your forked repository in SourceTree.
 2. Select `Repository` and then `Repository Settings…` in the menu.
@@ -502,9 +489,34 @@ Whenever the master fork is updated through a merging pull request, you will nee
 4. Enter any name you like (often `upstream` or `master`) and the URL/path to the parent repository (in this case, https://github.com/TerraME/terrame.git).
 5. Press `OK`, then `OK`.
 
-Now, to update:
+The steps above will only need to be configured once, unless you remove and download your repository again.
+Now, to update your fork:
 
 1. Select `Pull` in the toolbar.
 2. In the `Pull from repository` drop-down, switch from your fork to the repo you just added.
 3. Press `OK`.
-4. (Optional) Once you pull, you may want to push any new content up to the server.
+4. Eventually you will need to solve conflicts. If you have any doubts in this step, please contact the project admin to help you.
+5. Push the new content up to your fork in Github.
+
+After updating your fork, there is no longer a comment `Y commits behind [...] in your fork.
+Click in the `Pull request` button in the main page of your fork in Github.
+Configure the pull request with the following parameters:
+
+* The name of the pull request must follow `<your own name>'s updates to <the milestone version> - part <your-counter>`. For example, if Bart creates his second pull request for the release 1.0, the name would be `Bart's updates to 1.0 - part 2`.
+* The milestone will be the same of the issues. If you are solving an issue scheduled to a future release, change its release to the current one.
+* The assignee must be the project admin.
+* The issues you are solving in the pull request must belong to the description of the pull request, in the following form:
+```
+- [ ] #first issue
+- [ ] #second issue
+- [ ] [...]
+```
+
+When this pull request is created, it will automatically activate Jenkins to execute all verifications and tests to validate the pull request. After some time, you will see the results of each of them. If there is any errors, you will need to update your code and push it into your repository again. Once you push new code, Jenkins will be automatically activated again by your pull request.
+
+As long as you solve an issue, mark it as solved in the description of the pull request.
+Once everything is ok with your pull request, the project admin will merge it into Github. All issues with `Close #issue` will be automatically closed. A link in the issue will also be created
+so one can see the changes in the source code to finish such task. 
+
+### Updating your fork
+
