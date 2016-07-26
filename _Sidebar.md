@@ -28,6 +28,7 @@
   * [[Testing|developing#Testing]]
   * [[Source code style|developing#Code]]
   * [[Committing|developing#Committing]]
+  * [[Pull Request|developing#PR]]
 
 * [[Useful Lua functions|functions]]
 
