@@ -52,7 +52,7 @@ Clone TerraLib from git. If you are using Sourcetree, go to `Sourcetree`, `Prefe
 Clone TerraLib from the following Git repository:
 
 ```
-https://tester:terralibdpi@git.dpi.inpe.br/terralib5
+https://gitlab.dpi.inpe.br/terralib/terralib.git
 ```
 
 It is recommended to create a structure of directories like:
@@ -352,7 +352,7 @@ Clone TerraLib from git. If you are using Sourcetree, go to `Sourcetree`, `Prefe
 Clone it from the following Git repository:
 
 ```
-https://tester:terralibdpi@git.dpi.inpe.br/terralib5
+https://gitlab.dpi.inpe.br/terralib/terralib.git
 ```
 
 It is recommended to create a structure of directories like the one below:
@@ -686,7 +686,7 @@ It is recommended to create a structure of directories like:
 Clone TerraLib from the following Git repository:
 
 ```
-https://tester:terralibdpi@git.dpi.inpe.br/terralib5
+https://gitlab.dpi.inpe.br/terralib/terralib.git
 ```
 
 It is recommended to create a structure of directories like:
