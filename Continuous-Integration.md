@@ -1,5 +1,6 @@
 ## Overview
-TODO
+
+Continuous Integration (CI) is a development practice that requires developers to integrate code into a shared repository several times a day. With GitHub, the developers can integrate their changes through _Pull Requests_. Every time you make a new commit and send it to a Pull Request, a continuous integration server attempts to build, to test and to execute the entire product to guaranteed the changes made in pull works properly. Integrating regularly, you can detect errors quickly, and to trace ways to solve them easily.
 
 Current implementation can be viewed in http://www.dpi.inpe.br/jenkins 
 
