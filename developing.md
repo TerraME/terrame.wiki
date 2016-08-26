@@ -317,7 +317,7 @@ interface to handle packages. Execute the following tests:
 |Click in `About`.|A message should be shown with the description of ca package.|`
 |Click in `Documentation`.|A web browser should be open with the main documentation of ca package.|
 |Select package `terralib` and repeat the two previous commands.|The same results for such package.|
-|Select project `cabecadeboi` and click in `Create`.|Creates a database. Itambé do Mato Dentro (Minas Gerais) will be shown as a Map simulating rain.|
+|Select project `cabecadeboi` and click in `Create`.|Creates a database. Itambé do Mato Dentro (Minas Gerais) will be shown as a Map.|
 |Close the map.|The focus will come back to the graphical interface.|
 |Select package `sysdyn`. Select Model `Predator Prey`. Click in `Configure`. Change `Final Time` to 200. Click in `Run`.|Two charts will be shown, one with a circular red shape and the other with two lines for rabbits (red) and wolves (green).|
 |Close the wireless connection (if any) and remove the network cable (if connected). Press `Install package`.|An error message will be shown: `Could not download the package list. [...]`.|
