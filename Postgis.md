@@ -6,6 +6,8 @@ that is currently used for the automatic tests. Other installations might work b
 
 ## Mac
 
+To install PostGIS in Mac, it is necessary to install Xcode (version >= 7), available at the App Store.
+
 If you have another installation of PostgreSQL you can remove it using the steps described [here](http://hzchirs-blog.logdown.com/posts/142678-how-completely-uninstall-postgresql-9x-on-mac-osx).
 
 First you need to install Homebrew. Open a terminal and execute:
