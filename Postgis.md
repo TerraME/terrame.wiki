@@ -20,9 +20,7 @@ Still in the terminal, execute the following commands to install PostgreSQL and 
 
 ```sh
 brew install postgresql
-mkdir -p ~/Library/LaunchAgents
-ln -sfv /usr/local/opt/postgresql/*.plist ~/Library/LauchAgents
-launchctl load ~/Library/LauchAgents
+brew link postgresql
 brew install postgis
 ```
 
