@@ -63,27 +63,27 @@ Anonymous - Overall reading;
 ##### 2.1 How to configure matrix of responsibility
 To enable Matrix Responsibility View as default security mode in Jenkins follow below steps:
 
-1. Go To Jenkins Dashboard and click in "Manage Jenkins";
-2. Click in "Configure Global Security";
-3. Check "Enable security" to true:
-  1. In "TCP port for JNLP slave agents" leave as "Random";
-  2. Under "Access Control", "Security Realm", check to true the "Jenkins’ own user database" and uncheck "Allow users to sign up" if would not like to sign up new users.
-  3. Under "Authorization", mark "Matrix-based security". (be aware in the next steps). By default, Jenkins has a anonymous user that can manage everything. You must unmark all checkboxes and check just "Overall - Read". Now, you should create a root account to manage jenkins.
+- Go To Jenkins Dashboard and click in "Manage Jenkins";
+- Click in "Configure Global Security";
+- Check "Enable security" to true:
+  - In "TCP port for JNLP slave agents" leave as "Random";
+  - Under "Access Control", "Security Realm", check to true the "Jenkins’ own user database" and uncheck "Allow users to sign up" if would not like to sign up new users.
+  - Under "Authorization", mark "Matrix-based security". (be aware in the next steps). By default, Jenkins has a anonymous user that can manage everything. You must unmark all checkboxes and check just "Overall - Read". Now, you should create a root account to manage jenkins.
     * In "User/group to add", fill out a new user: "root";
     * Check option "Administer" in "Overall" section.
-  4. (Optional) In "Markup Formatter", change "Plain text" to "Raw HTML" to enable Jenkins render html within job description. It may be useful for display direct property as github pull request link.
-  5. Save settings.
+  - (Optional) In "Markup Formatter", change "Plain text" to "Raw HTML" to enable Jenkins render html within job description. It may be useful for display direct property as github pull request link.
+  - Save settings.
 
 Once it configured, you will be redirected to login page. Fill out user and Jenkins will redirect to dashboard to you type a password.
 
 ##### 2.2 Reset security
 
-If you are setting Jenkins security and an exception occurs, Jenkins may lock you out. That is, you will not able to log in. To reset Jenkins security you need go to $JENKINS_HOME (/var/lib/jenkins) and follow that commands:
+If you are setting Jenkins security and an exception occurs, Jenkins may lock you out. That is, you will not able to log in. To reset Jenkins security you need go to $JENKINS_HOME (_/var/lib/jenkins_) and follow that commands:
 
-1. Edit config.xml in $JENKINS_HOME
-2. Remove all elements authorizationStrategy and securityRealm;
-3. In ```<useSecurity>true</useSecurity>```, replace true to false.
-4. Restart Jenkins: ```sudo service jenkins restart```
+- Edit config.xml in $JENKINS_HOME
+- Remove all elements authorizationStrategy and securityRealm;
+- In ```<useSecurity>true</useSecurity>```, replace true to false.
+- Restart Jenkins: ```sudo service jenkins restart```
 
 See more in [Jenkins Disable Security](https://wiki.jenkins-ci.org/display/JENKINS/Disable+security)
 
@@ -92,51 +92,50 @@ See more in [Jenkins Disable Security](https://wiki.jenkins-ci.org/display/JENKI
 In order to integrate with GitHub, Jenkins uses GitHub API (available in https://developer.github.com/v3/) to authenticate through OAUTH concept to handle incomming operations of GitHub integration. That account should have a personal access token (https://github.com/blog/1509-personal-api-tokens) with specific features to trigger each one of builds and builds responses.
 With this purpose, we will create a GitHub account called terrame-bot to build and to delivery GitHub pull request status.
 
-1. Create a new Github account.
-2. Add this new user to the repository with admin privilege;
-3. Log in with new account and go to settings;
-4. Create a new personal access token
-5. Give a name of token and check: repo, admin:org, admin:public_key, admin:repo_hook
-6. Copy the generated token and go to Jenkins Dashboard;
-7. Go to Jenkins Dashboard and click in "Credentials" and again in "Global Credentials (unrestricted)";
-8. Click in "Add credentials" e fill out the form:
-  1. In "Kind", select "Secret Text";
-  2. In "Secret", paste the generated token;
-  3. In "Description", type a description of key: "TerraME Bot Jenkins Token" and confirm.
-  4. Save settings.
-9. Go To Jenkins Dashboard and click "Manage Jenkins" and then "Configure System";
-10. Under "GitHub" section (Check if does not exists same configuration created before):
-  1. click in "Add new GitHub Server";
-  2. Fill out "API URL" as "https://api.github.com"
-  3. Select credentials created before (step 8).
-  4. Mark "Manage hooks" and click in "Test connection" to check if connection is valid.
-11. Under "GitHub Pull Request Builder":
-  1. Click in "Add" to create new server configuration. This is a global configuration that determines how to connect in GitHub API through this plugin.
-  2. In "GitHub Server API URL", fill out "https://api.github.com";
-  3. In "Credentials", select the credential created before (Step 8);
-  4. You can validate connection, clicking in "Test Credential", marking "Test basic connection to GitHub" and then "Connect to API".
-  5. Add description of global integration. i.e: "Jenkins - TerraME"
-  6. Save settings.
+- Create a new Github account.
+- Add this new user to the repository with admin privilege;
+- Log in with new account and go to settings;
+- Create a new personal access token
+- Give a name of token and check: repo, admin:org, admin:public_key, admin:repo_hook
+- Copy the generated token and go to Jenkins Dashboard;
+- Go to Jenkins Dashboard and click in "Credentials" and again in "Global Credentials (unrestricted)";
+- Click in "Add credentials" e fill out the form:
+  - In "Kind", select "Secret Text";
+  - In "Secret", paste the generated token;
+  - In "Description", type a description of key: "TerraME Bot Jenkins Token" and confirm.
+  - Save settings.
+- Go To Jenkins Dashboard and click "Manage Jenkins" and then "Configure System";
+- Under "GitHub" section (Check if does not exists same configuration created before):
+  - click in "Add new GitHub Server";
+  - Fill out "API URL" as "https://api.github.com"
+  - Select credentials created before (step 8).
+  - Mark "Manage hooks" and click in "Test connection" to check if connection is valid.
+- Under "GitHub Pull Request Builder":
+  - Click in "Add" to create new server configuration. This is a global configuration that determines how to connect in GitHub API through this plugin.
+  - In "GitHub Server API URL", fill out "https://api.github.com";
+  - In "Credentials", select the credential created before (Step 8);
+  - You can validate connection, clicking in "Test Credential", marking "Test basic connection to GitHub" and then "Connect to API".
+  - Add description of global integration. i.e: "Jenkins - TerraME"
+  - Save settings.
 
 
-Now, we must configure a URL for Jenkins receive Github requests. Whenever a change is made in repository, GitHub can send change details via Http POST method. 
+Now, we must configure a URL for Jenkins receive GitHub requests. Whenever a change is made in repository, GitHub can send change details via Http POST method. 
 
-1. Go to GitHub project and click in Settings
-2. In "Webhooks & Services", add a new service "Jenkins GitHub plugin". Type a Jenkins hook url: http://www.dpi.inpe.br/jenkins/github-webhook/ and confirm.
-3. Add new WebHook with same POST url:
-  1. Payload URL: http://www.dpi.inpe.br/jenkins/github-webhook/
-  2. Content type: application/json
-  3. Which events would you like to trigger this webhook?: Just the push event.
-  4. Mark as Active and confirm.
-
+- Go to GitHub project and click in Settings
+- In "Webhooks & Services", add a new service "Jenkins GitHub plugin". Type a Jenkins hook url: http://www.dpi.inpe.br/jenkins/github-webhook/ and confirm.
+- Add new WebHook with same POST url:
+  - Payload URL: http://www.dpi.inpe.br/jenkins/github-webhook/
+  - Content type: application/json
+  - Which events would you like to trigger this webhook?: Just the push event.
+  - Mark as Active and confirm.
 
 #### 4. Creating new node
-1. Go to Jenkins Dashboard and click in "Manage Jenkins";
-2. Click in "Manage Nodes" and click "New Node";
-3. Type a name as "slave-ubuntu-14.04" and select "Dumb Slave".
-4. Insert a number of executors - Number of jobs jenkins can perform;
-5. Set remote repository folds. (folder where sources code can be found) (/home/jenkins/build-projects)
-6. Give a host and credential. Jenkins connects via SSH, and confirm
+- Go to Jenkins Dashboard and click in "Manage Jenkins";
+- Click in "Manage Nodes" and click "New Node";
+- Type a name as "slave-ubuntu-14.04" and select "Dumb Slave".
+- Insert a number of executors - Number of jobs jenkins can perform;
+- Set remote repository folds. (folder where sources code can be found) (/home/jenkins/build-projects)
+- Give a host and credential. Jenkins connects via SSH, and confirm
 
 
 #### 5. Jobs
@@ -144,30 +143,30 @@ To make Jenkins working with TerraME for building and running application tests,
 Follow below commands to create a new job for TerraME:
 
 ##### 5.1. Syntax and semantics check
-1. Go to Dashboard;
-2. New Item;
-  1. Give a name of job:
+- Go to Dashboard;
+- New Item;
+  - Give a name of job:
     * For Cpp check : "terrame-syntaxcheck-cpp-linux-ubuntu-14.04";
     * For LUA check : "terrame-semantics-analyzer-lua-linux-ubuntu-14.04". 
-  2. Select Free-style project;
-4. Fill out GitHub project.
-5. In "Source Code Management", mark "Git" and add repository URL. i.e https://github.com/TerraME/terrame.git. It is not necessary select a credential if you are using https.
-  1. In "Branch Specifier (blank for 'any')", type "${sha1}". It tells to Jenkins that will check last commit from tree list given from GitHub. 
-  2. In "Advanced" button:
+  - Select Free-style project;
+- Fill out GitHub project.
+- In "Source Code Management", mark "Git" and add repository URL. i.e https://github.com/TerraME/terrame.git. It is not necessary select a credential if you are using https.
+  - In "Branch Specifier (blank for 'any')", type "${sha1}". It tells to Jenkins that will check last commit from tree list given from GitHub. 
+  - In "Advanced" button:
     * Type "name" as "origin";
     * In "Refspec", type "`+refs/pull/*:refs/remotes/origin/pr/*`". This refspec determines how Jenkins will trigger the job through GitHub refspec system. See more in https://git-scm.com/book/be/v2/Git-Internals-The-Refspec.
-6. In "Build Triggers", mark GitHub Pull Request Builder:
-  1. In "GitHub API credentials", select the credential created before and confirm;
-  2. Click in "Advanced":
+- In "Build Triggers", mark GitHub Pull Request Builder:
+  - In "GitHub API credentials", select the credential created before and confirm;
+  - Click in "Advanced":
     * Check "Use github hooks for build triggering" to true;
     * Check "Build every pull request automatically without asking" to true.
-  3. Click in "Trigger Setup" and select "Update commit status during build".
-  4. In "Commit Status Context" defines a tittle of GitHub tasks waiting:
+  - Click in "Trigger Setup" and select "Update commit status during build".
+  - In "Commit Status Context" defines a tittle of GitHub tasks waiting:
     * Type "C++ syntax check";
     * Type "LUA syntax check";
-7. In Build Steps:
-  1. Click in "Add build step" and select "Conditional Step (single)" (for single command) or "Conditional Step (multiple)" (for multiple commands execution).
-  2. In "Run?", select "Execution Node" and mark "slave-ubuntu-14.04". 
+- In Build Steps:
+  - Click in "Add build step" and select "Conditional Step (single)" (for single command) or "Conditional Step (multiple)" (for multiple commands execution).
+  - In "Run?", select "Execution Node" and mark "slave-ubuntu-14.04". 
     * In "Add step to condition", select "Execute Shell" and paste below commands in text area:
 
   **For cpp check**
@@ -179,13 +178,13 @@ Follow below commands to create a new job for TerraME:
   ```
 /home/jenkins/Programs/luacheck/bin/luacheck src/lua/* `find packages -name "*.lua"` --config /home/jenkins/Configs/luachecker/configrc.lua
   ```
-8. In "Post build actions" (Optional):
-  1. Configure to Jenkins send email from build result code. The recipients will receive a direct link to Build Status in Jenkins Dashboard.
+- In "Post build actions" (Optional):
+  - Configure to Jenkins send email from build result code. The recipients will receive a direct link to Build Status in Jenkins Dashboard.
     * Select "E-mail Notification" in "Add post-build actions";
     * Type recipients: "terrame.bot@gmail.com" (Use whitespace-separator for extra receivers).
     * Mark true the "Send e-mail for every unstable build"
 
-9. Save settings
+- Save settings
 
 **Note**
 Once you configured Jenkins for building Pull Requests, the option "Build Now" in interface will not work.
@@ -197,6 +196,17 @@ TODO:
 ##### 5.3. Test
 TODO:
 
+##### 5.3.1 Functional test of package base
+
+##### 5.3.2 Functional test of package terralib
+
+##### 5.3.3 Documentation of package terralib
+
+##### 5.3.4 Documentation of package base
+
+##### 5.3.4 Execution Test
+
+##### 5.3.4 Repository Test
 
 ## Extra tools
 
