@@ -49,10 +49,11 @@ Open a browser and check http://localhost:8080
 #### 1. Plugins
 Plugins aggregate extensibility providing extra features created by third-party developers. There are several plugins available for Jenkins provided by huge Jenkins community. In order to integrate with GitHub, we must install plugins described below:
 
-* GitHub Plugin - It integrates with GitHub API to provide a communication between Jenkins and GitHub platform.  The current version installed is 2.4.4;
-* GitHub Pull Request Builder - It provides a integration with GitHub pull requests, allowing jenkins to build pull requests and delivery a build status. The current version installed is 1.32.3;
-* Embeddable Build Status - Plugin responsible for show build status icon. The current version installed is 1.9
-* AnsiColor - Plugin that adds support ANSI escape sequences, including color to Console Output. The current version installed is 0.4.2.
+* **GitHub Plugin** - It integrates with GitHub API to provide a communication between Jenkins and GitHub platform.  The current version installed is 2.4.4;
+* **GitHub Pull Request Builder** - It provides a integration with GitHub pull requests, allowing jenkins to build pull requests and delivery a build status. The current version installed is 1.32.3;
+* **Embeddable Build Status** - Plugin responsible for show build status icon. The current version installed is 1.9
+* **AnsiColor** - Plugin that adds support ANSI escape sequences, including color to Console Output. The current version installed is 0.4.2.
+* **Xvfb plugin** - It enables emulate a graphical interface. It is necessary in order to run TerraME tests.
 
 #### 2. Security
 Jenkins has several security ways to handle and protect user configuration. By default, the Jenkins Dashboard does not have passport security, allowing anonymous user access to configure event delete your jobs.
