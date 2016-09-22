@@ -3,7 +3,7 @@ _Pedro R. Andrade, Raian V. Maretto_
 
 <br>
 
-Contributions to TerraME can be made in the form of packages. A package encapsulates a set of functionalities with a given purpose. This report describes the rules for building and validating packages in TerraME. A good way to learn about how to build packages in TerraME is by studying the code of some of the available packages. Additional information about packages can be found in the TerraME documentation, more specifically in `UnitTest` and `Package`.
+Contributions to TerraME can be made in the form of packages. A package encapsulates a set of functionalities, models, and (or) data with a given purpose. This report describes the rules for building and validating packages in TerraME. A good way to learn about how to build packages in TerraME is by studying the code of some of the available packages. Additional information about packages can be found in the TerraME documentation, more specifically in `UnitTest` and `Package`.
 
 <a name='Structure'/>
 ##General Structure
@@ -25,7 +25,7 @@ A package is stored as a directory. It might contain the following internal dire
 
 <a name='Description'/>
 ##Package Description
-All the information about the package is documented in file description.lua. It is a common Lua file that defines some string variables, with the following semantics:
+All the information about the package is documented in file `description.lua`. It is a common Lua file that defines some string variables, with the following semantics:
 *  `package`: Name of the package.
 *  `title`: Optional title for the HTML documentation of the package.
 *  `version`: Current version of the package. It must be in the form `<number>[.<number>]*`. For example: `1`, `0.2`, `2.5.2`.
@@ -37,7 +37,7 @@ All the information about the package is documented in file description.lua. It 
 * `license`: Name of the package's license.
 * `url`: An optional variable with a webpage of the package.
 
-An example of description.lua is shown below.
+An example of `description.lua` is shown below.
 
 ```lua
 package = "base"
@@ -375,23 +375,26 @@ Data files are documented in a file called data.lua. This file must have only ca
 *  `source`: Where the data was taken from.
 *  `image`: A string with a file name (stored in `images` directory of the package) to be displayed in the documentation.
 *  `reference`: A string describing a reference to be cited by those who want to use the file.
-*  `...`: Any other argument for data will describe an attribute of the file. These arguments have a string as value, with the description of the given attribute.
-
+*  `attributes`: A named table, with names representing the attributes of the data and values describing describing the respective attributes. When documenting raster data, bands are described as attributes, using strings in their names. Note that, when the names cannot be used
 An example of a `data.lua` is shown below:
 
 ```lua
 data{
     file = "agents.csv",
     summary = "A simple set of four agents",
-    name = "Name of the agent", 
-    age = "Age of the agent"
+    attributes = {
+        name = "Name of the agent", 
+        age = "Age of the agent"
+    }
 }
 
 data{
     file = {"emas.tif"},
     reference = "Almeida, Rodolfo M., et al. (2008) ...",
     summary = "Land cover data on Parque Nacional das Emas, Brazil",
-    [1] = "A band with the cover type. Zero means forest, one means deforested."
+    attributes = {
+        ["1"] = "A band with the cover type. Zero means forest, one means deforested."
+    }
 }
 ```
 
