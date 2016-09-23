@@ -221,7 +221,7 @@ A TerraME build must run after **cppcheck** and **luacheck** executes, even on f
 
 - Fill out _GitHub project_ with **https://github.com/terrame/terrame**;
 - In **Source Code Management**, mark **Git** option and add the repository URL: ```https://github.com/TerraME/terrame.git```:
-  - In **Branch Specifier (blank for 'any')**, type **${sha1}**;
+  - In **Branch Specifier (blank for 'any')**, type **${CURRENT_GIT_COMMIT}**; (Retrieved from syntax check)
   - In **Advanced** button:
     * Type **name** as **origin**;
     * In **Refspec**, type **`+refs/pull/*:refs/remotes/origin/pr/*`**;
