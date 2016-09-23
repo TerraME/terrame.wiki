@@ -15,6 +15,12 @@ Jenkins is a continuous integration and continuous delivery platform that increa
 * **Workspace** is a current directory used by a job.
 * **Node or Slave** is a computer that are set up to build projects. Jenkins handles each one node distributing loads to slave.
 
+### Requirements
+* **Jenkins - 2.2.2**;
+* **SSH Server** (Unix Slaves communication);
+* **Git**;
+* **.NetFramework 3.5** (Windows slave only).
+
 ### Installation
 #### Linux Ubuntu
 Jenkins has a auto bash script that add repository where it has a compiled version. Open a terminal and type below commands:
@@ -53,13 +59,17 @@ Plugins aggregate extensibility providing extra features created by third-party 
 * **GitHub Pull Request Builder** - It provides a integration with GitHub pull requests, allowing jenkins to build pull requests and delivery a build status. The current version installed is 1.32.3;
 * **Embeddable Build Status** - Plugin responsible for show build status icon. The current version installed is 1.9
 * **AnsiColor** - Plugin that adds support ANSI escape sequences, including color to Console Output. The current version installed is 0.4.2.
-* **Xvfb plugin** - It enables emulate a graphical interface. It is necessary in order to run TerraME tests.
+* **Xvfb plugin** - It enables emulate a graphical interface. It is necessary in order to run TerraME tests;
+* **EnvInject Plugin** - It enables to export variables to using in build context.
 
 #### 2. Security
 Jenkins has several security ways to handle and protect user configuration. By default, the Jenkins Dashboard does not have passport security, allowing anonymous user access to configure event delete your jobs.
-In this project, we are envisoning to use Matrix Responsiblity View, which provides a user permission table, specifying who can build, configure even read only.
+In this project, we are envisioning to use Matrix Responsibility View, which provides a user permission table, specifying who can build, configure even read only.
 
+```
+Adminstrator - Admin
 Anonymous - Overall reading;
+```
 
 ##### 2.1 How to configure matrix of responsibility
 To enable Matrix Responsibility View as default security mode in Jenkins follow below steps:
@@ -147,28 +157,28 @@ Follow below commands to create a new job for TerraME:
 - Go to Dashboard;
 - New Item;
   - Give a name of job:
-    * For Cpp check : "terrame-syntaxcheck-cpp-linux-ubuntu-14.04";
-    * For LUA check : "terrame-semantics-analyzer-lua-linux-ubuntu-14.04". 
+    * For Cpp check : **terrame-syntaxcheck-cpp-linux-ubuntu-14.04**;
+    * For LUA check : **terrame-semantics-analyzer-lua-linux-ubuntu-14.04*.
   - Select Free-style project;
-- Fill out GitHub project.
-- In "Source Code Management", mark "Git" and add repository URL. i.e https://github.com/TerraME/terrame.git. It is not necessary select a credential if you are using https.
-  - In "Branch Specifier (blank for 'any')", type "${sha1}". It tells to Jenkins that will check last commit from tree list given from GitHub. 
-  - In "Advanced" button:
-    * Type "name" as "origin";
-    * In "Refspec", type "`+refs/pull/*:refs/remotes/origin/pr/*`". This refspec determines how Jenkins will trigger the job through GitHub refspec system. See more in https://git-scm.com/book/be/v2/Git-Internals-The-Refspec.
-- In "Build Triggers", mark GitHub Pull Request Builder:
-  - In "GitHub API credentials", select the credential created before and confirm;
-  - Click in "Advanced":
-    * Check "Use github hooks for build triggering" to true;
-    * Check "Build every pull request automatically without asking" to true.
-  - Click in "Trigger Setup" and select "Update commit status during build".
-  - In "Commit Status Context" defines a tittle of GitHub tasks waiting:
-    * Type "C++ syntax check";
-    * Type "LUA syntax check";
-- In Build Steps:
-  - Click in "Add build step" and select "Conditional Step (single)" (for single command) or "Conditional Step (multiple)" (for multiple commands execution).
-  - In "Run?", select "Execution Node" and mark "slave-ubuntu-14.04". 
-    * In "Add step to condition", select "Execute Shell" and paste below commands in text area:
+- Fill out **GitHub project**.
+- In **Source Code Management**, mark **Git** option and add repository ```https://github.com/TerraME/terrame.git```. It is not necessary select a credential if you are using https.
+  - In **Branch Specifier (blank for 'any')**, type **${sha1}**. It tells to Jenkins that will check last commit from tree list given from GitHub. 
+  - In **Advanced** button:
+    * Type **name** as **origin**;
+    * In **Refspec**, type **`+refs/pull/*:refs/remotes/origin/pr/*`**. This _refspec_ determines how Jenkins will trigger the job through GitHub refspec system. See more in https://git-scm.com/book/be/v2/Git-Internals-The-Refspec.
+- In **Build Triggers**, mark **GitHub Pull Request Builder**:
+  - In **GitHub API credentials**, select the credential created before and confirm;
+  - Click in **Advanced**:
+    * Check **Use github hooks for build triggering** to true;
+    * Check **Build every pull request automatically without asking** to true.
+  - Click in **Trigger Setup** and select **Update commit status during build**.
+  - In **Commit Status Context** defines a tittle of GitHub tasks waiting:
+    * Type ```C++ syntax check```;
+    * Type ```LUA syntax check```;
+- In **Build Steps** section:
+  - Click in **Add build step** and select **Conditional Step (single)** (for single command) or **Conditional Step (multiple)** (for multiple commands execution).
+  - In **Run?**, select **Execution Node** and mark **slave-ubuntu-14.04**. 
+    * In **Add step to condition**, select **Execute Shell** and paste below commands in text area:
 
   **For cpp check**
   ```
@@ -179,20 +189,44 @@ Follow below commands to create a new job for TerraME:
   ```
 /home/jenkins/Programs/luacheck/bin/luacheck src/lua/* `find packages -name "*.lua"` --config /home/jenkins/Configs/luachecker/configrc.lua
   ```
-- In "Post build actions" (Optional):
+- In **Post build actions** (Optional):
   - Configure to Jenkins send email from build result code. The recipients will receive a direct link to Build Status in Jenkins Dashboard.
-    * Select "E-mail Notification" in "Add post-build actions";
-    * Type recipients: "terrame.bot@gmail.com" (Use whitespace-separator for extra receivers).
-    * Mark true the "Send e-mail for every unstable build"
+    * Select **E-mail Notification** in **Add post-build actions**;
+    * Type recipients: **terrame.bot@gmail.com** (Use whitespace-separator for extra receivers).
+    * Mark true the **Send e-mail for every unstable build**
 
 - Save settings
 
 **Note**
-Once you configured Jenkins for building Pull Requests, the option "Build Now" in interface will not work.
+Once you configured Jenkins for building Pull Requests, the option **Build Now** in interface will not work.
 
 
 ##### 5.2. Build
-TODO:
+- Go to dashboard and click in _Create Item_;
+- Type a name _terrame-build-**enviroment**_ where **enviroment** means which operational system this job should run. For example: 
+```terrame-build-windows-10``` for Windows 10 builds;
+```terrame-build-linux-ubuntu-14.04``` for Linux Ubuntu 14.04 builds;
+```terrame-build-mac-el-captain``` for Mac OSX El Captain builds.
+
+- Fill out _GitHub project_ with **https://github.com/terrame/terrame**;
+- In **Source Code Management**, mark **Git** option and add the repository URL: ```https://github.com/TerraME/terrame.git```:
+  - In **Branch Specifier (blank for 'any')**, type **${sha1}**;
+  - In **Advanced** button:
+    * Type **name** as **origin**;
+    * In **Refspec**, type **`+refs/pull/*:refs/remotes/origin/pr/*`**;
+- In **Build Triggers** section, mark **GitHub Pull Request Builder**:
+  - In **GitHub API credentials", select the credential created before and confirm;
+  - Click in **Advanced**:
+    * Check **Use github hooks for build triggering** to true;
+    * Check **Build every pull request automatically without asking** to true.
+  - Click in **Trigger Setup** and select **Update commit status during build**.
+  - In "Commit Status Context" defines a tittle of GitHub tasks waiting:
+    * Type **C++ syntax check**;
+    * Type **LUA syntax check**;
+- In Build Steps:
+  - Click in **Add build step** and select **Conditional Step (single)** (for single command) or **Conditional Step (multiple)** (for multiple commands execution).
+  - In **Run?**, select **Execution Node** and mark **slave-ubuntu-14.04**:
+    * In **Add step to condition**, select **Execute Shell** and paste below commands in text area:
 
 ##### 5.3. Test
 TODO:
@@ -205,9 +239,9 @@ TODO:
 
 ##### 5.3.4 Documentation of package base
 
-##### 5.3.4 Execution Test
+##### 5.3.5 Execution Test
 
-##### 5.3.4 Repository Test
+##### 5.3.6 Repository Test
 
 ## Extra tools
 
