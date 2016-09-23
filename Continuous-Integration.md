@@ -189,8 +189,17 @@ Follow below commands to create a new job for TerraME:
   ```
 /home/jenkins/Programs/luacheck/bin/luacheck src/lua/* `find packages -name "*.lua"` --config /home/jenkins/Configs/luachecker/configrc.lua
   ```
-- In **Post build actions** (Optional):
-  - Configure to Jenkins send email from build result code. The recipients will receive a direct link to Build Status in Jenkins Dashboard.
+- In **Post build actions**:
+  - Configure **Trigger parameterized builds on other projects** in order to trigger job **terrame-build** passing current commit hash (to build terrame on isolate directory) and Pull request RefSpec to fetch changes.
+    * In **Projects to build**, type **terrame-build-ENVIROMENT**;
+    * In **Trigger when build is**, select **Complete (Always)** since code analysis does not affect build condition;
+    * Click in **Add parameters** and select **Predefined** using following script:
+
+    ```bash
+    CURRENT_GIT_COMMIT=${ghprbActualCommit} # It contains the PR sha1 hash
+    PULL_REQUEST=${sha1} # It contains the refspec (remotes/origin/pr/PullRequestID)
+    ```
+  - Configure to Jenkins send email from build result code. The recipients will receive a direct link to Build Status in Jenkins Dashboard (Optional).
     * Select **E-mail Notification** in **Add post-build actions**;
     * Type recipients: **terrame.bot@gmail.com** (Use whitespace-separator for extra receivers).
     * Mark true the **Send e-mail for every unstable build**
@@ -202,6 +211,8 @@ Once you configured Jenkins for building Pull Requests, the option **Build Now**
 
 
 ##### 5.2. Build
+A TerraME build must run after **cppcheck** and **luacheck** executes, even on failure.
+
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-build-**enviroment**_ where **enviroment** means which operational system this job should run. For example: 
 ```terrame-build-windows-10``` for Windows 10 builds;
@@ -214,19 +225,53 @@ Once you configured Jenkins for building Pull Requests, the option **Build Now**
   - In **Advanced** button:
     * Type **name** as **origin**;
     * In **Refspec**, type **`+refs/pull/*:refs/remotes/origin/pr/*`**;
-- In **Build Triggers** section, mark **GitHub Pull Request Builder**:
-  - In **GitHub API credentials", select the credential created before and confirm;
-  - Click in **Advanced**:
-    * Check **Use github hooks for build triggering** to true;
-    * Check **Build every pull request automatically without asking** to true.
-  - Click in **Trigger Setup** and select **Update commit status during build**.
-  - In "Commit Status Context" defines a tittle of GitHub tasks waiting:
-    * Type **C++ syntax check**;
-    * Type **LUA syntax check**;
-- In Build Steps:
-  - Click in **Add build step** and select **Conditional Step (single)** (for single command) or **Conditional Step (multiple)** (for multiple commands execution).
-  - In **Run?**, select **Execution Node** and mark **slave-ubuntu-14.04**:
-    * In **Add step to condition**, select **Execute Shell** and paste below commands in text area:
+- In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
+
+```bash
+set +e # forcing shell to not exit immediately
+
+# Defining Context name to display in GitHub
+STATUS_CONTEXT="Linux Compilation"
+
+# Send pending status
+/home/jenkins/Configs/terrame/status/send.sh $CURRENT_GIT_COMMIT "$STATUS_CONTEXT" "pending" "$BUILD_URL" "Build running."
+# Copy TerraME bash script to configure CMAKE enviroment and the build
+cp build/scripts/linux/terrame-conf.sh build/scripts/linux/terrame-conf.cmake .
+# Build and Install
+./terrame-conf.sh
+# Retrieve command exit code
+RESULT=$?
+
+if [ $RESULT -eq 0 ]; then
+  GITHUB_DESCRIPTION="Build successfully"
+  GITHUB_STATUS="success"
+  mkdir -p $_TERRAME_INSTALL_PATH/bin/packages/base/log/linux
+  mkdir -p $_TERRAME_INSTALL_PATH/bin/packages/terralib/log/linux
+else
+  GITHUB_STATUS="failure"
+  GITHUB_DESCRIPTION="Build failure"
+  
+ # remove dirs
+  rm -rf $_TERRAME_INSTALL_PATH $_TERRAME_OUT_DIR
+fi
+
+/home/jenkins/Configs/terrame/status/send.sh ${CURRENT_GIT_COMMIT} "$STATUS_CONTEXT" "$GITHUB_STATUS" "$BUILD_URL/consoleFull" "$GITHUB_DESCRIPTION"
+exit $RESULT
+```
+
+**Note** 
+The file ```/home/jenkins/Configs/terrame/status/send.sh``` sends status to GitHub using REST API v3.
+
+- In **Post build actions**:
+  - Configure **Trigger parameterized builds on other projects** in order to trigger job **terrame-build** passing current commit hash (to build terrame on isolate directory) and Pull request RefSpec to fetch changes.
+    * In **Projects to build**, type **terrame-unittest-terralib-ENVIROMENT**;
+    * In **Trigger when build is**, select **Stable** TerraME is not able to run any test without a built directory.
+    * Click in **Add parameters** and select **Predefined** using following script:
+
+    ```bash
+    CURRENT_GIT_COMMIT=$CURRENT_GIT_COMMIT
+    PULL_REQUEST=$PULL_REQUEST
+    ```
 
 ##### 5.3. Test
 TODO:
