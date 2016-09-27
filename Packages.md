@@ -21,7 +21,7 @@ A package is stored as a directory. It might contain the following internal dire
 *  **font:** Folder with files storing fonts that can be used to draw Agents in Maps.
 *  **font.lua:** A lua file that documents all fonts of the package. See section _Documentation_ for more details.
 * **images:** A directory that store image files related to the documentation.
-* **log:** A directory where signatures for the outputs of `UnitTest:assertSnapshot()`, `UnitTest:assertFile()`, and prints from examples are stored.
+* **log:** A directory where signatures for the outputs of `UnitTest:assertSnapshot()`, `UnitTest:assertFile()`, and prints from examples are stored. This directory must have internal directories with the name of the respective operational system (`"windows"`, `"linux"`, and/or `"mac"`).
 
 <a name='Description'/>
 ##Package Description
@@ -168,14 +168,9 @@ The directory `log` stores all files that can be used as signatures for some tes
 2. `UnitTest:assertFile()`, or
 3. examples that `print()` some output. 
 
-In each of these three cases, the tests verify if the file exist in the `log` directory. If yes, it will compara the
+In each of these three cases, the tests verify if the file exist in the `log/system` directory, where `system` is the current operational system (`windows`, `linux`, or `mac`). If yes, it will compara the
 output of the test with the signature within the `log` directory. Otherwise, it will copy the output to `log` and
 show an error indicating that the test should be executed again.
-
-The `log` directory must have at least one internal directory where the files will be stored. This is useful as
-outputs from tests usually have some differences depending on the operational system. Because of that, every
-time a test that uses `log` directory is run, it must also use a configuration file that describe which
-internal directory will be used.
 
 ###Examples
 
@@ -194,7 +189,6 @@ It is possible to run only part of the tests, or configure parts of its executio
 *  `file`: A string or vector of strings with the files to be tested. If nil, all files within the selected directories will be tested.
 *  `test`: A string or vector of strings with the name of the function(s) to be tested. If nil, all tests within the selected files will be tested.
 *  `examples`: A boolean value, indicating whether the examples should be executed. As default, examples are executed only when all tests are executed.
-* `log`: A directory name within the `log` directory of the package. This directory is necessary whenever the package has some print in the examples, or use `UnitTest:assertSnapshot()` or `UnitTest:assertFile()`. The idea is to allow having different directories within the log directory with files specific to different operational systems. For example, one could have `win` directory within the log directory and set `log = "win"` in the configuration file to run tests under Microsoft Windows.
 * `lines`: A boolean indicating whether TerraME should check if all the source code lines are executed along the tests. As default, it will not execute this check because it adds too many verifications to the tests. In any case, if there is a test function that the modeler wants to avoid such verification, it is possible to write `debug.sethook()` to avoid source code  verification along the execution of such function. TerraME verifies the lines of code only when executing the test functions. Everything declared as global in the test scripts will not be taken into account.
 * `time`: A boolean value indicating whether TerraME should show the time each test takes. When `true`, it adds one more output line for each test. Each test that takes more than five seconds is printed with a yellow background, and with red background when it takes more than 20 seconds. The default value is `false`.
 
@@ -552,9 +546,6 @@ terrame -package <pkg> -build <config> [-clean]
 ```
 
 If package `pkg` is installed then TerraME builds the package. If not, then TerraME checks if there is a local directory with this name storing the package. When `-build` is executed, TerraME will first check if the directory contains the required information, then it builds the documentation, executes all the tests, and finally creates  a zip file with the content of the package.
-It is possible to have a `config` file written in Lua to be used by the tests. This file can have at most two values: `log` and `lines`.
-There is also an option in the command to build a package called `-clean`, to remove unnecessary files in the output, such as the
-directory `log`.
-It is possible to have a `config` file written in Lua to be used by the tests. This file can have at most two values: `log` and `lines`.
+It is possible to have a `config` file written in Lua to be used by the tests. This file can have a single value: `lines`.
 There is also an option in the command to build a package called `-clean`, to remove unnecessary files in the output, such as the
 directory `log`.
