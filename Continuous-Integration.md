@@ -293,10 +293,6 @@ A TerraME Functional Test of package base must run only if builds succeed. Other
 
 ```bash
 set +e # forcing shell to not exit immediately
-#!/bin/bash
-
-# This script runs TerraME Unittest base
-
 # Github initial status
 GITHUB_STATUS="pending"
 # GitHub description status
@@ -311,8 +307,6 @@ BUILD_TERRAME_DIR="/home/jenkins/Documents/$GITHUB_COMMIT"
 BUILD_TEST_DIR="$BUILD_TERRAME_DIR/test-base"
 # TerraME Bot Token
 ACCESS_TOKEN="PUT_PRIVATE_TOKEN_HERE"
-# Define where is to copy log folder
-TERRAME_LOG_FOLDER="/home/jenkins/Public/terrame/logs/base"
 # Flag to handle package terralib. (for base execution, its not necessary to type -package base)
 TERRAME_PACKAGE=""
 
@@ -322,7 +316,6 @@ if [ "$1" == "terralib" ]; then
 fi
 # send pending status
 /home/jenkins/Configs/terrame/status/send.sh ${CURRENT_GIT_COMMIT} "$STATUS_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
-
 # Exporting terrame vars
 export TME_PATH="$BUILD_TERRAME_DIR/install/bin"
 export PATH=$PATH:$TME_PATH
@@ -339,9 +332,7 @@ lines = true
 " > "$BUILD_TEST_DIR/test.lua"
 
 cd "$BUILD_TEST_DIR"
-
-terrame -version
-
+# Run TerraME unittest-base
 terrame -color $TERRAME_PACKAGE -test test.lua 2>/dev/null
 # Retrieving terrame execution code
 RESULT=$?
@@ -358,10 +349,6 @@ else
 fi
 # Sending build status
 /home/jenkins/Configs/terrame/status/send.sh ${CURRENT_GIT_COMMIT} "$STATUS_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
-
-echo "Copyng logs to $TERRAME_LOG_FOLDER"
-cp -r .terrame* $TERRAME_LOG_FOLDER
-
 # Returning appropriate exit code
 exit $RESULT
 ```
