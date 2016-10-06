@@ -305,10 +305,6 @@ TARGET_URL="$BUILD_DIR/consoleFull"
 BUILD_TERRAME_DIR="/home/jenkins/Documents/$GITHUB_COMMIT"
 # Build Test directory
 BUILD_TEST_DIR="$BUILD_TERRAME_DIR/test-base"
-# Detecting base or terralib package
-if [ "$1" == "terralib" ]; then
-  TERRAME_PACKAGE="-package terralib"
-fi
 # send pending status
 /home/jenkins/Configs/terrame/status/send.sh ${CURRENT_GIT_COMMIT} "$STATUS_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
 # Exporting terrame vars
