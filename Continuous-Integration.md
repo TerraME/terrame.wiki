@@ -214,10 +214,11 @@ Once you configured Jenkins for building Pull Requests, the option **Build Now**
 A TerraME build must run after **cppcheck** and **luacheck** executes, even on failure.
 
 - Go to dashboard and click in _Create Item_;
-- Type a name _terrame-build-**enviroment**_ where **enviroment** means which operational system this job should run. For example: 
-```terrame-build-windows-10``` for Windows 10 builds;
-```terrame-build-linux-ubuntu-14.04``` for Linux Ubuntu 14.04 builds;
-```terrame-build-mac-el-captain``` for Mac OSX El Captain builds.
+- Type a name _terrame-build-**enviroment**_ where **enviroment** means which operational system this job should run. For example:
+
+  - ```terrame-build-windows-10``` for Windows 10 builds;
+  - ```terrame-build-linux-ubuntu-14.04``` for Linux Ubuntu 14.04 builds;
+  - ```terrame-build-mac-el-captain``` for Mac OSX El Captain builds.
 
 - Fill out _GitHub project_ with **https://github.com/terrame/terrame**;
 - In **Source Code Management**, mark **Git** option and add the repository URL: ```https://github.com/TerraME/terrame.git```:
@@ -263,8 +264,8 @@ exit $RESULT
 The file ```/home/jenkins/Configs/terrame/status/send.sh``` sends status to GitHub using REST API v3.
 
 - In **Post build actions**:
-  - Configure **Trigger parameterized builds on other projects** in order to trigger job **terrame-build** passing current commit hash (to build terrame on isolate directory) and Pull request RefSpec to fetch changes.
-    * In **Projects to build**, type **terrame-unittest-terralib-ENVIROMENT**;
+  - Configure **Trigger parameterized builds on other projects** in order to trigger job **terrame-unittest-base** passing current commit hash (to build terrame on isolate directory) and Pull request RefSpec to fetch changes.
+    * In **Projects to build**, type **terrame-unittest-base-ENVIROMENT**;
     * In **Trigger when build is**, select **Stable** TerraME is not able to run any test without a built directory.
     * Click in **Add parameters** and select **Predefined** using following script:
 
@@ -274,9 +275,107 @@ The file ```/home/jenkins/Configs/terrame/status/send.sh``` sends status to GitH
     ```
 
 ##### 5.3. Test
-TODO:
+
+See [Testing section](../developing#Testing) for further details.
 
 ##### 5.3.1 Functional test of package base
+
+A TerraME Functional Test of package base must run only if builds succeed. Otherwise, jenkins will not be able to call terrame executable.
+
+- Go to dashboard and click in _Create Item_;
+- Type a name _terrame-unittest-base-**enviroment**_ where **enviroment** means which operational system this job should run. For example: 
+
+  - ```terrame-unittest-base-windows-10``` for Windows 10 builds;
+  - ```terrame-unittest-base-linux-ubuntu-14.04``` for Linux Ubuntu 14.04 builds;
+  - ```terrame-unittest-base-mac-el-captain``` for Mac OSX El Captain builds.
+
+- In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
+
+```bash
+set +e # forcing shell to not exit immediately
+#!/bin/bash
+
+# This script runs TerraME Unittest base
+
+# Github initial status
+GITHUB_STATUS="pending"
+# GitHub description status
+GITHUB_DESCRIPTION="Running tests."
+# Status Context: The display name
+STATUS_CONTEXT="Functional test of package base"
+# Build Job URL console
+TARGET_URL="$BUILD_DIR/consoleFull"
+# Directory where TerraME has built
+BUILD_TERRAME_DIR="/home/jenkins/Documents/$GITHUB_COMMIT"
+# Build Test directory
+BUILD_TEST_DIR="$BUILD_TERRAME_DIR/test-base"
+# TerraME Bot Token
+ACCESS_TOKEN="PUT_PRIVATE_TOKEN_HERE"
+# Define where is to copy log folder
+TERRAME_LOG_FOLDER="/home/jenkins/Public/terrame/logs/base"
+# Flag to handle package terralib. (for base execution, its not necessary to type -package base)
+TERRAME_PACKAGE=""
+
+# Detecting base or terralib package
+if [ "$1" == "terralib" ]; then
+  TERRAME_PACKAGE="-package terralib"
+fi
+# send pending status
+/home/jenkins/Configs/terrame/status/send.sh ${CURRENT_GIT_COMMIT} "$STATUS_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
+
+# Exporting terrame vars
+export TME_PATH="$BUILD_TERRAME_DIR/install/bin"
+export PATH=$PATH:$TME_PATH
+export LD_LIBRARY_PATH=$TME_PATH
+
+# Creating dummy folder
+mkdir "$BUILD_TEST_DIR"
+# Generating config.lua
+echo "password = \"POSTGRES_PASSWORD\"" > "$BUILD_TEST_DIR/config.lua"
+# Generating test.lua
+echo "
+examples = false
+lines = true
+" > "$BUILD_TEST_DIR/test.lua"
+
+cd "$BUILD_TEST_DIR"
+
+terrame -version
+
+terrame -color $TERRAME_PACKAGE -test test.lua 2>/dev/null
+# Retrieving terrame execution code
+RESULT=$?
+
+if [ $RESULT -eq 0 ]; then
+  GITHUB_STATUS="success"
+  GITHUB_DESCRIPTION="Tests executed successfully"
+elif [ $RESULT -eq 255 ]; then
+  GITHUB_STATUS="failure"
+  GITHUB_DESCRIPTION="$RESULT or more errors found"
+else
+  GITHUB_STATUS="failure"
+  GITHUB_DESCRIPTION="$RESULT tests failed"
+fi
+# Sending build status
+/home/jenkins/Configs/terrame/status/send.sh ${CURRENT_GIT_COMMIT} "$STATUS_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
+
+echo "Copyng logs to $TERRAME_LOG_FOLDER"
+cp -r .terrame* $TERRAME_LOG_FOLDER
+
+# Returning appropriate exit code
+exit $RESULT
+```
+
+- In **Post build actions**:
+  - Configure **Trigger parameterized builds on other projects** in order to trigger job **terrame-unittest-terralib** passing current commit hash (to build terrame on isolate directory) and Pull request RefSpec to fetch changes.
+    * In **Projects to build**, type **terrame-unittest-terralib-ENVIROMENT**;
+    * In **Trigger when build is**, select **Stable** TerraME is not able to run any test without a built directory.
+    * Click in **Add parameters** and select **Predefined** using following script:
+
+    ```bash
+    CURRENT_GIT_COMMIT=$CURRENT_GIT_COMMIT
+    PULL_REQUEST=$PULL_REQUEST
+    ```
 
 ##### 5.3.2 Functional test of package terralib
 
