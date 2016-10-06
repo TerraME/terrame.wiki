@@ -305,8 +305,6 @@ TARGET_URL="$BUILD_DIR/consoleFull"
 BUILD_TERRAME_DIR="/home/jenkins/Documents/$GITHUB_COMMIT"
 # Build Test directory
 BUILD_TEST_DIR="$BUILD_TERRAME_DIR/test-base"
-# TerraME Bot Token
-ACCESS_TOKEN="PUT_PRIVATE_TOKEN_HERE"
 # Detecting base or terralib package
 if [ "$1" == "terralib" ]; then
   TERRAME_PACKAGE="-package terralib"
