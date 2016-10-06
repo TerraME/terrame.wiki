@@ -371,4 +371,40 @@ sys.exit(_cpplint_state.error_count if _cpplint_state.error_count < 255 else 255
 ### Bash scripts
 #### GitHub Statuses Notification
 
+It notifies GitHub interface with Build Job information. Remember to put _ACCESS_TOKEN_ in this file. In order to generate a new one, follow steps in Section 3.
+
+Usage: ./send.sh COMMIT_HASH STATUS_CONTEXT STATUS JOB_URL STATUS_DESCRIPTION
+
+- **COMMIT_HASH** - Represents a GitHub Pull Request commit sha1;
+- **STATUS_CONTEXT** - Represents GitHub Status Name. It will be shown on GitHub PRs.
+- **JOB_URL** - Represents Jenkins Build URL. When pass this parameter, use _$BUILD_URL_.
+- **STATUS_DESCRIPTION** - Represents a extra description of Status.
+
+```bash
+#!/bin/bash
+
+# usage: ./send.sh COMMIT_HASH STATUS_CONTEXT STATUS JOB_URL STATUS_DESCRIPTION
+
+# Github initial status
+GITHUB_STATUS="$3"
+# GitHub current commit
+GITHUB_COMMIT=$1
+# GitHub description status
+GITHUB_DESCRIPTION=$5
+# Status Context: The display name
+GITHUB_CONTEXT=$2
+# Current Jenkins URL
+JENKINS_URL=$4
+# TerraME Bot Token
+ACCESS_TOKEN="PutPrivateTokenHere"
+
+JSON="{\"state\": \"$GITHUB_STATUS\", \"target_url\": \"$JENKINS_URL\", \"description\": \"$GITHUB_DESCRIPTION\", \"context\": \"$GITHUB_CONTEXT\"}"
+
+# A common function to notify GitHub
+function request() {
+  curl --silent -H "Content-Type: application/json" -X POST -d "$1" https://api.github.com/repos/terrame/terrame/statuses/$2?access_token=$3 > /dev/null
+}
+# Sending Request
+request "$JSON" "$GITHUB_COMMIT" "$ACCESS_TOKEN"
+```
 
