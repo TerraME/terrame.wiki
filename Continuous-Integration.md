@@ -307,9 +307,6 @@ BUILD_TERRAME_DIR="/home/jenkins/Documents/$GITHUB_COMMIT"
 BUILD_TEST_DIR="$BUILD_TERRAME_DIR/test-base"
 # TerraME Bot Token
 ACCESS_TOKEN="PUT_PRIVATE_TOKEN_HERE"
-# Flag to handle package terralib. (for base execution, its not necessary to type -package base)
-TERRAME_PACKAGE=""
-
 # Detecting base or terralib package
 if [ "$1" == "terralib" ]; then
   TERRAME_PACKAGE="-package terralib"
@@ -320,7 +317,6 @@ fi
 export TME_PATH="$BUILD_TERRAME_DIR/install/bin"
 export PATH=$PATH:$TME_PATH
 export LD_LIBRARY_PATH=$TME_PATH
-
 # Creating dummy folder
 mkdir "$BUILD_TEST_DIR"
 # Generating config.lua
@@ -330,13 +326,11 @@ echo "
 examples = false
 lines = true
 " > "$BUILD_TEST_DIR/test.lua"
-
 cd "$BUILD_TEST_DIR"
 # Run TerraME unittest-base
-terrame -color $TERRAME_PACKAGE -test test.lua 2>/dev/null
+terrame -color -test test.lua 2>/dev/null
 # Retrieving terrame execution code
 RESULT=$?
-
 if [ $RESULT -eq 0 ]; then
   GITHUB_STATUS="success"
   GITHUB_DESCRIPTION="Tests executed successfully"
