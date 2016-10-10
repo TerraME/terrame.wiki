@@ -822,7 +822,7 @@ It is recommended to use the structure of directories created:
           |
            -- qtluae (put here)
       -- build-cmake
-           -- git 
+      -- git 
 ```
 
 ### Protobuf (ref. master)
@@ -841,7 +841,7 @@ It is recommended to use the structure of directories created:
            -- qtluae
            -- protobuf (put here)
       -- build-cmake
-           -- git 
+      -- git 
 ```
 
 ### Luacheck (ref 0.16.1)
@@ -933,9 +933,9 @@ Run terrame command from the terminal to see if everything went fine:
 terrame -version
 ```
 
-### Create TerraME installer <<TODO>>
+### Create TerraME installer <TODO>
 With everything built, it is only necessary to run the command in `build` directory:
-<<TEMPORARY SOLUTION>>
+<TEMPORARY SOLUTION>
 ```bash
 cd /.../terrame/build-cmake/build && cpack -G TGZ -C Release --config ./CPackConfig.cmake
 ```
