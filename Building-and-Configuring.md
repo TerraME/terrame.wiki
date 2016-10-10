@@ -9,6 +9,7 @@ This small tutorial describes the steps to build and configure TerraME from its 
 * [Protocol Buffers Library](https://developers.google.com/protocol-buffers)
 * [QtLua 2.0 (Customized version found on TerraME repository)](https://github.com/TerraME/libqtlua)
 * [QtLua-Extras (Customized version Found on TerraME repository)](https://github.com/TerraME/qtluae)
+* [Luacheck](https://github.com/mpeterv/luacheck/releases)
 
 ## Optional
 * [Postgres 9.X with Postgis extensions](http://www.postgresql.org)
@@ -158,8 +159,8 @@ It is recommended to use the structure of directories created:
       -- depends
           |
            -- libqtlua (put here)
-           -- build-cmake
-           -- git 
+      -- build-cmake
+      -- git 
 ```
 
 ### qtluae (fork in TerraME repository)
@@ -178,7 +179,7 @@ It is recommended to use the structure of directories created:
            -- libqtlua
            -- qtluae (put here)
       -- build-cmake
-           -- git 
+      -- git 
 ```
 
 ### Protobuf (ref. master)
@@ -198,7 +199,27 @@ It is recommended to use the structure of directories created:
            -- qtluae
            -- protobuf (put here)
       -- build-cmake
-           -- git 
+      -- git 
+```
+
+### Luacheck (ref 0.16.1)
+Download tar.gz luacheck from the following repository releases (you do not need to clone it):
+```
+https://github.com/mpeterv/luacheck/releases
+```
+
+It is recommended to use the structure of directories created:
+```
+-- terrame
+     |
+      -- depends
+          |
+           -- libqtlua
+           -- qtluae
+           -- protobuf
+           -- luacheck (extract here and rename)
+      -- build-cmake
+      -- git 
 ```
 
 Copy the script `terrame-deps-conf.sh` from `.../terrame/git/terrame/build/scripts` to `.../terrame/depends`.
@@ -210,9 +231,10 @@ Copy the script `terrame-deps-conf.sh` from `.../terrame/git/terrame/build/scrip
            -- libqtlua
            -- qtluae
            -- protobuf
+           -- luacheck
            -- terrame-deps-conf.sh (put here)
       -- build-cmake
-           -- git 
+      -- git 
 ```
 
 Put Qt5 in the PATH environment variable:
@@ -465,7 +487,7 @@ It is recommended to use the created structure of directories:
           |
            -- libqtlua (put here)
       -- build-cmake
-           -- git 
+      -- git 
 ```
 
 ### qtluae (fork in TerraME repository)
@@ -487,6 +509,25 @@ It is recommended to use the created structure of directories:
       -- git 
 ```
 
+### Luacheck (ref 0.16.1)
+Download zip luacheck from the following repository releases (you do not need to clone it):
+```
+https://github.com/mpeterv/luacheck/releases
+```
+
+It is recommended to use the structure of directories created:
+```
+-- terrame
+     |
+      -- depends
+          |
+           -- libqtlua
+           -- qtluae
+           -- luacheck (extract here and rename)
+      -- build-cmake
+      -- git 
+```
+
 Copy the script `terrame-deps-conf.bat` from `.../terrame/git/terrame/build/scripts` to `.../terrame/depends`.
 ```
 -- terrame
@@ -495,6 +536,7 @@ Copy the script `terrame-deps-conf.bat` from `.../terrame/git/terrame/build/scri
           |
            -- libqtlua
            -- qtluae
+           -- luacheck
            -- terrame-deps-conf.bat (put here)
       -- build-cmake
       -- git 
@@ -541,6 +583,7 @@ It is recommended to use the created structure of directories:
           |
            -- libqtlua
            -- qtluae
+           -- luacheck
            -- terrame-deps-conf.bat
            -- protobuf (extract here and rename)
       -- build-cmake
@@ -799,6 +842,25 @@ It is recommended to use the structure of directories created:
            -- protobuf (put here)
       -- build-cmake
            -- git 
+```
+
+### Luacheck (ref 0.16.1)
+Download tar.gz luacheck from the following repository releases (you do not need to clone it):
+```
+https://github.com/mpeterv/luacheck/releases
+```
+
+It is recommended to use the structure of directories created:
+```
+-- terrame
+     |
+      -- depends
+          |
+           -- qtluae
+           -- protobuf
+           -- luacheck (extract here and rename)
+      -- build-cmake
+      -- git 
 ```
 
 Copy the script `terrame-deps-conf.sh` from `.../terrame/git/terrame/build/scripts/linux` to `.../terrame/3rdparty`.
