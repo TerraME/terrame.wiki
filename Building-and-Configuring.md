@@ -871,9 +871,10 @@ Copy the script `terrame-deps-conf.sh` from `.../terrame/git/terrame/build/scrip
           |
            -- qtluae
            -- protobuf
+           -- luacheck
            -- terrame-deps-conf.sh (put here)
       -- build-cmake
-           -- git 
+      -- git 
 ```
 
 Open `terrame-deps-conf.sh` and set LUA_PATH variable to where Lua is located, like:
