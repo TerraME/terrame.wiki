@@ -47,3 +47,5 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
 * [[Dictionary|dictionary]]
 
 * [[Continuous Integration]]
+
+* [[Build status|status]]
