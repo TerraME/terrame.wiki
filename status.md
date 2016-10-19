@@ -1,8 +1,41 @@
-# TerraME validation status
+## What is TerraME?
+
+TerraME is a programming environment for spatial dynamical modelling. It supports cellular automata, agent-based models, and network models running in 2D cellular spaces. TerraME provides an interface to TerraLib geographical database, allowing models to access geospatial data directly. Its modelling language has in built functions that makes it easier to develop multi-scale and multi-paradigm models. For full documentation please visit the [TerraME Home Page](http://terrame.org) and [TerraME Wiki Page](https://github.com/TerraME/terrame/wiki).
+
+## How to use TerraME
+
+### Supported Platforms
+MS Windows, Mac OS X and Linux.
+
+### Installing
+
+Please visit the [download page](https://github.com/TerraME/terrame/releases). There you can find installers and instructions for different operational systems. It is also possible to compile TerraME from scratch. See [How to build TerraME in Wiki Page](https://github.com/TerraME/terrame/wiki/Building-and-Configuring).
+
+### Getting started
+
+In Windows, you can run TerraME by clicking in the icon on Desktop. In Mac and Linux, it is possible to run it by calling
+
+```bash
+$> terrame
+```
+
+using the command prompt. The graphical interface has options to run examples, configure and run models,
+see documentation, as well as download and install additional packages. There are links to the source code
+of the models as well as the examples in the documentation.
+
+To develop your own models you will need a Lua editor.
+
+### Reporting Bugs
+If you have found a bug, please report it at [TerraME Issue Tracker](https://github.com/TerraME/terrame/issues).
+The list of known bugs is available [here](https://github.com/TerraME/terrame/issues?q=is%3Aopen+is%3Aissue+label%3Abug).
 
 
-You can see the output of tests [here](http://www.dpi.inpe.br/jenkins/view/TerraME-Daily/).
+## License
+TerraME is distributed under the GNU Lesser General Public License as published by the Free Software Foundation. See [terrame-license-lgpl-3.0.txt](https://github.com/TerraME/terrame/blob/master/licenses/terrame-license-lgpl-3.0.txt) for details.
 
+## Code Status
+
+The output of the daily tests is available [here](http://www.dpi.inpe.br/jenkins/view/TerraME-Daily/).
 
 | Task            | Windows | Linux | Mac |
 |---|---|---|---|
