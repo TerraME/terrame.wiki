@@ -61,6 +61,7 @@ Plugins aggregate extensibility providing extra features created by third-party 
 * **AnsiColor** - Plugin that adds support ANSI escape sequences, including color to Console Output. The current version installed is 0.4.2.
 * **Xvfb plugin** - It enables emulate a graphical interface. It is necessary in order to run TerraME tests;
 * **EnvInject Plugin** - It enables to export variables to using in build context.
+* **Publish over SSH** - It enables to send files through SSH communication. It will be used to deploy TerraME installers in open domain.
 
 #### 2. Security
 Jenkins has several security ways to handle and protect user configuration. By default, the Jenkins Dashboard does not have passport security, allowing anonymous user access to configure event delete your jobs.
