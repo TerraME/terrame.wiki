@@ -1,4 +1,7 @@
 # Creating and Filling Cellular Spaces in TerraME
+_Pedro R. Andrade, Rodrigo Avancini_
+
+<br>
 
 This tutorial describes how to create cellular spaces using TerraME.
 
@@ -33,4 +36,3 @@ How to choose resolution.
 ## Documentation
 
 How to use packages to automatically document cellular layers.
-
