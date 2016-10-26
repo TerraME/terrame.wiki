@@ -4,6 +4,8 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
 
 ## Useful links for users
 
+* [[An Introduction to TerraME|Introduction]]
+
 * [[PostGIS installation|Postgis]]
 
 * [[Models]]
