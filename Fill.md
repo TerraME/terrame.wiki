@@ -16,8 +16,24 @@ A cells layer is created by TerraView using another layer as the reference. Terr
 
 ## Project
 
-
 Example of Project
+
+```lua
+import("terralib")
+
+proj = Project{
+    file = "itaituba.tview",
+    clean = true,
+    deforestation = filePath("Desmatamento_2000.tif", "terralib"),
+    altimetria = filePath("altimetria.tif", "terralib"),
+    localidades = filePath("Localidades_pt.shp", "terralib"),
+    roads = filePath("Rodovias_lin.shp", "terralib"),
+    setores = filePath("Setores_Censitarios_2000_pol.shp", "terralib")
+}
+```
+
+
+
 
 ## Layer
 
@@ -29,9 +45,78 @@ Creating a Layer afterwards. Types of data source that can be used currently
 
 How to choose resolution.
 
+```lua
+cl = Layer{
+    project = proj,
+    name = "cells",
+    clean = true,
+    file = "itaituba.shp",
+    input = "setores",
+    resolution = 5000
+}
+```
+
 ## Filling cells
 
+```lua
+cl:fill{
+    operation = "average",
+    layer = "altimetria",
+    attribute = "altim"
+}
+
+cl:fill{
+    operation = "coverage",
+    layer = "deforestation",
+    attribute = "defor"
+}
+
+cl:fill{
+    operation = "sum",
+    layer = "setores",
+    attribute = "pop",
+    select = "Populacao",
+    area = true
+}
+
+cl:fill{
+    operation = "distance",
+    layer = "roads",
+    attribute = "distr"
+}
+```
+
+
 ## Visualising output
+
+```lua
+cs = CellularSpace{
+    project = proj,
+    layer = "cells"
+}
+
+m = Map{
+    target = cs,
+    select = "altim",
+    slices = 10,
+    color = "Blues"
+}
+
+m = Map{
+    target = cs,
+    select = "distl",
+    slices = 10,
+    color = "Reds"
+}
+
+m = Map{
+    target = cs,
+    select = "defor_0",
+    slices = 10,
+    color = "Greens"
+}
+```
+
 
 ## Documentation
 
