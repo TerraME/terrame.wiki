@@ -1,21 +1,22 @@
 # An Introduction to TerraME
+_Pedro R. Andrade, Tiago G. S. Carneiro, Gilberto Camara_
 
 TerraME is a toolbox for spatial dynamical modeling. A spatial dynamic model is a model whose time and locations are independent variables. The outcomes of these models are maps that depict the spatial distribution of a pattern or of a continuous variable. TerraME enables simulation in two-dimensional cellular spaces and using a spatial database for data storage and retrieval. Among the typical applications of TerraME are land change models and hydrological models.
 
 This tutorial provides an introduction to the basic features of TerraME. It presents the basic types of TerraME and how they can work together. Readers interested in an introduction to the principles of modeling and simulation should refer to (Odum 1983). Some useful discussions on spatial dynamic modeling applications include (Wesseling, Karssenberg et al. 1996; Gibson, Ostrom et al. 2000; Kok and Veldkamp 2001; Parker 2001; Verburg, Schot et al. 2004).
 
 ## The TerraME Environment
-The TerraME development environment is presented in Figure 3.1. It consists of the following parts:
+The TerraME development environment is presented in Figure XX. It consists of the following parts:
 * The TerraME interpreter, which is the key part of the whole environment because it is responsible for executing the model source code, written in the TerraME modeling language (a Lua language extension), and also for calling functions in the TerraME framework.
 * The TerraME framework, a set of modules written in C++ that provides functions and classes for spatial dynamical modeling. It also links to TerraLib spatial databases.
-* TerraView, a Geographic Information System (GIS) application developed over TerraLib C++ library for spatial database management (Câmara, Souza et al. 2000). It is used for vector and raster spatio- temporal data acquisition, visualization, and analysis.
-* A text editor, as the Crimson2, Notepad++3, or an Integrated Development Environment (IDE) like Eclipse4, which provide highlight syntax for Lua programming language (Ierusalimschy, Figueiredo et al. 1996) and thus for the TerraME model source code.
+* TerraView, a Geographic Information System (GIS) application developed over TerraLib C++ library for spatial database management (Câmara, Souza et al. 2000). It is used for vector and raster spatio- temporal data acquisition, visualization, and analysis. 
+* A text editor, as the Crimson2, Notepad++, or an Integrated Development Environment (IDE) like Eclipse, which provide highlight syntax for Lua programming language (Ierusalimschy, Figueiredo et al. 1996) and thus for the TerraME model source code.
 
 ## Basic Types
 
 Lua is a programming language with extensible semantics designed to support general procedural programming with data description facilities (Ierusalimschy, Figueiredo et al. 1996). It also offers good support for object oriented programming, functional programming, and data-driven programming. 
 TerraME uses Lua's extensibility mechanisms to include new data types and functions. This section presents the TerraME Modeling Language basic types.
-As an introduction to Lua language focused on TerraME modelers, see "Lua for TerraME: A Short Introduction" (available at TerraME web page) or "Programming in Lua" for a more general view of the language.
+As an introduction to Lua language focused on TerraME modelers, see [Lua for TerraME: A Short IntroductionProgramming in Lua](http://www.terrame.org/lib/exe/fetch.php?media=docs:luaforterrame-ashortintroduction2.pdf) or [Programming in Lua](https://www.lua.org/pil/) for a more general view of the language.
 
 ### Cell
 
@@ -38,20 +39,8 @@ cell.distRoad = cell.distRoad / 2 -- cut the distance to road by half
 print(cell:averageDist()) -- 27
 ```
 
-A Cell has a special attribute called `past`, which is a copy of all cell attribute values in the instant of the last synchronization. 
-
-For example, Figure 4.1 shows the command “if the cell cover attribute is abandoned land during 10 years then the cover value transit to secondary forest”. 
-
-```lua
-if cell.cover == "abandoned" and cell.latency >= 10 then
-    cell.cover = "secFor"
-end
-
--- Rule for simulating rain
-cell.water = cell.past.water + 2
-```
-
-Figure 4.1 also shows a rule for simulating rain in a cell, which adds 2mm of water to the past amount of water. In general, dynamic models read values in the past and write values in the present.
+Cells can have as many attributes as needed. There is no restriction on the types of such attributes.
+Cells also have additional built-in functions that are going to be described later in this tutorial.
 
 ### CellularSpace
 
@@ -106,6 +95,24 @@ TerraME provides mechanisms for traversing a cellular space. A second-order func
 Figure 4.7 shows an example of the use of the forEachCell function in the cellular space csCabecaDeBoi, where there is constant rain (2 mm/hour) during 10 hours. At the end of each iteration, the cell space must be synchronized (this is explained in section 4.5).
 
 It is possible to avoid calling `forEachCell` explicitly by defining an `instance` to the `CellularSpace`...
+
+
+A Cell has a special attribute called `past`, which is a copy of all cell attribute values in the instant of the last synchronization. 
+
+For example, Figure 4.1 shows the command “if the cell cover attribute is abandoned land during 10 years then the cover value transit to secondary forest”. 
+
+```lua
+if cell.cover == "abandoned" and cell.latency >= 10 then
+    cell.cover = "secFor"
+end
+
+-- Rule for simulating rain
+cell.water = cell.past.water + 2
+```
+
+Figure 4.1 also shows a rule for simulating rain in a cell, which adds 2mm of water to the past amount of water. In general, dynamic models read values in the past and write values in the present.
+
+
 
 ###Neighborhood
 
