@@ -45,10 +45,12 @@ mycell = Cell{
 }
 
 print(mycell:averageDist()) -- 40
-
 mycell.distRoad = mycell.distRoad / 2 -- cut the distance to road by half
-
 print(mycell:averageDist()) -- 27
+
+print(mycell.cover) -- "forest"
+mycell:deforest()
+print(mycell.cover) -- "deforested"
 ```
 
 Cells can have as many attributes as needed, and there is no restriction on the types of such attributes.
