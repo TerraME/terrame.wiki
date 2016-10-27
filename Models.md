@@ -312,6 +312,20 @@ This command will create the following graphical interface:
 
 ![tube](https://github.com/TerraME/docs-terrame/raw/master/ModelsAndInstancesOfModels/daisyworld-interface.png)
 
+Each time you click on the `Run` button, TerraME will automatically save the configuration you choose for such simulation in a file called `Daisyworld-instance.lua`. Only the parameters that are different from the default values are going to be stored in this file. For example, if you select value 0.3 to `empty`, it will save the following content:
+
+```lua
+import("ca")
+
+instance = DaisyWorld{
+    proportions = {
+        empty = 0.3
+    }
+}
+
+instance:run()
+```
+
 ###Interface
 
 It is possible to describe the order of each argument of the model using function `interface()`, within the description of a `Model`. If this function is not implemented in the Model, the components will be distributed automatically. This function should return a table with tables composed by strings. Each position of the table describes a column for the interface. The columns contain the name of the arguments of the model. When using a named table, all its elements will be placed together within a box. For example, in the code below, the graphical interface will have two columns. The first will have attributes `mapFile`, `distFile`, and a box will the attributes of `block`. The second one will have a box with the attributes of `agents`.
