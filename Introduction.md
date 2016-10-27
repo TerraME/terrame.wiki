@@ -5,6 +5,8 @@ TerraME is a toolbox for spatial dynamical modeling. A spatial dynamic model is 
 
 This tutorial provides an introduction to the basic features of TerraME. It presents the basic types of TerraME and how they can work together.
 
+Some scripts are presented in parts. A full version of these scripts can be found [here](https://github.com/TerraME/docs-terrame/tree/master/AnIntroductionToTerraME).
+
 Readers interested in an introduction to the principles of modeling and simulation should refer to (Odum 1983). Some useful discussions on spatial dynamic modeling applications include (Wesseling, Karssenberg et al. 1996; Gibson, Ostrom et al. 2000; Kok and Veldkamp 2001; Parker 2001; Verburg, Schot et al. 2004).
 
 ## The TerraME Environment
@@ -51,9 +53,9 @@ mycell = Cell{
 After declaring this `Cell`, we can then use and update its attributes as well as call its functions, such as:
 
 ```lua
-print(mycell:averageDist()) -- 40
+print(mycell:averageDist()) -- 40.0
 mycell.distRoad = mycell.distRoad / 2 -- cut the distance to road by half
-print(mycell:averageDist()) -- 27
+print(mycell:averageDist()) -- 27.0
 
 print(mycell.cover) -- "forest"
 mycell:deforest()
@@ -262,7 +264,9 @@ When executed, the code shown in Figure 9.3 prints the numeric sequence 0, 1, 2,
 
 ## Examples of models in TerraME
 
-###Conway’s Game of Life using TerraME
+### SIR Model
+
+### Conway’s Game of Life using TerraME
 
 Following we present the TerraME code for the Conway’s Game of Life. The game uses a field of cells, each having eight neighbors. A cell can be occupied or empty. The rules for deriving a generation from the previous one are these:
 * If an occupied cell has 0, 1, 4, 5, 6, 7, or 8 occupied neighbors, the organism dies (0, 1: of loneliness; 4 to 8: of overcrowding).
@@ -272,6 +276,73 @@ The code shown in Figure 4.11 starts by creating a Moore neighborhood. Then it i
 
 
 
+```lua
+init = function(model)
+    model.cell = Cell{
+        state = Random{alive = model.probability, dead = 1 - model.probability},
+        execute = function(cell)
+            local alive = 0
+
+            forEachNeighbor(cell, function(_, neigh)
+                if neigh.past.state == "alive" then
+                    alive = alive + 1 
+                end 
+            end)
+
+            if alive < 2 then -- loneliness
+                cell.state = "dead"
+            elseif alive > 3 then -- overpopulation
+                cell.state = "dead"
+            elseif alive == 3 then -- reproduction
+                cell.state = "alive"
+            end 
+        end 
+    }
+```
+
+Then we create the `CellularSpace` with a Moore neighborhood wrapping the border in order to guarantee
+that all the Cells have the same number of neighhors.
+
+```lua
+    model.cs = CellularSpace{
+        xdim = model.dim,
+        instance = model.cell
+    }
+
+    model.cs:createNeighborhood{wrap = true}
+
+    model.map = Map{
+        target = model.cs,
+        select = "state",
+        value = {"dead", "alive"},
+        color = {"black", "white"}
+    }
+```
+
+Finally, we need to schedule the `CellularSpace` and the `Map`:
+
+```lua
+    model.timer = Timer{
+        Event{action = model.cs},
+        Event{action = model.map}
+    }
+end
+```
+
+Note the `end` here to finalize function `init()`.
+
+```lua
+Life = Model{ 
+    finalTime = 100,
+    dim = 30,
+    probability = 0.5,
+    init = init
+}
+
+Life:run()
+```
+
+### Spatial Predator-prey Model
 
 ## References
 
