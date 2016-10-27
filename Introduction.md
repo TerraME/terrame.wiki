@@ -43,7 +43,11 @@ mycell = Cell{
 		self.cover = "deforested"
 	end
 }
+```
 
+After declaring this `Cell`, we can then use and update its attributes as well as call its functions, such as:
+
+``lua
 print(mycell:averageDist()) -- 40
 mycell.distRoad = mycell.distRoad / 2 -- cut the distance to road by half
 print(mycell:averageDist()) -- 27
@@ -57,7 +61,7 @@ Cells can have as many attributes as needed, and there is no restriction on the 
 It is also possible to add new attributes and functions after declaring the `Cell`. However, it is recommended to 
 declare them in the definition of the `Cell` because it increases
 readibility of the source code and speeds up the simulation.
-Cells also have additional built-in functions that are going to be described later in this tutorial.
+Cells also have additional built-in functions that are going to be presented later in this tutorial.
 
 ### CellularSpace
 
