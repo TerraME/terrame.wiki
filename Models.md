@@ -218,7 +218,7 @@ Tube = Model{
 
 ## Accessing the Arguments of a Model
 
-It is possible to access the arguments of a Model directly in Lua. When the model is executed without any argument (using only parenthesis) then it returns its parameters. For example:
+It is possible to access the arguments of a Model directly in Lua by using `getParameters()`. For example:
 
 ```lua
 Tube = Model{
@@ -230,7 +230,7 @@ Tube = Model{
     end
 }
 
-forEachElement(Tube(), function(idx, _, mtype)
+forEachElement(Tube:getParameters(), function(idx, _, mtype)
     print(idx, mtype)
 end)
 ```
@@ -241,9 +241,8 @@ end)
 It is possible to run multiple simulations of a given `Model` using type `MultipleRuns` from package calibration. An example is shown below:
 
 ```lua
-require("calibration")
-
-require("MyModel")
+import("calibration")
+import("MyModel")
 
 r = MultipleRuns{
     model = MyModel,
@@ -264,7 +263,7 @@ In this case, TerraME will simulate the same model 10 times. See more options in
 <a name='Interface'/>
 ##Graphical Interface
 
-If a given model is published in a package, it is possible to create a graphical interface where the modeler can fill the arguments of the model visually.
+It is possible to create a graphical interface where the modeler can fill the arguments of models visually.
 Each argument of the model will have an associated graphical component, according to its definition. See the table below:
 
 Argument | Graphical component
@@ -284,25 +283,7 @@ Attributes with values `math.huge` or `-math.huge` will be shown as `inf` and `-
 
 If `Model` finds an argument that cannot be added to the graphical interface, such as a `CellularSpace`, then it will stop TerraME with an error. If the user wants to build a graphical interface in this case, it is necessary to add the parameters of the argument that does not have a graphical interface directly to the model. For example, in the case of the `CellularSpace`, one can add the parameters `xdim` and `ydim` to the `Model` and then create the `CellularSpace` internally.
 
-When using automatic graphical interfaces, the Model should have `finalTime` as argument or create it in `init()`, otherwise the model cannot be simulated.
-
-The argument names will be used in the interface. Capital letters will be replaced by a space in the label referencing to the given argument in the graphical interface. Therefore, it is very important to define good argument names for the model. The graphical elements will be displayed in the command line using the option `-model`:
-
-```
-terrame -package tube -model Tube
-```
-
-A simpler option works when the package has only one Model. In this case, it is possible to write simply:
-
-```
-terrame -package tube
-```
-
-###Interface
-
-It is possible to describe the order of each argument of the model using function `interface()`, within the description of a `Model`. If this function is not implemented in the Model, the components will be distributed automatically. This function should return a table with tables composed by strings. Each position of the table describes a column for the interface. The columns contain the name of the arguments of the model. When using a named table, all its elements will be placed together within a box. For example, in the code below, the graphical interface will have two columns. The first will have attributes `mapFile`, `distFile`, and a box will the attributes of `block`. The second one will have a box with the attributes of `agents`.
-
-Two examples of models and their graphical interfaces are shown below:
+The names of the arguments will be used in the interface. Capital letters will be replaced by a space in the label referencing to the given argument in the graphical interface. Therefore, it is very important to define good argument names for the model. For example, given the script below to create and configure a model called `Tube`:
 
 ```lua
 Tube = Model{
@@ -311,12 +292,34 @@ Tube = Model{
     flow            = Choice{min = 1, default = 20},
     observingStep   = Choice{min = 0.1, max = 1, step = 0.1, default = 1},
     checkZero       = false,
+	init = function() end
+}
+
+Tube:configure()
 ```
 
-The `Choice` values will be shown together, with the one having `step` in the end. 
-After them we have the `boolean` value.
+We will produce the graphical interface below. The `Choice` values will be shown together, with the one having `step` in the end. After them we have the `boolean` value.
 
-![tube](http://www.leg.ufpr.br/~pedro/tme-git/tube-interface.png)
+![tube](https://github.com/TerraME/docs-terrame/raw/master/ModelsAndInstancesOfModels/tube-interface.png)
+
+If a given model is published in a package, the graphical interface can displayed in TerraME graphical interface as well as in the command line using the option `-configure`:
+
+```
+terrame -package ca -configure DaisyWorld
+```
+
+This command will create the following graphical interface:
+
+![tube](https://github.com/TerraME/docs-terrame/raw/master/ModelsAndInstancesOfModels/daisyworld-interface.png)
+
+###Interface
+
+It is possible to describe the order of each argument of the model using function `interface()`, within the description of a `Model`. If this function is not implemented in the Model, the components will be distributed automatically. This function should return a table with tables composed by strings. Each position of the table describes a column for the interface. The columns contain the name of the arguments of the model. When using a named table, all its elements will be placed together within a box. For example, in the code below, the graphical interface will have two columns. The first will have attributes `mapFile`, `distFile`, and a box will the attributes of `block`. The second one will have a box with the attributes of `agents`.
+
+Two examples of models and their graphical interfaces are shown below:
+
+
+
 
 ```lua
 Sugarscape = Model{
@@ -338,13 +341,15 @@ Sugarscape = Model{
             {"block"}
         }
     end,
-    -- ...
+	init = function()
+    	-- ...
+	end
 }
+
+Sugarscape:configure()
 ```
 The string value ending with `".csv"` will have a button to select a csv file stored in the computer. The two tables will be shown in separated boxes, each one with its own parameters.
 
-![sugarscape](http://www.leg.ufpr.br/~pedro/tme-git/sugarscape-interface.png)
-
+![sugarscape](https://github.com/TerraME/docs-terrame/raw/master/ModelsAndInstancesOfModels/sugarscape-interface.png)
 
 Note that the elements that do not belong to the table of `interface()` will not be shown in the graphical interface.
-
