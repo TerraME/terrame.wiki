@@ -276,7 +276,7 @@ an error will be prompted while building the documentation. Usage is optional fo
 
 The corresponding HTML documentation for this function will be:
 
-![round](https://github.com/TerraME/docs-terrame/raw/master/BuildingPackages/round.png)
+<kbd>![round](https://github.com/TerraME/docs-terrame/raw/master/BuildingPackages/round.png)</kbd>
 
 Note that the function gets arguments using names in the source code, but the arguments are described as positions in the HTML documentation. 
 It is documented this way because the user does not use the name of the arguments, only their position, to call a function. 
@@ -303,7 +303,7 @@ end
 
 The documentation of this function is shown as follows. Note that `attrs.` is not shown in the final documentation.
 
-![integrate](https://github.com/TerraME/docs-terrame/raw/master/BuildingPackages/integrate.png)
+<kbd>![integrate](https://github.com/TerraME/docs-terrame/raw/master/BuildingPackages/integrate.png)</kbd>
 
 ###Types
 
@@ -325,7 +325,7 @@ end
 
 The arguments are then described as `<argument-name>`. In the HTML, we have the following documentation:
 
-![Random](https://github.com/TerraME/docs-terrame/raw/master/BuildingPackages/random.png)
+<kbd>![Random](https://github.com/TerraME/docs-terrame/raw/master/BuildingPackages/random.png)</kbd>
 
 The first argument of all functions of the type must be named `self`. It means that it will 
 not be documented, as it will come from the element in the left of the `:` in the function call. 
@@ -341,7 +341,7 @@ end
 ```
 will produce the following HTML documentation:
 
-![reSeed](https://github.com/TerraME/docs-terrame/raw/master/BuildingPackages/reseed.png)
+<kbd>![reSeed](https://github.com/TerraME/docs-terrame/raw/master/BuildingPackages/reseed.png)</kbd>
 
 ###Files without type
 
