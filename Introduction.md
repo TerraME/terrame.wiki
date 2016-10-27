@@ -20,26 +20,41 @@ As an introduction to Lua language focused on TerraME modelers, see [Lua for Ter
 
 ### Cell
 
-A Cell represents a spatial location, its properties, and its nearness relationships. A Cell is a Lua table that might contain persistent and runtime attributes as well as functions. Persistent attributes are loaded from and saved to external sources, such as shapefiles or databases. Runtime attributes exist only in during the simulation. Functions get the Cell itself as argument and do some user-defined behavior. For example, in the code below, we create a `Cell` with three runtime attributes (`cover`, `distRoad`, and `distUrban`) and one function (`averageDist`).
+A Cell represents a spatial location, its properties, and its nearness relationships. 
+It is assumed that a Cell has homogeneous internal representation.
+It means that, given two disjoint points within a given Cell, they will have the same properties.
+In TerraME, a Cell is represented as a Lua table that might contain persistent and runtime attributes, as well as functions.
+Persistent attributes are loaded from and saved to external sources, such as shapefiles or databases. 
+Runtime attributes exist only in during the simulation. 
+Functions get the Cell itself as argument and do some user-defined behavior. 
+For example, in the code below, we create a `Cell` with three runtime attributes (`cover`, `distRoad`, and `distUrban`) and two functions (`averageDist` and `deforest`). 
+In these functions, the name of the first argument of such functions is user-defined, but its value will always be the `Cell` itself.
+It is a common procedure to call it `self`.
 
 ```lua
-cell = Cell{
+mycell = Cell{
     cover = "forest",
 	distRoad = 52,
 	distUrban = 28,
-	averageDist = function(cell)
-		return (cell.distRoad + cell.distUrban) / 2
+	averageDist = function(self)
+		return (self.distRoad + self.distUrban) / 2
+	end,
+	deforest = function(self)
+		self.cover = "deforested"
 	end
 }
 
-print(cell:averageDist()) -- 40
+print(mycell:averageDist()) -- 40
 
-cell.distRoad = cell.distRoad / 2 -- cut the distance to road by half
+mycell.distRoad = mycell.distRoad / 2 -- cut the distance to road by half
 
-print(cell:averageDist()) -- 27
+print(mycell:averageDist()) -- 27
 ```
 
-Cells can have as many attributes as needed. There is no restriction on the types of such attributes.
+Cells can have as many attributes as needed, and there is no restriction on the types of such attributes.
+It is also possible to add new attributes and functions after declaring the `Cell`. However, it is recommended to 
+declare them in the definition of the `Cell` because it increases
+readibility of the source code and speeds up the simulation.
 Cells also have additional built-in functions that are going to be described later in this tutorial.
 
 ### CellularSpace
