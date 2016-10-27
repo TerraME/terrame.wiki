@@ -3,14 +3,17 @@ _Pedro R. Andrade, Tiago G. S. Carneiro, Gilberto Camara_
 
 TerraME is a toolbox for spatial dynamical modeling. A spatial dynamic model is a model whose time and locations are independent variables. The outcomes of these models are maps that depict the spatial distribution of a pattern or of a continuous variable. TerraME enables simulation in two-dimensional cellular spaces and using a spatial database for data storage and retrieval. Among the typical applications of TerraME are land change models and hydrological models.
 
-This tutorial provides an introduction to the basic features of TerraME. It presents the basic types of TerraME and how they can work together. Readers interested in an introduction to the principles of modeling and simulation should refer to (Odum 1983). Some useful discussions on spatial dynamic modeling applications include (Wesseling, Karssenberg et al. 1996; Gibson, Ostrom et al. 2000; Kok and Veldkamp 2001; Parker 2001; Verburg, Schot et al. 2004).
+This tutorial provides an introduction to the basic features of TerraME. It presents the basic types of TerraME and how they can work together.
+
+Readers interested in an introduction to the principles of modeling and simulation should refer to (Odum 1983). Some useful discussions on spatial dynamic modeling applications include (Wesseling, Karssenberg et al. 1996; Gibson, Ostrom et al. 2000; Kok and Veldkamp 2001; Parker 2001; Verburg, Schot et al. 2004).
 
 ## The TerraME Environment
+
 The TerraME development environment is presented in Figure XX. It consists of the following parts:
-* The TerraME interpreter, which is the key part of the whole environment because it is responsible for executing the model source code, written in the TerraME modeling language (a Lua language extension), and also for calling functions in the TerraME framework.
-* The TerraME framework, a set of modules written in C++ that provides functions and classes for spatial dynamical modeling. It also links to TerraLib spatial databases.
-* TerraView, a Geographic Information System (GIS) application developed over TerraLib C++ library for spatial database management (Câmara, Souza et al. 2000). It is used for vector and raster spatio- temporal data acquisition, visualization, and analysis. 
-* A text editor, as the Crimson2, Notepad++, or an Integrated Development Environment (IDE) like Eclipse, which provide highlight syntax for Lua programming language (Ierusalimschy, Figueiredo et al. 1996) and thus for the TerraME model source code.
+* The TerraME interpreter, which is the key part of the whole environment because it is responsible for executing the model source code, written in Lua language.
+* TerraView, a Geographic Information System (GIS) application developed over TerraLib for spatial database management (Câmara, Souza et al. 2000). It is used for vector and raster data acquisition, visualization, and analysis. 
+* A geospatial database.
+* A text editor. You can choose your favorite one, but we currently recommend ZeroBrane, as it is possible to run scripts directly from the editor.
 
 ## Basic Types
 
@@ -47,7 +50,7 @@ mycell = Cell{
 
 After declaring this `Cell`, we can then use and update its attributes as well as call its functions, such as:
 
-``lua
+```lua
 print(mycell:averageDist()) -- 40
 mycell.distRoad = mycell.distRoad / 2 -- cut the distance to road by half
 print(mycell:averageDist()) -- 27
@@ -65,7 +68,36 @@ Cells also have additional built-in functions that are going to be presented lat
 
 ### CellularSpace
 
-A `CellularSpace` is a set of Cells, representing a given geographical area divided in regular or irregular partitions. `CellularSpaces` can be saved and recovered from data sources such as shapefiles, PogsGIS databases, or even a Web Feature Service. Each entity of a geospatial database (point, line, polygon, or pixel) is loaded as a `Cell` in TerraME.
+A `CellularSpace` is a set of Cells representing a given spatial region. The most basic way to create a `CellularSpace` is by defining
+its x dimension (`xdim`):
+
+```lua
+space = CellularSpace{
+	xdim = 10
+}
+
+print(#space) -- 100 Cells
+print(type(space:sample())) -- "Cell"
+
+```
+
+A `CellularSpace` usually has additional attributes besides its spatial representation.
+
+```lua
+cell = Cell{
+
+}
+
+CellularSpace{
+	instance = cell,
+	xdim = 10
+}
+
+```
+
+
+
+`CellularSpaces` can represent geospatial ares, be saved and recovered from data sources such as shapefiles, PogsGIS databases, or even a Web Feature Service. Each entity of a geospatial database (point, line, polygon, or pixel) is loaded as a `Cell` in TerraME.
 
 ```lua
 cabecaDeBoi = CellularSpace{
