@@ -25,6 +25,8 @@ The TerraME development environment is presented in Figure XX. It consists of th
 Lua is a programming language with extensible semantics designed to support general procedural programming with data description facilities (Ierusalimschy, Figueiredo et al. 1996). It also offers good support for object oriented programming, functional programming, and data-driven programming. 
 TerraME uses Lua's extensibility mechanisms to include new data types and functions. This section presents the TerraME Modeling Language basic types.
 As an introduction to Lua language focused on TerraME modelers, see [Lua for TerraME: A Short IntroductionProgramming in Lua](http://www.terrame.org/lib/exe/fetch.php?media=docs:luaforterrame-ashortintroduction2.pdf) or [Programming in Lua](https://www.lua.org/pil/) for a more general view of the language.
+A complete description of each basic type of TerraME can be opened from the Documentation button in the graphigal interface
+and also [here](http://www.terrame.org/packages/doc/base/doc/index.html).
 
 ### Random
 
@@ -58,8 +60,7 @@ print(gender:sample()) -- "male" (49%) or "female" (51%)
 
 ```lua
 cover = Random{"pasture", "forest", "clearcut"}
-print(cover:sample()) -- "pasture", "forest", or "clearcut" (each one has 33.33% of probability)
-
+print(cover:sample()) -- "pasture", "forest", or "clearcut" (33.33% for each)
 ```
 
 ### Cell
@@ -132,7 +133,7 @@ attributes.
 
 ```lua
 cell = Cell{
-
+	state = Random{"alive", "dead"}
 }
 
 CellularSpace{
@@ -142,9 +143,10 @@ CellularSpace{
 
 ```
 
+Now each `Cell` will have a `state`, which is a sample from the `Random` value defined in the `instance`. We can then
+visualize this `CellularSpace` by creating a `Map`.
 
-
-`CellularSpaces` can represent geospatial ares, be saved and recovered from data sources such as shapefiles, PogsGIS databases, or even a Web Feature Service. Each entity of a geospatial database (point, line, polygon, or pixel) is loaded as a `Cell` in TerraME.
+`CellularSpaces` can also represent geospatial ares, be saved and recovered from data sources such as shapefiles, PogsGIS databases, or even a Web Feature Service. Each entity of a geospatial database (point, line, polygon, or pixel) is loaded as a `Cell` in TerraME.
 
 ```lua
 cabecaDeBoi = CellularSpace{
