@@ -30,7 +30,8 @@ As an introduction to Lua language focused on TerraME modelers, see [Lua for Ter
 
 `Random` is a type to generate random numbers.
 The selected arguments define which statistical distribution is going to be used.
-For example, if we want boolean values from a Bernoulli distribution, we only need to define a probability `p`:
+For example, if we want boolean values from a Bernoulli distribution, we only need to define a probability `p`.
+We can then get random values by calling `sample`.
 
 ```lua
 bernoulli = Random{p = 0.4}
@@ -40,21 +41,26 @@ print(bernoulli:sample()) -- a random boolean value
 Other common distributions are:
 
 * Continuous uniform distribution:
-  ```lua
-  range = Random{min = 3, max = 7}
-  print(range:sample()) -- a value between 3 and 7
-  ```
-* Categorical distribution with probabilities associated to values: 
-  ```lua
-  gender = Random{male = 0.49, female = 0.51}
-  print(gender:sample()) -- "male" (49%) or "female" (51%)
-  ```
-* Discrete distribution:
-  ```lua
-  cover = Random{"pasture", "forest", "clearcut"}
-  print(cover:sample()) -- "pasture", "forest", or "clearcut" (each one has 33.33% of probability)
+
+```lua
+range = Random{min = 3, max = 7}
+print(range:sample()) -- a value between 3 and 7
 ```
 
+* Categorical distribution with probabilities associated to values: 
+
+```lua
+gender = Random{male = 0.49, female = 0.51}
+print(gender:sample()) -- "male" (49%) or "female" (51%)
+```
+
+* Discrete distribution:
+
+```lua
+cover = Random{"pasture", "forest", "clearcut"}
+print(cover:sample()) -- "pasture", "forest", or "clearcut" (each one has 33.33% of probability)
+
+```
 
 ### Cell
 
