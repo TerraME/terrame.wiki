@@ -1,3 +1,5 @@
+**This document is being updated oftenly.**
+
 # An Introduction to TerraME
 _Pedro R. Andrade, Tiago G. S. Carneiro, Gilberto Camara_
 
@@ -124,7 +126,7 @@ print(type(space:sample())) -- "Cell"
 
 ```
 
-When one creates the `CellularSpace` as above, each `Cell` has only three attributes, `x`, `y`, and `id` (its unique identifier).
+When one creates the `CellularSpace` as above, each `Cell` has only three attributes: `x`, `y`, and `id` (its unique identifier).
 A model usually needs more attributes. The most simple way to add other attributes to each `Cell` is to define an `instance`
 to the `CellularSpace`. It is a `Cell` that contains all the attributes needed. For example, 
 
@@ -157,12 +159,40 @@ map = Map{
 map:save("cellularspace-2.png")
 ```
 
-The output 
+The output is shown below.
 
 ![map](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/cellularspace-2.png)
 
+```lua
+cell = Cell{
+    state = Random{min = 1, max = 3},
+    init = function(cell)
+        cell.value = cell.x * cell.state
+    end
+}
 
-`CellularSpaces` can also represent geospatial ares, be saved and recovered from data sources such as shapefiles, PogsGIS databases, or even a Web Feature Service. Each entity of a geospatial database (point, line, polygon, or pixel) is loaded as a `Cell` in TerraME.
+space = CellularSpace{
+    instance = cell,
+    xdim = 30
+}
+
+map = Map{
+    target = space,
+    select = "value",
+    min = 0,
+    max = 90,
+    slices = 5,
+    color = "RdPu"
+}
+```
+
+![map](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/cellularspace-3.png)
+
+Note that the minimum value is zero, and not one, which would be expected as Lua tables start with the first position.
+We decided to have zero as first x position in `CellularSpaces` because usually data from external sources use
+this value.
+
+`CellularSpaces` can also represent geospatial areas, be saved and recovered from data sources such as shapefiles, PogsGIS databases, or even a Web Feature Service. Each entity of a geospatial database (point, line, polygon, or pixel) is loaded as a `Cell` in TerraME.
 
 ```lua
 cabecaDeBoi = CellularSpace{
