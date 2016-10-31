@@ -9,6 +9,9 @@ Some scripts are presented in parts. A full version of these scripts can be foun
 
 Readers interested in an introduction to the principles of modeling and simulation should refer to (Odum 1983). Some useful discussions on spatial dynamic modeling applications include (Wesseling, Karssenberg et al. 1996; Gibson, Ostrom et al. 2000; Kok and Veldkamp 2001; Parker 2001; Verburg, Schot et al. 2004).
 
+Not every type is required to create a model. For example, if the model does not have a spatial representation, the concepts
+of `Cell`, `CellularSpace`, `Neighborhood`, and `Trajectory` are not necessary.
+
 ## The TerraME Environment
 
 The TerraME development environment is presented in Figure XX. It consists of the following parts:
@@ -22,6 +25,36 @@ The TerraME development environment is presented in Figure XX. It consists of th
 Lua is a programming language with extensible semantics designed to support general procedural programming with data description facilities (Ierusalimschy, Figueiredo et al. 1996). It also offers good support for object oriented programming, functional programming, and data-driven programming. 
 TerraME uses Lua's extensibility mechanisms to include new data types and functions. This section presents the TerraME Modeling Language basic types.
 As an introduction to Lua language focused on TerraME modelers, see [Lua for TerraME: A Short IntroductionProgramming in Lua](http://www.terrame.org/lib/exe/fetch.php?media=docs:luaforterrame-ashortintroduction2.pdf) or [Programming in Lua](https://www.lua.org/pil/) for a more general view of the language.
+
+### Random
+
+`Random` is a type to generate random numbers.
+The selected arguments define which statistical distribution is going to be used.
+For example, if we want boolean values from a Bernoulli distribution, we only need to define a probability `p`:
+
+```lua
+bernoulli = Random{p = 0.4}
+print(bernoulli:sample()) -- a random boolean value
+```
+
+Other common distributions are:
+
+* Continuous uniform distribution:
+  ```lua
+  range = Random{min = 3, max = 7}
+  print(range:sample()) -- a value between 3 and 7
+  ```
+* Categorical distribution with probabilities associated to values: 
+  ```lua
+  gender = Random{male = 0.49, female = 0.51}
+  print(gender:sample()) -- "male" (49%) or "female" (51%)
+  ```
+* Discrete distribution:
+  ```lua
+  cover = Random{"pasture", "forest", "clearcut"}
+  print(cover:sample()) -- "pasture", "forest", or "clearcut" (each one has 33.33% of probability)
+```
+
 
 ### Cell
 
@@ -71,7 +104,8 @@ Cells also have additional built-in functions that are going to be presented lat
 ### CellularSpace
 
 A `CellularSpace` is a set of Cells representing a given spatial region. The most basic way to create a `CellularSpace` is by defining
-its x dimension (`xdim`):
+its x dimension (`xdim`). As default, its y dimension is equals to the x dimension. For example, in the code below we create
+a 100x100 `CellularSpace`.
 
 ```lua
 space = CellularSpace{
@@ -83,7 +117,12 @@ print(type(space:sample())) -- "Cell"
 
 ```
 
-A `CellularSpace` usually has additional attributes besides its spatial representation.
+When one creates the `CellularSpace` as above, each `Cell` has only three attributes, `x`, `y`, and `id` (its unique identifier).
+A model usually needs more attributes. The most simple way to add other attributes to each `Cell` is to define an `instance`
+to the `CellularSpace`. It is a `Cell` that contains all the attributes needed. For example, 
+
+Note that we use [Random](http://www.terrame.org/packages/doc/base/doc/files/Random.html) values to represent some of the
+attributes.
 
 ```lua
 cell = Cell{
