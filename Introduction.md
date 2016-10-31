@@ -1,4 +1,4 @@
-**This document is being updated oftenly.**
+**This document is under development.**
 
 # An Introduction to TerraME
 _Pedro R. Andrade, Tiago G. S. Carneiro, Gilberto Camara_
@@ -80,7 +80,7 @@ It is a common procedure to call it `self`.
 
 ```lua
 mycell = Cell{
-    cover = "forest",
+	cover = "forest",
 	distRoad = 52,
 	distUrban = 28,
 	averageDist = function(self)
@@ -114,7 +114,7 @@ Cells also have additional built-in functions that are going to be presented lat
 
 A `CellularSpace` is a set of Cells representing a given spatial region. The most basic way to create a `CellularSpace` is by defining
 its x dimension (`xdim`). As default, its y dimension is equals to the x dimension. For example, in the code below we create
-a 100x100 `CellularSpace`.
+a 10x10 `CellularSpace`.
 
 ```lua
 space = CellularSpace{
@@ -140,7 +140,7 @@ cell = Cell{
 
 space = CellularSpace{
 	instance = cell,
-	xdim = 10
+	xdim = 30
 }
 
 ```
@@ -150,10 +150,10 @@ visualize this `CellularSpace` by creating a `Map`.
 
 ```lua
 map = Map{
-    target = space,
-    select = "state",
-    value = {"alive", "dead"},
-    color = {"black", "gray"}
+	target = space,
+	select = "state",
+	value = {"alive", "dead"},
+	color = {"black", "gray"}
 }
 
 map:save("cellularspace-2.png")
@@ -163,26 +163,32 @@ The output is shown below.
 
 ![map](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/cellularspace-2.png)
 
+
+When want to observe some value that depends on attributes of the `Cell` that might change
+along the simulation, we can use a `function`. In this case, we observe the returning value of
+such function. In the example below, we now create a `Cell` that has a `function` called `value`.
+This function returns the `state` of the `Cell` multiplied by its `x` location.
+
 ```lua
 cell = Cell{
     state = Random{min = 1, max = 3},
-    init = function(cell)
-        cell.value = cell.x * cell.state
+    value = function(self)
+        return self.x * self.state
     end
 }
 
 space = CellularSpace{
-    instance = cell,
-    xdim = 30
+	instance = cell,
+	xdim = 30
 }
 
 map = Map{
-    target = space,
-    select = "value",
-    min = 0,
-    max = 90,
-    slices = 5,
-    color = "RdPu"
+	target = space,
+	select = "value",
+	min = 0,
+	max = 90,
+	slices = 5,
+	color = "RdPu"
 }
 ```
 
@@ -193,48 +199,36 @@ We decided to have zero as first x position in `CellularSpaces` because usually 
 this value.
 
 `CellularSpaces` can also represent geospatial areas, be saved and recovered from data sources such as shapefiles, PogsGIS databases, or even a Web Feature Service. Each entity of a geospatial database (point, line, polygon, or pixel) is loaded as a `Cell` in TerraME.
+The example below uses a shapefile called `amazonia` available within base package. This file contains 
+several attributes related to deforestation in the Brazilian Amazonia. 
+As it is stored in a package, it can be accessed through function [filePath](file:///Applications/terrame.app/Contents/MacOS/packages/base/doc/files/Package.html#filePath).
+As we need to plot `amazonia`, we need to set its `xy` value. TerraME uses `col` and `row` as default attributes to store (x, y) locations.
+
+After declaring `amazonia`, every spatial object within the shapefile is read as a `Cell`. All attributes stored in the shapefile are now attributes of the `Cell`. If needed, we can rename some attribute names, such as in the example below, where we rename `"defor\_10"` to `"defor"`.
 
 ```lua
-cabecaDeBoi = CellularSpace{
-	file = filePath("cabecadeboi.shp", "base"),
+amazonia = CellularSpace{
+	file = filePath("amazonia.shp", "base"),
 	xy = {"Col", "Lin"},
-	as = {height = "height_"}
+    as = {defor = "defor_10"}
 }
 
-print(#cabecaDeBoi) -- 10201 Cells
+print(#amazonia) -- 590 Cells
 
-```
-
-The example in Figure XX uses a shapefile called `cabecadeboi` available within base package. This file contains the terrain digital model (TDM) of a village in Minas Gerais state, Brazil. It is used in several examples in this tutorial.
-
-### Map
-
-```lua
-Map{
-    target = cs,
-    select = "height",
+Map{    
+    target = amazonia,
+    select = "defor",
     min = 0,
-    max = 260,
+    max = 1,
     slices = 8,
-    color = "Grays"
-}
-
-map:save("height.png")
+    color = "RdYlGn", 
+    invert = true
+}               
 ```
 
-It is possible to define additional attributes of the `CellularSpace` using an argument called `instance`. This argument is a `Cell` that describe the attributes and functions a `Cell` will have.
+The output of this script is shown below.
 
-
-```lua
-cell = Cell{
-}
-
-cs = CellularSpace{
-    xdim = 10,
-	instance = cell
-}
-
-```
+![amazonia](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/amazonia.png)
 
 ### Traversing a CellularSpace
 
@@ -250,7 +244,7 @@ For example, Figure 4.1 shows the command “if the cell cover attribute is aban
 
 ```lua
 if cell.cover == "abandoned" and cell.latency >= 10 then
-    cell.cover = "secFor"
+	cell.cover = "secFor"
 end
 
 -- Rule for simulating rain
@@ -259,35 +253,18 @@ cell.water = cell.past.water + 2
 
 Figure 4.1 also shows a rule for simulating rain in a cell, which adds 2mm of water to the past amount of water. In general, dynamic models read values in the past and write values in the present.
 
-
 ### Neighborhood
 
-The current TerraME version has tools to create a CellularSpace directly within a geographical database. 
+Each cell has one or more neighborhoods to represent its proximity relations. A Neighborhood is a set of pairs (weight, cell), where cell is a neighbor `Cell` and weight is a real number representing the strength of this relationship. There are two ways of creating a neighborhood in TerraME:
+* By using [CellularSpace:createNeighborhood](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#createNeighborhood);
+As default, `createNeighborhood()` creates a Moore neighborhood (`strategy = "moore"`) that comprises the eight cells surrounding a central cell. TerraME also provides other strategies such as `"mxn"`, `"vonneumann"`, and `"diagonal"`.
+* By loading an existing neighborhood using [CellularSpace:loadNeighborhood](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#loadNeighborhood) with a neighborhood file (“.gal”, “.gpm” or ".gwt" extensions), which contains a neighborhood previously created and saved. Package GPM has function to create neighborhoods from geospatial data.
 
 ```lua
-csCabecaDeBoi:createNeighborhood{
-    strategy = "moore"
+amazonia:createNeighborhood{
+	strategy = "moore"
 }
 ```
-
-Each cell has one or more neighborhoods to represent its proximity relations. A Neighborhood is a set of pairs (weight, cell), where cell is a neighbor Cell and weight is a real number representing the strength of this relationship. There are two ways of creating a neighborhood in TerraME:
-* By using the createNeighborhood function;
-* By loading an existing neighborhood, which can be done using `loadNeighborhood()` with a neighborhood file (“.gal”, “.gpm” or ".gwt" extensions), which contains a neighborhood previously created and saved by the TerraView application;
-
-```lua
-for time = 1, 10 do forEachCell(csCabecaDeBoi, function(cell)
-cell.soilWater = cell.past.soilWater + 2 end)
-     csCabecaDeBoi:synchronize()
-end
-```
-
-As default, `createNeighborhood()` creates a Moore neighborhood (`strategy = "moore"`) that comprises the eight cells surrounding a central cell. TerraME also provides other strategies such as:
-* `"3x3"` - A 3x3 (Couclelis) Neighborhood.
-* `"coord"` - A bidirected relation between two CellularSpaces connecting Cells with the same (x,y)
-coordinates.
-* "function" - A bidirected relation between two CellularSpaces connecting Cells with the same (x,y) coordinates.
-* `"mxn"` - A MxN (columns x rows) Neighborhood within the CellularSpace or between two CellularSpaces if target is used.
-* `"vonneumann"` - A von Neumann (rook) Neighbourhood
 
 Neighborhoods can also be created using a TerraME package called GPM. The parameter of loadNeighborhood function is a file path (for example, "c:\\gpm_file.gal"). Figure 4.8 show an example of the use this function.
 
@@ -300,9 +277,13 @@ csCabecaDeBoi = CellularSpace{
 csCabecaDeBoi:loadNeighborhood("c:\\neighborhood.gal")
 ```
 
-Figure 4.8 – An example of neighborhood loading.
-We can operate on the neighbors of each cell using the function forEachNeighbor(cell, function(), index), as shown in Figure 4.9. forEachNeighbor receives a function as parameter and traverses the i-th neighborhood of a Cell applying this function to all cells in it. The index parameter is the same to index parameter of the function that create a neighborhood. Therefore, this parameter is defined as “1” by default of the TerraME.
-In Figure 4.9, the index parameter has been defined as “v1”. The variable weight received as parameter registers the intensity of the neighborhood relationship between the cell and its current neighbor. In this simple example, the weight of all neighbors of each cell is printed.
+We can operate on the neighbors of each cell using the function [forEachNeighbor[(http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachNeighbor). It gets a `Cell` and a function as argument and traverses the neighborhood of the `Cell` applying the function to each of its neighbors. 
+
+```lua
+forEachNeighbor(cell, function(cell, neigh)
+
+end)
+```
 
 ### Synchronizing a CellularSpace
 
@@ -348,13 +329,15 @@ When a Timer is executed, it keeps running until there are no Events inside it. 
 
 ```lua
 clock = Timer{
-Event{ time = 0, period = 0.5, action = function(event)
-print(event:getTime()) end}
+	Event{time = 0, period = 0.5, action = function(event)
+		print(event:getTime())
+	end}
 }
+
 clock:execute(10)
 ```
 
-When executed, the code shown in Figure 9.3 prints the numeric sequence 0, 1, 2, 3, 3, 3.5, 4, 4, 4.5, 5, 5, 5.5, 6, 6, 6.5, 7, 7, 7.5, 8, 8, 8.5, 9, 9, 9.5, 10 on the screen. In the instants 0, 1 and 2 just the action from the first pair runs. From the instant 3 to 9 the first action runs once and the second action runs twice. In the instant 10, just the first action runs and the simulation finishes.
+When executed, the code above prints the numeric sequence 0, 1, 2, 3, 3, 3.5, 4, 4, 4.5, 5, 5, 5.5, 6, 6, 6.5, 7, 7, 7.5, 8, 8, 8.5, 9, 9, 9.5, 10 on the screen. In the instants 0, 1 and 2 just the action from the first pair runs. From the instant 3 to 9 the first action runs once and the second action runs twice. In the instant 10, just the first action runs and the simulation finishes.
 
 ### Environment
 
@@ -384,12 +367,14 @@ SIR = Model{
             color = {"green", "red", "blue"}
         }
 
+        local total = model.susceptible + model.infected + model.recovered
+        local alpha = model.contacts * model.probability
+
         model.timer = Timer{
             Event{action = function()
-                local total = model.susceptible + model.infected + model.recovered
                 local prop = model.susceptible / total
 
-                local newInfected = model.infected * model.contacts * model.probability * prop
+                local newInfected = model.infected * alpha * prop
                 local newRecovered = model.infected / model.duration
                 model.susceptible = model.susceptible - newInfected
                 model.recovered = model.recovered + newRecovered
@@ -422,33 +407,31 @@ We might then want to simulate different scenarios to see how the output changes
 
 ```lua
 env = Environment{
-    SIR{},
-    SIR{duration = 4},
-    SIR{duration = 8}
+	SIR{},
+	SIR{duration = 4},
+	SIR{duration = 8}
 }
 
-clean()
-
 chart = Chart{
-    target = env,
-    select = "infected",
+	target = env,
+	select = "infected",
 }
 
 timer = Timer{
-    Event{action = chart}
+	Event{action = chart}
 }
 
 env:add(timer)
 
 env:run()
-
-chart:save("sir-scenario.png")
 ```
 
 The output of these three simulations is shown in the figure below.
 
 ![sir-2](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-scenario.png)
 
+The package calibration has a type called `MultipleRuns` that has several strategies
+to repeat simulations.
 
 ### Conway’s Game of Life using TerraME
 
@@ -460,54 +443,54 @@ The code shown in Figure 4.11 starts by creating a Moore neighborhood. Then it i
 
 ```lua
 init = function(model)
-    model.cell = Cell{
-        state = Random{alive = model.probability, dead = 1 - model.probability},
-        execute = function(cell)
-            local alive = 0
+	model.cell = Cell{
+		state = Random{alive = model.probability, dead = 1 - model.probability},
+		execute = function(cell)
+			local alive = 0
 
-            forEachNeighbor(cell, function(_, neigh)
-                if neigh.past.state == "alive" then
-                    alive = alive + 1 
-                end 
-            end)
+			forEachNeighbor(cell, function(_, neigh)
+				if neigh.past.state == "alive" then
+					alive = alive + 1 
+				end 
+			end)
 
-            if alive < 2 then -- loneliness
-                cell.state = "dead"
-            elseif alive > 3 then -- overpopulation
-                cell.state = "dead"
-            elseif alive == 3 then -- reproduction
-                cell.state = "alive"
-            end 
-        end 
-    }
+			if alive < 2 then -- loneliness
+				cell.state = "dead"
+			elseif alive > 3 then -- overpopulation
+				cell.state = "dead"
+			elseif alive == 3 then -- reproduction
+				cell.state = "alive"
+			end 
+		end 
+	}
 ```
 
 Then we create the `CellularSpace` with a Moore neighborhood wrapping the border in order to guarantee
 that all the Cells have the same number of neighhors.
 
 ```lua
-    model.cs = CellularSpace{
-        xdim = model.dim,
-        instance = model.cell
-    }
+	model.cs = CellularSpace{
+		xdim = model.dim,
+		instance = model.cell
+	}
 
-    model.cs:createNeighborhood{wrap = true}
+	model.cs:createNeighborhood{wrap = true}
 
-    model.map = Map{
-        target = model.cs,
-        select = "state",
-        value = {"dead", "alive"},
-        color = {"black", "white"}
-    }
+	model.map = Map{
+		target = model.cs,
+		select = "state",
+		value = {"dead", "alive"},
+		color = {"black", "white"}
+	}
 ```
 
 Finally, we need to schedule the `CellularSpace` and the `Map`:
 
 ```lua
-    model.timer = Timer{
-        Event{action = model.cs},
-        Event{action = model.map}
-    }
+	model.timer = Timer{
+		Event{action = model.cs},
+		Event{action = model.map}
+	}
 end
 ```
 
@@ -515,10 +498,10 @@ Note the `end` here to finalize function `init()`.
 
 ```lua
 Life = Model{ 
-    finalTime = 100,
-    dim = 30,
-    probability = 0.5,
-    init = init
+	finalTime = 100,
+	dim = 30,
+	probability = 0.5,
+	init = init
 }
 
 Life:run()

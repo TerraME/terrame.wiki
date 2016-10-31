@@ -1,4 +1,4 @@
-**This document is being updated oftenly.**
+**This document is under development.**
 
 # Creating and Filling Cellular Spaces in TerraME
 _Pedro R. Andrade, Rodrigo Avancini_
@@ -9,7 +9,7 @@ This tutorial describes how to create cellular spaces using TerraME.
 
 Uses only shape files as output, but data could be created within a database using the same concepts.
 
-http://www.dpi.inpe.br/terraview_eng/docs/tutorial/Lesson15.pdf
+[here](http://www.dpi.inpe.br/terraview_eng/docs/tutorial/Lesson15.pdf)
 
 The objective is to unify standardize information from various sources, in different formats (vector and raster data), by aggregating them in the same spatial base. Depending on the geometric representation and the semantics of the input data attributes, different operations can be applied.
 Cells are rectangular in the current version of the TerraLib library used as the development basis of TerraView and of the plugin. For instance, they may have resolutions of 1 m x 1 m, 500 m x 500 m, 100 km x 200 km, depending on the application requirements. One cell layer may be associated with various static tables (for attributes that do not change with time) and dynamic tables (for attributes that change with time). The total number of tables and their contents must be defined accordingly to the user final application and to the way the user decides to organize his/her data.
