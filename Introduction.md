@@ -25,7 +25,7 @@ The TerraME development environment is presented in Figure XX. It consists of th
 Lua is a programming language with extensible semantics designed to support general procedural programming with data description facilities (Ierusalimschy, Figueiredo et al. 1996). It also offers good support for object oriented programming, functional programming, and data-driven programming. 
 TerraME uses Lua's extensibility mechanisms to include new data types and functions. This section presents the TerraME Modeling Language basic types.
 As an introduction to Lua language focused on TerraME modelers, see [Lua for TerraME: A Short IntroductionProgramming in Lua](http://www.terrame.org/lib/exe/fetch.php?media=docs:luaforterrame-ashortintroduction2.pdf) or [Programming in Lua](https://www.lua.org/pil/) for a more general view of the language.
-A complete description of each basic type of TerraME can be opened from the Documentation button in the graphigal interface
+A complete description of each basic type of TerraME can be opened from the Documentation button in the graphical interface
 and also [here](http://www.terrame.org/packages/doc/base/doc/index.html).
 
 ### Random
@@ -136,7 +136,7 @@ cell = Cell{
 	state = Random{"alive", "dead"}
 }
 
-CellularSpace{
+space = CellularSpace{
 	instance = cell,
 	xdim = 10
 }
@@ -144,7 +144,23 @@ CellularSpace{
 ```
 
 Now each `Cell` will have a `state`, which is a sample from the `Random` value defined in the `instance`. We can then
-visualize this `CellularSpace` by creating a `Map`.
+visualize this `CellularSpace` by creating a `Map`. 
+
+```lua
+map = Map{
+    target = space,
+    select = "state",
+    value = {"alive", "dead"},
+    color = {"black", "gray"}
+}
+
+map:save("cellularspace-2.png")
+```
+
+The output 
+
+![map](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/cellularspace-2.png)
+
 
 `CellularSpaces` can also represent geospatial ares, be saved and recovered from data sources such as shapefiles, PogsGIS databases, or even a Web Feature Service. Each entity of a geospatial database (point, line, polygon, or pixel) is loaded as a `Cell` in TerraME.
 
@@ -181,7 +197,6 @@ It is possible to define additional attributes of the `CellularSpace` using an a
 
 ```lua
 cell = Cell{
-	state = Random{"alive", "dead"}
 }
 
 cs = CellularSpace{
@@ -215,13 +230,12 @@ cell.water = cell.past.water + 2
 Figure 4.1 also shows a rule for simulating rain in a cell, which adds 2mm of water to the past amount of water. In general, dynamic models read values in the past and write values in the present.
 
 
-
-###Neighborhood
+### Neighborhood
 
 The current TerraME version has tools to create a CellularSpace directly within a geographical database. 
 
 ```lua
-csCabecaDeBoi:createNeighborhood {
+csCabecaDeBoi:createNeighborhood{
     strategy = "moore"
 }
 ```
@@ -248,7 +262,7 @@ coordinates.
 Neighborhoods can also be created using a TerraME package called GPM. The parameter of loadNeighborhood function is a file path (for example, "c:\\gpm_file.gal"). Figure 4.8 show an example of the use this function.
 
 ```lua
-csCabecaDeBoi = CellularSpace {
+csCabecaDeBoi = CellularSpace{
 -- ...
 }
 
@@ -260,7 +274,7 @@ Figure 4.8 – An example of neighborhood loading.
 We can operate on the neighbors of each cell using the function forEachNeighbor(cell, function(), index), as shown in Figure 4.9. forEachNeighbor receives a function as parameter and traverses the i-th neighborhood of a Cell applying this function to all cells in it. The index parameter is the same to index parameter of the function that create a neighborhood. Therefore, this parameter is defined as “1” by default of the TerraME.
 In Figure 4.9, the index parameter has been defined as “v1”. The variable weight received as parameter registers the intensity of the neighborhood relationship between the cell and its current neighbor. In this simple example, the weight of all neighbors of each cell is printed.
 
-###Synchronizing a cell space
+### Synchronizing a CellularSpace
 
 TerraME keeps two copies of a cellular space in memory: one stores the past values of the cell attributes, and another stores the current (present) values of the cell attributes. The model equations must read (the right side of the equation rules) the attribute values from the past copy, and must write (the left side of the equation rules) the attributes values to the present copy of the cellular space. At the appropriated moment, it will be necessary to synchronize the two copies of the cellular space, copying the current attribute values to the past copy of the cellular space. Figure 4.10 shows how synchronization works.
 
@@ -269,7 +283,7 @@ Figure 4.10 – Synchronizing a cellular space.
 The synchronization should occur after each simulation step which effects should influence the present and future behavior of the model. For example, in the “Game of Life” source code, Figure 4.11, after the
 traversal of all cells, we have a “present” cellular space which is different from the “past” cellular space. Before the next iteration, it is necessary to synchronize the cell spaces. As a good modeling practice, in a neighborhood based rule, the modeler should only update the attributes of the central cell. The neighbor’s attributes are read-only. The flow of information is always from the neighbors to the central cell.
 
-###Trajectory
+### Trajectory
 
 Trajectories are useful to reproduce spatial patterns or represent process preferential directions (anisotropy). This function is also useful to define change suitability surfaces, which associate each Cell to a real number that indicates how prone the Cell is to specifics types of change (forest to pasture, pasture to abandonment, pasture to urban, etc).
 A trajectory function is defined by three parameters:
@@ -281,18 +295,23 @@ Figure 4.12 shows an example of trajectory function useful to simulate the defor
 
 ### Event and Timer
 
-Until now we have been working with discrete simulation. Only one temporal resolution (t = 1) has been considered. The time has not been explicitly represented in the model rules. Therefore for the model outcomes what matters is how many times the simulation loop has been execute. The same model output is produced if the simulation runs from time 0 to time 100 or from time 100 to time 200. However TerraME provides two temporal models for building dynamic models which take in consideration several process that act in different periodicity changing the space properties. These temporal models are Timer and Event.
-A Timer is a scheduler which maintains a queue Events to control the simulation clock. An Event represents a time instant when the simulation engine must execute some computation for the modeler. Events are inserted in Timer in the same order they have been defined. However, inside the Timer they will be re- ordered in a chronological sequence
+TerraME provides two types for building models that take into consideration several process that occurs over time.
+These types are `Event` and `Timer`.
+A Timer is a scheduler which maintains a queue Events to control the simulation clock. 
 
+An Event represents a time instant when the simulation engine must execute some computation for the modeler.
+Events are inserted in Timer in the same order they have been defined.
+However, inside the Timer they might be reordered according to their periods and priorities.
 
-An Event is defined by a mandatory property called `action` and three optional ones: `start`, `period`, and `priority`. The time property defines the next instant of time (in the simulation clock) when the event must occur. The period property defines the periodicity in which the event must occur. The priority property is used to decide which event must occur first when two events have the same value for the time property. The default priority value is 0 (zero). Smaller values have higher priority. A action is a user defined function whose parameter is the temporal vent that has caused its execution. Figure 9.1 presents an Event that must occur at the second 85, repeat every second, has priority equal to –1, and which action prints the simulation time in the screen, executes the automaton "rain", and prints the word "Rained" in the screen.
-
+An Event is defined by a mandatory argument called `action` and three optional arguments: `start`, `period`, and `priority`. The time property defines the next instant of time (in the simulation clock) when the event must occur. The period property defines the periodicity in which the event must occur. The priority property is used to decide which event must occur first when two events have the same value for the time property. The default priority value is 0 (zero). Smaller values have higher priority. A action is a user defined function whose parameter is the temporal vent that has caused its execution. Figure 9.1 presents an Event that must occur at the second 85, repeat every second, has priority equal to –1, and which action prints the simulation time in the screen, executes the automaton "rain", and prints the word "Rained" in the screen.
 
 ```lua
-Event{time= 85, period = 1, priority = -1, action = function(event) print(event:getTime())
-rain:execute(event)
-print("Rained")
-return false end}
+Event{time= 85, period = 1, priority = -1, action = function(event)
+	print(event:getTime())
+	rain:execute(event)
+	print("Rained")
+	return false
+end}
 ```
 
 When a Timer is executed, it keeps running until there are no Events inside it. At each simulation step, a Timer pops the pair on the top of its internal queue, updates its internal clock to the instant time registered in pair Event and, then, executes the action. The “action(Event)Boolean” function always returns a Boolean value. If the returned value is true, the Event.time property will be calculated as Event.time = Event.time + Event.period and the Event will be re-inserted in Timer queue. This way, the Event will happen again in the future. If the returned value false, the Event will be discarded. The default return value is true. Figure 9.2 shows an example of Timer which runs from the time 0 to the time 10 and prints the sequence 0, 0.5, 1, 1.5, 2, ..., 8.5, 9, 9.5, 10 on the screen. If one changes the action function to return false, the Timer will run just once and print only the number 0 on the screen.
@@ -307,11 +326,99 @@ clock:execute(10)
 
 When executed, the code shown in Figure 9.3 prints the numeric sequence 0, 1, 2, 3, 3, 3.5, 4, 4, 4.5, 5, 5, 5.5, 6, 6, 6.5, 7, 7, 7.5, 8, 8, 8.5, 9, 9, 9.5, 10 on the screen. In the instants 0, 1 and 2 just the action from the first pair runs. From the instant 3 to 9 the first action runs once and the second action runs twice. In the instant 10, just the first action runs and the simulation finishes.
 
+### Environment
+
+
+
 ### Model
 
 ## Examples of models in TerraME
 
+Three basic models using different modelling paradigms: System Dynamics, Cellular Automata, and Agent-based Modeling.
+
 ### SIR Model
+
+```lua
+SIR = Model{
+    susceptible = 9998,
+    infected = 2,
+    recovered = 0,
+    duration = 2,
+    contacts = 6,
+    finalTime = 30,
+    probability = 0.25,
+    init = function(model)
+        model.chart = Chart{
+            target = model,
+            select = {"susceptible", "infected", "recovered"},
+            color = {"green", "red", "blue"}
+        }
+
+        model.timer = Timer{
+            Event{action = function()
+                local total = model.susceptible + model.infected + model.recovered
+                local prop = model.susceptible / total
+
+                local newInfected = model.infected * model.contacts * model.probability * prop
+                local newRecovered = model.infected / model.duration
+                model.susceptible = model.susceptible - newInfected
+                model.recovered = model.recovered + newRecovered
+                model.infected = model.infected + newInfected - newRecovered
+            end},
+            Event{action = model.chart}
+        }
+    end
+}
+```
+
+It is important to declare such variables as `local` in order to avoid such variables to have some side effects
+in other simulations.
+
+```lua
+SIR:run()
+
+instance = SIR{}
+
+instance:run()
+
+instance.chart:save("sir-instance.png")
+```
+
+We can then save the output of the model.
+
+![sir-1](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-instance.png)
+
+We might then want to simulate different scenarios to see how the output changes according to a given parameter.
+
+```lua
+env = Environment{
+    SIR{},
+    SIR{duration = 4},
+    SIR{duration = 8}
+}
+
+clean()
+
+chart = Chart{
+    target = env,
+    select = "infected",
+}
+
+timer = Timer{
+    Event{action = chart}
+}
+
+env:add(timer)
+
+env:run()
+
+chart:save("sir-scenario.png")
+```
+
+The output of these three simulations is shown in the figure below.
+
+![sir-2](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-scenario.png)
+
 
 ### Conway’s Game of Life using TerraME
 
@@ -320,8 +427,6 @@ Following we present the TerraME code for the Conway’s Game of Life. The game 
 * If an occupied cell has 2 or 3 neighbors, the organism survives to the next generation.
 * If an unoccupied cell has three occupied neighbors, it becomes occupied.
 The code shown in Figure 4.11 starts by creating a Moore neighborhood. Then it iterates until a final time. At each iteration, it traverses the cell space. For each cell, it applies Conway’s rules. Note that it uses the cell’s past value as input. Then it updates the present value of the cell. Finally, the cell space is synchronised.
-
-
 
 ```lua
 init = function(model)
