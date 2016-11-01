@@ -1,5 +1,3 @@
-**This document is under development.**
-
 # Creating and Filling Cellular Spaces in TerraME
 _Pedro R. Andrade, Rodrigo Avancini_
 
@@ -177,7 +175,16 @@ coordinates instead of geographic coordinates (latitude and longitude).
 
 ## Filling cells
 
+After creating a cellular layer, now it is possible to create new attributes using the data available
+for the study area.
 Depending on the geometric representation and the semantics of the input data attributes, different operations can be applied.
+Some operations use geometry, some use only attributes of objects with some overlap, and
+some combine geometry and attributes.
+This section describes some examples.
+
+Using raster data, we can compute operations based on pixels whose centroid belongs to the cell.
+For example, operation `average` compute the average value of such pixels for each cell.
+It is necessary to use argument `attribute` to define the name of the attribute to be created.
 
 ```lua
 cl:fill{
@@ -185,13 +192,28 @@ cl:fill{
     layer = "altimetria",
     attribute = "altim"
 }
+```
 
+The main operation based on categorical raster data is `coverage`. It computes the percentage
+of the area for each of the available categories, creating one attribute for each category. 
+It uses the `attribute` name plus ```_``` followed by the attribute value.
+For example, the code below creates two 
+attributes, ```defor_0``` and ```defor_254```.
+
+```lua
 cl:fill{
     operation = "coverage",
     layer = "deforestation",
     attribute = "defor"
 }
+```
 
+The most important operation using polygonal data with attributes is `sum` using `area = true`.
+This operation distributes the values of the polygons in the cells given their intersection
+areas. It is particularly useful for data such as population because it conserves the total
+sum in the output attribute. See the code below.
+
+```lua
 cl:fill{
     operation = "sum",
     layer = "setores",
@@ -199,7 +221,12 @@ cl:fill{
     select = "Populacao",
     area = true
 }
+```
 
+Using vector data without attributes, it is possible to compute the distance to the
+nearest object using operation `distance`. The code below shows an example.
+
+```lua
 cl:fill{
     operation = "distance",
     layer = "roads",
@@ -278,8 +305,11 @@ well as `col` and `row`, related to the spatial location of each cell.
 <kbd>![shp](https://github.com/TerraME/docs-terrame/raw/master/CreatingAndFillingCellularSpaces/itaituba-shp.png)</kbd>
 
 
-## Examples
+## Concluding remarks
 
-Package terralib has some fill attributes examples. Please run them
+The complete documentation of `Project` and `Layer` is available in the documentation
+of [terralib package](http://www.terrame.org/packages/doc/terralib/doc/index.html).
+It also has some fill attributes examples. Please run them
 and see their source code for more information.
+
 
