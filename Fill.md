@@ -15,6 +15,7 @@ the simulation.
 In TerraME, it is possible to implement a Lua script to describe how to create and fill cells.
 There are two main advantages of using scripts instead of a common GIS procedure using a 
 graphical interface:
+
 1. The whole process of creating and filling is stored into a file. It is always possible to
 come back to the script to see how it was implemented. This promotes transparency
 to the process and enforces reproductibility by other researchers, once both data and
