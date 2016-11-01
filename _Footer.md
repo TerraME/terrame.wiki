@@ -1,1 +1,1 @@
-Back to (wiki)[https://github.com/TerraME/terrame/wiki]. 
+Back to [wiki](https://github.com/TerraME/terrame/wiki). Go to [terrame.org](www.terrame.org).
