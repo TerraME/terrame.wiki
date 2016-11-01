@@ -130,9 +130,6 @@ When one creates the `CellularSpace` as above, each `Cell` has only three attrib
 A model usually needs more attributes. The most simple way to add other attributes to each `Cell` is to define an `instance`
 to the `CellularSpace`. It is a `Cell` that contains all the attributes needed. For example, 
 
-Note that we use [Random](http://www.terrame.org/packages/doc/base/doc/files/Random.html) values to represent some of the
-attributes.
-
 ```lua
 cell = Cell{
 	state = Random{"alive", "dead"}
@@ -204,7 +201,7 @@ several attributes related to deforestation in the Brazilian Amazonia.
 As it is stored in a package, it can be accessed through function [filePath](file:///Applications/terrame.app/Contents/MacOS/packages/base/doc/files/Package.html#filePath).
 As we need to plot `amazonia`, we need to set its `xy` value. TerraME uses `col` and `row` as default attributes to store (x, y) locations.
 
-After declaring `amazonia`, every spatial object within the shapefile is read as a `Cell`. All attributes stored in the shapefile are now attributes of the `Cell`. If needed, we can rename some attribute names, such as in the example below, where we rename `"defor\_10"` to `"defor"`.
+After declaring `amazonia`, every spatial object within the shapefile is read as a `Cell`. All attributes stored in the shapefile are now attributes of the `Cell`. If needed, we can rename some attribute names, such as in the example below, where we rename `"defor_10"` to `"defor"`.
 
 ```lua
 amazonia = CellularSpace{
@@ -232,26 +229,13 @@ The output of this script is shown below.
 
 ### Traversing a CellularSpace
 
-TerraME provides mechanisms for traversing a cellular space. A second-order function (a function that has a function as an argument): forEachCell(cs, function()) applies a given function to each cell of the cellular space. This function enables the use of different rules in a cellular space.
+TerraME provides mechanisms for traversing a `CellularSpace`. A second-order function (a function that has a function as an argument): forEachCell(cs, function()) applies a given function to each cell of the cellular space. This function enables the use of different rules in a cellular space.
 Figure 4.7 shows an example of the use of the forEachCell function in the cellular space csCabecaDeBoi, where there is constant rain (2 mm/hour) during 10 hours. At the end of each iteration, the cell space must be synchronized (this is explained in section 4.5).
 
-It is possible to avoid calling `forEachCell` explicitly by defining an `instance` to the `CellularSpace`...
+It is possible to avoid calling `forEachCell` explicitly by defining an `instance` to the `CellularSpace`.
 
-
-A Cell has a special attribute called `past`, which is a copy of all cell attribute values in the instant of the last synchronization. 
 
 For example, Figure 4.1 shows the command “if the cell cover attribute is abandoned land during 10 years then the cover value transit to secondary forest”. 
-
-```lua
-if cell.cover == "abandoned" and cell.latency >= 10 then
-	cell.cover = "secFor"
-end
-
--- Rule for simulating rain
-cell.water = cell.past.water + 2
-```
-
-Figure 4.1 also shows a rule for simulating rain in a cell, which adds 2mm of water to the past amount of water. In general, dynamic models read values in the past and write values in the present.
 
 ### Neighborhood
 
@@ -289,6 +273,8 @@ end)
 
 TerraME keeps two copies of a cellular space in memory: one stores the past values of the cell attributes, and another stores the current (present) values of the cell attributes. The model equations must read (the right side of the equation rules) the attribute values from the past copy, and must write (the left side of the equation rules) the attributes values to the present copy of the cellular space. At the appropriated moment, it will be necessary to synchronize the two copies of the cellular space, copying the current attribute values to the past copy of the cellular space. Figure 4.10 shows how synchronization works.
 
+A Cell has a special attribute called `past`, which is a copy of all cell attribute values in the instant of the last synchronization. 
+
 Figure 4.10 – Synchronizing a cellular space.
 
 The synchronization should occur after each simulation step which effects should influence the present and future behavior of the model. For example, in the “Game of Life” source code, Figure 4.11, after the
@@ -308,9 +294,9 @@ Figure 4.12 shows an example of trajectory function useful to simulate the defor
 
 TerraME provides two types for building models that take into consideration several process that occurs over time.
 These types are `Event` and `Timer`.
-A Timer is a scheduler which maintains a queue Events to control the simulation clock. 
+`Timer` is a scheduler that manages a queue of `Events` and controls the simulation clock. 
 
-An Event represents a time instant when the simulation engine must execute some computation for the modeler.
+An `Event` represents a time instant when the simulation engine must execute some computation for the modeler.
 Events are inserted in Timer in the same order they have been defined.
 However, inside the Timer they might be reordered according to their periods and priorities.
 
