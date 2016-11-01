@@ -134,20 +134,16 @@ end)
 
 ## Cellular layer
 
-Squared cells
+A cellular layer is composed by a set of squared cells. They are internally represented as
+polygons and can be opened in any GIS. Every cells within a cellular layer has the same
+resolution, such as of 1m x 1m, 500m x 500m, or 100km x 100km.
+The best resolution depends on the data available, on the computing resources, and on the scale
+of the process under study.
 
-The best resolution depends on the data and on the computating resources available.
-
-For instance, they may have resolutions of 1 m x 1 m, 500 m x 500 m, 100 km x 200 km, depending on the application requirements. One cell layer may be associated with various static tables (for attributes that do not change with time) and dynamic tables (for attributes that change with time). The total number of tables and their contents must be defined accordingly to the user final application and to the way the user decides to organize his/her data.
-
-A cellular layer uses another layer as reference for its coverage area. 
-There are two strategies to create cells depending on the spatial data type of the reference layer. 
-If a raster data or other non-polygonal geometry is used, cells will be created from the bounding box of the layer.
-Therefore, cells will cover the whole extents of the reference layer, in a similar way to a raster layer, 
-with a constant number of cells in each line and in each column of the layer. 
+A cellular layer requires another layer as reference for its coverage area. 
 If the selected reference layer has a polygonal representation, cells will be created in such a way to fill all
 the space of the polygons, considering only where there is an overlap between some polygon and a cell to be created.
-
+It is possible to create a cellular layer using the same `Layer` constructor.
 
 ```lua
 cl = Layer{
@@ -159,6 +155,25 @@ cl = Layer{
     resolution = 5000
 }
 ```
+
+For example, amazonia script of terralib package creates the cells below. Note the input
+layer with a single polygon describing the whole amazonia area.
+
+![amaz](https://github.com/TerraME/docs-terrame/raw/master/CreatingAndFillingCellularSpaces/amaz-cells.png)
+
+There is a second option to create cells. 
+It is possible to set `box = true` to create cells based on the bounding box of the layer.
+In this case, cells will cover the whole extents of the reference layer, 
+with a constant number of cells in each line and column of the layer.
+Additionally, if a raster data or other non-polygonal geometry is used as `input`,
+cells will automatically be created from its bounding box.
+
+It is important to note that the cellular layer will have the same geographic projection of its 
+reference layer.
+If the reference layer uses cartesian coordinates, each created cell will have the same area,
+which makes a model that uses such data simpler as it is not necessary to take into account differences
+between areas. Because of that, it is usually recommended to use a projection that uses cartesian
+coordinates instead of geographic coordinates (latitude and longitude). 
 
 ## Filling cells
 
