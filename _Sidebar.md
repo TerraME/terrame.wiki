@@ -16,9 +16,9 @@
   * [[Build Command|Packages#Build]]
 
 * [[Building and Configuring]]
-  * [[Mac OSX Environment|Building-and-Configuring#Mac-Environment]]
-  * [[Ms Windows Environment|Building-and-Configuring#Windows-Environment]]
-  * [[Linux (Ubunutu) Environment|Building-and-Configuring#Linux-Environment]]
+  * [[Mac OSX|Building-and-Configuring#Mac-Environment]]
+  * [[Ms Windows|Building-and-Configuring#Windows-Environment]]
+  * [[Linux (Ubunutu)|Building-and-Configuring#Linux-Environment]]
 
 * [[Creating installers|Installers]]
 
