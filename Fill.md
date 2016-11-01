@@ -5,16 +5,26 @@ _Pedro R. Andrade, Rodrigo Avancini_
 
 <br>
 
-This tutorial describes how to create cellular spaces using TerraME.
+This tutorial describes how to create and fill cellular spaces using geospatial data in TerraME.
+The objective to create a cellular space is is to standardize information from raster and vector data 
+stored in different sources by aggregating them into a single data source.
+Converting data from different representations into a cellular representation simplifies the
+model and makes it faster, once there is no necessity to compute geospatial operations along
+the simulation. 
 
-Uses only shape files as output, but data could be created within a database using the same concepts.
+In TerraME, it is possible to implement a Lua script to describe how to create and fill cells.
+There are two main advantages of using scripts instead of a common GIS procedure using a 
+graphical interface:
+1. The whole process of creating and filling is stored into a file. It is always possible to
+come back to the script to see how it was implemented. This promotes transparency
+to the process and enforces reproductibility by other researchers, once both data and
+script are available.
+2. With a script, it is possible to change the resolution of the cellular space as needed.
+There is no additional effort and the user only needs to wait for the computer to 
+create the cellular space again.
 
-[here](http://www.dpi.inpe.br/terraview_eng/docs/tutorial/Lesson15.pdf)
-
-The objective is to unify standardize information from various sources, in different formats (vector and raster data), by aggregating them in the same spatial base. Depending on the geometric representation and the semantics of the input data attributes, different operations can be applied.
-Cells are rectangular in the current version of the TerraLib library used as the development basis of TerraView and of the plugin. For instance, they may have resolutions of 1 m x 1 m, 500 m x 500 m, 100 km x 200 km, depending on the application requirements. One cell layer may be associated with various static tables (for attributes that do not change with time) and dynamic tables (for attributes that change with time). The total number of tables and their contents must be defined accordingly to the user final application and to the way the user decides to organize his/her data.
-
-A cells layer is created by TerraView using another layer as the reference. TerraView has two strategies to create cells depending on the spatial data type of the reference layer. If a raster data or other non polygonal geometry is used, cells will be created from the bounding box of the layer. Therefore, cells will cover the whole extents of the reference layer, in a similar way to a raster layer, with a constant number of cells in each line and in each column of the layer. If the selected reference layer has polygon representations, cells will be created in such a way to fill all the space of the polygons, considering only where there is spatial intersection between a polygon and a cell to be created.
+Two concepts are necessary to create cellular spaces in TerraME: `Project` and
+`Layer`.
 
 ## Project
 
@@ -37,7 +47,6 @@ proj = Project{
 ```
 
 This script creates a project stored in a file called `myproject.tview`, stored in the current directory.
-
 
 ## Layer
 
@@ -124,7 +133,20 @@ end)
 
 ## Cellular layer
 
-How to choose resolution.
+Squared cells
+
+The best resolution depends on the data and on the computating resources available.
+
+For instance, they may have resolutions of 1 m x 1 m, 500 m x 500 m, 100 km x 200 km, depending on the application requirements. One cell layer may be associated with various static tables (for attributes that do not change with time) and dynamic tables (for attributes that change with time). The total number of tables and their contents must be defined accordingly to the user final application and to the way the user decides to organize his/her data.
+
+A cellular layer uses another layer as reference for its coverage area. 
+There are two strategies to create cells depending on the spatial data type of the reference layer. 
+If a raster data or other non-polygonal geometry is used, cells will be created from the bounding box of the layer.
+Therefore, cells will cover the whole extents of the reference layer, in a similar way to a raster layer, 
+with a constant number of cells in each line and in each column of the layer. 
+If the selected reference layer has a polygonal representation, cells will be created in such a way to fill all
+the space of the polygons, considering only where there is an overlap between some polygon and a cell to be created.
+
 
 ```lua
 cl = Layer{
@@ -138,6 +160,8 @@ cl = Layer{
 ```
 
 ## Filling cells
+
+Depending on the geometric representation and the semantics of the input data attributes, different operations can be applied.
 
 ```lua
 cl:fill{
@@ -185,7 +209,7 @@ by `Layer:fill()`. For example, the code below creates three `Maps`. Note the la
 which was created using operation `"coverage"`. The name of the attribute is ```defor_```
 plus the attribute value (in this case, `"10"`).
 
-```
+```Lua
 Map{
     target = cs,
     select = "altim",
@@ -232,7 +256,8 @@ The itaituba file created above is documented in the following way. The project:
 
 <kbd>![tview](https://github.com/TerraME/docs-terrame/raw/master/CreatingAndFillingCellularSpaces/itaituba-tview.png)</kbd>
 
-The cellular `Layer`:
+The cellular `Layer` is described below. Note that it has additional attributes: `FID` and `id` (unique identifiers) as
+well as `col` and `row`, related to the spatial location of each cell.
 
 <kbd>![shp](https://github.com/TerraME/docs-terrame/raw/master/CreatingAndFillingCellularSpaces/itaituba-shp.png)</kbd>
 
