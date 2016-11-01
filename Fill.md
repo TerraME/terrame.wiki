@@ -159,7 +159,7 @@ cl = Layer{
 For example, amazonia script of terralib package creates the cells below. Note the input
 layer with a single polygon describing the whole amazonia area.
 
-![amaz](https://github.com/TerraME/docs-terrame/raw/master/CreatingAndFillingCellularSpaces/amaz-cells.png)
+![amaz](https://github.com/TerraME/docs-terrame/raw/master/CreatingAndFillingCellularSpaces/amazonia-cells.png)
 
 There is a second option to create cells. 
 It is possible to set `box = true` to create cells based on the bounding box of the layer.
