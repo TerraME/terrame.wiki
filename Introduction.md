@@ -3,24 +3,30 @@
 # An Introduction to TerraME
 _Pedro R. Andrade, Tiago G. S. Carneiro, Gilberto Camara_
 
-TerraME is a toolbox for spatial dynamical modeling. A spatial dynamic model is a model whose time and locations are independent variables. The outcomes of these models are maps that depict the spatial distribution of a pattern or of a continuous variable. TerraME enables simulation in two-dimensional cellular spaces and using a spatial database for data storage and retrieval. Among the typical applications of TerraME are land change models and hydrological models.
-
-This tutorial provides an introduction to the basic features of TerraME. It presents the basic types of TerraME and how they can work together.
-
-Some scripts are presented in parts. A full version of these scripts can be found [here](https://github.com/TerraME/docs-terrame/tree/master/AnIntroductionToTerraME).
-
-Readers interested in an introduction to the principles of modeling and simulation should refer to (Odum 1983). Some useful discussions on spatial dynamic modeling applications include (Wesseling, Karssenberg et al. 1996; Gibson, Ostrom et al. 2000; Kok and Veldkamp 2001; Parker 2001; Verburg, Schot et al. 2004).
-
-Not every type is required to create a model. For example, if the model does not have a spatial representation, the concepts
+TerraME is a simulation toolbox that supports three modeling paradigms: system dynamics, cellular automata, and agent-based modeling.
+This tutorial provides an introduction to the basic features of TerraME. It presents the main types of TerraME's base package
+and how they can work together.
+It is important to note that not every type presented here is required to create a model. 
+For example, if the model does not have a spatial representation, the concepts
 of `Cell`, `CellularSpace`, `Neighborhood`, and `Trajectory` are not necessary.
 
-## The TerraME Environment
+Readers interested in an introduction to the principles of modeling and simulation should refer to Odum (1983). 
+Some useful discussions on spatial dynamic modeling applications include Wesseling et al. (1996), 
+Gibson et al. (2000), Kok and Veldkamp (2001), Parker (2001), and Verburg et al. (2004).
 
-The TerraME development environment is presented in Figure XX. It consists of the following parts:
-* The TerraME interpreter, which is the key part of the whole environment because it is responsible for executing the model source code, written in Lua language.
-* TerraView, a Geographic Information System (GIS) application developed over TerraLib for spatial database management (Câmara, Souza et al. 2000). It is used for vector and raster data acquisition, visualization, and analysis. 
-* A geospatial database.
-* A text editor. You can choose your favorite one, but we currently recommend ZeroBrane, as it is possible to run scripts directly from the editor.
+Some scripts described in the next sections are presented in parts. 
+A full version can be found [here](https://github.com/TerraME/docs-terrame/tree/master/AnIntroductionToTerraME).
+
+## The TerraME Framework
+
+The TerraME development framework is presented below. It consists of the following parts:
+* **TerraME**: The key part of the whole environment because it is responsible for executing the model source code.
+* **Geographic Information System (GIS)**: An application developed over TerraLib for spatial database management (Câmara, Souza et al. 2000). It is used for vector and raster data acquisition, visualization, and analysis. 
+* **Geospatial data sources**: Geospatial data can be stored in different data sources, such as shapefiles, PostGIS databases, or Web Feature Services (WFS).
+* **Source code**: Models and scripts are written in Lua language and need to be saved in the computer.
+* **Text editor**: You can choose your favorite editor, but we currently recommend (ZeroBrane)[http://www.terrame.org/doku.php#editor], as it is possible to run scripts directly from it.
+
+![framework](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/framework.png)
 
 ## Basic Types
 
