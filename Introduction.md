@@ -20,17 +20,16 @@ A full version can be found [here](https://github.com/TerraME/docs-terrame/tree/
 ## The TerraME Framework
 
 The TerraME development framework is presented below. It consists of the following parts:
-* **TerraME**: The key part of the whole environment because it is responsible for executing the model source code.
-* **Geographic Information System (GIS)**: An application developed over TerraLib for spatial database management (Câmara, Souza et al. 2000). It is used for vector and raster data acquisition, visualization, and analysis. 
-* **Geospatial data sources**: Geospatial data can be stored in different data sources, such as shapefiles, PostGIS databases, or Web Feature Services (WFS).
-* **Source code**: Models and scripts are written in Lua language and need to be saved in the computer.
-* **Text editor**: You can choose your favorite editor, but we currently recommend (ZeroBrane)[http://www.terrame.org/doku.php#editor], as it is possible to run scripts directly from it.
+* **Source code**: Models and scripts are stored as Lua files. Lua is a programming language with extensible semantics designed to support general procedural programming with data description facilities (Ierusalimschy, Figueiredo et al. 1996). It also offers good support for object oriented programming, functional programming, and data-driven programming. 
+* **Code editor**: You can choose your favorite editor to write source code. We currently recommend [ZeroBrane](http://www.terrame.org/doku.php#editor), as it is possible to run scripts directly from it.
+* **Data**: Geospatial data can be stored in different data sources, such as shapefiles, PostGIS databases, or Web Feature Services (WFS).
+* **Geographic Information System (GIS)**: You can use your favorite GIS to manage geospatial data. When working with modeling, GIS are particularly useful for exploratory analysis, image processing, and post-simulation issues.
+* **TerraME**: The key part of the whole framework because. It is responsible for reading the source code as well as data, execute the simulation, and display or save the output.
 
 ![framework](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/framework.png)
 
-## Basic Types
+## Basic Types and Functions
 
-Lua is a programming language with extensible semantics designed to support general procedural programming with data description facilities (Ierusalimschy, Figueiredo et al. 1996). It also offers good support for object oriented programming, functional programming, and data-driven programming. 
 TerraME uses Lua's extensibility mechanisms to include new data types and functions. This section presents the TerraME Modeling Language basic types.
 As an introduction to Lua language focused on TerraME modelers, see [Lua for TerraME: A Short IntroductionProgramming in Lua](http://www.terrame.org/lib/exe/fetch.php?media=docs:luaforterrame-ashortintroduction2.pdf) or [Programming in Lua](https://www.lua.org/pil/) for a more general view of the language.
 A complete description of each basic type of TerraME can be opened from the Documentation button in the graphical interface
@@ -70,6 +69,9 @@ print(gender:sample()) -- "male" (49%) or "female" (51%)
 cover = Random{"pasture", "forest", "clearcut"}
 print(cover:sample()) -- "pasture", "forest", or "clearcut" (33.33% for each)
 ```
+
+Calling `sample` is useful along the simulation. However, TerraME has some facilities when creating an initial representation
+of the model that avoids calling this function explicitly. Such facilities will be presented along this tutorial.
 
 ### Cell
 
@@ -239,7 +241,6 @@ TerraME provides mechanisms for traversing a `CellularSpace`. A second-order fun
 Figure 4.7 shows an example of the use of the forEachCell function in the cellular space csCabecaDeBoi, where there is constant rain (2 mm/hour) during 10 hours. At the end of each iteration, the cell space must be synchronized (this is explained in section 4.5).
 
 It is possible to avoid calling `forEachCell` explicitly by defining an `instance` to the `CellularSpace`.
-
 
 For example, Figure 4.1 shows the command “if the cell cover attribute is abandoned land during 10 years then the cover value transit to secondary forest”. 
 
