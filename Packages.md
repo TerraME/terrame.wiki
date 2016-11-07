@@ -360,7 +360,7 @@ Models are documented in the same way of named functions. All the
 models of a package will be placed in a single webpage.
 Functions `init()` and `check()` should not be documented, as well as any other user-defined function in the file. 
 
-<a name='Data'/>
+<a name='DataFiles'/>
 ###Data files
 
 Data files are documented in a file called data.lua. This file must have only calls to `data{}`, which gets the following named arguments:
