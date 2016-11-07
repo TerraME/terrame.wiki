@@ -116,12 +116,12 @@ Unit tests are run in the debug mode. It means that all warnings will be conside
 
 The internal random number generator of TerraME uses a seed with the current simulation time. It means that, as default, random numbers of two different simulations will not be the same. However, in the tests, it is necessary to have exactly the same random numbers to ensure that the asserts will not fail. Because of that, TerraME automatically sets the seed to zero before any test, to avoid that one test that uses random numbers affects the next ones. In any case, it is possible to set another seed along any test.
 
-###Databases
+###Data
 
-Database tests require external files or connections to a DBMS. When the tests use files available in directory `data`, it is possible to implement tests using `filePath()`, available in TerraME (see its documentation in `Package`). For example, the following command creates a `CellularSpace` from a CSV file available in the package `base`, the core package of TerraME.
+Data tests require external files or connections to a DBMS. When the tests use files available in directory `data`, it is possible to implement tests using `filePath()`, available in TerraME (see its documentation in `Package`). For example, the following command creates a `CellularSpace` from a CSV file available in the package `base`, the core package of TerraME.
 ```lua
 cs = CellularSpace{
-    database = filePath("cs.csv", "base"),
+    file = filePath("cs.csv", "base"),
     sep = ";"
 }
 
@@ -360,6 +360,7 @@ Models are documented in the same way of named functions. All the
 models of a package will be placed in a single webpage.
 Functions `init()` and `check()` should not be documented, as well as any other user-defined function in the file. 
 
+<a name='Data'/>
 ###Data files
 
 Data files are documented in a file called data.lua. This file must have only calls to `data{}`, which gets the following named arguments:
