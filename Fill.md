@@ -370,5 +370,4 @@ It also has some examples that create and fill cellular spaces.
 It is possible to run them directly from TerraME's main graphical interface through the `Project` button.
 There are also links from the documentation of the package to the scripts to create cellular spaces.
 
-If you have suggestions related to this document, please write a feedback to pedro.andrade <at> inpe.br.
-
+If you have suggestions related to this document, please write a feedback to pedro.andrade &lt;at&gt; inpe.br.
