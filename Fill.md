@@ -329,7 +329,7 @@ To create a data package it is necessary to execute the following steps:
 
 1. Create a directory with the package's name.
 2. Create [`description.lua`](https://github.com/TerraME/terrame/wiki/Packages#Description) and fill it with the description of the package.
-4. Create [`data.lua`](https://github.com/TerraME/terrame/wiki/Packages#Data) with the description of the package's data. Note that projects as well as cellular spaces created from scripts do not need to be documented.
+4. Create [`data.lua`](https://github.com/TerraME/terrame/wiki/Packages#DataFiles) with the description of the package's data. Note that projects as well as cellular spaces created from scripts do not need to be documented.
 3. Create `data` directory and put data as well as fill scripts.
 
 For example, download [itaituba.zip](https://github.com/TerraME/docs-terrame/raw/master/CreatingAndFillingCellularSpaces/itaituba.zip) and
