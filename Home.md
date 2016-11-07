@@ -52,4 +52,6 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
 
 * [[Continuous Integration]]
 
+* [[Packages|pkgstatus]]
+
 * [[Old editors| editors]]
