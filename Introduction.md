@@ -248,14 +248,18 @@ Figure 4.7 shows an example of the use of the forEachCell function in the cellul
 
 There is a more advanced way to traverse a `CellularSpace`, using It is possible to avoid calling `forEachCell` explicitly by defining an `instance` to the `CellularSpace`.
 
-
-
 ### Neighborhood
 
-Each cell has one or more neighborhoods to represent its proximity relations. A Neighborhood is a set of pairs (weight, cell), where cell is a neighbor `Cell` and weight is a real number representing the strength of this relationship. There are two ways of creating a neighborhood in TerraME:
-* By using [CellularSpace:createNeighborhood](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#createNeighborhood);
-As default, `createNeighborhood()` creates a Moore neighborhood (`strategy = "moore"`) that comprises the eight cells surrounding a central cell. TerraME also provides other strategies such as `"mxn"`, `"vonneumann"`, and `"diagonal"`.
-* By loading an existing neighborhood using [CellularSpace:loadNeighborhood](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#loadNeighborhood) with a neighborhood file (“.gal”, “.gpm” or ".gwt" extensions), which contains a neighborhood previously created and saved. Package GPM has function to create neighborhoods from geospatial data.
+Each `Cell` can have one or more neighborhoods to represent its proximity relations. 
+A `Neighborhood` is a set of pairs (weight, cell), where cell is a neighbor `Cell` and weight is a number representing the
+strength of this relationship.
+There are two ways of creating a neighborhood in TerraME:
+
+* Creating relations from scratch using [`CellularSpace:createNeighborhood`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#createNeighborhood);
+As default, `createNeighborhood()` creates a Moore neighborhood (`strategy = "moore"`), connecting a `Cell` to its eight surrounding neighbors. There are other strategies such as `"mxn"`, `"vonneumann"`, and `"diagonal"`.
+
+
+* Loading an existing neighborhood with [`CellularSpace:loadNeighborhood`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#loadNeighborhood) with a neighborhood file (“.gal”, “.gpm” or ".gwt" extensions), which contains a neighborhood previously created and saved. Package GPM has function to create neighborhoods from geospatial data.
 
 ```lua
 amazonia:createNeighborhood{
@@ -274,7 +278,7 @@ csCabecaDeBoi = CellularSpace{
 csCabecaDeBoi:loadNeighborhood("c:\\neighborhood.gal")
 ```
 
-We can operate on the neighbors of each cell using the function [forEachNeighbor[(http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachNeighbor). It gets a `Cell` and a function as argument and traverses the neighborhood of the `Cell` applying the function to each of its neighbors. 
+We can operate on the neighbors of each cell using the function [`forEachNeighbor`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachNeighbor). It gets a `Cell` and a function as argument and traverses the neighborhood of the `Cell` applying the function to each of its neighbors. 
 
 ```lua
 forEachNeighbor(cell, function(cell, neigh)
@@ -289,18 +293,17 @@ any other `Cell`.
 To handle that, TerraME can keep two copies of a `CellularSpace` in memory.
 One stores the past values of the cell attributes, and another stores the current (present) values of the cell attributes.
 The model must read the values from the past copy and write to the present copy. 
-At the appropriated moment, it will be necessary to synchronize the two copies, updating the past copy. 
-Figure below shows how synchronization works.
-
-![synchronize](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/synchronize.png)
-
+At the appropriated moment, it will be necessary to [`synchronize`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#synchronize). the two copies, updating the past copy. 
 A `Cell` has a special attribute called `past`, which is a copy of its attribute values in the instant of the last synchronization. 
 
-The synchronization should occur in the beginning of each simulation step.
-For example, in a given Fire in the Forest model, one forest `Cell` decides whether to burn if some neighbor
+Figure below shows how synchronization works.
+In a given Fire in the Forest model, one forest `Cell` decides whether to burn if some neighbor
 is burning. To guarantee that a cell that gets burning in the current time step does not affect other cells,
 each `Cell` should read the state of its neighbors in the past and write in the present.
+The synchronization must occur in the beginning of each simulation step.
 This way, the neighbor's attributes are read-only. The flow of information is always from the neighbors to the central `Cell`.
+
+![synchronize](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/synchronize.png)
 
 ### Event and Timer
 
