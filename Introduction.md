@@ -168,7 +168,6 @@ The output is shown below.
 
 ![map](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/cellularspace-2.png)
 
-
 When want to observe some value that depends on attributes of the `Cell` that might change
 along the simulation, we can use a `function`. In this case, we observe the returning value of
 such function. In the example below, we now create a `Cell` that has a `function` called `value`.
@@ -237,12 +236,19 @@ The output of this script is shown below.
 
 ### Traversing a CellularSpace
 
-TerraME provides mechanisms for traversing a `CellularSpace`. A second-order function (a function that has a function as an argument): forEachCell(cs, function()) applies a given function to each cell of the cellular space. This function enables the use of different rules in a cellular space.
+When one wants to apply a function over each `Cell` of the `CellularSpace`, 
+
+TerraME provides mechanisms for traversing a `CellularSpace`. 
+
+A second-order function is a function that takes another function as an argument.
+
+
+forEachCell(cs, function()) applies a given function to each cell of the cellular space. This function enables the use of different rules in a cellular space.
 Figure 4.7 shows an example of the use of the forEachCell function in the cellular space csCabecaDeBoi, where there is constant rain (2 mm/hour) during 10 hours. At the end of each iteration, the cell space must be synchronized (this is explained in section 4.5).
 
-It is possible to avoid calling `forEachCell` explicitly by defining an `instance` to the `CellularSpace`.
+There is a more advanced way to traverse a `CellularSpace`, using It is possible to avoid calling `forEachCell` explicitly by defining an `instance` to the `CellularSpace`.
 
-For example, Figure 4.1 shows the command “if the cell cover attribute is abandoned land during 10 years then the cover value transit to secondary forest”. 
+
 
 ### Neighborhood
 
