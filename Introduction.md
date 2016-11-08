@@ -284,24 +284,23 @@ end)
 
 ### Synchronizing a CellularSpace
 
-TerraME keeps two copies of a cellular space in memory: one stores the past values of the cell attributes, and another stores the current (present) values of the cell attributes. The model equations must read (the right side of the equation rules) the attribute values from the past copy, and must write (the left side of the equation rules) the attributes values to the present copy of the cellular space. At the appropriated moment, it will be necessary to synchronize the two copies of the cellular space, copying the current attribute values to the past copy of the cellular space. Figure 4.10 shows how synchronization works.
+When a given process occurs in parallel in space, the changes in a `Cell` in a given time must not affect the process that occur in
+any other `Cell`.
+To handle that, TerraME can keep two copies of a `CellularSpace` in memory.
+One stores the past values of the cell attributes, and another stores the current (present) values of the cell attributes.
+The model must read the values from the past copy and write to the present copy. 
+At the appropriated moment, it will be necessary to synchronize the two copies, updating the past copy. 
+Figure below shows how synchronization works.
 
-A Cell has a special attribute called `past`, which is a copy of all cell attribute values in the instant of the last synchronization. 
+![synchronize](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/synchronize.png)
 
-Figure 4.10 – Synchronizing a cellular space.
+A `Cell` has a special attribute called `past`, which is a copy of its attribute values in the instant of the last synchronization. 
 
-The synchronization should occur after each simulation step which effects should influence the present and future behavior of the model. For example, in the “Game of Life” source code, Figure 4.11, after the
-traversal of all cells, we have a “present” cellular space which is different from the “past” cellular space. Before the next iteration, it is necessary to synchronize the cell spaces. As a good modeling practice, in a neighborhood based rule, the modeler should only update the attributes of the central cell. The neighbor’s attributes are read-only. The flow of information is always from the neighbors to the central cell.
-
-### Trajectory
-
-Trajectories are useful to reproduce spatial patterns or represent process preferential directions (anisotropy). This function is also useful to define change suitability surfaces, which associate each Cell to a real number that indicates how prone the Cell is to specifics types of change (forest to pasture, pasture to abandonment, pasture to urban, etc).
-A trajectory function is defined by three parameters:
-* A CellularSpace over which the trajectory will take place;
-* A function that includes cells in the trajectory;
-* A function that orders the cells included in the trajectory.
-The first function receives a Cell as parameter and returns a Boolean value (true or false). It is used to filter the Cells. If this function returns true, the cell is included in the trajectory. The second function receives two Cell values as parameters and returns true if the first one is greater than the second. If the second function is not defined, the Cells are traversed from North to the South and from West to the East. If both functions are not defined, all Cells are included in the trajectory.
-Figure 4.12 shows an example of trajectory function useful to simulate the deforestation process. A trajectory over the CellularSpace (csQ) is defined by two functions. The first function select only cells whose land cover is “forest”. The second sorts the Cells according to their distance to the nearest road, making Cells closer to roads more suitable to change. Figure 4.13 illustrates two different trajectories, the former is defined as in Figure 4.12, and the latter has a different ordering function: “function( c1, c2) return c1.distUrbanCenter < c2.distUrbanCenter; end”.Lightgraycellsaretraversedbeforedark gray cells.
+The synchronization should occur in the beginning of each simulation step.
+For example, in a given Fire in the Forest model, one forest `Cell` decides whether to burn if some neighbor
+is burning. To guarantee that a cell that gets burning in the current time step does not affect other cells,
+each `Cell` should read the state of its neighbors in the past and write in the present.
+This way, the neighbor's attributes are read-only. The flow of information is always from the neighbors to the central `Cell`.
 
 ### Event and Timer
 
