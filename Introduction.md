@@ -118,9 +118,9 @@ declare them in the definition of the `Cell` because it increases
 readibility of the source code and speeds up the simulation.
 Cells also have additional built-in functions that are going to be presented later in this tutorial.
 
-### CellularSpace
+### CellularSpace and Map
 
-A `CellularSpace` is a set of Cells representing a given spatial region. The most basic way to create a `CellularSpace` is by defining
+A [`CellularSpace`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html) is a set of Cells representing a given spatial region. The most basic way to create a `CellularSpace` is by defining
 its x dimension (`xdim`). As default, its y dimension is equals to the x dimension. For example, in the code below we create
 a 10x10 `CellularSpace`.
 
@@ -149,7 +149,7 @@ space = CellularSpace{
 ```
 
 Now each `Cell` will have a `state`, which is a sample from the `Random` value defined in the `instance`. We can then
-visualize this `CellularSpace` by creating a `Map`. 
+visualize this `CellularSpace` by creating a [`Map`](http://www.terrame.org/packages/doc/base/doc/files/Map.html).  
 
 ```lua
 map = Map{
@@ -202,7 +202,7 @@ In TerraME, the first x position is zero in `CellularSpaces` because usually dat
 `CellularSpaces` can also represent geospatial areas, be saved and recovered from data sources such as shapefiles, PogsGIS databases, or even a Web Feature Service (WFS).
 Each entity of a geospatial database (point, line, polygon, or pixel) is loaded as a `Cell` in TerraME.
 The example below uses a shapefile called `amazonia` available within base package. This file contains several attributes related to deforestation in the Brazilian Amazonia. 
-As it is stored in a package, it can be accessed through function [filePath](file:///Applications/terrame.app/Contents/MacOS/packages/base/doc/files/Package.html#filePath).
+As it is stored in a package, it can be accessed through [`filePath()`](file:///Applications/terrame.app/Contents/MacOS/packages/base/doc/files/Package.html#filePath).
 As we need to plot `amazonia`, we need to set its `xy` value.
 TerraME uses `col` and `row` as default attributes to store (x, y) locations.
 
@@ -239,8 +239,9 @@ The output of this script is shown below.
 A common procedure when modelling is to apply a function over each `Cell` of the `CellularSpace`.
 The most basic procedure is by using `instance`. 
 In the code below, `cell` has a function `rain()` that increases its water by one.
-As `world` uses `cell` as its instance, it will automatically have a function `rain`, that
-calls `rain` for each of its cells.
+As `world` uses `cell` as its instance, it will automatically have a function `rain()`, that
+calls `rain()` for each of its cells. In the end of the code below, each `Cell` of the
+`world` will have one unit of water.
 
 ```lua
 cell = Cell{
@@ -256,6 +257,25 @@ world = CellularSpace{
 }
 
 world:rain()
+```
+
+The code above can also be implemented using second-order functions.
+A second-order function is a function that takes another function as an argument.
+[`forEachCell()`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachCell) applies a given function to each cell of the `CellularSpace`.
+The code below produces the same output of the previous code.
+
+```lua
+world = CellularSpace{
+    xdim = 20
+}
+
+forEachCell(world, function(cell)
+    cell.water = 0
+end)
+
+forEachCell(world, function(cell)
+    cell.water = cell.water + 1
+end)
 ```
 
 ### Neighborhood
@@ -315,15 +335,16 @@ This way, the neighbor's attributes are read-only. The flow of information is al
 ### Event and Timer
 
 TerraME provides two types for building models that take into consideration several process that occurs over time.
-These types are `Event` and `Timer`.
-`Timer` is a scheduler that manages a queue of `Events` and controls the simulation clock. 
+These types are [`Event`](http://www.terrame.org/packages/doc/base/doc/files/Event.html) and [`Timer`](http://www.terrame.org/packages/doc/base/doc/files/Timer.html). 
 `Event` represents a procedure that is sheduled to be executed in a given time.
+`Timer` is a scheduler that manages a queue of `Events` and controls the simulation clock. 
 
 An `Event` is defined by a mandatory argument called `action`.
-It is a user-defined function that defines a procedure to be executed when the `Event` is
-activated. For example, the code below contains a `Timer` with a single `Event`. Each time
-the `Event` is activated, it prints `"Rained"`. As the `Timer` is executed until time 10,
-the output of this script will be ten lines, each one with the text `Rained`.
+It is a user-defined function that defines a procedure to be executed when the `Event` is activated.
+For example, the code below contains a `Timer` with a single `Event`. Each time
+the `Event` is activated, it prints `"Rained"`. The last line of the script calls [`run()`](http://www.terrame.org/packages/doc/base/doc/files/Timer.html#run). 
+It gets the final simulation time as argument. Therefore,
+the output of this script will contain ten lines, each one with the text `Rained`.
 
 ```lua
 timer = Timer{
@@ -332,50 +353,105 @@ timer = Timer{
     end}
 }
 
-timer:execute(10)
+timer:run(10)
 ```
 
-Events are inserted in Timer in the same order they have been defined.
-However, inside the Timer they might be reordered according to their periods and priorities.
+As default, `Events` are executed in the same order they have been defined within the `Timer`.
+However, some optional arguments can change this order.
+`Events` have three optional arguments: `start`, `period`, and `priority`.
+* `start` is a number that defines the first time the event will execute. The default start is one.
+* `period` is a positive number that defines the periodicity the `Event` will occur. The default period is one.
+* `priority` establishes priorities when two `Events` are scheduled at the same time. They can have string values such as `"high"` or `"verylow"` as well as number values (lower values indicate higher priority). The default priority value is zero.
 
-There are three optional arguments: `start`, `period`, and `priority`.
-`start` defines the first instant of time in the simulation clock when the event must execute.
-`period` defines the periodicity in which the event must occur.
-The `priority` .
-The default priority value is 0 (zero).
-Smaller values have higher priority.
-Figure 9.1 presents an Event that must occur at the second 85, repeat every second, has priority equal to –1, and which action prints the simulation time in the screen, executes the automaton "rain", and prints the word "Rained" in the screen.
-
-When a Timer is executed, it keeps running until there are no Events inside it.
 At each simulation step, a `Timer` gets the next `Event`, updates its internal clock to the instant time registered in the `Event`, and then executes the action.
-If the `action` does not return any value, the `Event` will be scheduled to occur again in the current time plus period.
-If the returned value `false`, the `Event` will not be scheduled to be executed again.
-Figure 9.2 shows an example of `Timer` which runs from the time 0 to the time 10 and prints the sequence 0, 0.5, 1, 1.5, 2, ..., 8.5, 9, 9.5, 10 on the screen.
+In the end of its `action`, the `Event` will be scheduled to occur again in the current time plus its `period`.
+For example, the script below will have the following outupt: `second` (time 1), `first`, `second`, `third` (time 2), `second` (time 3),
+`first`, `second` (time 4).
 
 ```lua
-clock = Timer{
-    Event{time = 0, period = 0.5, action = function(event)
-        print(event:getTime())
+timer = Timer{
+    Event{start = 2, period = 2, priority = "high", action = function()
+        print("first")
+    end},
+	Event{action = function()
+		print("second")
+	end},
+	Event{start = 2, period = 3, priority = "low", action = function()
+		print("third")
+	end}
+}
+
+timer:run(4)
+```
+
+Usually a `Timer` stops in the time passed as argument to `run()`.
+However, it might stop if it does not contain any `Event` anymore.
+If the `action` of an `Event` returns `false`, it will not be added to the `Timer` again.
+For example, the code below should run until time ten, but as the only event returns `false` when the simulation time is greater than one, `timer` will stop in time two.
+
+```lua
+timer = Timer{
+    Event{action = function(event)
+        print("Rained")
+
+        if event:getTime() > 1 then
+            return false
+        end
     end}
 }
 
-clock:execute(10)
+timer:run(10)
 ```
 
-When executed, the code above prints the numeric sequence 0, 1, 2, 3, 3, 3.5, 4, 4, 4.5, 5, 5, 5.5, 6, 6, 6.5, 7, 7, 7.5, 8, 8, 8.5, 9, 9, 9.5, 10 on the screen.
-In the instants 0, 1 and 2 just the action from the first pair runs.
-From the instant 3 to 9 the first action runs once and the second action runs twice.
-In the instant 10, just the first action runs and the simulation finishes.
+Besides a function, an `Event` can also get as argument an object from other TerraME types.
+Each type has a predefined behavior.
+For example, when a `Map` is used, it redraw the `Map` each time the `Event` is activated.
+When a `CellularSpace` is used, it synchronizes the `CellularSpace` and then calls `execute` if its `instance` has this function.
+The example below shows a simulation of rain in each cell along 20 simulation steps. As the observation usually occurs after the processing
+of a given time step, `Event` sets automatically the priority of `map` to `verylow`.
 
-An `Event` can also get as argument an object from other TerraME types. Each type has
-a predefined behavior. For example, when a `Map` is used, it redraw the `Map` each
-time the `Event` is activated. When a `CellularSpace` is used, it synchronizes the
-`CellularSpace` and then calls `execute` if its `instance` has this function.
+```lua
+cell = Cell{
+    water = 0,
+    execute = function(self)
+        self.water = self.water + 1
+    end
+}
+
+world = CellularSpace{
+    xdim = 20,
+    instance = cell
+}
+
+map = Map{
+    target = world,
+    select = "water",
+    min = 0,
+    max = 20,
+    color = "Blues",
+    slices = 5
+}
+
+timer = Timer{
+    Event{action = world},
+    Event{action = map}
+}
+
+timer:run(20)
+```
 
 ## Model
 
+A [`Model`](http://www.terrame.org/packages/doc/base/doc/files/Model.html) 
+is a concept that encapsulate the parameters and how to instantiate a simulation.
+
 parameters and `init`.
 All the objects of the `Model` must be created inside the model itself.
+
+
+
+
+A complete description of Model can be found [here](https://github.com/TerraME/terrame/wiki/Models).
 
 ## Examples of models in TerraME
 
