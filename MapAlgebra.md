@@ -16,6 +16,7 @@ Depending on the spatial neighborhood, GIS transformations are categorized into 
 
 When map algebra is performed in cells from local operations, different types of operations can be used: -Arithmetic operations uses basic mathematical functions like addition, subtraction, multiplication and division. -Statistical operations uses statistical operations such as minimum, maximum, average and median. -Relational operations compares cells using functions such as greater than, smaller than or equal to. -Trigonometric operations uses sine, cosine, tangent, arcsine between two or more raster layers. -Exponential and logarithmic operations use exponent and logarithm functions
 
+<a name='Local'/>
 ## Local
 
 An example to rename attributes is shown below.
@@ -90,8 +91,12 @@ Map{
 }               
 ```   
 
+<a name='Focal'/>
 ## Focal
 
+<a name='Global'/>
 ## Global
 
+<a name='Zonal'/>
 ## Zonal
+
