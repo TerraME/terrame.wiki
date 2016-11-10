@@ -23,7 +23,7 @@ The file `amazonia.shp` from base package was created from the previous version 
 and now needs to be updated to the current version (5). First we need to create a `Project` 
 with a `Layer` containing the file. See the code below.
 
-```
+```lua
 import("terralib")
     
 proj = Project{
