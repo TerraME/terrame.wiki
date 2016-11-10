@@ -18,6 +18,78 @@ When map algebra is performed in cells from local operations, different types of
 
 ## Local
 
+An example to rename attributes is shown below.
+The file `amazonia.shp` from base package was created from the previous version of TerraLib (4)
+and now needs to be updated to the current version (5). First we need to create a `Project` 
+with a `Layer` containing the file. See the code below.
+
+```
+import("terralib")
+    
+proj = Project{
+    file = "amazonia.tview",
+    clean = true,
+    amazonia = filePath("amazonia.shp")
+}
+``` 
+
+In the previous version of TerraLib, a cellular space had the attributes `Lin` and `Col`.
+In version 5, the attributes are now
+`row` and `col`. Additionally, in the previous version the fist line of the cellular space started from the bottom
+and now it starts from the top. To consider these differences, we need to set the arguments `xy` and `zero`
+while loading a `CellularSpace`.
+The attributes `x` and `y` of the `CellularSpace` are then created using this configuration.
+
+```lua
+cs = CellularSpace{
+    project = proj,
+    layer = "amazonia",
+    zero = "bottom",
+    xy = {"Col", "Lin"},
+}
+```
+
+After loading the data, we can now create `row` and `col` from `y` and `x`, respectively.
+As we want to rename an attribute from `Col` to `col`, it is necessary to set the
+first one as `nil` because they have the same lower case, and TerraLib requires that
+attributes in a cellular space must have different lower cases.
+
+```lua
+forEachCell(cs, function(cell)
+    cell.row = cell.y
+    cell.col = cell.x
+    cell.Col = nil
+end) 
+```
+
+After that, we only need to [`save`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#save) the cellular space into a file. 
+The two new attributes need to be passed as second argument to save.
+
+```lua 
+cs:save("myamazonia", {"row", "col"})
+```
+
+Now it is possible to load the `CellularSpace` using only argument `file`.
+Neighborhoods and Maps now work properly.
+
+```lua    
+cs = CellularSpace{
+    file = filePath("myamazonia.shp")
+}
+
+cs:createNeighborhood()
+
+Map{    
+    target = amazonia,
+    select = "defor_10",
+    min = 0,
+    max = 1,
+    slices = 8,
+    color = "RdYlGn", 
+    invert = true
+}               
+```   
+
 ## Focal
 
 ## Global
