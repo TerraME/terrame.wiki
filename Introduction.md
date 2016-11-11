@@ -458,7 +458,8 @@ A Susceptible-Infected-Recovered model describes the spread of an infection. It 
 System Dynamics model where a population is divided into three stocks: `susceptible`,
 `infected`, and `recovered`. These values are parameters of the model that change along
 the simulation. Other parameters are read-only: `duration`, `contacts`, `probability`, and
-`finalTime`.
+`finalTime`. `SIR` then is declared as a `Model` and have the following default values
+for each of its parameters.
 
 ```lua
 SIR = Model{
@@ -471,7 +472,9 @@ SIR = Model{
     finalTime = 30,
 ```
 
-Function `init()` 
+Function `init()` then describes how to initialize the `Model`. First, it creates
+a [`Chart`](http://www.terrame.org/packages/doc/base/doc/files/Chart.html) to plot the
+three variables that change along the simulation.
 
 ```lua
     init = function(self)
@@ -480,10 +483,17 @@ Function `init()`
             select = {"susceptible", "infected", "recovered"},
             color = {"green", "red", "blue"}
         }
+```
 
+It is important to declare such variables as `local` in order to avoid such variables to have some side effects
+in other simulations.
+
+```lua
         local total = self.susceptible + self.infected + self.recovered
         local alpha = self.contacts * self.probability
+```
 
+```lua
         self.timer = Timer{
             Event{action = function()
                 local prop = self.susceptible / total
@@ -500,24 +510,25 @@ Function `init()`
 }
 ```
 
-It is important to declare such variables as `local` in order to avoid such variables to have some side effects
-in other simulations.
-This `Model` is implemented in package sysdyn. It is possible to configure and run this model directly from
-the TerraME's graphical interface.
+This `Model` is implemented in package [sysdyn](http://www.terrame.org/packages/doc/sysdyn/doc/index.html).
+With `SIR` implemented, it is possible to simulate it with its default parameters
 
 ```lua
 SIR:run()
+```
 
+It will produce the following outcome:
+
+![sir-1](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-instance.png)
+
+
+````lua
 instance = SIR{}
 
 instance:run()
 
 instance.chart:save("sir-instance.png")
 ```
-
-We can then save the output of the model.
-
-![sir-1](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-instance.png)
 
 We might then want to simulate different scenarios to see how the output changes according to a given parameter.
 
@@ -545,9 +556,6 @@ env:run()
 The output of these three simulations is shown in the figure below.
 
 ![sir-2](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-scenario.png)
-
-The package calibration has a type called `MultipleRuns` that has several strategies
-to repeat simulations.
 
 ### Conway’s Game of Life using TerraME
 
