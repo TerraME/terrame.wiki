@@ -1,20 +1,33 @@
 **This document is under development.**
 
-# Map Algebra Operations
+# Map Algebra Operations in TerraME
 
 _Pedro R. Andrade_
 
 <br>
 
-It is possible to implement map algebra procedures in TerraME.
+It is possible to implement map algebra procedures using some TerraME concepts. This tutorial describes the basic structure of a script that executes different types of map algebra operations.
 
-From wikipedia:
+## Map Algebra (From [Wikipedia](https://en.wikipedia.org/wiki/Map_algebra))
 
-Map algebra is a set-based algebra for manipulating geographic data, proposed by Dr. Dana Tomlin in the early 1980s. It is a set of primitive operations in a geographic information system (GIS) which allows two or more raster layers ("maps") of similar dimensions to produce a new raster layer (map) using algebraic operations such as addition, subtraction etc.
+_Map algebra is a set-based algebra for manipulating geographic data, proposed by Dr. Dana Tomlin in the early 1980s. It is a set of primitive operations in a geographic information system (GIS) which allows two or more raster layers ("maps") of similar dimensions to produce a new raster layer (map) using algebraic operations such as addition, subtraction etc._
 
-Depending on the spatial neighborhood, GIS transformations are categorized into four classes: local, focal, global, and zonal. Local operations works on individual raster cells, or pixels. Focal operations work on cells and their neighbors, whereas global operations work on the entire layer. Finally, zonal operations work on areas of cells that share the same value. The input and output for each operator being map, the operators can be combined into a procedure or script, to perform complex tasks.[1]
+_Depending on the spatial neighborhood, GIS transformations are categorized into four classes: **local**, **focal**, **global**, and **zonal**. Local operations works on individual raster cells, or pixels. Focal operations work on cells and their neighbors, whereas global operations work on the entire layer. Finally, zonal operations work on areas of cells that share the same value. The input and output for each operator being map, the operators can be combined into a procedure or script, to perform complex tasks._
 
-When map algebra is performed in cells from local operations, different types of operations can be used: -Arithmetic operations uses basic mathematical functions like addition, subtraction, multiplication and division. -Statistical operations uses statistical operations such as minimum, maximum, average and median. -Relational operations compares cells using functions such as greater than, smaller than or equal to. -Trigonometric operations uses sine, cosine, tangent, arcsine between two or more raster layers. -Exponential and logarithmic operations use exponent and logarithm functions
+## General structure of a map algebra script
+
+To implement a script that uses map algebra operations, it is necessary to understand the types and functions below for the different types of operations. If you are not familiar with these concepts, it is recommended to read [An Introduction to TerraME](https://github.com/TerraME/terrame/wiki/Introduction) and [Creating and Filling Cellular Spaces in TerraME](https://github.com/TerraME/terrame/wiki/Fill).
+
+| Type or function            | Local | Focal | Global | Zonal |
+|---|---|---|---|---|
+|[`Project`](http://www.terrame.org/packages/doc/terralib/doc/files/Project.html)         |  X  |  X  |  X  |  X  |
+|[`CellularSpace`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html) |  X  |  X  |  X  |  X  | 
+|[`forEachCell()`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachCell) |  X  |  X  |  X  |  X  |
+|[`save()`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#save) |  X  |  X  |  X  |  X  |
+|[`Map`](http://www.terrame.org/packages/doc/base/doc/files/Map.html) |  X  |  X  |  X  |  X  | 
+|[`createNeighborhood()`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#createNeighborhood) |   |  X  |  X  |  X  |
+|[`forEachNeighborhood()`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachNeighborhood) |   |  X  |  X  |  X  |
+|[`Trajectory`](http://www.terrame.org/packages/doc/base/doc/files/Trajectory.html)      |   |   |   |  X  |
 
 <a name='Local'/>
 ## Local
