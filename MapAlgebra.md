@@ -19,14 +19,68 @@ When map algebra is performed in cells from local operations, different types of
 <a name='Local'/>
 ## Local
 
+Local operations use existing attribute values to compute new attributes or to update existing ones.
+To work with Map Algebra in TerraME, the data needs to belong to a `Project`.
+
+```lua
+import("terralib")
+
+proj = Project{
+    file = "amazonia.tview",
+    clean = true,
+    amazonia = filePath("amazonia.shp")
+}
+```
+
+
+```lua
+cs = CellularSpace{
+    project = proj,
+    layer = "amazonia"
+}
+```
+
+```lua
+forEachCell(cs, function(cell)
+    cell.distweight = 1 / cell.distroad
+end)
+```
+
+```lua
+cs:save("myamazonia", "distweight")
+```
+
+Now it is possible to load the `CellularSpace` using only argument `file`.
+Neighborhoods and Maps now work properly.
+
+```lua
+    cs = CellularSpace{
+    file = filePath("myamazonia.shp")
+}
+
+Map{
+    target = cs,
+    select = "distweight",
+    min = 0,
+    max = 1,
+    slices = 8,
+    color = "Reds",
+    invert = true
+}
+```
+
+### Computing carbon
+
+### Renaming (x, y) attributes
+
 An example to rename attributes is shown below.
 The file `amazonia.shp` from base package was created from the previous version of TerraLib (4)
-and now needs to be updated to the current version (5). First we need to create a `Project` 
+and now needs to be updated to the current version (5). First we need to create a `Project`
 with a `Layer` containing the file. See the code below.
 
 ```lua
 import("terralib")
-    
+
 proj = Project{
     file = "amazonia.tview",
     clean = true,
@@ -60,10 +114,10 @@ forEachCell(cs, function(cell)
     cell.row = cell.y
     cell.col = cell.x
     cell.Col = nil
-end) 
+end)
 ```
 
-After that, we only need to [`save`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#save) the cellular space into a file. 
+After that, we only need to [`save`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#save) the cellular space into a file.
 The two new attributes need to be passed as second argument to save.
 
 ```lua 
@@ -73,23 +127,23 @@ cs:save("myamazonia", {"row", "col"})
 Now it is possible to load the `CellularSpace` using only argument `file`.
 Neighborhoods and Maps now work properly.
 
-```lua    
+```lua
 cs = CellularSpace{
     file = filePath("myamazonia.shp")
 }
 
 cs:createNeighborhood()
 
-Map{    
-    target = amazonia,
+Map{
+    target = cs,
     select = "defor_10",
     min = 0,
     max = 1,
     slices = 8,
-    color = "RdYlGn", 
+    color = "RdYlGn",
     invert = true
-}               
-```   
+}
+```
 
 <a name='Focal'/>
 ## Focal
