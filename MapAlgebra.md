@@ -24,6 +24,7 @@ To implement a script that uses map algebra operations, it is necessary to under
 |[`CellularSpace`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html) |  X  |  X  |  X  |  X  | 
 |[`forEachCell()`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachCell) |  X  |  X  |  X  |  X  |
 |[`save()`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#save) |  X  |  X  |  X  |  X  |
+|[`Map`](http://www.terrame.org/packages/doc/base/doc/files/Map.html) |  X  |  X  |  X  |  X  | 
 |[`createNeighborhood()`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#createNeighborhood) |   |  X  |  X  |  X  |
 |[`forEachNeighborhood()`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachNeighborhood) |   |  X  |  X  |  X  |
 |[`Trajectory`](http://www.terrame.org/packages/doc/base/doc/files/Trajectory.html)      |   |   |   |  X  |
