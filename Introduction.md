@@ -442,26 +442,23 @@ timer:run(20)
 
 ## Model
 
-A [`Model`](http://www.terrame.org/packages/doc/base/doc/files/Model.html) 
+[`Model`](http://www.terrame.org/packages/doc/base/doc/files/Model.html) 
 is a concept that encapsulate the parameters and how to instantiate a simulation.
-
-parameters and `init`.
-All the objects of the `Model` must be created inside the model itself.
-
-
-
-
+A `Model` has a set of parameters and a function called `init()` to describe how the model is instantiated.
+This function gets the model instance as first argument.
+All the objects of the `Model` must be created inside this function and
+must be stored inside of the model instance itself.
 A complete description of Model can be found [here](https://github.com/TerraME/terrame/wiki/Models).
-
-## Examples of models in TerraME
-
-Two basic models using different modelling paradigms: System Dynamics and Cellular Automata.
+This section describe two basic models using different modelling paradigms: 
+System Dynamics and Cellular Automata.
 
 ### SIR Model
 
 A Susceptible-Infected-Recovered model describes the spread of an infection. It is a 
 System Dynamics model where a population is divided into three stocks: `susceptible`,
-`infected`, and `recovered`. 
+`infected`, and `recovered`. These values are parameters of the model that change along
+the simulation. Other parameters are read-only: `duration`, `contacts`, `probability`, and
+`finalTime`.
 
 ```lua
 SIR = Model{
@@ -472,27 +469,32 @@ SIR = Model{
     contacts = 6,
     probability = 0.25,
     finalTime = 30,
-    init = function(model)
-        model.chart = Chart{
-            target = model,
+```
+
+Function `init()` 
+
+```lua
+    init = function(self)
+        self.chart = Chart{
+            target = self,
             select = {"susceptible", "infected", "recovered"},
             color = {"green", "red", "blue"}
         }
 
-        local total = model.susceptible + model.infected + model.recovered
-        local alpha = model.contacts * model.probability
+        local total = self.susceptible + self.infected + self.recovered
+        local alpha = self.contacts * self.probability
 
-        model.timer = Timer{
+        self.timer = Timer{
             Event{action = function()
-                local prop = model.susceptible / total
+                local prop = self.susceptible / total
 
-                local newInfected = model.infected * alpha * prop
-                local newRecovered = model.infected / model.duration
-                model.susceptible = model.susceptible - newInfected
-                model.recovered = model.recovered + newRecovered
-                model.infected = model.infected + newInfected - newRecovered
+                local newInfected = self.infected * alpha * prop
+                local newRecovered = self.infected / self.duration
+                self.susceptible = self.susceptible - newInfected
+                self.recovered = self.recovered + newRecovered
+                self.infected = self.infected + newInfected - newRecovered
             end},
-            Event{action = model.chart}
+            Event{action = self.chart}
         }
     end
 }
@@ -500,6 +502,8 @@ SIR = Model{
 
 It is important to declare such variables as `local` in order to avoid such variables to have some side effects
 in other simulations.
+This `Model` is implemented in package sysdyn. It is possible to configure and run this model directly from
+the TerraME's graphical interface.
 
 ```lua
 SIR:run()
@@ -558,9 +562,9 @@ The rules for deriving a generation from the previous one are these:
 The code shown in Figure 4.11 starts by creating a Moore neighborhood. Then it iterates until a final time. At each iteration, it traverses the cell space. For each cell, it applies Conway’s rules. Note that it uses the cell’s past value as input. Then it updates the present value of the cell. Finally, the cell space is synchronised.
 
 ```lua
-init = function(model)
-    model.cell = Cell{
-        state = Random{alive = model.probability, dead = 1 - model.probability},
+init = function(self)
+    self.cell = Cell{
+        state = Random{alive = self.probability, dead = 1 - self.probability},
         execute = function(cell)
             local alive = 0
 
@@ -585,15 +589,15 @@ Then we create the `CellularSpace` with a Moore neighborhood wrapping the border
 that all the Cells have the same number of neighhors.
 
 ```lua
-    model.cs = CellularSpace{
-        xdim = model.dim,
-        instance = model.cell
+    self.cs = CellularSpace{
+        xdim = self.dim,
+        instance = self.cell
     }
 
-    model.cs:createNeighborhood{wrap = true}
+    self.cs:createNeighborhood{wrap = true}
 
-    model.map = Map{
-        target = model.cs,
+    self.map = Map{
+        target = self.cs,
         select = "state",
         value = {"dead", "alive"},
         color = {"black", "white"}
@@ -603,9 +607,9 @@ that all the Cells have the same number of neighhors.
 Finally, we need to schedule the `CellularSpace` and the `Map`:
 
 ```lua
-    model.timer = Timer{
-        Event{action = model.cs},
-        Event{action = model.map}
+    self.timer = Timer{
+        Event{action = self.cs},
+        Event{action = self.map}
     }
 end
 ```
@@ -622,8 +626,6 @@ Life = Model{
 
 Life:run()
 ```
-
-### Spatial Predator-prey Model
 
 ## References
 
