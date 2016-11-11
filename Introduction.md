@@ -281,20 +281,23 @@ end)
 ### Neighborhood
 
 Each `Cell` can have one or more neighborhoods to represent its proximity relations. 
-A `Neighborhood` is a set of pairs (weight, cell), where cell is a neighbor `Cell` and weight is an optional number representing the relationship's strength.
+A `Neighborhood` is a set of pairs (cell, weight), where cell is a neighbor `Cell` and weight is an optional number representing the relationship's strength.
 There are two ways of building a neighborhood in TerraME:
 
 * Creating relations from scratch using [`CellularSpace:createNeighborhood`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#createNeighborhood);
-As default, `createNeighborhood()` creates a Moore neighborhood (`strategy = "moore"`), connecting a `Cell` to its eight surrounding neighbors. There are other strategies such as `"mxn"`, `"vonneumann"`, and `"diagonal"`.
-* Loading an existing neighborhood with [`CellularSpace:loadNeighborhood`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#loadNeighborhood) with a neighborhood file (“.gal”, “.gpm” or ".gwt" extensions), which contains a neighborhood previously created and saved. Package GPM has function to create neighborhoods from geospatial data.
+As default, `createNeighborhood()` creates a Moore neighborhood, connecting each `Cell` to its eight surrounding neighbors. There are other strategies such as `"mxn"`, `"vonneumann"`, and `"diagonal"`.
+* Loading an existing neighborhood with [`CellularSpace:loadNeighborhood`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#loadNeighborhood) using a neighborhood file (with extension "gal", "gpm" or "gwt"), which contains a neighborhood previously created. Package  GPM has function to create neighborhoods from geospatial data that could be used with this function.
+
+The code below creates a von Neumann neighborhood connecting the `Cell` to itself (`self = true`).
 
 ```lua
 amazonia:createNeighborhood{
-    strategy = "moore"
+    strategy = "vonneumann",
+    self = true
 }
 ```
 
-Neighborhoods can also be created using a TerraME package called GPM. The parameter of loadNeighborhood function is a file path (for example, "c:\\gpm_file.gal"). Figure 4.8 show an example of the use this function.
+The parameter of loadNeighborhood function is a file path (for example, "c:\\gpm_file.gal"). Figure 4.8 show an example of the use this function.
 
 ```lua
 csCabecaDeBoi = CellularSpace{
@@ -305,11 +308,13 @@ csCabecaDeBoi = CellularSpace{
 csCabecaDeBoi:loadNeighborhood("c:\\neighborhood.gal")
 ```
 
-We can operate on the neighbors of each cell using the function [`forEachNeighbor`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachNeighbor). It gets a `Cell` and a function as argument and traverses the neighborhood of the `Cell` applying the function to each of its neighbors. 
+We can traverse the neighbors of a given cell by using function [`forEachNeighbor()`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachNeighbor). It gets a `Cell` and a function as argument and applies the function to each of its neighbors. 
 
 ```lua
-forEachNeighbor(cell, function(cell, neigh)
+totalForest = 0
 
+forEachNeighbor(cell, function(cell, neigh)
+    totalForest = totalForest + neigh.forest
 end)
 ```
 
