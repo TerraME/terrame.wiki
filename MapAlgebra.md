@@ -23,17 +23,20 @@ To implement a script that uses map algebra operations, it is necessary to under
 |[`Project`](http://www.terrame.org/packages/doc/terralib/doc/files/Project.html)         |  X  |  X  |  X  |  X  |
 |[`CellularSpace`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html) |  X  |  X  |  X  |  X  | 
 |[`forEachCell()`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachCell) |  X  |  X  |  X  |  X  |
+|[`forEachCellPair()`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachCellPair) |  X  |  X  |  X  |  X  |
 |[`save()`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#save) |  X  |  X  |  X  |  X  |
 |[`Map`](http://www.terrame.org/packages/doc/base/doc/files/Map.html) |  X  |  X  |  X  |  X  | 
 |[`createNeighborhood()`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#createNeighborhood) |   |  X  |  X  |  X  |
 |[`forEachNeighborhood()`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachNeighborhood) |   |  X  |  X  |  X  |
+|[`split()`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#split)      |   |   |   |  X  |
 |[`Trajectory`](http://www.terrame.org/packages/doc/base/doc/files/Trajectory.html)      |   |   |   |  X  |
 
 <a name='Local'/>
 ## Local
 
 Local operations use existing attribute values to compute new attributes or to update existing ones.
-To work with Map Algebra in TerraME, the data needs to belong to a `Project`.
+To work with Map Algebra in TerraME, the data needs to belong to a `Project`. If it already belongs
+to a `Project`, this step can be skipped.
 
 ```lua
 import("terralib")
@@ -45,6 +48,7 @@ proj = Project{
 }
 ```
 
+Once the data already belongs to a `Project`, it is necessary to load the data as a `CellularSpace`.
 
 ```lua
 cs = CellularSpace{
@@ -53,18 +57,29 @@ cs = CellularSpace{
 }
 ```
 
+After that, it is now possible to execute map algebra operations using `forEachCell`, which
+takes a function as argument and applies it over every `Cell` of the `CellularSpace`. The code
+below creates attribute `distweight` by inverting an existent attribute called `distroad`.
+At this point, it is possible to create as many attributes as needed using basic Lua
+facilities.
+
 ```lua
 forEachCell(cs, function(cell)
     cell.distweight = 1 / cell.distroad
 end)
 ```
 
+The data created can be saved into another shapefile using `save()`. The first argument
+gets the new `Layer`'s name (that will also be the file name to be saved), and the 
+second argument gets the new attribute(s) to be saved. This function also saves all
+the original attributes in the file.
+
 ```lua
 cs:save("myamazonia", "distweight")
 ```
 
 Now it is possible to load the `CellularSpace` using only argument `file`.
-Neighborhoods and Maps now work properly.
+Alternatively, it is possible to use `project` and `layer` arguments instead of `file`.
 
 ```lua
     cs = CellularSpace{
@@ -130,7 +145,7 @@ forEachCell(cs, function(cell)
 end)
 ```
 
-After that, we only need to [`save`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#save) the cellular space into a file.
+After that, we only need to `save()` the `CellularSpace` into a file.
 The two new attributes need to be passed as second argument to save.
 
 ```lua 
