@@ -8,4 +8,4 @@ This documents describes the steps to release a new TerraME version.
 4. [Release](https://github.com/TerraME/terrame/releases) Terrame with a new version number. Add the version's number to the Release title (otherwise Github will add the last commit's title, argh!). 
 5. Update [terrame.org](http://www.terrame.org) with the newest version number and date.
 6. Update packages html files in terrame.org.
-7. Activate [Google's crawler](https://www.google.com/webmasters/tools/googlebot-fetch?hl=en&siteUrl=http://www.terrame.org/).
+7. Activate [Google's crawler](https://www.google.com/webmasters/tools/googlebot-fetch?hl=en&siteUrl=http://www.terrame.org/). Update `packages/doc/base/doc/index.html`, and submit it to indexing with "Crawl this URL and its direct links". Do the same for the other packages.
