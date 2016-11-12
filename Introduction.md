@@ -530,16 +530,37 @@ It will produce the following outcome:
 
 ![sir-1](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-instance.png)
 
+It is possible to configure and run the `Model` with other parameters. For example, the code below
+instantiate `SIR` using `duration` four and `contacts` one.
 
 ````lua
-instance = SIR{}
+instance = SIR{
+    duration = 4,
+    contacts = 1
+}
 
 instance:run()
 
 instance.chart:save("sir-instance.png")
 ```
 
-We might then want to simulate different scenarios to see how the output changes according to a given parameter.
+(TODO: add figure here)
+
+`SIR` can also be configured using a graphical interface by using `configure`
+
+```lua
+SIR:configure()
+```
+
+The code above will show the following graphical interface to set the parameters and run the simulation.
+
+(TODO: add figure here)
+
+A common use of a `Model` is to simulate different scenarios to see how the output changes according to a given parameter.
+The code below instantiate `SIR` with three values for parameter `duration` to see how it affects the simulation outcomes.
+It creates an [`Environment`](http://www.terrame.org/packages/doc/base/doc/files/Environment.html) to put the three instances of `SIR`. This allows the instances of `SIR` to be simulated
+at the same time. A `Chart` then is created to visualize how the variable `infected` of the three parameters change
+along the simulations. It is necessary to add an `Event` to the `Environment` in order to update the `Chart` after each simulation step. Finally, instead of running each `SIR` instace, we run the `Environment`.
 
 ```lua
 env = Environment{
@@ -548,9 +569,11 @@ env = Environment{
     SIR{duration = 8}
 }
 
+clean() -- remove the three Charts previously created by SIR calls
+
 chart = Chart{
     target = env,
-    select = "infected",
+    select = "infected"
 }
 
 env:add(Event{action = chart})
@@ -571,73 +594,81 @@ The rules for deriving a generation from the previous one are these:
 * If an occupied cell has 2 or 3 neighbors, the organism survives to the next generation.
 * If an unoccupied cell has three occupied neighbors, it becomes occupied.
 
-The code shown in Figure 4.11 starts by creating a Moore neighborhood. Then it iterates until a final time. At each iteration, it traverses the cell space. For each cell, it applies Conway’s rules. Note that it uses the cell’s past value as input. Then it updates the present value of the cell. Finally, the cell space is synchronised.
-
-```lua
-init = function(self)
-    self.cell = Cell{
-        state = Random{alive = self.probability, dead = 1 - self.probability},
-        execute = function(cell)
-            local alive = 0
-
-            forEachNeighbor(cell, function(_, neigh)
-                if neigh.past.state == "alive" then
-                    alive = alive + 1 
-                end 
-            end)
-
-            if alive < 2 then -- loneliness
-                cell.state = "dead"
-            elseif alive > 3 then -- overpopulation
-                cell.state = "dead"
-            elseif alive == 3 then -- reproduction
-                cell.state = "alive"
-            end 
-        end 
-    }
-```
-
-Then we create the `CellularSpace` with a Moore neighborhood wrapping the border in order to guarantee
-that all the Cells have the same number of neighhors.
-
-```lua
-    self.cs = CellularSpace{
-        xdim = self.dim,
-        instance = self.cell
-    }
-
-    self.cs:createNeighborhood{wrap = true}
-
-    self.map = Map{
-        target = self.cs,
-        select = "state",
-        value = {"dead", "alive"},
-        color = {"black", "white"}
-    }
-```
-
-Finally, we need to schedule the `CellularSpace` and the `Map`:
-
-```lua
-    self.timer = Timer{
-        Event{action = self.cs},
-        Event{action = self.map}
-    }
-end
-```
-
-Note the `end` here to finalize function `init()`.
+The code for this `Model` starts by creating a Moore neighborhood. Then it iterates until a final time. At each iteration, it traverses the cell space. For each cell, it applies Conway’s rules. Note that it uses the cell’s past value as input. Then it updates the present value of the cell. Finally, the cell space is synchronised.
 
 ```lua
 Life = Model{ 
     finalTime = 100,
     dim = 30,
     probability = 0.5,
-    init = init
 }
 
+
+
+```lua
+    init = function(self)
+        self.cell = Cell{
+            state = Random{alive = self.probability, dead = 1 - self.probability},
+            execute = function(cell)
+                local alive = 0
+
+                forEachNeighbor(cell, function(_, neigh)
+                    if neigh.past.state == "alive" then
+                        alive = alive + 1 
+                    end 
+                end)
+
+                if alive < 2 then -- loneliness
+                    cell.state = "dead"
+                elseif alive > 3 then -- overpopulation
+                    cell.state = "dead"
+                elseif alive == 3 then -- reproduction
+                    cell.state = "alive"
+                end 
+            end 
+        }
+```
+
+Then we create the `CellularSpace` with a Moore neighborhood wrapping the border in order to guarantee
+that all the Cells have the same number of neighhors.
+
+```lua
+        self.cs = CellularSpace{
+            xdim = self.dim,
+            instance = self.cell
+        }
+
+        self.cs:createNeighborhood{wrap = true}
+
+        self.map = Map{
+            target = self.cs,
+            select = "state",
+            value = {"dead", "alive"},
+            color = {"black", "white"}
+        }
+```
+
+Finally, we need to schedule the `CellularSpace` and the `Map`.
+
+```lua
+        self.timer = Timer{
+            Event{action = self.cs},
+            Event{action = self.map}
+        }
+    end
+}
+```
+
+Note the `end` here finalizes function `init()`.
+
+```lua
 Life:run()
 ```
+
+<TODO: add figure here>
+
+
+The same facilities available for `SIR` model above can also be used for `Life`.
 
 ## References
 
