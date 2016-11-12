@@ -1,41 +1,14 @@
 * [[Home]] 
 
 * [[PostGIS installation|Postgis]]
-
 * [[Models]]
-  * [[Arguments|Models#Arguments]]
-  * [[Init|Models#Init]]
-  * [[Multiple Simulations|Models#Simulations]]
-  * [[Graphical Interface|Models#Interface]]
-
 * [[Packages]]
-  * [[General Structure|Packages#Structure]]
-  * [[File Types|Packages#Types]]
-  * [[Tests|Packages#Tests]]
-  * [[Documentation|Packages#Documentation]]
-  * [[Build Command|Packages#Build]]
 
 * [[Building and Configuring]]
-  * [[Mac OSX|Building-and-Configuring#Mac-Environment]]
-  * [[Ms Windows|Building-and-Configuring#Windows-Environment]]
-  * [[Linux (Ubunutu)|Building-and-Configuring#Linux-Environment]]
-
 * [[Creating installers|Installers]]
-
 * [[Developing TerraME|developing]]
-  * [[Folder structure|developing#Folder]]
-  * [[Issues|developing#Issues]]
-  * [[Testing|developing#Testing]]
-  * [[Source code style|developing#Code]]
-  * [[Committing|developing#Committing]]
-  * [[Pull Request|developing#PR]]
-
 * [[Useful Lua functions|functions]]
-
 * [[Useful curl functions|curl]]
-
 * [[Dictionary|dictionary]]
-
 * [[Pdf versions]]
-
 * [[Continuous Integration]]
