@@ -295,6 +295,8 @@ All verifications were successfully executed.
 Summing up, all tests were successfully executed.
 ```
 
+
+<a name='Visual'/>
 ### Visual tests
 
 Visual tests are the last step to guarantee that a release is correct. These tests need to be executed manually with the graphical
