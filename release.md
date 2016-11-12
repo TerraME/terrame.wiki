@@ -4,8 +4,8 @@ This documents describes the steps to release a new TerraME version.
 
 1. Download TerraME installers in Windows, Linux, and Mac and install them.
 2. Execute [Visual Tests](https://github.com/TerraME/terrame/wiki/developing#Visual) in each of these version.
-3. Count the number of bugs fixed in the new version.
-4. [Release](https://github.com/TerraME/terrame/releases) Terrame with a new version number. 
-5. Update [terrame.org](http://www.terrame.org) with the newest version.
+3. Make a small report about the solved issues. Count the number of bugs fixed in the new version.
+4. [Release](https://github.com/TerraME/terrame/releases) Terrame with a new version number. Add the version's number to the Release title (otherwise Github will add the last commit's title, argh!). 
+5. Update [terrame.org](http://www.terrame.org) with the newest version number and date.
 6. Update packages html files in terrame.org.
 7. Activate [Google's crawler](https://www.google.com/webmasters/tools/googlebot-fetch?hl=en&siteUrl=http://www.terrame.org/).
