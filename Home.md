@@ -3,7 +3,6 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
 ## Useful links for users
 
 * Tutorials
-  * [[An Introduction to TerraME|An Introduction to TerraME]]
   * [[An Introduction to TerraME|Introduction]]
   * [[Agent-based Modeling in TerraME|ABM]]
   * [[Creating and Filling Cellular Spaces in TerraME|Fill]]
