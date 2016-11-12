@@ -1,12 +1,12 @@
 * [[Home]] 
 
-Users:
+**Users**
 
 * [[PostGIS installation|Postgis]]
 * [[Models]]
 * [[Packages]]
 
-Development:
+**Development**
 
 * [[Building and Configuring]]
 * [[Creating installers|Installers]]
