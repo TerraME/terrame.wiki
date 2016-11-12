@@ -54,4 +54,6 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
 
 * [[Packages|pkgstatus]]
 
+* [[Steps to release a new TerraME version|release]]
+
 * [[Old editors| editors]]
