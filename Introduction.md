@@ -297,31 +297,31 @@ amazonia:createNeighborhood{
 }
 ```
 
-The parameter of loadNeighborhood function is a file path (for example, "c:\\gpm_file.gal"). Figure 4.8 show an example of the use this function.
+The only argument of `loadNeighborhood()` is a file path. Code below shows an example of how to use this function.
 
 ```lua
 csCabecaDeBoi = CellularSpace{
--- ...
+    file = filePath("cabecadeboi.shp")
 }
 
--- Loads a neighborhood GPM of the file
-csCabecaDeBoi:loadNeighborhood("c:\\neighborhood.gal")
+csCabecaDeBoi:loadNeighborhood(filePath("cabecadeboi-neigh.gpm"))
 ```
 
 We can traverse the neighbors of a given cell by using function [`forEachNeighbor()`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachNeighbor). It gets a `Cell` and a function as argument and applies the function to each of its neighbors. 
 
 ```lua
-totalForest = 0
+cell = amazonia:sample()
+
+neighForest = 0
 
 forEachNeighbor(cell, function(cell, neigh)
-    totalForest = totalForest + neigh.forest
+    neighForest = neighForest + neigh.forest
 end)
 ```
 
 ### Synchronizing a CellularSpace
 
-When a given process occurs in parallel in space, the changes in a `Cell` in a given time must not affect the process that occur in
-any other `Cell`.
+When a given process occurs in parallel in space, the changes in a `Cell` in a given time must not affect the process that occur in any other `Cell`.
 To handle that, TerraME can keep two copies of a `CellularSpace` in memory.
 One stores the past values of the cell attributes, and another stores the current (present) values of the cell attributes.
 The model must read the values from the past copy and write to the present copy. 
@@ -459,7 +459,7 @@ System Dynamics and Cellular Automata.
 
 ### SIR Model
 
-A Susceptible-Infected-Recovered model describes the spread of an infection. It is a 
+A [Susceptible-Infected-Recovered](https://en.wikipedia.org/wiki/Compartmental_models_in_epidemiology#The_SIR_model) model describes the spread of an infection. It is a 
 System Dynamics model where a population is divided into three stocks: `susceptible`,
 `infected`, and `recovered`. These values are parameters of the model that change along
 the simulation. Other parameters are read-only: `duration`, `contacts`, `probability`, and
@@ -490,6 +490,8 @@ three variables that change along the simulation.
         }
 ```
 
+Then the `Model` needs to initialize two variables, `total` and `alpha`, which is the total size of the 
+population and a factor based on the number of contacts and on the probability that one contacted individual becomes sick, respectively.
 It is important to declare such variables as `local` in order to avoid such variables to have some side effects
 in other simulations.
 
@@ -497,6 +499,8 @@ in other simulations.
         local total = self.susceptible + self.infected + self.recovered
         local alpha = self.contacts * self.probability
 ```
+
+Finally, the model has a `Timer` with two `Events`, one that describes the dynamics of the model, and the other updates the `Chart`.
 
 ```lua
         self.timer = Timer{
@@ -549,12 +553,7 @@ chart = Chart{
     select = "infected",
 }
 
-timer = Timer{
-    Event{action = chart}
-}
-
-env:add(timer)
-
+env:add(Event{action = chart})
 env:run()
 ```
 
@@ -564,7 +563,7 @@ The output of these three simulations is shown in the figure below.
 
 ### Conway’s Game of Life using TerraME
 
-Following we present the TerraME code for the Conway’s Game of Life.
+Following we present the TerraME code for the [Conway’s Game of Life](https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life) model.
 The game uses a field of cells, each having eight neighbors.
 A cell can be occupied or empty.
 The rules for deriving a generation from the previous one are these:
