@@ -1,4 +1,4 @@
-Welcome to TerraME wiki! Here you will find technical documentation about how to use and to develop TerraME. It focus more on the TerraME's capabilities and do not present any model or modelling concept.
+Welcome to TerraME wiki! Here you will find technical documentation about how to use and to develop TerraME.
 
 ## Useful links for users
 
