@@ -553,7 +553,7 @@ SIR:configure()
 
 The code above will show the following graphical interface to set the parameters and run the simulation.
 
-![sir-1](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-configure.png)
+![sir-1](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-interface.png)
 
 A common use of a `Model` is to simulate different scenarios to see how the output changes according to a given parameter.
 The code below instantiate `SIR` with three values for parameter `duration` to see how it affects the simulation outcomes.
@@ -679,7 +679,7 @@ The output for simulating `Life` with its default parameters is shown below.
 ```lua
 Life:run()
 ```
-![sir-2](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/life.png)
+<kbd>![sir-2](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/life.png)</kbd>
 
 The same facilities available for `SIR` model above can also be used for `Life`.
 
