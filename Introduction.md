@@ -20,31 +20,32 @@ A full version can be found [here](https://github.com/TerraME/docs-terrame/tree/
 ## TerraME Framework
 
 The TerraME development framework is presented below. It consists of the following parts:
-* **Source code**: Models and scripts are stored as Lua files. Lua is a programming language with extensible semantics designed to support general procedural programming with data description facilities (Ierusalimschy, Figueiredo et al. 1996). It also offers good support for object oriented programming, functional programming, and data-driven programming. 
-* **Code editor**: You can choose your favorite editor to write source code. We currently recommend [ZeroBrane](http://www.terrame.org/doku.php#editor), as it is possible to run scripts directly from it.
+* **Source code**: Models and scripts are stored as Lua files. Lua is a programming language with extensible semantics designed to support differnt programming paradigms with data description facilities (Ierusalimschy, Figueiredo et al. 1996).
+As an introduction to Lua language focused on TerraME modelers, see [Lua for TerraME: A Short Introduction](http://www.terrame.org/lib/exe/fetch.php?media=docs:luaforterrame-ashortintroduction2.pdf) or [Programming in Lua](https://www.lua.org/pil/) for a more general view of the language.
+* **Code editor**: You can choose your favorite editor to write source code. We currently recommend [ZeroBrane](http://www.terrame.org/doku.php#editor), as it is possible to run TerraME directly from it.
 * **Data**: Geospatial data can be stored in different data sources, such as shapefiles, PostGIS databases, or Web Feature Services (WFS).
 * **Geographic Information System (GIS)**: You can use your favorite GIS to manage geospatial data. When working with modeling, GIS are particularly useful for exploratory analysis, image processing, and post-simulation issues.
-* **TerraME**: The key part of the whole framework because. It is responsible for reading the source code as well as data, execute the simulation, and display or save the output.
+* **TerraME**: The key part of the whole framework. It is responsible for reading the source code as well as data, execute the simulation, and display or save the output.
 
 ![framework](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/framework.png)
 
 ## Basic Types and Functions
 
-TerraME uses Lua's extensibility mechanisms to include new data types and functions. This section presents the TerraME Modeling Language basic types.
-As an introduction to Lua language focused on TerraME modelers, see [Lua for TerraME: A Short IntroductionProgramming in Lua](http://www.terrame.org/lib/exe/fetch.php?media=docs:luaforterrame-ashortintroduction2.pdf) or [Programming in Lua](https://www.lua.org/pil/) for a more general view of the language.
+TerraME has a set of concepts to facilitate modeling.
+Some of them are presented in this tutorial.
 A complete description of each basic type of TerraME can be opened from the Documentation button in the graphical interface
 and also [here](http://www.terrame.org/packages/doc/base/doc/index.html).
 
 ### Random
 
 [`Random`](http://www.terrame.org/packages/doc/base/doc/files/Random.html) is a type to generate random numbers.
-The selected arguments define which statistical distribution is going to be used.
+Its arguments define which statistical distribution is going to be used.
 For example, to get boolean values from a Bernoulli distribution, it is only necessary to define a probability `p`.
-Random values can then be produced by calling `sample`.
+Random values can then be produced by calling `sample()`.
 
 ```lua
 bernoulli = Random{p = 0.4}
-print(bernoulli:sample()) -- a random boolean value
+print(bernoulli:sample()) -- true (40%) or false (60%)
 ```
 
 Other common distributions are:
@@ -70,8 +71,9 @@ cover = Random{"pasture", "forest", "clearcut"}
 print(cover:sample()) -- "pasture", "forest", or "clearcut" (33.33% for each)
 ```
 
-Calling `sample` is useful along the simulation. However, TerraME has some facilities when creating an initial representation
-of the model that avoids calling this function explicitly. Such facilities will be presented along this tutorial.
+Calling `sample()` is useful to create attributes in the beginning of a simulation as well as to define random decisions along the simulation.
+TerraME has some facilities when creating an initial representation of the model that avoids calling `sample()` explicitly. 
+Such facilities will be presented along this tutorial.
 
 ### Cell
 
@@ -79,11 +81,11 @@ A [`Cell`](http://www.terrame.org/packages/doc/base/doc/files/Cell.html) represe
 It is assumed that a Cell has homogeneous internal representation.
 It means that, given two disjoint points within a given Cell, they will have the same properties.
 In TerraME, a Cell is represented as a Lua table that might contain persistent and runtime attributes, as well as functions.
-Persistent attributes are loaded from and saved to external sources, such as shapefiles or databases. 
-Runtime attributes exist only in during the simulation. 
-Functions get the Cell itself as argument and do some user-defined behavior. 
+Persistent attributes are loaded from external sources such as shapefiles. 
+Runtime attributes are created along the simulation. 
+Functions implement some user-defined behavior. 
 For example, in the code below, a `Cell` is created with three runtime attributes (`cover`, `distRoad`, and `distUrban`) and two functions (`averageDist` and `deforest`). 
-In these functions, the name of the first argument of such functions is user-defined, but its value will always be the `Cell` itself.
+In these functions, the name of the first argument is user-defined, but its value will always be the `Cell` itself.
 It is a common procedure to call it `self`.
 
 ```lua
@@ -98,13 +100,16 @@ mycell = Cell{
         self.cover = "deforested"
     end
 }
+
+print(type(mycell)) -- "Cell"
+
 ```
 
-After declaring this `Cell`, it is possible to handle its attributes as well as call its functions, such as:
+After declaring this `mycell`, it is possible to handle its attributes and call its functions. For example:
 
 ```lua
 print(mycell:averageDist()) -- 40.0
-mycell.distRoad = mycell.distRoad / 2 -- cut the distance to road by half
+mycell.distRoad = mycell.distRoad / 2
 print(mycell:averageDist()) -- 27.0
 
 print(mycell.cover) -- "forest"
@@ -112,7 +117,7 @@ mycell:deforest()
 print(mycell.cover) -- "deforested"
 ```
 
-Cells can have as many attributes as needed, and there is no restriction on the types of such attributes.
+Cells can have as many attributes as needed, and there is no restriction on the type of its attributes.
 It is also possible to add new attributes and functions after declaring the `Cell`. However, it is recommended to 
 declare them in the definition of the `Cell` because it increases
 readibility of the source code and speeds up the simulation.
@@ -134,8 +139,9 @@ print(type(space:sample())) -- "Cell"
 ```
 
 When one creates the `CellularSpace` as above, each `Cell` has only three attributes: `x`, `y`, and `id` (its unique identifier).
-A model usually needs more attributes. The most simple way to add other attributes to each `Cell` is to define an `instance`
-to the `CellularSpace`. It is a `Cell` that contains all the attributes needed. For example, 
+However, a model usually needs more attributes.
+It is possible to add other attributes to each `Cell` by defining an `instance`
+to the `CellularSpace`. It is a `Cell` that contains all the attributes needed. For example:
 
 ```lua
 cell = Cell{
@@ -148,8 +154,10 @@ space = CellularSpace{
 }
 ```
 
-Now each `Cell` will have a `state`, which is a sample from the `Random` value defined in the `instance`. `space` can then
-be visualized by creating a [`Map`](http://www.terrame.org/packages/doc/base/doc/files/Map.html).  
+Now each `Cell` will have a `state`, which is a `sample()` from the `Random` value defined in the `instance`. 
+To visualize `space`, it is necessary to create a [`Map`](http://www.terrame.org/packages/doc/base/doc/files/Map.html). 
+It takes a `CellularSpace` as a `target`, an attribute name as `select`, and two tables, one describes each possible
+`value` for the attribute, and the other indicates the `color` for the respective `value`.
 
 ```lua
 map = Map{
@@ -158,8 +166,6 @@ map = Map{
     value = {"alive", "dead"},
     color = {"black", "gray"}
 }
-
-map:save("cellularspace-2.png")
 ```
 
 The output is shown below.
@@ -167,8 +173,11 @@ The output is shown below.
 ![map](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/cellularspace-2.png)
 
 When want to observe some value that depends on attributes of the `Cell` that might change
-along the simulation, it is possible to use a `function`. In this case, the `Map` observes the returning value of
-such function. In the example below, `cell` has a `function` called `value` that returns its `state` multiplied by its `x` location.
+along the simulation, it is possible to `select` the name of the function.
+In this case, `Map` observes the returning value of such function in each `Cell`.
+In the example below, `cell` has a `function` called `value` that returns its `state` multiplied by its `x` location.
+As the value is now has a range, it is possible to define `min`, `max`, and `slices` to color the `Map`.
+The colors can then be defined using the schemas defined by [Color Brewer](http://colorbrewer2.org/).
 
 ```lua
 cell = Cell{
@@ -198,12 +207,12 @@ map = Map{
 Note that the minimum value is zero, and not one, which would be expected as Lua tables start with the first position.
 In TerraME, the first x position is zero in `CellularSpaces` because usually data from external sources use this value.
 
-`CellularSpaces` can also represent geospatial areas, be saved and recovered from data sources such as shapefiles, PogsGIS databases, or even a WFS.
+`CellularSpaces` can also represent geospatial areas, being saved and recovered from data sources such as shapefiles, PogsGIS databases, or even a WFS.
 Each entity of a geospatial database (point, line, polygon, or pixel) is loaded as a `Cell` in TerraME.
 The example below uses a shapefile called `amazonia` available within base package. This file contains several attributes related to deforestation in the Brazilian Amazonia. 
-As it is stored in a package, it can be accessed through [`filePath()`](file:///Applications/terrame.app/Contents/MacOS/packages/base/doc/files/Package.html#filePath).
+As it is stored in a package, it can be accessed through [`filePath()`](http://www.terrame.org/packages/doc/base/doc/files/Package.html#filePath).
 TerraME uses `col` and `row` as default attributes to store (x, y) locations.
-As `amazonia` does not have these attributes, it is necessary to set its `xy` value.
+As `amazonia` does not have these attributes, it is necessary to define which attributes are going to be used using argument `xy`.
 
 After declaring `amazonia`, every spatial object within the shapefile is read as a `Cell`.
 All attributes stored in the shapefile are now attributes of the `Cell`.
@@ -218,15 +227,15 @@ amazonia = CellularSpace{
 
 print(#amazonia) -- 590 Cells
 
-Map{    
+Map{
     target = amazonia,
     select = "defor",
     min = 0,
     max = 1,
     slices = 8,
     color = "RdYlGn", 
-    invert = true
-}               
+    invert = true -- "GnYlRd"
+}
 ```
 
 The output of this script is shown below.
@@ -238,7 +247,7 @@ The output of this script is shown below.
 A common procedure when modelling is to apply a function over each `Cell` of the `CellularSpace`.
 The most basic procedure is by using `instance`. 
 In the code below, `cell` has a function `rain()` that increases its water by one.
-As `world` uses `cell` as its instance, it will automatically have a function `rain()`, that
+As `world` uses `cell` as its `instance`, it will automatically have a function `rain()`, that
 calls `rain()` for each of its cells. In the end of the code below, each `Cell` of the
 `world` will have one unit of water.
 
@@ -258,25 +267,6 @@ world = CellularSpace{
 world:rain()
 ```
 
-The code above can also be implemented using second-order functions.
-A second-order function is a function that takes another function as an argument.
-[`forEachCell()`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachCell) applies a given function to each cell of the `CellularSpace`.
-The code below produces the same output of the previous code.
-
-```lua
-world = CellularSpace{
-    xdim = 20
-}
-
-forEachCell(world, function(cell)
-    cell.water = 0
-end)
-
-forEachCell(world, function(cell)
-    cell.water = cell.water + 1
-end)
-```
-
 ### Neighborhood
 
 Each `Cell` can have one or more neighborhoods to represent its proximity relations. 
@@ -285,7 +275,7 @@ There are two ways of building a neighborhood in TerraME:
 
 * Creating relations from scratch using [`CellularSpace:createNeighborhood`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#createNeighborhood);
 As default, `createNeighborhood()` creates a Moore neighborhood, connecting each `Cell` to its eight surrounding neighbors. There are other strategies such as `"mxn"`, `"vonneumann"`, and `"diagonal"`.
-* Loading an existing neighborhood with [`CellularSpace:loadNeighborhood`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#loadNeighborhood) using a neighborhood file (with extension "gal", "gpm" or "gwt"), which contains a neighborhood previously created. Package  GPM has function to create neighborhoods from geospatial data that could be used with this function.
+* Loading an existing neighborhood with [`CellularSpace:loadNeighborhood`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#loadNeighborhood) using a neighborhood file (with extension "gal", "gpm" or "gwt"), which contains a neighborhood previously created. Package GPM has function to create neighborhoods from geospatial data that could be used with this function.
 
 The code below creates a von Neumann neighborhood connecting the `Cell` to itself (`self = true`).
 
@@ -306,7 +296,9 @@ csCabecaDeBoi = CellularSpace{
 csCabecaDeBoi:loadNeighborhood(filePath("cabecadeboi-neigh.gpm"))
 ```
 
-It is possible to traverse the neighbors of a given cell by using function [`forEachNeighbor()`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachNeighbor). It gets a `Cell` and a function as argument and applies the function to each of its neighbors. 
+It is possible to traverse the neighbors of a given cell by using function [`forEachNeighbor()`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachNeighbor). 
+It is a A second-order function is a function that takes another function as an argument.
+
 
 ```lua
 cell = amazonia:sample()
@@ -320,18 +312,17 @@ end)
 
 ### Synchronizing a CellularSpace
 
-When a given process occurs in parallel in space, the changes in a `Cell` in a given time must not affect the process that occur in any other `Cell`.
+When a given process occurs in parallel in space, the changes of a `Cell` in a given time instant must not affect the process that occur in any other `Cell` in the same instant.
 To handle that, TerraME can keep two copies of a `CellularSpace` in memory.
-One stores the past values of the cell attributes, and another stores the current (present) values of the cell attributes.
-The model must read the values from the past copy and write to the present copy. 
-At the appropriated moment, it will be necessary to [`synchronize`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#synchronize). the two copies, updating the past copy. 
+One stores the past values of the cell attributes while the other stores the current (present) values of the attributes.
+The model must then read the values from the past copy and write to the present copy. 
+Before updating the cells, it necessary to [`synchronize`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#synchronize) the two copies, updating the past copy. 
 A `Cell` has a special attribute called `past`, which is a copy of its attribute values in the instant of the last synchronization. 
 
 Figure below shows how synchronization works.
-In a given Fire in the Forest model, one forest `Cell` decides whether to burn if some neighbor
+In a given [Fire in the Forest](http://www.terrame.org/packages/doc/ca/doc/files/models.html#Fire) model, one forest `Cell` decides whether to burn if some neighbor
 is burning. To guarantee that a cell that gets burning in the current time step does not affect other cells,
 each `Cell` should read the state of its neighbors in the past and write in the present.
-The synchronization must occur in the beginning of each simulation step.
 This way, the neighbor's attributes are read-only. The flow of information is always from the neighbors to the central `Cell`.
 
 ![synchronize](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/synchronize.png)
@@ -344,7 +335,7 @@ These types are [`Event`](http://www.terrame.org/packages/doc/base/doc/files/Eve
 `Timer` is a scheduler that manages a queue of `Events` and controls the simulation clock. 
 
 An `Event` is defined by a mandatory argument called `action`.
-It is a user-defined function that defines a procedure to be executed when the `Event` is activated.
+It is a user-defined function that defines what is going to be executed when the `Event` is activated.
 For example, the code below contains a `Timer` with a single `Event`. Each time
 the `Event` is activated, it prints `"Rained"`. The last line of the script calls [`run()`](http://www.terrame.org/packages/doc/base/doc/files/Timer.html#run). 
 It gets the final simulation time as argument. Therefore,
@@ -361,44 +352,43 @@ timer:run(10)
 ```
 
 As default, `Events` are executed in the same order they have been defined within the `Timer`.
-However, some optional arguments can change this order.
-`Events` have three optional arguments: `start`, `period`, and `priority`.
-* `start` is a number that defines the first time the event will execute. The default start is one.
-* `period` is a positive number that defines the periodicity the `Event` will occur. The default period is one.
-* `priority` establishes priorities when two `Events` are scheduled at the same time. They can have string values such as `"high"` or `"verylow"` as well as number values (lower values indicate higher priority). The default priority value is zero.
+Some optional arguments can change this order:
+* `start`: a number that defines the first time the `Event` will execute. The default start is one.
+* `period`: a positive number that defines the periodicity the `Event` will occur. The default period is one.
+* `priority`: a number that establishes priorities when two `Events` are scheduled at the same time. Lower values indicate higher priority. It can be string values such as `"high"` or `"verylow"`. The default priority value is zero.
 
-At each simulation step, a `Timer` gets the next `Event`, updates its internal clock to the instant time registered in the `Event`, and then executes the action.
-In the end of its `action`, the `Event` will be scheduled to occur again in the current time plus its `period`.
-For example, the script below will have the following outupt: `second` (time 1), `first`, `second`, `third` (time 2), `second` (time 3),
-`first`, `second` (time 4).
+At each simulation step, a `Timer` gets the next `Event`, updates its internal clock to the instant time registered in the `Event`, and then executes its `action`.
+After that, the `Event` will be scheduled to occur again in the current time plus its `period`.
+For example, the script below will have the following outupt: `second` (time 1), `first`, `second`, `third` (time 2), `second` (time 3), `first`, `second` (time 4).
 
 ```lua
 timer = Timer{
     Event{start = 2, period = 2, priority = "high", action = function()
         print("first")
     end},
-	Event{action = function()
-		print("second")
-	end},
-	Event{start = 2, period = 3, priority = "low", action = function()
-		print("third")
-	end}
+    Event{action = function()
+        print("second")
+    end},
+    Event{start = 2, period = 3, priority = "low", action = function()
+        print("third")
+    end}
 }
 
 timer:run(4)
 ```
 
 Usually a `Timer` stops in the time passed as argument to `run()`.
-However, it might stop if it does not contain any `Event` anymore.
+However, it might stop if it does not contain any `Event`.
 If the `action` of an `Event` returns `false`, it will not be added to the `Timer` again.
 For example, the code below should run until time ten, but as the only event returns `false` when the simulation time is greater than one, `timer` will stop in time two.
+Note that the `action` needs to get the `Event` itself as argument to access the current simulation time through `getTime()`.
 
 ```lua
 timer = Timer{
-    Event{action = function(event)
+    Event{action = function(self)
         print("Rained")
 
-        if event:getTime() > 1 then
+        if self:getTime() > 1 then
             return false
         end
     end}
@@ -409,10 +399,11 @@ timer:run(10)
 
 Besides a function, an `Event` can also get as argument an object from other TerraME types.
 Each type has a predefined behavior.
-For example, when a `Map` is used, it redraw the `Map` each time the `Event` is activated.
-When a `CellularSpace` is used, it synchronizes the `CellularSpace` and then calls `execute` if its `instance` has this function.
-The example below shows a simulation of rain in each cell along 20 simulation steps. As the observation usually occurs after the processing
-of a given time step, `Event` sets automatically the priority of `map` to `verylow`.
+For example, when a `Map` is used, it redraws the `Map` each time the `Event` is activated.
+When a `CellularSpace` is used, it synchronizes the `CellularSpace` and then calls `execute()` (if its `instance` has this function).
+The example below shows a simulation of rain in each cell along 20 simulation steps. As observation of a simulation usually occurs after the processing
+a given time step, `Event` sets automatically the priority of a `Map` to `"verylow"` as default.
+
 
 ```lua
 cell = Cell{
@@ -583,7 +574,7 @@ The output of these three simulations is shown in the figure below.
 
 ![sir-2](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-scenario.png)
 
-### Conway’s Game of Life using TerraME
+### Conway’s Game of Life
 
 The next example is a Cellular Automata called [Game of Life](https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life).
 The game simulates grid of cells, each one belonging to a state _dead_ or _alive_.
