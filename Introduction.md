@@ -1,6 +1,8 @@
 # An Introduction to TerraME
 _Pedro R. Andrade, Tiago G. S. Carneiro, Gilberto Camara_
 
+<br>
+
 TerraME is a simulation toolbox that supports three modeling paradigms: system dynamics, cellular automata, and agent-based modeling.
 This tutorial provides an introduction to the basic features of TerraME. It presents the main types of TerraME's base package
 and how they can work together.
