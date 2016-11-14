@@ -543,7 +543,7 @@ instance.chart:save("sir-instance.png")
 
 ![sir-1](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-instance.png)
 
-`SIR` can also be configured using a graphical interface by using `configure`
+`SIR` can also be configured using a graphical interface by using `configure`.
 
 ```lua
 SIR:configure()
@@ -677,6 +677,7 @@ The output for simulating `Life` with its default parameters is shown below.
 ```lua
 Life:run()
 ```
+![sir-2](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/life.png)
 
 The same facilities available for `SIR` model above can also be used for `Life`.
 
