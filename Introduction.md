@@ -1,5 +1,3 @@
-**This document is under development.**
-
 # An Introduction to TerraME
 _Pedro R. Andrade, Tiago G. S. Carneiro, Gilberto Camara_
 
@@ -15,7 +13,7 @@ Some useful discussions on spatial dynamic modeling applications include Wesseli
 Gibson et al. (2000), Kok and Veldkamp (2001), Parker (2001), and Verburg et al. (2004).
 
 Some scripts described in the next sections are presented in parts. 
-A full version can be found [here](https://github.com/TerraME/docs-terrame/tree/master/AnIntroductionToTerraME).
+A full version can be found [here](https://github.com/TerraME/docs-terrame/tree/master/AnIntroductionToTerraME/scripts).
 
 ## TerraME Framework
 
@@ -39,8 +37,8 @@ and also [here](http://www.terrame.org/packages/doc/base/doc/index.html).
 
 [`Random`](http://www.terrame.org/packages/doc/base/doc/files/Random.html) is a type to generate random numbers.
 The selected arguments define which statistical distribution is going to be used.
-For example, if we want boolean values from a Bernoulli distribution, we only need to define a probability `p`.
-We can then get random values by calling `sample`.
+For example, to get boolean values from a Bernoulli distribution, it is only necessary to define a probability `p`.
+Random values can then be produced by calling `sample`.
 
 ```lua
 bernoulli = Random{p = 0.4}
@@ -82,7 +80,7 @@ In TerraME, a Cell is represented as a Lua table that might contain persistent a
 Persistent attributes are loaded from and saved to external sources, such as shapefiles or databases. 
 Runtime attributes exist only in during the simulation. 
 Functions get the Cell itself as argument and do some user-defined behavior. 
-For example, in the code below, we create a `Cell` with three runtime attributes (`cover`, `distRoad`, and `distUrban`) and two functions (`averageDist` and `deforest`). 
+For example, in the code below, a `Cell` is created with three runtime attributes (`cover`, `distRoad`, and `distUrban`) and two functions (`averageDist` and `deforest`). 
 In these functions, the name of the first argument of such functions is user-defined, but its value will always be the `Cell` itself.
 It is a common procedure to call it `self`.
 
@@ -100,7 +98,7 @@ mycell = Cell{
 }
 ```
 
-After declaring this `Cell`, we can then use and update its attributes as well as call its functions, such as:
+After declaring this `Cell`, it is possible to handle its attributes as well as call its functions, such as:
 
 ```lua
 print(mycell:averageDist()) -- 40.0
@@ -121,7 +119,7 @@ Cells also have additional built-in functions that are going to be presented lat
 ### CellularSpace and Map
 
 A [`CellularSpace`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html) is a set of Cells representing a given spatial region. The most basic way to create a `CellularSpace` is by defining
-its x dimension (`xdim`). As default, its y dimension is equals to the x dimension. For example, in the code below we create
+its x dimension (`xdim`). As default, its y dimension is equals to the x dimension. For example, the code below creates
 a 10x10 `CellularSpace`.
 
 ```lua
@@ -148,8 +146,8 @@ space = CellularSpace{
 }
 ```
 
-Now each `Cell` will have a `state`, which is a sample from the `Random` value defined in the `instance`. We can then
-visualize this `CellularSpace` by creating a [`Map`](http://www.terrame.org/packages/doc/base/doc/files/Map.html).  
+Now each `Cell` will have a `state`, which is a sample from the `Random` value defined in the `instance`. `space` can then
+be visualized by creating a [`Map`](http://www.terrame.org/packages/doc/base/doc/files/Map.html).  
 
 ```lua
 map = Map{
@@ -167,9 +165,8 @@ The output is shown below.
 ![map](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/cellularspace-2.png)
 
 When want to observe some value that depends on attributes of the `Cell` that might change
-along the simulation, we can use a `function`. In this case, we observe the returning value of
-such function. In the example below, we now create a `Cell` that has a `function` called `value`.
-This function returns the `state` of the `Cell` multiplied by its `x` location.
+along the simulation, it is possible to use a `function`. In this case, the `Map` observes the returning value of
+such function. In the example below, `cell` has a `function` called `value` that returns its `state` multiplied by its `x` location.
 
 ```lua
 cell = Cell{
@@ -199,16 +196,16 @@ map = Map{
 Note that the minimum value is zero, and not one, which would be expected as Lua tables start with the first position.
 In TerraME, the first x position is zero in `CellularSpaces` because usually data from external sources use this value.
 
-`CellularSpaces` can also represent geospatial areas, be saved and recovered from data sources such as shapefiles, PogsGIS databases, or even a Web Feature Service (WFS).
+`CellularSpaces` can also represent geospatial areas, be saved and recovered from data sources such as shapefiles, PogsGIS databases, or even a WFS.
 Each entity of a geospatial database (point, line, polygon, or pixel) is loaded as a `Cell` in TerraME.
 The example below uses a shapefile called `amazonia` available within base package. This file contains several attributes related to deforestation in the Brazilian Amazonia. 
 As it is stored in a package, it can be accessed through [`filePath()`](file:///Applications/terrame.app/Contents/MacOS/packages/base/doc/files/Package.html#filePath).
-As we need to plot `amazonia`, we need to set its `xy` value.
 TerraME uses `col` and `row` as default attributes to store (x, y) locations.
+As `amazonia` does not have these attributes, it is necessary to set its `xy` value.
 
 After declaring `amazonia`, every spatial object within the shapefile is read as a `Cell`.
 All attributes stored in the shapefile are now attributes of the `Cell`.
-If needed, we can rename some attribute names, such as in the example below, where we rename ``"defor_10"`` to `"defor"`.
+If needed, some attribute names can be renamed, such as in the example below, where ``"defor_10"`` is replaced by `"defor"`.
 
 ```lua
 amazonia = CellularSpace{
@@ -307,7 +304,7 @@ csCabecaDeBoi = CellularSpace{
 csCabecaDeBoi:loadNeighborhood(filePath("cabecadeboi-neigh.gpm"))
 ```
 
-We can traverse the neighbors of a given cell by using function [`forEachNeighbor()`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachNeighbor). It gets a `Cell` and a function as argument and applies the function to each of its neighbors. 
+It is possible to traverse the neighbors of a given cell by using function [`forEachNeighbor()`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachNeighbor). It gets a `Cell` and a function as argument and applies the function to each of its neighbors. 
 
 ```lua
 cell = amazonia:sample()
@@ -528,7 +525,7 @@ SIR:run()
 
 It will produce the following outcome:
 
-![sir-1](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-instance.png)
+![sir-1](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-basic.png)
 
 It is possible to configure and run the `Model` with other parameters. For example, the code below
 instantiate `SIR` using `duration` four and `contacts` one.
@@ -544,7 +541,7 @@ instance:run()
 instance.chart:save("sir-instance.png")
 ```
 
-(TODO: add figure here)
+![sir-1](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-instance.png)
 
 `SIR` can also be configured using a graphical interface by using `configure`
 
@@ -554,13 +551,13 @@ SIR:configure()
 
 The code above will show the following graphical interface to set the parameters and run the simulation.
 
-(TODO: add figure here)
+![sir-1](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-configure.png)
 
 A common use of a `Model` is to simulate different scenarios to see how the output changes according to a given parameter.
 The code below instantiate `SIR` with three values for parameter `duration` to see how it affects the simulation outcomes.
 It creates an [`Environment`](http://www.terrame.org/packages/doc/base/doc/files/Environment.html) to put the three instances of `SIR`. This allows the instances of `SIR` to be simulated
 at the same time. A `Chart` then is created to visualize how the variable `infected` of the three parameters change
-along the simulations. It is necessary to add an `Event` to the `Environment` in order to update the `Chart` after each simulation step. Finally, instead of running each `SIR` instace, we run the `Environment`.
+along the simulations. It is necessary to add an `Event` to the `Environment` in order to update the `Chart` after each simulation step. Finally, instead of running each `SIR` instace, the `Environment` controls the simulation by calling its `run()`.
 
 ```lua
 env = Environment{
@@ -586,24 +583,32 @@ The output of these three simulations is shown in the figure below.
 
 ### Conway’s Game of Life using TerraME
 
-Following we present the TerraME code for the [Conway’s Game of Life](https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life) model.
-The game uses a field of cells, each having eight neighbors.
-A cell can be occupied or empty.
-The rules for deriving a generation from the previous one are these:
-* If an occupied cell has 0, 1, 4, 5, 6, 7, or 8 occupied neighbors, the organism dies (0, 1: of loneliness; 4 to 8: of overcrowding).
-* If an occupied cell has 2 or 3 neighbors, the organism survives to the next generation.
-* If an unoccupied cell has three occupied neighbors, it becomes occupied.
+The next example is a Cellular Automata called [Game of Life](https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life).
+The game simulates grid of cells, each one belonging to a state _dead_ or _alive_.
+Each cell takes its decision independently of each other, using the state of its neighborhood:
+* A cell with less than two alive neighbors dies by loneliness.
+* A cell with more than threee alive neighbors die by overcrowding.
+* A cell dead cell with exactly three alive neighbors becomes alive by reproduction.
+* An alive cell remains in its state if it has two alive neighbors.
 
-The code for this `Model` starts by creating a Moore neighborhood. Then it iterates until a final time. At each iteration, it traverses the cell space. For each cell, it applies Conway’s rules. Note that it uses the cell’s past value as input. Then it updates the present value of the cell. Finally, the cell space is synchronised.
+The code for this `Model` starts by defining three parameters:
+* `dim`: the size of each spatial dimension.
+* `probability`: the probability of a cell to be alive in the beginning of the simulation.
+* `finalTime`: the final simulation time.
 
 ```lua
 Life = Model{ 
-    finalTime = 100,
-    dim = 30,
+    dim = 50,
     probability = 0.5,
-}
+    finalTime = 200,
+```
 
-
+Function `init()` for Game of Life starts by definint a `Cell`. It will have its initial `state`
+defined randomly according to the parameter `probability`.
+The decision of a `Cell` is then implemented in its `execute()`. 
+In the Game of Live, a `Cell` counts how many alive neighbors it has using `forEachNeighbor()`. Note that it must
+read the state of the neighbors in the `past` in order to guarantee that it will get the state before a neighbor
+takes its decision in the current time step.
 
 ```lua
     init = function(self)
@@ -629,8 +634,10 @@ Life = Model{
         }
 ```
 
-Then we create the `CellularSpace` with a Moore neighborhood wrapping the border in order to guarantee
-that all the Cells have the same number of neighhors.
+After defining a `Cell`, a `CellularSpace` can be created using it as `instance`.
+Note that `xdim` gets a value from the model, which can be configured after implementing the `Model`.
+The `CellularSpace` needs to have Moore neighborhood wrapping the border in order to guarantee
+that all the `Cells` have the same number of neighhors. 
 
 ```lua
         self.cs = CellularSpace{
@@ -639,7 +646,12 @@ that all the Cells have the same number of neighhors.
         }
 
         self.cs:createNeighborhood{wrap = true}
+```
 
+To visualize how the `CellularSpace` changes along the simulation, the code below creates a `Map`, 
+coloring alive cells with white and dead cells with black.
+
+```lua
         self.map = Map{
             target = self.cs,
             select = "state",
@@ -648,7 +660,8 @@ that all the Cells have the same number of neighhors.
         }
 ```
 
-Finally, we need to schedule the `CellularSpace` and the `Map`.
+Finally, the model needs to create a `Timer` to schedule the `CellularSpace` and the `Map` as shown
+below. Note the `end` here finalizes function `init()`.
 
 ```lua
         self.timer = Timer{
@@ -659,68 +672,28 @@ Finally, we need to schedule the `CellularSpace` and the `Map`.
 }
 ```
 
-Note the `end` here finalizes function `init()`.
+The output for simulating `Life` with its default parameters is shown below.
 
 ```lua
 Life:run()
 ```
 
-<TODO: add figure here>
-
-
 The same facilities available for `SIR` model above can also be used for `Life`.
 
 ## References
 
-Aguiar, A. P. D., G. Câmara, et al. (2003). Modeling Spatial Relations by Generalized Proximity Matrices. V Brazilian Symposium in Geoinformatics - GeoInfo 2003, Campos do Jordão, SP, Brazil.
-
-Batty, M. (1999). "Modeling urban dynamics through GIS-based cellular automata." Computers, Environment and Urban Systems 23: 205-233.
-
-Briassoulis, H. (2000). Analysis of Land Use Change: Theoretical and Modeling Approaches. Morgantown, PA (EUA), West Virginia University. Phd thesis.
-
-Câmara, G., R. Souza, et al. (2000). TerraLib: Technology in Support of GIS Innovation. II Brazilian Symposium on Geoinformatics, GeoInfo2000, São Paulo.
-
-Carneiro, T. G. S. (2006). Nested-CA: a foundation for multiscale modeling of land use and land change. Image Processing Division. São José dos Campos, INPE. Doctorate Thesis in Computer Science.
-
-Couclelis, H. (1985). " Cellular Worlds - a Framework for Modeling Micro-Macro Dynamics." Environment and Planning A 17(5): 585-596.
-
 Gibson, C. C., E. Ostrom, et al. (2000). "The concept of scale and the human dimension of global change: a survey." Ecological Economic 32: 217-239.
 
-Henzingerz, T. A. I., 11., 1996, Washington. Proceedings... : , 1996 (1996). The Theory of Hybrid Automata. 11th Annual IEEE Symposium on Logic in Computer Science (LICS'96), Washington, IEEE Computer Society.
-
-Hestenes, D. (1987). "Toward a Modeling Theory of Physics Instruction." American Journal of Physics 55(5): 440-454.
-
-Hopcroft, J. E., Ullman, J. D. (1979). Introduction to automanta theory, language and computation, Addison-Wesley.
-
-Ierusalimschy, R. (2003). Programming in Lua, Lua.Org.
-
 Ierusalimschy, R., L. H. Figueiredo, et al. (1996). "Lua-an extensible extension language." Software:
-
 Practice & Experience 26(6): 635-652.
 
 Kok, K. and A. Veldkamp (2001). "Evaluating impact of spatial scales on land use pattern analysis in
-
 Central America." Agriculture Ecosystems & Environment 85(1-3): 205-221. Minsky, L. M. (1967). Computation: finite and infinite machines, Prentice-Hall. Odum, H. T. (1983). Systems Ecology: An Introduction, John Wiley and Sons.
 
-Paker, D. C., T. Berger, and S.M. Manson (2001). Agent-Based Models of Land-Use and Land- Cover Change. Report and Review of an International Workshop, L.R. No.6. Irvine, California, USA.
-
-Parker, D. C., T. Berger, et al. (2002). "Meeting the Challenge of Complexity: Proceedings of the Special Workshop on Agent-Based Models of Land-Use/Land-Cover Change." CIPEC Collaborative Report No. CCR-3. URL: http://www.csiss.org/events/other/agent- based/additional/proceedings.pdf 110.
-
-Parker, D. C., T. Berger, and S. M. Manson (2001). Agent-Based Models of Land-Use and Land- Cover Change. Report and Review of an International Workshop. Irvine, California, USA.
-
-Rosenschein, S. J. and L. P. Kaelbling (1995). "A situated view of representation and control." Artificial Intelligence 73: 149-173.
-
-Russel, S. J., Norvig P. (1995). Artificial Intelligence: A Modern Approach. Nova Jersey, Prentice Hall.
+Parker, D. C., T. Berger, and S.M. Manson (2001). Agent-Based Models of Land-Use and Land-Cover Change. Report and Review of an International Workshop, L.R. No.6. Irvine, California, USA.
 
 Verburg, P., P. Schot, et al. (2004). "Land use change modeling: current practices and research priorities." GeoJournal 61(4): 309-324.
 
-von Neumann, J. (1966). Theory of self-reproducing automata. Illinois, A.W. Burks.
-
 Wesseling, C. G., D. Karssenberg, et al. (1996). "Integrating dynamic environmental models in GIS:
-
 the development of a Dynamic Modelling language." Transactions in GIS 1: 40-48.
-
-Wolfram, S. (1984). "Cellular automata as models of complexity." Nature 311: 419-424.
-
-Wooldridge, M. J., and Jennings, N. R. (1995). "Intelligent agents: Theory and practice." Knowledge Engineering Review 10(2).
 

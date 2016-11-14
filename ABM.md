@@ -183,7 +183,7 @@ It can be used to represent the connections of a given agent.
 Code 8 creates the social network with two agents, john and mary.
 When the social network is added to myself through addSocialNetwork(), it connects myself to john and mary.
 Note that this code does not establish any connection between john and mary.
-The second-order function forEachConnection() allows one to transverse the social network.
+The second-order function forEachConnection() allows one to traverse the social network.
 
 ```lua
 soc = Society{...}
