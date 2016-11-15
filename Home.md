@@ -7,6 +7,7 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
   * [[Agent-based Modeling in TerraME|ABM]]
   * [[Creating and Filling Cellular Spaces in TerraME|Fill]]
   * [[Map Algebra Operations|MapAlgebra]]
+  * [[Advanced Functionalities|Advanced]]
 
 * [[PostGIS installation|Postgis]]
 
