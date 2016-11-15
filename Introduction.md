@@ -271,12 +271,9 @@ world:rain()
 
 Each `Cell` can have one or more neighborhoods to represent its proximity relations. 
 A `Neighborhood` is a set of pairs (cell, weight), where cell is a neighbor `Cell` and weight is an optional number representing the relationship's strength.
-There are two ways of building a neighborhood in TerraME:
-
-* Creating relations from scratch using [`CellularSpace:createNeighborhood`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#createNeighborhood);
+There are two ways of building a neighborhood in TerraME.
+The first way is by creating relations from scratch using [`CellularSpace:createNeighborhood()`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#createNeighborhood).
 As default, `createNeighborhood()` creates a Moore neighborhood, connecting each `Cell` to its eight surrounding neighbors. There are other strategies such as `"mxn"`, `"vonneumann"`, and `"diagonal"`.
-* Loading an existing neighborhood with [`CellularSpace:loadNeighborhood`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#loadNeighborhood) using a neighborhood file (with extension "gal", "gpm" or "gwt"), which contains a neighborhood previously created. Package GPM has function to create neighborhoods from geospatial data that could be used with this function.
-
 The code below creates a von Neumann neighborhood connecting the `Cell` to itself (`self = true`).
 
 ```lua
@@ -286,6 +283,7 @@ amazonia:createNeighborhood{
 }
 ```
 
+The second way is by loading an existing neighborhood with [`CellularSpace:loadNeighborhood()`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#loadNeighborhood) using a neighborhood file ("gal", "gpm" or "gwt" files), which contains a neighborhood previously created.
 The only argument of `loadNeighborhood()` is a file path. Code below shows an example of how to use this function.
 
 ```lua
@@ -296,9 +294,10 @@ csCabecaDeBoi = CellularSpace{
 csCabecaDeBoi:loadNeighborhood(filePath("cabecadeboi-neigh.gpm"))
 ```
 
-It is possible to traverse the neighbors of a given cell by using function [`forEachNeighbor()`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachNeighbor). 
-It is a A second-order function is a function that takes another function as an argument.
-
+Independently on the way the neighborhood was built, it is possible to traverse the neighbors of a given cell by using a second-order function (a function that takes another function as argument).
+Function [`forEachNeighbor()`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachNeighbor)
+takes as argument a `Cell` and a user-defined function that takes the cell and a neighbor as argument. For
+example, the code below sums the amount of `forest` in the neighbors of `cell`.
 
 ```lua
 cell = amazonia:sample()
