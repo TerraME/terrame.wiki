@@ -27,7 +27,9 @@ As an introduction to Lua language focused on TerraME modelers, see [Lua for Ter
 * **Geographic Information System (GIS)**: You can use your favorite GIS to manage geospatial data. When working with modeling, GIS are particularly useful for exploratory analysis, image processing, and post-simulation issues.
 * **TerraME**: The key part of the whole framework. It is responsible for reading the source code as well as data, execute the simulation, and display or save the output.
 
-![framework](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/framework.png)
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/framework.png">
+</p>
 
 ## Basic Types and Functions
 
@@ -102,7 +104,6 @@ mycell = Cell{
 }
 
 print(type(mycell)) -- "Cell"
-
 ```
 
 After declaring this `mycell`, it is possible to handle its attributes and call its functions. For example:
@@ -170,7 +171,9 @@ map = Map{
 
 The output is shown below.
 
-![map](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/cellularspace-2.png)
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/cellularspace-2.png">
+</p>
 
 When want to observe some value that depends on attributes of the `Cell` that might change
 along the simulation, it is possible to `select` the name of the function.
@@ -202,7 +205,9 @@ map = Map{
 }
 ```
 
-![map](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/cellularspace-3.png)
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/cellularspace-3.png">
+</p>
 
 Note that the minimum value is zero, and not one, which would be expected as Lua tables start with the first position.
 In TerraME, the first x position is zero in `CellularSpaces` because usually data from external sources use this value.
@@ -240,7 +245,9 @@ Map{
 
 The output of this script is shown below.
 
-![amazonia](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/amazonia.png)
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/amazonia.png">
+</p>
 
 ### Traversing a CellularSpace
 
@@ -324,7 +331,9 @@ is burning. To guarantee that a cell that gets burning in the current time step 
 each `Cell` should read the state of its neighbors in the past and write in the present.
 This way, the neighbor's attributes are read-only. The flow of information is always from the neighbors to the central `Cell`.
 
-![synchronize](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/synchronize.png)
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/synchronize.png">
+</p>
 
 ### Event and Timer
 
@@ -470,7 +479,9 @@ SIR:run()
 
 It will produce the following outcome:
 
-![sir-1](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-basic.png)
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-basic.png" width=500>
+</p>
 
 It is possible to configure and run the `Model` with other parameters. For example, the code below
 instantiate `SIR` using `duration` four and `contacts` one.
@@ -486,7 +497,9 @@ instance:run()
 instance.chart:save("sir-instance.png")
 ```
 
-![sir-1](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-instance.png)
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-instance.png" width=500>
+</p>
 
 `SIR` can also be configured using a graphical interface by calling `configure()`.
 
@@ -496,7 +509,9 @@ SIR:configure()
 
 The code above will show the following graphical interface to set the parameters and run the simulation.
 
-![sir-1](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-interface.png)
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-interface.png">
+</p>
 
 Another common use of a `Model` is to simulate different scenarios to see how they behave according to changes in a given parameter.
 The code below instantiates `SIR` with three values for parameter `duration`.
@@ -526,7 +541,9 @@ env:run()
 
 The output is shown in the figure below. Note that each line comes from a different simulation.
 
-![sir-2](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-scenario.png)
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-scenario.png" width=500>
+</p>
 
 ### Conway’s Game of Life
 
@@ -623,7 +640,10 @@ The output for simulating `Life` with its default parameters is shown below.
 ```lua
 Life:run()
 ```
-<kbd>![sir-2](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/life.png)</kbd>
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/life.png">
+</p>
 
 The same facilities available for `SIR` model above can also be used for `Life`.
 An extended version of this Model with a set of initial patterns is available in package [ca](http://www.terrame.org/packages/doc/ca/doc/files/models.html#Life).
