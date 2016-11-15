@@ -351,59 +351,12 @@ timer = Timer{
 timer:run(10)
 ```
 
-As default, `Events` are executed in the same order they have been defined within the `Timer`.
-Some optional arguments can change this order:
-* `start`: a number that defines the first time the `Event` will execute. The default start is one.
-* `period`: a positive number that defines the periodicity the `Event` will occur. The default period is one.
-* `priority`: a number that establishes priorities when two `Events` are scheduled at the same time. Lower values indicate higher priority. It can be string values such as `"high"` or `"verylow"`. The default priority value is zero.
-
-At each simulation step, a `Timer` gets the next `Event`, updates its internal clock to the instant time registered in the `Event`, and then executes its `action`.
-After that, the `Event` will be scheduled to occur again in the current time plus its `period`.
-For example, the script below will have the following outupt: `second` (time 1), `first`, `second`, `third` (time 2), `second` (time 3), `first`, `second` (time 4).
-
-```lua
-timer = Timer{
-    Event{start = 2, period = 2, priority = "high", action = function()
-        print("first")
-    end},
-    Event{action = function()
-        print("second")
-    end},
-    Event{start = 2, period = 3, priority = "low", action = function()
-        print("third")
-    end}
-}
-
-timer:run(4)
-```
-
-Usually a `Timer` stops in the time passed as argument to `run()`.
-However, it might stop if it does not contain any `Event`.
-If the `action` of an `Event` returns `false`, it will not be added to the `Timer` again.
-For example, the code below should run until time ten, but as the only event returns `false` when the simulation time is greater than one, `timer` will stop in time two.
-Note that the `action` needs to get the `Event` itself as argument to access the current simulation time through `getTime()`.
-
-```lua
-timer = Timer{
-    Event{action = function(self)
-        print("Rained")
-
-        if self:getTime() > 1 then
-            return false
-        end
-    end}
-}
-
-timer:run(10)
-```
-
 Besides a function, an `Event` can also get as argument an object from other TerraME types.
 Each type has a predefined behavior.
 For example, when a `Map` is used, it redraws the `Map` each time the `Event` is activated.
 When a `CellularSpace` is used, it synchronizes the `CellularSpace` and then calls `execute()` (if its `instance` has this function).
 The example below shows a simulation of rain in each cell along 20 simulation steps. As observation of a simulation usually occurs after the processing
 a given time step, `Event` sets automatically the priority of a `Map` to `"verylow"` as default.
-
 
 ```lua
 cell = Cell{
@@ -438,13 +391,13 @@ timer:run(20)
 ## Model
 
 [`Model`](http://www.terrame.org/packages/doc/base/doc/files/Model.html) 
-is a concept that encapsulate the parameters and how to instantiate a simulation.
-A `Model` has a set of parameters and a function called `init()` to describe how the model is instantiated.
+is a concept that encapsulate the parameters and how to instantiate a simulation model.
+A `Model` has a set of parameters and a function called `init()` to describe how the model is created.
 This function gets the model instance as first argument.
 All the objects of the `Model` must be created inside this function and
 must be stored inside of the model instance itself.
 A complete description of Model can be found [here](https://github.com/TerraME/terrame/wiki/Models).
-This section describe two basic models using different modelling paradigms: 
+This section describes two basic models using different modelling paradigms: 
 System Dynamics and Cellular Automata.
 
 ### SIR Model
@@ -480,8 +433,8 @@ three variables that change along the simulation.
         }
 ```
 
-Then the `Model` needs to initialize two variables, `total` and `alpha`, which is the total size of the 
-population and a factor based on the number of contacts and on the probability that one contacted individual becomes sick, respectively.
+Then the `Model` needs to initialize two variables, `total` and `alpha`, which are the total size of the 
+population and a constant value based on the number of contacts and on the probability that one contacted individual becomes sick, respectively.
 It is important to declare such variables as `local` in order to avoid such variables to have some side effects
 in other simulations.
 
@@ -490,7 +443,7 @@ in other simulations.
         local alpha = self.contacts * self.probability
 ```
 
-Finally, the model has a `Timer` with two `Events`, one that describes the dynamics of the model, and the other updates the `Chart`.
+Finally, the model has a `Timer` with two `Events`, one to implement the dynamics of the model, and the other to update the `Chart`.
 
 ```lua
         self.timer = Timer{
@@ -509,8 +462,8 @@ Finally, the model has a `Timer` with two `Events`, one that describes the dynam
 }
 ```
 
-This `Model` is implemented in package [sysdyn](http://www.terrame.org/packages/doc/sysdyn/doc/index.html).
-With `SIR` implemented, it is possible to simulate it with its default parameters
+This `Model` is implemented in package [sysdyn](http://www.terrame.org/packages/doc/sysdyn/doc/files/models.html#SIR).
+With `SIR` implemented, it is possible to simulate it with its default parameters.
 
 ```lua
 SIR:run()
@@ -523,7 +476,7 @@ It will produce the following outcome:
 It is possible to configure and run the `Model` with other parameters. For example, the code below
 instantiate `SIR` using `duration` four and `contacts` one.
 
-````lua
+```lua
 instance = SIR{
     duration = 4,
     contacts = 1
@@ -536,7 +489,7 @@ instance.chart:save("sir-instance.png")
 
 ![sir-1](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-instance.png)
 
-`SIR` can also be configured using a graphical interface by using `configure`.
+`SIR` can also be configured using a graphical interface by calling `configure()`.
 
 ```lua
 SIR:configure()
@@ -546,11 +499,13 @@ The code above will show the following graphical interface to set the parameters
 
 ![sir-1](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-interface.png)
 
-A common use of a `Model` is to simulate different scenarios to see how the output changes according to a given parameter.
-The code below instantiate `SIR` with three values for parameter `duration` to see how it affects the simulation outcomes.
-It creates an [`Environment`](http://www.terrame.org/packages/doc/base/doc/files/Environment.html) to put the three instances of `SIR`. This allows the instances of `SIR` to be simulated
-at the same time. A `Chart` then is created to visualize how the variable `infected` of the three parameters change
-along the simulations. It is necessary to add an `Event` to the `Environment` in order to update the `Chart` after each simulation step. Finally, instead of running each `SIR` instace, the `Environment` controls the simulation by calling its `run()`.
+Another common use of a `Model` is to simulate different scenarios to see how they behave according to changes in a given parameter.
+The code below instantiates `SIR` with three values for parameter `duration`.
+It creates an [`Environment`](http://www.terrame.org/packages/doc/base/doc/files/Environment.html) to put together the three instances of `SIR`.
+This allows the instances of `SIR` to be simulated at the same time.
+A `Chart` then is created to visualize how the variable `infected` of the three parameters change along the simulations.
+It is necessary to add an `Event` to the `Environment` in order to update the `Chart` after each simulation step.
+Finally, `Environment` can `run()`, executing the SIR instances.
 
 ```lua
 env = Environment{
@@ -570,18 +525,18 @@ env:add(Event{action = chart})
 env:run()
 ```
 
-The output of these three simulations is shown in the figure below.
+The output is shown in the figure below. Note that each line comes from a different simulation.
 
 ![sir-2](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-scenario.png)
 
 ### Conway’s Game of Life
 
 The next example is a Cellular Automata called [Game of Life](https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life).
-The game simulates grid of cells, each one belonging to a state _dead_ or _alive_.
+The game simulates a grid of cells, each one being _dead_ or _alive_.
 Each cell takes its decision independently of each other, using the state of its neighborhood:
 * A cell with less than two alive neighbors dies by loneliness.
-* A cell with more than threee alive neighbors die by overcrowding.
-* A cell dead cell with exactly three alive neighbors becomes alive by reproduction.
+* A cell with more than threee alive neighbors dies by overcrowding.
+* A dead cell with three alive neighbors becomes alive by reproduction.
 * An alive cell remains in its state if it has two alive neighbors.
 
 The code for this `Model` starts by defining three parameters:
@@ -599,9 +554,8 @@ Life = Model{
 Function `init()` for Game of Life starts by definint a `Cell`. It will have its initial `state`
 defined randomly according to the parameter `probability`.
 The decision of a `Cell` is then implemented in its `execute()`. 
-In the Game of Live, a `Cell` counts how many alive neighbors it has using `forEachNeighbor()`. Note that it must
-read the state of the neighbors in the `past` in order to guarantee that it will get the state before a neighbor
-takes its decision in the current time step.
+In the Game of Live, a `Cell` counts how many alive neighbors it has using `forEachNeighbor()`.
+Note that it must read the state of its neighbors in the `past` in order to guarantee that it will get values independently of the decision of its neighbors in the current time step.
 
 ```lua
     init = function(self)
@@ -628,8 +582,8 @@ takes its decision in the current time step.
 ```
 
 After defining a `Cell`, a `CellularSpace` can be created using it as `instance`.
-Note that `xdim` gets a value from the model, which can be configured after implementing the `Model`.
-The `CellularSpace` needs to have Moore neighborhood wrapping the border in order to guarantee
+Note that `xdim` gets a value from the instance, which can be configured after implementing the `Model`.
+The `CellularSpace` needs to have a Moore neighborhood wrapping the border in order to guarantee
 that all the `Cells` have the same number of neighhors. 
 
 ```lua
@@ -673,6 +627,7 @@ Life:run()
 <kbd>![sir-2](https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/life.png)</kbd>
 
 The same facilities available for `SIR` model above can also be used for `Life`.
+An extended version of this Model with a set of initial patterns is available in package [ca](http://www.terrame.org/packages/doc/ca/doc/files/models.html#Life).
 
 ## References
 
