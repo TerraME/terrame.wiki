@@ -168,7 +168,7 @@ The directory `log` stores all files that can be used as signatures for some tes
 2. `UnitTest:assertFile()`, or
 3. examples that `print()` some output. 
 
-In each of these three cases, the tests verify if the file exist in the `log/system` directory, where `system` is the current operational system (`windows`, `linux`, or `mac`). If yes, it will compara the
+In each of these three cases, the tests verify if the file exist in the `log/system` directory, where `system` is the current operational system (`windows`, `linux`, or `mac`). If yes, it will compare the
 output of the test with the signature within the `log` directory. Otherwise, it will copy the output to `log` and
 show an error indicating that the test should be executed again.
 
