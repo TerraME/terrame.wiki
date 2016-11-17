@@ -242,6 +242,7 @@ In this case, TerraME will simulate the same model 10 times. See more options in
 It is possible to create a graphical interface where the modeler can fill the arguments of models visually.
 Each argument of the model will have an associated graphical component, according to its definition. See the table below:
 
+<p align="center">
 Argument | Graphical component
 ------------ | -------------
 boolean  | Check box
@@ -254,6 +255,7 @@ other Choice | Edit box
 Mandatory number | Edit box
 Mandatory Model | Graphical component of its element
 named table | Box with its elements as above
+</p>
 
 Attributes with values `math.huge` or `-math.huge` will be shown as `inf` and `-inf` in the respective box.
 
