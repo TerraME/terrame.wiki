@@ -145,13 +145,13 @@ Named tables group a set of arguments that have a  similar context in the model.
 MyModel = Model{
     par1 = {
         para = 3,
-        parb = {"low", "medium", "high"},
+        parb = Choice{"low", "medium", "high"},
         parc = true
     }
     -- ...
 }
 ```
-In this case, if the modeler creates an instance of `MyModel` without any elements, `para` will be `3`, `parb` will be `"low", and `parc` will be `true`. One can then define instances such as:
+In this case, if the modeler creates an instance of `MyModel` without any elements, `para` will be `3`, `parb` will be `"low"`, and `parc` will be `true`. One can then define instances such as:
 
 ```lua
 m1 = MyModel{
@@ -160,30 +160,6 @@ m1 = MyModel{
         parb = "medium"
     }
 }
-```
-
-One exception with named tables is when a given table has exactly two three attributes: `minimum`, `maximum`, and `step` (optional), all them being numbers ([#166](https://github.com/pedro-andrade-inpe/terrame/issues/166)). In this case, the value for the argument should be a number and the default value is the `minimum`. For example:
-
-```lua
-MyModel = Model{
-    par1 = {
-        minimum = 3,
-        maximum = 8,
-        step = 0.5
-    }
-}
-```
-
-```lua
-m1 = MyModel{}
-m2 = MyModel{par1 = 5}
-```
-
-The following instance is invalid:
-
-```lua
-m3 = MyModel{par1 = 3.7}
-
 ```
 
 ###finalTime
@@ -300,7 +276,9 @@ Tube:configure()
 
 We will produce the graphical interface below. The `Choice` values will be shown together, with the one having `step` in the end. After them we have the `boolean` value.
 
-![tube](https://github.com/TerraME/docs-terrame/raw/master/ModelsAndInstancesOfModels/tube-interface.png)
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/ModelsAndInstancesOfModels/tube-interface.png">
+</p>
 
 If a given model is published in a package, the graphical interface can displayed in TerraME graphical interface as well as in the command line using the option `-configure`:
 
@@ -310,7 +288,9 @@ terrame -package ca -configure DaisyWorld
 
 This command will create the following graphical interface:
 
-![tube](https://github.com/TerraME/docs-terrame/raw/master/ModelsAndInstancesOfModels/daisyworld-interface.png)
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/ModelsAndInstancesOfModels/daisyworld-interface.png">
+</p>
 
 Each time you click on the `Run` button, TerraME will automatically save the configuration you choose for such simulation in a file called `Daisyworld-instance.lua`. Only the parameters that are different from the default values are going to be stored in this file. For example, if you select value 0.3 to `empty`, it will save the following content:
 
@@ -331,9 +311,6 @@ instance:run()
 It is possible to describe the order of each argument of the model using function `interface()`, within the description of a `Model`. If this function is not implemented in the Model, the components will be distributed automatically. This function should return a table with tables composed by strings. Each position of the table describes a column for the interface. The columns contain the name of the arguments of the model. When using a named table, all its elements will be placed together within a box. For example, in the code below, the graphical interface will have two columns. The first will have attributes `mapFile`, `distFile`, and a box will the attributes of `block`. The second one will have a box with the attributes of `agents`.
 
 Two examples of models and their graphical interfaces are shown below:
-
-
-
 
 ```lua
 Sugarscape = Model{
@@ -362,8 +339,12 @@ Sugarscape = Model{
 
 Sugarscape:configure()
 ```
+
 The string value ending with `".csv"` will have a button to select a csv file stored in the computer. The two tables will be shown in separated boxes, each one with its own parameters.
 
-![sugarscape](https://github.com/TerraME/docs-terrame/raw/master/ModelsAndInstancesOfModels/sugarscape-interface.png)
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/ModelsAndInstancesOfModels/sugarscape-interface.png">
+</p>
 
 Note that the elements that do not belong to the table of `interface()` will not be shown in the graphical interface.
+
