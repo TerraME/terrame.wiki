@@ -11,8 +11,9 @@ This tutorial describes the main TerraME functionalities related to this topic.
 Some good introductions to ABM can be found in Gilbert (2007) and Gilbert and Troitzsch (2005).
 The main components and functions of the architecture for ABM that will be presented in this document are shown below.
 
-
-![amaz](https://github.com/TerraME/docs-terrame/raw/master/AgentBasedModelingWithTerraME/types-functions.png)
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/AgentBasedModelingWithTerraME/types-functions.png">
+</p>
 
 Some basic definitions related to the syntax adopted in this document are noteworthy.
 To allow a smooth reading, we use names of classes and objects in plain English, avoiding capital letters and words without space between them whenever possible (e.g. cellular space instead of CellularSpace).
@@ -49,8 +50,7 @@ In the end, we create an event to activate foo agent ten times.
 
 ```lua
 cs = CellularSpace{
-    xdim = 10,
-    ydim = 10
+    xdim = 10
 }
 
 cs:createNeighborhood{strategy = "moore"}
@@ -69,14 +69,27 @@ t = Timer{
 t:execute(10)
 ```
 
+To visualize where `singleFooAgent` is located, we can create a `Map` over `cs`:
+
+```lua
+Map{
+    target = cs,
+    strategy = "placement"
+}
+```
+
+This will produce the following output:
+
+TODO: put image here.
+
 Creating agents as presented above is simple, but it may be contraproductive when one needs to have even a small set of agents acting and interacting with each other.
 The type that represents a collection of agents with the same set of properties and temporal resolution is called `Society`.
 The constructor of a society always requires a table that contains the basic properties and function `execute()` to describe the general behavior of each instance to be created.
 This table can also have an optional function `init()`, called when the agent is created, which is useful when one wants to generate properties that have heterogeneous values within a society.
-The simplest way to create a society and its agents is by using a description of an instance and a quantity of agents to be created. Code 3 describes a non-foo society with 50 agents that look for a foo agent in the cellular space they belong. In this example, every agent will start with name “nonfoo” and a random age from a uniform random integer in the range [1, 10]. Note that if age were created outside init() then each agent would have the same age (although generated randomly from one to ten). Any other property or function can be added to non-foo agent within or outside init().
+The simplest way to create a society and its agents is by using a description of an instance and a quantity of agents to be created. Code below describes a non-foo society with 50 agents that look for a foo agent in the cellular space they belong. In this example, every agent will start with name “nonfoo” and a random age from a uniform random integer in the range [1, 10]. Note that if age were created outside init() then each agent would have the same age (although generated randomly from one to ten). Any other property or function can be added to non-foo agent within or outside init().
 
 ```lua
-nonFooAgent = Agent {
+nonFooAgent = Agent{
     name = "nonfoo",
     init = function(self)
         self.age = math.random(10)
@@ -122,20 +135,20 @@ t = Timer{
 t:execute(10)
 ```
 
-## Groups
+## Group
 
 Another basic type for agent-based models is `Group`, which is an ordered subset of a society.
 Groups are created in the same way of trajectories, except by the fact that they use societies as target instead of cellular spaces.
 A filter function returns whether an agent will belong to the group, while a sort defines the group’s traversing order.
 Groups are created independently from each other, which means that an agent may enter, leave, or belong to different groups.
-Code 5 shows an example of creating a group that selects agents that have size greater than ten.
+Code below shows an example of creating a group that selects agents that have size greater than ten.
 
 ```lua
 biggers = Group{
     target = society,
     filter = function(agent)
         return agent.size > 10
-     end
+    end
 }
 
 biggers:execute()
@@ -145,7 +158,7 @@ Groups are similar to trajectories and have properties that can facilitate using
 For example, every time a society is activated, its agents are executed in the same order they were created.
 Because of that, calling `Society:execute()` directly is only recommended when the execution order makes no difference in the simulation results.
 Whenever it may affect the results, it is better to use groups instead of societies.
-Groups can be used to establish a traversing order, such as shown in Code 6, where agents that have larger size will be executed first.
+Groups can be used to establish a traversing order, such as shown in Code below, where agents that have larger size will be executed first.
 In the code, before executing the agents a second time, the group is rebuilt, which is necessary when the attributes used in the sort functions change along the simulation and these changes need to be taken into account by the model.
 
 ```lua
@@ -161,7 +174,7 @@ biggersFirst:execute()
 ```
 
 Parameter select is optional, making possible to create a group covering the whole society to establish a new traversing order according to some rule.
-Sort is also optional, which is useful when one wants to create subsets of a society where the execution order makes difference, or when the group needs to be executed randomly by calling Group:randomize(), as shown in Code 7.
+Sort is also optional, which is useful when one wants to create subsets of a society where the execution order makes difference, or when the group needs to be executed randomly by calling Group:randomize(), as shown in Code below.
 Groups inherit all functions of society, allowing them to call functions such as Society:execute() directly, applying such functions only for the agents within the group.
 
 ```lua
@@ -176,13 +189,13 @@ males:randomize()
 males:execute()
 ```
 
-##SocialNetwork
+## SocialNetwork
 
 In addition to the connection to cells, agents can also be connected directly to other agents to represent relations such as a friendship, a marriage, or just a contact. 
 TerraME provides a class called social network to work with such connections. 
 A `SocialNetwork` is a set of agents that preferably belong to the same society.
 It can be used to represent the connections of a given agent.
-Code 8 creates the social network with two agents, john and mary.
+Code below creates a `SocialNetwork` with two agents, john and mary.
 When the social network is added to myself through addSocialNetwork(), it connects myself to john and mary.
 Note that this code does not establish any connection between john and mary.
 The second-order function forEachConnection() allows one to traverse the social network.
@@ -207,10 +220,10 @@ forEachConnection(myself, function(self, friend)
 end)
 ```
 
-Each agent can have one or more social networks attached to it.
-They are indexed as strings, having an implicit value of “1” when not specified in an Agent:addSocialNetwork() call.
+Each `Agent` can have one or more social networks attached to it.
+They are indexed as strings, having an implicit value of “1” when not specified in an `addSocialNetwork()` call.
 Therefore, whenever the modeler wants to have more than one social network per agent, it is necessary to use explicit indexes.
-Every function of TerraME that uses social networks has an optional argument to describe which index will be used, such as the second parameter of Agent:addSocialNetwork(), as shown in Code 9.
+Every function of TerraME that uses social networks has an optional argument to describe which index will be used, such as the second parameter of `addSocialNetwork()`, as shown in Code below.
 Note that `forEachConnection()` has a construction that takes three arguments instead of two, shifting the function to third argument in order to add the index before it.
 Using this strategy one can choose from a set of SocialNetworks, representing, for instance, family, friends, and colleagues.
 
@@ -242,7 +255,7 @@ The first one was presented in the last examples and is related individuals: the
 The second interpretation is related to societies.
 A social network for a society represents the overall individual social networks of its agents.
 With this in mind, TerraME provides function Society:createSocialNetwork() to create networks for each agent within a given society.
-Code 10 presents a code to create a social network where each agent has connections to five other random agents.
+Code below presents a code to create a social network where each agent has connections to five other random agents.
 Note that, after creating the SocialNetwork, the connections will not change unless explicitly defined by the modeller.
 
 ```lua
@@ -256,7 +269,7 @@ end)
 ```
 
 When it is required to build a social network between agents of different societies, it possible to use the argument target.
-Code 11 creates relations between two societies, connecting five students to each professor.
+Code below creates relations between two societies, connecting five students to each professor.
 Using symmetric true indicates that if a student is connected to a given professor than the professor will also be connected to the student, and vice-versa.
 
 ```lua
@@ -267,13 +280,13 @@ professors:createSocialNetwork{
 }
 ```
 
-##Messaging
+## Messaging
 
 TerraME has a very simple environment for exchanging messages between agents.
 It uses Lua facilities to describe the content of a message, storing them as tables.
 Function Agent:message() is the way an agent can exchange information with other agents.
 The only compulsory argument of the table is the receiver; the other ones depend on the model and can be used freely by the modeler.
-Code 12 describes a simple message, where an agent sends a message for its fellow with 100 units of money.
+Code below describes a simple message, where an agent sends a message for its fellow with 100 units of money.
 
 ```lua
 agent:message{receiver = myFellow, content = "money", value = 100}
@@ -282,7 +295,7 @@ agent:message{receiver = myFellow, content = "money", value = 100}
 This function can be called everywhere inside the description of the Agent’s behavior. For example, in 
 
 ```lua
-myagent = Agent {
+myagent = Agent{
     execute = function(self)
         forEachConnection(self, "friends", function(self, friend)
             self:message{receiver = friend, content = "beertonight"}
@@ -294,7 +307,7 @@ myagent = Agent {
 When a message is sent, the receiver gets it through an internal function called ``on_message()``, which must be implemented by the modeler in order to correctly follow up the communication.
 Usually, ``on_message()`` is implemented in the constructor of the agent, allowing all the agents within a society to have the same general behavior.
 If on_message() is not implemented for an agent that needs to receive a message then a warning will be generated by the simulation.
-Code 13 shows an example of receiving a message.
+Code below shows an example of receiving a message.
 The message is a table with several attributes.
 Every attribute created by the sender is available in this table, plus some attributes added by TerraME.
 For example, the receiver can identify who sent the message through the attribute sender.
@@ -310,7 +323,7 @@ function agent.on_message(self, message)
 end
 ```
 
-Another option is to send a message through the returning value of ``on_message()``, as shown in Code 14.
+Another option is to send a message through the returning value of ``on_message()``, as shown in code below.
 In this case, the sender will receive the answer as a result of its `Agent:message()` call, avoiding large stacks of messages when the communication involves exchanging lots of messages.
 
 ```lua
@@ -327,10 +340,10 @@ It is a string that indicates which function of the receiver will be called when
 It facilitates implementing a model where there are different behaviors for different subjects of messages.
 In TerraME, a message with subject “x” will be received by a function called “on_x”.
 As the default way of receiving messages is through “on_message”, the default subject of a message is "message".
-Code 15 presents one example of two subjects, “hello” and “goodbye”, each one with a different behavior associated.
+Code below presents one example of two subjects, “hello” and “goodbye”, each one with a different behavior associated.
 
 ```lua
-citizen = Agent {
+citizen = Agent{
     -- ...
     on_hello = function(self, message)
         self:addConnection(message.sender)
@@ -350,7 +363,7 @@ This type of message is called synchronous.
 Another option to exchange messages in TerraME is by using asynchronous messages.
 Messages sent asynchronously go to a pool within the society the agent belongs and stay there until some Society:synchronize() call.
 These messages have a temporal delay that indicates how long the message needs to wait until finally delivered.
-Code 16 shows an example of sending asynchronous messages between agents.
+Code below shows an example of sending asynchronous messages between agents.
 Note that `Society:synchronize()` is very different from `CellularSpace:synchronize()`.
 Each one has its own objective and does not affect the other.
 
@@ -365,7 +378,7 @@ society:synchronize() -- farewell
 
 Society:synchronize() has one optional argument to depict the temporal interval between the last synchronization and the current one.
 The default value is the last synchronization plus one.
-See for example Code 17, where different synchronize points are used.
+See for example Code below, where different synchronize points are used.
 
 ```lua
 paul:message{receiver = anne, delay = 1, content = "greetings"}
@@ -384,12 +397,12 @@ To link them, it is possible to put a society as the action of an event, as desc
 Every time this event is activated, the society synchronizes its messages after executing its agents, connecting the synchronization interval to the period of the event.
 
 ```lua
-t = Timer {
-    e = Event {action = soc} -- soc:execute() then soc:synchronize()
+t = Timer{
+    Event{action = soc} -- soc:execute() then soc:synchronize()
 }
 ```
 
-##Life span
+## Life span
 
 Mainly in models that do not use real world data, agents may have a life span.
 TerraME provides functions die() and reproduce() to deal with this.
@@ -397,7 +410,7 @@ Die() removes the agent from the society it belongs as well as its placement rel
 It is recommended that the agent should die at the end of its execution because this call does not stop the agent immediately.
 The other function, reproduce(), creates a new agent similar to the parent, with the same placement relations, and puts it into the same society.
 
-Code 19 shows part of the source code of the well-known predator-prey model.
+Code below shows part of the source code of the well-known predator-prey model.
 In this model, there are two types of agents, predators and preys, which belong to two different societies.
 Preys feed grass, while predators feed preys.
 Each predator kills at most one prey each time it is executed.
@@ -409,18 +422,18 @@ In this code, both have a common set of actions that are implemented within a si
 There is no problem on calling `Agent:die()` to agents in other societies, as in the predator-prey example.
 However, it is not recommended to kill another agent that is scheduled to execute in the same `Event` of the current execution of an agent (e.g. when they share the same society).
 In this case it is better to have a third entity to work as a mediator.
-Code 20 shows one example where a mediator called master manages the agents that need to be removed from the simulation.
+Code below shows one example where a mediator called master manages the agents that need to be removed from the simulation.
 It gets messages with the target agents and stores them in a group.
 After the society executes, the master removes the agents in the list, ensuring that each predator that is alive will have the opportunity to be executed in each time step.
 
-##Database Access
+## Database Access
 
 Societies can be retrieved from external sources, instead of being built from scratch along the simulation.
 Any data set can be materialized as a Society, in such a way that each entity of the given set will produce an agent.
-For example, suppose that a database contains a layer of polygons representing the farms of a given region, as shown in Figure 2.
+For example, suppose that a database contains a layer of polygons representing the farms of a given region, as shown below.
 
 Using this database, we can build a society describing where the data is stored (dbms, database, user and layer) and an instance to describe the overall behavior of its agents.
-Code 21 shows an example of loading a society from a database.
+Code below shows an example of loading a society from a database.
 For each polygon of the layer santarem, an Agent will be created with the attributes of the polygon plus the attributes and functions defined by the instance farmer.
 
 ```lua
@@ -429,11 +442,7 @@ farmer = Agent{
 }
 
 soc = Society{
-    instance = farmer,
-    database = "amazonia",
-    dbms = "mysql",
-    user = "andrade",
-    layer = "santarem"
+    file = "santarem.shp"
 }
 
 soc:execute()
@@ -443,10 +452,10 @@ In the case where the external source is a geospatial database, the relations wi
 To accomplish that, the modeler needs to execute the necessary algorithms to create the graph with the specific operations and save the results.
 Examples of operations related to each of the four possible types of relations are depicted in Table 1.
 They are:
-agent→cell: A layer of polygons representing farms can be connected to a layer of squared cells to represent the minimum spatial partitions where the agent, a farmer, can take its land change decisions. Each farm can be connected to the cells whose overlay is more than half the cell.
-cell→agent: A set of cells can be connected to a set of points, representing the locations of human beings, according to the result of the within predicate.
-cell→cell: A cellular space can have its cells connected to those within a given traveling time radius, considering different velocities of each road.
-agent→agent: Factories represented as points can be connected to those within a given distance radius that depends on some property of the agents.
+ * **agent→cell**: A layer of polygons representing farms can be connected to a layer of squared cells to represent the minimum spatial partitions where the agent, a farmer, can take its land change decisions. Each farm can be connected to the cells whose overlay is more than half the cell.
+ * **cell→agent**: A set of cells can be connected to a set of points, representing the locations of human beings, according to the result of the within predicate.
+ * **cell→cell**: A cellular space can have its cells connected to those within a given traveling time radius, considering different velocities of each road.
+ * **agent→agent**: Factories represented as points can be connected to those within a given distance radius that depends on some property of the agents.
 
 ![amaz](https://github.com/TerraME/docs-terrame/raw/master/AgentBasedModelingWithTerraME/relations.png)
 
@@ -461,7 +470,7 @@ Filling the whole space with the results of the queries commonly requires more t
 However, once the data is already in the database, the simulation runs faster because there is no need to maintain a connection to a geographic database to perform the same queries repeatedly.
 Depending on the application, it can even be considered an advantage, once repeating simulations is a common procedure for studying the overall behavior of a model.
 Reading relations that involve a single society can be performed directly trough `Society:loadSocialNetwork()`.
-When reading from a society loaded from a database, it is possible to load the relations simply by passing the id of the GPM in the database, as shown in Code 22.
+When reading from a society loaded from a database, it is possible to load the relations simply by passing the id of the GPM in the database, as shown in code below.
 Loading relations from a database is safer because verifying whether the correct collection of objects is being used is in charge of TerraME.
 Otherwise, it will be up to the modeler.
 
@@ -469,11 +478,11 @@ Otherwise, it will be up to the modeler.
 soc:loadSocialNetwork{file = "myfile.gal"}
 ```
 
-To create relations involving a society and another set, be it a society or a cellular space, it is necessary to instantiate an `Environment` previously.
+To create relations involving a `Society` and another set, be it a `Society` or a `CellularSpace`, it is necessary to instantiate an `Environment` previously.
 Two functions can then be used to retrieve the relations: `Environment:loadPlacement()` and `Environment:loadSocialNetwork()`.
 The first one establishes relations between a society and a cellular space, while the latter loads relations between two societies.
 The same rules are applied to manipulate relations created from these two functions or from scratch.
-Take as example the Society presented in Code 21, a layer of cells of Figure 3 stored in the same database, and a file with a GPM storing the relations between the society and the cells, indicating which farm each cell belongs.
+Take as example the `Society` presented in Code 21, a layer of cells of Figure 3 stored in the same database, and a file with a GPM storing the relations between the society and the cells, indicating which farm each cell belongs.
 Code 23 describes an example of how to load the connections between the agents and the cells.
 In this example, each agent chooses a random cell it owns and changes its cover to pasture.
 
@@ -498,7 +507,7 @@ forEachAgent(nonFooSociety, function(agent)
 end)
 ```
 
-##Multiple Placement
+## Multiple Placement
 
 Placement is usually related to the physical location of an agent.
 However, it is possible that an agent needs to be connected to cells by multiple reasons.
@@ -507,7 +516,7 @@ Therefore it might be necessary for an agent to be connected to multiple cells a
 For example, one agent can be physically in a cell, live in a house located in a second cell, and work in a building within a third cell.
 The basic way of using placement functions in TerraME allows the modeler to work with one type of placement, but each function that deals with placement has an optional argument that names the relation to be used.
 For example, function createPlacement has another argument with its name.
-Code 25 creates two placements: a renting relation is instantiated without any agent (void) and a workplace filled with one random cell for each element.
+Code below creates two placements: a renting relation is instantiated without any agent (void) and a workplace filled with one random cell for each element.
 
 ```lua
 env = Environment{cellspace, society}
@@ -516,7 +525,7 @@ env:createPlacement{strategy = "random", name = "workplace"}
 env:createPlacement{strategy = "void", name = "renting"}
 ```
 
-Code 26 describes how to change relations in these placements. In this sense, calling enter(), move(), or leave() changes the relation of a given placement, keeping the other placements unchanged.
+Code below describes how to change relations in these placements. In this sense, calling enter(), move(), or leave() changes the relation of a given placement, keeping the other placements unchanged.
 
 ```lua
 agent:enter(onecell, "renting")      -- choose a house to live
@@ -531,7 +540,7 @@ This kind of situation can always be implemented with bidirected relations, but 
 Internally, TerraME uses groups and trajectories to store these relations.
 Each placement has an index, which must be a name different from any other attribute of the agents and cells it is going to be related.
 As default, placement relations are stored in a variable called `"placement"`, with object `agent.cells` (`cell.agents`) being a pointer to `agent.placement.cells` (`cell.placement.agents`) to allow using forEach functions directly.
-Other placement relations do not have this facility, requiring to be traversed manually, as presented in Code 26.
+Other placement relations do not have this facility, requiring to be traversed manually, as presented in code below.
 
 ```lua
 myPlacementFunction = function(cell)
@@ -558,7 +567,7 @@ forEachAgent(society, function(agent)
 end
 ```
 
-##Indirect Relations
+## Indirect Relations
 
 The common way to store relations in TerraME is by using a direct connection between objects.
 This strategy was used in all the previous examples.
@@ -569,7 +578,7 @@ Sometimes it is preferable to spend more processing time to save memory, being a
 To overcome this hurdle, TerraME allows the modeler to create relations which are computed dynamically and do not require memory to be stored explicitly along the simulation.
 Take for instance a social network where a given agent is connected to each other agent that belong to the neighbor cells of the agent’s current cell.
 It is never efficient to store this relation explicitly as long as the agents relocate frequently.
-Code 28 describes how to create an indirect relation to compute such relation.
+Code below describes how to create an indirect relation to compute such relation.
 Function `Agent:addSocialNetwork()` can get social networks or functions that return social networks as argument.
 Although they are quite different from static relations, once the criteria that creates them is established, they can be used transparently by the modeler, as if they were static relations, for instance to execute `forEachConnection()`.
 
@@ -608,7 +617,7 @@ forEachConnection(agent, "byneighbor", function(agent, other)
 end)
 ```
 
-##References
+## References
 
 N. Gilbert (2007). Agent-Based Models (Quantitative Applications in the Social Sciences). 153. SAGE Publications.
 
