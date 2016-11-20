@@ -1,3 +1,5 @@
+**This document is under development.**
+
 # Advanced Functionalities
 
 This tutorial describes advanced features for the basic TerraME types.
