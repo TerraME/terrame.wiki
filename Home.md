@@ -8,12 +8,12 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
   * [[Models|Introduction#Model]]
 
 * [[Creating and Filling Cellular Spaces in TerraME|Fill]]
-  * [[Project|Introduction#Project]]
-  * [[Layer|Introduction#Layer]]
-  * [[CellularSpace|Introduction#Cellular]]
-  * [[Fill|Introduction#Fill]]
-  * [[Visualising|Introduction#Visualising]]
-  * [[Documentation|Introduction#Documentation]]
+  * [[Project|Fill#Project]]
+  * [[Layer|Fill#Layer]]
+  * [[CellularSpace|Fill#Cellular]]
+  * [[Fill|Fill#Fill]]
+  * [[Visualising|Fill#Visualising]]
+  * [[Documentation|Fill#Documentation]]
 
 * [[Agent-based Modeling in TerraME|ABM]]
 
