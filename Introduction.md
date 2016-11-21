@@ -17,6 +17,7 @@ Gibson et al. (2000), Kok and Veldkamp (2001), Parker (2001), and Verburg et al.
 Some scripts described in the next sections are presented in parts. 
 A full version can be found [here](https://github.com/TerraME/docs-terrame/tree/master/AnIntroductionToTerraME/scripts).
 
+<a name='Framework'/>
 ## TerraME Framework
 
 The TerraME development framework is presented below. It consists of the following parts:
@@ -31,6 +32,7 @@ As an introduction to Lua language focused on TerraME modelers, see [Lua for Ter
 <img src="https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/framework.png">
 </p>
 
+<a name='Types'/>
 ## Basic Types and Functions
 
 TerraME has a set of concepts to facilitate modeling.
@@ -396,6 +398,7 @@ timer = Timer{
 timer:run(20)
 ```
 
+<a name='Model'/>
 ## Model
 
 [`Model`](http://www.terrame.org/packages/doc/base/doc/files/Model.html) 
@@ -664,4 +667,3 @@ Verburg, P., P. Schot, et al. (2004). "Land use change modeling: current practic
 
 Wesseling, C. G., D. Karssenberg, et al. (1996). "Integrating dynamic environmental models in GIS:
 the development of a Dynamic Modelling language." Transactions in GIS 1: 40-48.
-
