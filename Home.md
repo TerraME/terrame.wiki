@@ -15,6 +15,8 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
   * [[Visualising|Fill#Visualising]]
   * [[Documentation|Fill#Documentation]]
 
+* [[Modeling Paradigms|Paradigms]]
+
 * [[Agent-based Modeling in TerraME|ABM]]
 
 * [[Map Algebra Operations|MapAlgebra]]
