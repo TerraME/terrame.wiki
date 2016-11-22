@@ -221,7 +221,7 @@ Under Mac and Linux, such colors are automatic in the terminal. Under Windows, y
 A configuration file can be used as optional argument, in the following way:
 
 ```
-terrame -package pkg -test test-file.lua
+terrame [-color] -package pkg -test test-file.lua
 ```
 
 The tool to test packages executes the following verifications:
@@ -237,6 +237,15 @@ The tool to test packages executes the following verifications:
 9. Check if all functions of the source code have at least one test.
 10. Check if every `assert` was executed at least once. It is possible to ignore this verification for specific asserts by adding the word `SKIP` within a comment in such line. All `asserts` within comments must also have `SKIP` to be ignored, as it is understood that in principle asserts should not be commented.
 11. Check if all examples execute correctly. A package must have at least one example to be validated.
+
+<a name='Check'/>
+##Source code verification
+
+Some minor problems in the source code cannot be verified using test functionalities. For example, when one declares a variable and does not use it. As Lua is an interpreted language, it might be possible that the user declared a variable with a name and is using it with a different name, which might produce an error. TerraME allows a package to be verified to find this kind of bug. To execute this functionality just run:
+
+```
+terrame [-color] -package pkg -check
+```
 
 <a name='Documentation'/>
 ##Documentation
@@ -527,7 +536,7 @@ The `<text>` describes the example. This argument does not require the `---` in 
 The command to build the documentation of a package is:
 
 ```
-terrame -package pkg -doc
+terrame [-color] -package pkg -doc
 ```
 If package `pkg` is installed then TerraME builds its documentation. If not, then TerraME checks if there is a local directory with this name storing the package. 
 The tool to build the documentation executes the following verifications:
@@ -555,7 +564,7 @@ TerraME will automatically create a directory `doc` in the respective package an
 To build a package, we need to use the option -build:
 
 ```
-terrame -package <pkg> -build <config> [-clean]
+terrame [-color] -package <pkg> -build <config> [-clean]
 ```
 
 If package `pkg` is installed then TerraME builds the package. If not, then TerraME checks if there is a local directory with this name storing the package. When `-build` is executed, TerraME will first check if the directory contains the required information, then it builds the documentation, executes all the tests, and finally creates  a zip file with the content of the package.
