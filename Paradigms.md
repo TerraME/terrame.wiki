@@ -1,7 +1,5 @@
 # Modeling Paradigms
 
-**This document is under development.**
-
 _This tutorial is an updated version of the original tutorial described in Andrade et al. (2015)._
 
 A model is generally understood as a purposeful and simplified representation of some system or any other aspect of the real world (Starfield et al., 1993). There are many types of models, including, among others, verbal, mathematical, and graphical representations. Building models is a well-known way of improving our understanding of the world.
@@ -299,7 +297,7 @@ To connect the agents to the cells we need an `Environment`, which aggregates sp
         model.env:createPlacement()
 ```
 
-Before running the simulation we need to define a `Map` and a `Chart`, one to see the spatial distribution of agents and the other to see the amount of agents, respectively.When a `Map` observes a function instead of a value, it shows the output of the function. A `Chart` over a `Society` as default observes the number of agents along the simulation.
+Before running the simulation we need to define a `Map` and a `Chart`, one to see the spatial distribution of agents and the other to see the amount of agents, respectively. When a `Map` observes a function instead of a value, it shows the output of the function in each `Cell` . A `Chart` over a `Society` as default observes the number of agents along the simulation.
 
 ```lua
         model.map = Map{
@@ -314,7 +312,7 @@ Before running the simulation we need to define a `Map` and a `Chart`, one to se
         }
 ```
 
-Then we declare a `Timer` to execute the `Society`. When the `action` of an `Event` is a `Society`, it executes all its agents. We also need to events to update `map` and `chart`.
+Then we declare a `Timer` to execute the `Society`. When the `action` of an `Event` is a `Society`, it executes all its agents. We also need two events to update `map` and `chart`.
 
 ```lua
         model.timer = Timer{
@@ -328,7 +326,7 @@ Then we declare a `Timer` to execute the `Society`. When the `action` of an `Eve
 GrowingSociety:run()
 ```
 
-The evolution of the simulation is quite simple, with the spatial distribution of agents along the simulation shown in Figure below. Empty cells are drawn as white and occupied ones as black. As the agents can move randomly, there is always a heterogeneous distribution of agents around the areas where the first agents occupied in the beginning of the simulation. If the agents did not move, the simulation would produce a continuous patch of agents. We can see that if we simulate for more a couple of time steps the population will fill all available cells, reaching a stable state where nobody can reproduce or move.
+The evolution of the simulation is quite simple, with the spatial distribution of agents along the simulation shown below. As agents can move randomly, there is always a heterogeneous distribution of agents around the areas where the first agents were placed in the beginning of the simulation. We can see that if we simulate for more a couple of time steps the population will fill all available cells, reaching a stable state where nobody can reproduce or move.
 
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/Paradigms/growing-society.png">
@@ -340,7 +338,9 @@ Although very simple, this model generates an emergent behavior. Figure below su
 <img src="https://github.com/TerraME/docs-terrame/raw/master/Paradigms/growingsociety-chart.png" width="450">
 </p>
 
-This model is non-deterministic, which means that every time it is simulated it will produce different outcomes. In this situation, it is always interesting to repeat the simulation and perform statistical analysis about the stability of the results. Despite its randomness, running this model different times will produce similar outcomes. Agent-based modeling has no limits in terms of what can be represented. Agents can represent any autonomous decision making entity. They can have a complex internal representation, message passing strategies, belong to social networks, and have multiple placements, among other capabilities. TerraME has functionalities to deal with all these challenges.
+This model is non-deterministic, which means that every time it is simulated it will produce a different outcome. In this situation, it is always interesting to repeat the simulation and perform statistical analysis about the stability of the results. Despite its randomness, running this model different times will produce similar outcomes.
+
+Agent-based modeling has no limits in terms of what can be represented. Agents can be any autonomous decision making entity. They can have a complex internal representation, message passing strategies, belong to social networks, and have multiple placements, among other capabilities. TerraME has functionalities to deal with all these challenges.
 
 More examples related to Agent-Based Modeling in TerraME can be found in package [_logo_](http://www.terrame.org/packages/doc/logo/doc/files/models.html).
 
