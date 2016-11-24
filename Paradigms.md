@@ -82,7 +82,7 @@ The last concepts needed in this model are `Event` and `Timer`. `Event` is a tim
             Event{action = model.chart}
         }
     end -- init()
-} -- Model
+} -- Tub
 ```
 
 To run the simulation we can just call:
@@ -205,8 +205,8 @@ Finally, we need to define a `Timer` with three `Events` to simulate the model. 
             Event{action = model.chart},
             Event{action = model.map}
         }
-    end
-}
+    end -- init()
+} -- Fire
 
 Fire:run()
 ```
@@ -229,9 +229,7 @@ More examples related to Cellular Automata in TerraME can be found in package [_
 
 ## Population growth
 
-In the last model of this tutorial we investigate a model of population growth that explicitly represents individuals through an agent-based model. In this model, agents can move freely in space and reproduce. The idea is to see how one can describe an agent-based model and investigate whether a very simple model can produce an emergent behaviour.
-
-The central concept in TerraME to work with Agent-based modeling is the idea of Agent. It is an autonomous individual that can have a set of attributes, relations with other agents as well as with spatial partitions, and autonomy to take decisions. The agent in the population growth model has a single function execute that describes its behavior, as shown in Code below. First, it selects a random `Cell` from the neighborhood of its current `Cell`. If such `Cell` is empty, then with 30% of probability it reproduces and puts its child there. Then it gets another random `Cell` and moves to there if it is empty, leaving the previous `Cell` empty. Note that if the agent is surrounded by other agents it cannot take any action.
+In the last model of this tutorial we investigate a model of population growth that explicitly represents individuals through an agent-based model. In this model, agents can move freely in space and reproduce. The idea is to see how one can describe an agent-based model and investigate whether a very simple model can produce an emergent behaviour. This model has three parameters: `quantity`, representing the amount of agents in the beginning of the simulation, `dim`, describing the spatial dimensions, and `finalTime`.
 
 ```lua
 GrowingSociety = Model{
@@ -239,6 +237,8 @@ GrowingSociety = Model{
     dim = 100,
     finalTime = 120,
 ```
+
+The central concept in TerraME to work with ABM is the idea of `Agent`. It is an autonomous individual that can have a set of attributes, relations with other agents as well as with spatial partitions, and autonomy to take decisions. The `Agent` in the population growth model has a single function execute that describes its behavior, as shown in the code below. First, it selects a random `Cell` from the neighborhood of its current `Cell` using `sample` over the `Neighborhood` of its current `Cell` (`getCell():getNeighborhood()`). If such `Cell` is empty, then with 30% of probability it reproduces and puts its child there. Then it gets another random neighbor `Cell` and moves to there if it is empty, leaving the previous `Cell` empty. Note that if the `Agent` is surrounded by other agents it cannot take any action.
 
 ```lua
     init = function(model)
@@ -258,7 +258,7 @@ GrowingSociety = Model{
         }
 ```
 
-The next step of the population growth model is to define a Society of agents. It is a set of agents with the same general behavior and attributes. This society will have ten agents and an instance describing the overall behavior of its agents, which is the agent that we have just defined. Every time an `Agent` inside a `Society` reproduces, the newborn will be automatically added to the same `Society` of its parent.
+The next step of the population growth model is to define a `Society` of agents. It is a set of agents with the same general behavior and attributes. This `Society` will have ten agents and an `instance` describing the overall behavior of its agents, which is the `Agent` that we have just defined. Every time an `Agent` inside a `Society` reproduces, the newborn will be automatically added to the same `Society` of its parent.
 
 ```lua
         model.soc = Society{
@@ -267,7 +267,7 @@ The next step of the population growth model is to define a Society of agents. I
         }
 ```
 
-The ten agents will be placed in a 100x100 `CellularSpace` with a Moore neighborhood, connecting a `Cell` to its eight surrounding cells. To connect the agents to the cells we need an `Environment`, which aggregates space and behavior. In this model, we will create a random placement of agents with at most one `Agent` per `Cell`, as shown in the Code below.
+The ten agents will be placed in a 100x100 `CellularSpace` with a Moore neighborhood, connecting a `Cell` to its eight surrounding cells. The `CellularSpace` also has an `instance`, which is a `Cell` with a function called `state`. It returns `"full"` if there is an `Agent` inside of it. Otherwise it returns `"empty"`. This function will be used to create a `Map`.
 
 ```lua
         model.cell = Cell{
@@ -288,6 +288,7 @@ The ten agents will be placed in a 100x100 `CellularSpace` with a Moore neighbor
         model.cs:createNeighborhood()
 ```
 
+To connect the agents to the cells we need an `Environment`, which aggregates space and behavior. In this model, we will create a random placement of agents with at most one `Agent` per `Cell`, as shown in the code below.
 
 ```lua
         model.env = Environment{
@@ -298,7 +299,7 @@ The ten agents will be placed in a 100x100 `CellularSpace` with a Moore neighbor
         model.env:createPlacement()
 ```
 
-Before running the simulation we need to define a `Map` and a `Chart`, one to see the spatial distribution of agents and the other to see the amount of agents, respectively. Then a `Timer` is declared to execute the `Society`. When the `action` of an `Event` is a `Society`, and not a `function` as in the other examples, the `Event` executes all its agents. We also need to events to activate `map` and `chart`. Code below describes this part of the source code.
+Before running the simulation we need to define a `Map` and a `Chart`, one to see the spatial distribution of agents and the other to see the amount of agents, respectively.When a `Map` observes a function instead of a value, it shows the output of the function. A `Chart` over a `Society` as default observes the number of agents along the simulation.
 
 ```lua
         model.map = Map{
@@ -313,14 +314,16 @@ Before running the simulation we need to define a `Map` and a `Chart`, one to se
         }
 ```
 
+Then we declare a `Timer` to execute the `Society`. When the `action` of an `Event` is a `Society`, it executes all its agents. We also need to events to update `map` and `chart`.
+
 ```lua
         model.timer = Timer{
             Event{action = model.soc},
             Event{action = model.map},
             Event{action = model.chart}
         }
-    end
-}
+    end -- init()
+} -- GrowingSociety
 
 GrowingSociety:run()
 ```
