@@ -132,8 +132,8 @@ The implementation of the model starts with a definition of a `Model`, as presen
 
 ```lua
 Fire = Model{
-    finalTime = 100,
-    dim = 60,
+    finalTime = 50,
+    dim = 50,
 ```
 
 Function `init` must then initialize a `Cell` that describes the attributes and functions of each spatial partition.
@@ -147,11 +147,11 @@ Each `Cell` will initially have an attribute called `state` with value `"forest"
                 if cell.past.state == "burning" then
                     cell.state = "burned"
                 elseif cell.past.state == "forest" then
-                    local burning = countNeighbors(cell, "burning")
-
-                    if burning > 0 then
-                        cell.state = "burning"
-                    end
+                    forEachNeighbor(cell, function(_, neigh)
+                        if neigh.past.state == "burning" then
+                            cell.state = "burning"
+                        end
+                    end)
                 end
             end
         }
@@ -200,10 +200,14 @@ Finally, we need to define a `Timer` with three `Events` to simulate the model. 
         }
     end
 }
+
+Fire:run()
 ```
 
-Figure below shows the output of the simulation in three different times. On the left, the image describes the beginning of the simulation, when there is only one burning `Cell`. It is chosen randomly, which makes different simulations to start burning in a different `Cell`. In
-the middle, we have the simulation after ten time steps, where the burning cells produce a square with burned cells inside. The square grows symmetrically in the four directions based on the initial burning cell. In the right, we have the final state of the simulation. Note that executing the simulation until time 50 will not be enough to burn all the cells. If we simulate a couple more steps, the forest will still burn, but as we configured the simulation to stop in time 50 this was the final state. As the `Cellularspace` has 50x50 cells, the simulation will never burn all the cells in 50 steps, even if the fire starts in one of the four cells in the middle of the cellular space. To guarantee that all the cells will be burned we would need to run the simulation with at least 99 steps.
+Figure below shows the output of the simulation in three different times. On the left, the image describes the beginning of the simulation, when there is only one burning `Cell`. As it is chosen randomly, different simulations will start with a different burning `Cell`. In
+the middle, we have the simulation after ten time steps, where the burning cells produce a square with burned cells inside. The square grows symmetrically in the four directions based on the initial burning `Cell`. In the right, we have the final state of the simulation. Note that executing the simulation until time 50 will not be enough to burn all the cells. If we simulate a couple more steps, the forest will still burn, but as we configured the simulation to stop in time 50 this was the final state. As the `Cellularspace` has 50x50 cells, the simulation will never burn all the cells in 50 steps, even if the fire starts in one of the four cells in the middle of the cellular space. To guarantee that all the cells will be burned we would need to run the simulation with at least 99 steps.
+
+![](https://github.com/TerraME/docs-terrame/raw/master/Paradigms/fire.png)
 
 CA is useful when one wants to model continuous processes that take place in a given region under study. It is used to study environmental processes such as hydrology, vegetation dynamics, as well as human processes, such as deforestation or urban growth. TerraME also has functionalities to model complex CA. Some of them are database interface, creating cellular spaces stored in external sources, visualization of different attributes at the same time, and strategies to create complex neighbourhoods.
 
