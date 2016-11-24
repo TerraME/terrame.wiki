@@ -93,7 +93,9 @@ Tub:run()
 
 Figure below shows the output of a simulation. In the end, the amount of water in the tub is zero as five gallons of water are removed from the tub each time step.
 
-![](https://github.com/TerraME/docs-terrame/raw/master/Paradigms/tub.png)
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/Paradigms/tub.png" width="450">
+</p>
 
 Note that, if we run the model until a time greater than eight, the simulation would produce a physically inconsistent output. As it keeps removing water out of the tub, the simulation will produce negative amounts of water. Therefore, this `Model` is correct as long as we simulate it to a time equal or less than the initial amount of water divided by the flow. Semantic problems such as this one are always up to the modeler, as the toolkit cannot identify them.
 
@@ -105,7 +107,9 @@ instance = Tub{
 instance:run()
 ```
 
-![](https://github.com/TerraME/docs-terrame/raw/master/Paradigms/tub-12.png)
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/Paradigms/tub-12.png" width="450">
+</p>
 
 Executing the water in the tub gives the impression that time is continuous, as th `Chart` plots a line. However, in TerraME events are executed in discrete time steps. The default periodicity of each `Event` is one, therefore it removes five gallons of water from the tub at once in each time step. We can see this clearly if we reduce the observation event to a period of 0.1, which means that it will occur ten times before water is taken out from the tub. Code below describes the new `Timer`.
 
@@ -118,7 +122,9 @@ Executing the water in the tub gives the impression that time is continuous, as 
 
 This new implementation has the same simple behavior of the previous one, but it has a different outcome, as shown in Figure below. Instead of having a straight line that could be thought as a continuous simulation, now we have what really happens in the simulation. As the observation time is more frequent than the behavior of the model, it will observe a couple of times the same amount of water before it flows out from the tub. This is a property of discrete event simulators that needs to be taken into account when developing any model. Each model has a temporal scale that should be defined a priori. In theoretical models it is possible to reduce the time scale by reducing the frequency of the events and the amount of flows. Models that use data usually have their temporal scale constrained by the frequency of data acquisition. In any case, one should never observe the model more frequently than it changes because it will not produce any new output.
 
-![](https://github.com/TerraME/docs-terrame/raw/master/Paradigms/tub-period.png)
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/Paradigms/tub-period.png" width="450">
+</p>
 
 By using the idea of a system composed by stocks and flows, it is possible to develop models that can produce complex behaviors. Flows can connect different stocks as well as a stock to itself to generate feedback loops, which is the main source of complexity in systems. TerraME also has other functionalities to deal with system dynamics such as events that have different initial times and observation of different attributes of a cell at the same time.
 
