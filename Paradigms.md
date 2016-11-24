@@ -144,7 +144,7 @@ Fire = Model{
 ```
 
 Function `init` must then initialize a `Cell` that describes the attributes and functions of each spatial partition.
-Each `Cell` will initially have an attribute called `state` with value `"forest"`. It also has an `execute` function to describe the behavior of the `Cell` in each time step, implementing the transition rules of the automaton. In this function, the `Cell` verifies its internal state. In the case of being `"forest"`, it needs to check whether any neighbor is `"burning"`. It uses a second order function to transverse its `Neighborhood`. A second order function is a function that takes another function as argument. This function takes the cell itself and a neighbor cell and is executed for each of its neighbors. If any of the neighbor cells has a burning `state` then the `Cell` also becomes `"burning"`. Otherwise, if the `state` of the `Cell` is burning then it becomes `"burned"`. If the state is `"burned"` it will not change, therefore this situation is not described in the source code.
+Each `Cell` will initially have an attribute called `state` with value `"forest"`. It also has an `execute` function to describe the behavior of the `Cell` in each time step, implementing the transition rules of the automaton. In this function, the `Cell` verifies its internal state. In the case of being `"forest"`, it needs to check whether any neighbor is `"burning"`. It uses a second order function called `forEachNeighbor` to transverse its `Neighborhood`. A second order function is a function that takes another function as argument. This function takes the `Cell` itself and a neighbor `Cell` and is executed for each of its neighbors. If any of the neighbor cells has a burning `state` then the `Cell` also becomes `"burning"`. Otherwise, if the `state` of the `Cell` is burning then it becomes `"burned"`. If the state is `"burned"` it will not change, therefore this situation is not described in the source code.
 
 ```lua
     init = function(model)
@@ -164,9 +164,9 @@ Each `Cell` will initially have an attribute called `state` with value `"forest"
         }
 ```
 
-An important point in the description of `execute` is the attribute `past`. In a CA, the process takes place in parallel in space. In this sense, the changes in the state of the a cell cannot affect the state of another cell in the same time step. Because of this, we need to work with two copies of the cells, one storing the present state and the other storing the past state. TerraME allows cells to have the attribute named past with the attributes of the cell in the previous time step. The methodology to implement a CA is then to read only from the past and write into the present. Therefore, every line that has an if uses past, while the lines that update states do not.
+An important point in the description of `execute` is the attribute `past`. In a CA, the process takes place in parallel in space. In this sense, the changes in the state of the a `Cell` cannot affect the state of another `Cell` in the same time step. Because of this, we need to work with two copies of the cells, one storing the present state and the other storing the past state. TerraME allows cells to have the attribute named past with the attributes of the `Cell` in the previous time step. The methodology to implement a CA is then to read only from the past and write into the present. Therefore, every line that has an `if` uses `past`, while the lines that update states do not.
 
-The next step to implement the model is to define the whole space. In TerraME, we use a `CellularSpace` to represent the forest. It is a set of cells representing a spatial region under study, created from a `Cell` and a description of its x and y dimensions, as shown in the code below. In the code, world is a `CellularSpace` with 2,500 cells initially with state forest. Any `CellularSpace` can have a `Neighborhood`, a set of cells defining the proximity relations of a given `Cell`. World will have a von Neumann `Neighborhood`, connecting each `Cell` to its four touching neighbors. The final step to build the initial state of the forest is to initialize one random cell with burning state to start the fire, as shown in the last line.
+The next step to implement the model is to define the whole space. In TerraME, we use a `CellularSpace` to represent the forest. It is a set of cells representing a spatial region under study, created from a `Cell` and a description of its x and y dimensions, as shown in the code below. In the code, world is a `CellularSpace` with 2,500 cells initially with state forest. Any `CellularSpace` can have a `Neighborhood`, a set of cells defining the proximity relations of a given `Cell`. The `CellularSpace` will have a von Neumann `Neighborhood`, connecting each `Cell` to its four touching neighbors. The final step to build the initial state of the forest is to initialize one random `Cell` with burning state to start the fire, as shown in the last line.
 
 ```lua
         model.cs = CellularSpace{
@@ -174,12 +174,12 @@ The next step to implement the model is to define the whole space. In TerraME, w
             instance = model.cell,
         }
 
-        model.cs:sample().state = "burning"
         model.cs:createNeighborhood{strategy = "vonneumann"}
+        model.cs:sample().state = "burning"
 ```
 
 To plot the amount of cells in each state, we need to create a `Chart`. We can `select` attribute `state` and plot some of its values (`"forest"`, `"burning"`, and `"burned"`, in the code below).
-To visualize the spatial distribution of cells, we need to define a `Map`. We will paint forest as green, burning as red, and burned as brown.
+To visualize the spatial distribution of cells, we need to define a `Map`. In both `Chart` and `Map` we will paint `"forest"` as green, `"burning"` as red, and `"burned"` as brown.
 
 ```lua
         model.chart = Chart{
@@ -197,7 +197,7 @@ To visualize the spatial distribution of cells, we need to define a `Map`. We wi
         }
 ```
 
-Finally, we need to define a `Timer` with three `Events` to simulate the model. The first one synchronizes the `CellularSpace`, copying the current attribute values to the past, and then calls `execute` for each of its `Cells` to spread the fire. The second one updates the `Chart` and the third one updates the `Map`. The source code is depicted below.
+Finally, we need to define a `Timer` with three `Events` to simulate the model. The first one synchronizes the `CellularSpace`, copying the current attribute values to the past, and then calls `execute` for each of its `Cells` to spread the fire. The second one updates the `Chart` and the third one updates the `Map`.
 
 ```lua
         model.timer = Timer{
