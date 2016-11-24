@@ -235,18 +235,25 @@ The central concept in TerraME to work with Agent-based modeling is the idea of 
 
 ```lua
 GrowingSociety = Model{
-    quantity = 1,
-    dim = 20,
-    finalTime = 60,
+    quantity = 10,
+    dim = 100,
+    finalTime = 120,
+```
+
+```lua
     init = function(model)
         model.agent = Agent{
-            execute = function(agent)
-                if Random():number() < 0.2 then
-                    local child = agent:reproduce()
-					child:enter()
+            execute = function(self)
+                local cell = self:getCell():getNeighborhood():sample()
+                if cell:isEmpty() and Random():number() < 0.3 then
+                    local child = self:reproduce()
+                    child:move(cell)
                 end
 
-                agent:walk()
+                cell = self:getCell():getNeighborhood():sample()
+                if cell:isEmpty() then
+                    self:move(cell)
+                end
             end
         }
 ```
@@ -263,13 +270,26 @@ The next step of the population growth model is to define a Society of agents. I
 The ten agents will be placed in a 100x100 `CellularSpace` with a Moore neighborhood, connecting a `Cell` to its eight surrounding cells. To connect the agents to the cells we need an `Environment`, which aggregates space and behavior. In this model, we will create a random placement of agents with at most one `Agent` per `Cell`, as shown in the Code below.
 
 ```lua
+        model.cell = Cell{
+            state = function(self)
+                if self:isEmpty() then
+                    return "empty"
+                else
+                    return "full"
+                end
+            end
+        }
+
         model.cs = CellularSpace{
-            xdim = model.dim
+            xdim = model.dim,
+            instance = model.cell
         }
 
         model.cs:createNeighborhood()
+```
 
 
+```lua
         model.env = Environment{
             model.cs,
             model.soc
@@ -282,26 +302,40 @@ Before running the simulation we need to define a `Map` and a `Chart`, one to se
 
 ```lua
         model.map = Map{
-            target = model.soc,
-            background = "green",
-            symbol = "turtle"
+            target = model.cs,
+            select = "state",
+            value = {"full", "empty"},
+            color = {"black", "white"}
         }
 
         model.chart = Chart{
             target = model.soc
         }
+```
 
+```lua
         model.timer = Timer{
             Event{action = model.soc},
-            Event{action = model.map}
+            Event{action = model.map},
+            Event{action = model.chart}
         }
     end
 }
+
+GrowingSociety:run()
 ```
 
 The evolution of the simulation is quite simple, with the spatial distribution of agents along the simulation shown in Figure below. Empty cells are drawn as white and occupied ones as black. As the agents can move randomly, there is always a heterogeneous distribution of agents around the areas where the first agents occupied in the beginning of the simulation. If the agents did not move, the simulation would produce a continuous patch of agents. We can see that if we simulate for more a couple of time steps the population will fill all available cells, reaching a stable state where nobody can reproduce or move.
 
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/Paradigms/growing-society.png">
+</p>
+
 Although very simple, this model generates an emergent behavior. Figure below summarizes the amount of agents along the simulation. We can see that the population grows according to a logistic curve. In the beginning, it has an exponential growth until around time 40 as there are no spatial constraints. As the model evolves, it becomes more and more difficult to reproduce because the neighborhood is full or because the border of the `CellularSpace` was reached, until the population reach the stable state. Note that this constraint is not explicitly represented in the model, but it emerges from the individual decisions of the agents along the simulation.
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/Paradigms/growingsociety-chart.png" width="450">
+</p>
 
 This model is non-deterministic, which means that every time it is simulated it will produce different outcomes. In this situation, it is always interesting to repeat the simulation and perform statistical analysis about the stability of the results. Despite its randomness, running this model different times will produce similar outcomes. Agent-based modeling has no limits in terms of what can be represented. Agents can represent any autonomous decision making entity. They can have a complex internal representation, message passing strategies, belong to social networks, and have multiple placements, among other capabilities. TerraME has functionalities to deal with all these challenges.
 
