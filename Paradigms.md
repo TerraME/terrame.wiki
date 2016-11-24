@@ -67,7 +67,7 @@ We need now to indicate how the stock will be observed along the simulation.
 TerraME has a concept of `Chart` to plot the attributes along the simulation. We then `select` attribute `"water"` of the `model` to be visualized.
 
 ```lua
-    init = function (model)
+    init = function(model)
         model.chart = Chart{
             target = model,
             select = "water"
@@ -128,7 +128,7 @@ This new implementation has the same simple behavior of the previous one, but it
 
 By using the idea of a system composed by stocks and flows, it is possible to develop models that can produce complex behaviors. Flows can connect different stocks as well as a stock to itself to generate feedback loops, which is the main source of complexity in systems. TerraME also has other functionalities to deal with system dynamics such as events that have different initial times and observation of different attributes of a cell at the same time.
 
-More examples related to System Dynamics in TerraME can be found in package _sysdyn_.
+More examples related to System Dynamics in TerraME can be found in package (_sysdyn_)[http://www.terrame.org/packages/doc/sysdyn/doc/files/models.html].
 
 ## Fire in the forest
 
