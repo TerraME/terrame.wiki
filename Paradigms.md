@@ -128,11 +128,12 @@ This new implementation has the same simple behavior of the previous one, but it
 
 By using the idea of a system composed by stocks and flows, it is possible to develop models that can produce complex behaviors. Flows can connect different stocks as well as a stock to itself to generate feedback loops, which is the main source of complexity in systems. TerraME also has other functionalities to deal with system dynamics such as events that have different initial times and observation of different attributes of a cell at the same time.
 
+More examples related to System Dynamics in TerraME can be found in package _sysdyn_.
+
 ## Fire in the forest
 
-The second example simulates fire in a forest using CA paradigm. The simulation starts with a small fire in one random cell of a forest completely filled with homogeneous trees. The fire then propagates to the neighboring forest cells on and on until all the forest is completely burned.
-
-To represent this process with a CA we need to have three states: forest, burning, and burned. A forest cell will remain in this state until it finds a burning neighbor. A burning cell will become burned in the next time step, while a burned cell will not change its state anymore.
+The second example simulates fire in a forest using CA paradigm. The simulation starts with a small fire in one random cell of a forest completely filled with trees. The fire then propagates to the neighboring forest cells on and on until all the forest is completely burned.
+To represent this process with a CA we need to have three states: _forest_, _burning_, and _burned_. A forest cell will remain in this state until it finds a burning neighbor. A burning cell will become burned in the next time step, while a burned cell will not change its state anymore.
 
 The implementation of the model starts with a definition of a `Model`, as presented below. `Fire` has two parameters, `dim`, representing the size in x and y dimensions, and `finalTime`, indicating the final simulation time.
 
@@ -149,13 +150,13 @@ Each `Cell` will initially have an attribute called `state` with value `"forest"
     init = function(model)
         model.cell = Cell{
 			state = "forest",
-            execute = function(cell)
-                if cell.past.state == "burning" then
-                    cell.state = "burned"
-                elseif cell.past.state == "forest" then
-                    forEachNeighbor(cell, function(_, neigh)
+            execute = function(self)
+                if self.past.state == "burning" then
+                    self.state = "burned"
+                elseif self.past.state == "forest" then
+                    forEachNeighbor(self, function(_, neigh)
                         if neigh.past.state == "burning" then
-                            cell.state = "burning"
+                            self.state = "burning"
                         end
                     end)
                 end
@@ -212,7 +213,7 @@ Fire:run()
 
 Figure below shows the output of a simulation. On the top there is a `Chart` with the amount of `Cells` in each state. In the bottom
 there are three images. On the left, the image describes the beginning of the simulation, when there is only one burning `Cell`. As it is chosen randomly, different simulations will start with a different burning `Cell`. In
-the middle, we have the simulation after ten time steps, where the burning cells produce a square with burned cells inside. The square grows symmetrically in the four directions based on the initial burning `Cell`. In the right, we have the final state of the simulation. Note that executing the simulation until time 50 will not be enough to burn all the cells. If we simulate a couple more steps, the forest will still burn, but as we configured the simulation to stop in time 50 this was the final state. As the `Cellularspace` has 50x50 cells, the simulation will never burn all the cells in 50 steps, even if the fire starts in one of the four cells in the middle of the cellular space. To guarantee that all the cells will be burned we would need to run the simulation with at least 99 steps.
+the middle, we have the simulation after ten time steps, where the burning cells produce a square with burned cells inside. The square grows symmetrically in the four directions based on the initial burning `Cell`. In the right, we have the final state of the simulation. Note that executing the simulation until time 50 will not be enough to burn all the cells. If we simulate a couple more steps, the forest will still burn, but as we configured the simulation to stop in time 50 this was the final state. As the `Cellularspace` has 50x50 cells, the simulation will never burn all the cells in 50 steps, even if the fire starts in one of the four cells in the middle of the `CellularSpace`. To guarantee that all the cells will be burned we would need to run the simulation with at least 99 steps.
 
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/Paradigms/fire-chart.png" width="450">
@@ -224,11 +225,13 @@ the middle, we have the simulation after ten time steps, where the burning cells
 
 CA is useful when one wants to model continuous processes that take place in a given region under study. It is used to study environmental processes such as hydrology, vegetation dynamics, as well as human processes, such as deforestation or urban growth. TerraME also has functionalities to model complex CA. Some of them are database interface, creating cellular spaces stored in external sources, visualization of different attributes at the same time, and strategies to create complex neighbourhoods.
 
+More examples related to Cellular Automata in TerraME can be found in package _ca_.
+
 ## Population growth
 
 In the last model of this tutorial we investigate a model of population growth that explicitly represents individuals through an agent-based model. In this model, agents can move freely in space and reproduce. The idea is to see how one can describe an agent-based model and investigate whether a very simple model can produce an emergent behaviour.
 
-The central concept in TerraME to work with Agent-based modeling is the idea of Agent. It is an autonomous individual that can have a set of attributes, relations with other agents as well as with spatial partitions, and autonomy to take decisions. The agent in the population growth model has a single function execute that describes its behavior, as shown in Code below. First, it selects a random cell from the neighborhood of its current cell. If such cell is empty, then with 30% of probability it reproduces and puts its child there. Then it gets another random cell and moves to there if it is empty, leaving the previous cell empty. Note that if the agent is surrounded by other agents it cannot take any action.
+The central concept in TerraME to work with Agent-based modeling is the idea of Agent. It is an autonomous individual that can have a set of attributes, relations with other agents as well as with spatial partitions, and autonomy to take decisions. The agent in the population growth model has a single function execute that describes its behavior, as shown in Code below. First, it selects a random `Cell` from the neighborhood of its current `Cell`. If such `Cell` is empty, then with 30% of probability it reproduces and puts its child there. Then it gets another random `Cell` and moves to there if it is empty, leaving the previous `Cell` empty. Note that if the agent is surrounded by other agents it cannot take any action.
 
 ```lua
 GrowingSociety = Model{
@@ -257,7 +260,7 @@ The next step of the population growth model is to define a Society of agents. I
         }
 ```
 
-The ten agents will be placed in a 100x100 `CellularSpace` with a Moore neighborhood, connecting a cell to its eight surrounding cells. To connect the agents to the cells we need an `Environment`, which aggregates space and behavior. In this model, we will create a random placement of agents with at most one agent per cell, as shown in the Code below.
+The ten agents will be placed in a 100x100 `CellularSpace` with a Moore neighborhood, connecting a `Cell` to its eight surrounding cells. To connect the agents to the cells we need an `Environment`, which aggregates space and behavior. In this model, we will create a random placement of agents with at most one `Agent` per `Cell`, as shown in the Code below.
 
 ```lua
         model.cs = CellularSpace{
@@ -298,9 +301,11 @@ Before running the simulation we need to define a `Map` and a `Chart`, one to se
 
 The evolution of the simulation is quite simple, with the spatial distribution of agents along the simulation shown in Figure below. Empty cells are drawn as white and occupied ones as black. As the agents can move randomly, there is always a heterogeneous distribution of agents around the areas where the first agents occupied in the beginning of the simulation. If the agents did not move, the simulation would produce a continuous patch of agents. We can see that if we simulate for more a couple of time steps the population will fill all available cells, reaching a stable state where nobody can reproduce or move.
 
-Although very simple, this model generates an emergent behavior. Figure below summarizes the amount of agents along the simulation. We can see that the population grows according to a logistic curve. In the beginning, it has an exponential growth until around time 40 as there are no spatial constraints. As the model evolves, it becomes more and more difficult to reproduce because the neighborhood is full or because the border of the cellular space was reached, until the population reach the stable state. Note that this constraint is not explicitly represented in the model, but it emerges from the individual decisions of the agents along the simulation.
+Although very simple, this model generates an emergent behavior. Figure below summarizes the amount of agents along the simulation. We can see that the population grows according to a logistic curve. In the beginning, it has an exponential growth until around time 40 as there are no spatial constraints. As the model evolves, it becomes more and more difficult to reproduce because the neighborhood is full or because the border of the `CellularSpace` was reached, until the population reach the stable state. Note that this constraint is not explicitly represented in the model, but it emerges from the individual decisions of the agents along the simulation.
 
 This model is non-deterministic, which means that every time it is simulated it will produce different outcomes. In this situation, it is always interesting to repeat the simulation and perform statistical analysis about the stability of the results. Despite its randomness, running this model different times will produce similar outcomes. Agent-based modeling has no limits in terms of what can be represented. Agents can represent any autonomous decision making entity. They can have a complex internal representation, message passing strategies, belong to social networks, and have multiple placements, among other capabilities. TerraME has functionalities to deal with all these challenges.
+
+More examples related to Agent-Based Modeling in TerraME can be found in package _logo_.
 
 ## References
 
