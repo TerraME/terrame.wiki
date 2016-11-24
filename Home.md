@@ -2,41 +2,18 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
 
 ## Useful links for users
 
-* [[An Introduction to TerraME|Introduction]]
-  * [[Framework|Introduction#Framework]]
-  * [[Types and Functions|Introduction#Types]]
-  * [[Models|Introduction#Model]]
+* Tutorials
+  * [[An Introduction to TerraME|Introduction]]
+  * [[Creating and Filling Cellular Spaces in TerraME|Fill]]
+  * [[Modeling Paradigms|Paradigms]]
+  * [[Agent-based Modeling in TerraME|ABM]]
+  * [[Map Algebra Operations|MapAlgebra]]
+  * [[Advanced Functionalities|Advanced]]
 
-* [[Creating and Filling Cellular Spaces in TerraME|Fill]]
-  * [[Project|Fill#Project]]
-  * [[Layer|Fill#Layer]]
-  * [[CellularSpace|Fill#Cellular]]
-  * [[Fill|Fill#Fill]]
-  * [[Visualising|Fill#Visualising]]
-  * [[Documentation|Fill#Documentation]]
-
-* [[Modeling Paradigms|Paradigms]]
-
-* [[Agent-based Modeling in TerraME|ABM]]
-
-* [[Map Algebra Operations|MapAlgebra]]
-
-* [[Advanced Functionalities|Advanced]]
-
-* [[PostGIS installation|Postgis]]
-
-* [[Models]]
-  * [[Arguments|Models#Arguments]]
-  * [[Init|Models#Init]]
-  * [[Multiple Simulations|Models#Simulations]]
-  * [[Graphical Interface|Models#Interface]]
-
-* [[Packages]]
-  * [[General Structure|Packages#Structure]]
-  * [[File Types|Packages#Types]]
-  * [[Tests|Packages#Tests]]
-  * [[Documentation|Packages#Documentation]]
-  * [[Build Command|Packages#Build]]
+* Specifications
+  * [[PostGIS installation|Postgis]]
+  * [[Models]]
+  * [[Packages]]
 
 * [[Pdf versions]]
 
