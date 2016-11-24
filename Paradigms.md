@@ -210,10 +210,17 @@ Finally, we need to define a `Timer` with three `Events` to simulate the model. 
 Fire:run()
 ```
 
-Figure below shows the output of the simulation in three different times. On the left, the image describes the beginning of the simulation, when there is only one burning `Cell`. As it is chosen randomly, different simulations will start with a different burning `Cell`. In
+Figure below shows the output of a simulation. On the top there is a `Chart` with the amount of `Cells` in each state. In the bottom
+there are three images. On the left, the image describes the beginning of the simulation, when there is only one burning `Cell`. As it is chosen randomly, different simulations will start with a different burning `Cell`. In
 the middle, we have the simulation after ten time steps, where the burning cells produce a square with burned cells inside. The square grows symmetrically in the four directions based on the initial burning `Cell`. In the right, we have the final state of the simulation. Note that executing the simulation until time 50 will not be enough to burn all the cells. If we simulate a couple more steps, the forest will still burn, but as we configured the simulation to stop in time 50 this was the final state. As the `Cellularspace` has 50x50 cells, the simulation will never burn all the cells in 50 steps, even if the fire starts in one of the four cells in the middle of the cellular space. To guarantee that all the cells will be burned we would need to run the simulation with at least 99 steps.
 
-![](https://github.com/TerraME/docs-terrame/raw/master/Paradigms/fire.png)
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/Paradigms/fire-chart.png" width="450">
+</p>
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/Paradigms/fire.png">
+</p>
 
 CA is useful when one wants to model continuous processes that take place in a given region under study. It is used to study environmental processes such as hydrology, vegetation dynamics, as well as human processes, such as deforestation or urban growth. TerraME also has functionalities to model complex CA. Some of them are database interface, creating cellular spaces stored in external sources, visualization of different attributes at the same time, and strategies to create complex neighbourhoods.
 
