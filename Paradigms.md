@@ -1,4 +1,4 @@
-# Modeling Paradigms
+# Modeling Paradigms in TerraME
 
 _This tutorial is an updated version of the original tutorial described in Andrade et al. (2015)._
 
