@@ -31,7 +31,7 @@ Despite its ability to simulate the emergence of complex spatial patterns from s
 
 ## Agent-based Modeling
 
-The _Agent-based modeling_(ABM) paradigm views the world as multiple autonomous agents interacting within an environment. Agents can be understood as entities "_situated within and a part of an environment, that senses that environment and acts on it, over time, in pursuit of its own agenda_" (Franklin and Graesser, 1997). This definition emphasizes agent’s features that have been conventionally identified as important: _autonomy_, _social ability_, _reactivity_, and _proactivity_ (Wooldridge and Jennings, 1995). First, like CA, agents are autonomous. They are a separate locus of control, fully responsible for their actions and in charge of accomplishing their role. Although centralized authorities may exist as environmental constraints, there is no global or external flux of control dictating the agent’s actions. This _self-organization_ of autonomous agents is what promotes the emergence of global patterns from the bottom-up (Macy and Willer, 2002). Second, agents have social ability and are able to interact with each other. Third, agents are reactive and capable of responding to stimuli coming from their environment. Finally, agents are proactive, which means that they exhibit goal-directed behavior by taking their own initiative (Wooldridge and Jennings, 1995; Zamboneli et al., 2001).
+The _Agent-based modeling_ (ABM) paradigm views the world as multiple autonomous agents interacting within an environment. Agents can be understood as entities "_situated within and a part of an environment, that senses that environment and acts on it, over time, in pursuit of its own agenda_" (Franklin and Graesser, 1997). This definition emphasizes agent’s features that have been conventionally identified as important: _autonomy_, _social ability_, _reactivity_, and _proactivity_ (Wooldridge and Jennings, 1995). First, like CA, agents are autonomous. They are a separate locus of control, fully responsible for their actions and in charge of accomplishing their role. Although centralized authorities may exist as environmental constraints, there is no global or external flux of control dictating the agent’s actions. This _self-organization_ of autonomous agents is what promotes the emergence of global patterns from the bottom-up (Macy and Willer, 2002). Second, agents have social ability and are able to interact with each other. Third, agents are reactive and capable of responding to stimuli coming from their environment. Finally, agents are proactive, which means that they exhibit goal-directed behavior by taking their own initiative (Wooldridge and Jennings, 1995; Zamboneli et al., 2001).
 
 The environment defines a space in which agents operate, serving as a support to their actions. The meaning and role of an environment depends on the system that is being modeled. In some situations, it may be neutral, with minimal or no effect on the agents or, in analogy to the real world, the environment may have an active role in providing the context for agents to perform their actions, to acquire information about the problem they have to solve, and to communicate with each other (Gilbert, 2008; Weyns, Schumacher et al., 2005). In the latter case, the environment can be specified as an independent piece of software, such as CA, that encapsulates its own roles, including particular characteristics and dynamics that directly influence the agent's behavior and the emergence of complex structures (Gilbert, 2008; Weyns et al., 2005).
 
@@ -41,12 +41,12 @@ The agent-based modeling paradigm separates the spatial representation from the 
 
 ## A Small Tutorial
 
-This section presents a short tutorial based on the course introduced in last section1. We describe one model for each of the three modeling paradigms, implement them in TerraME, and investigate their outcomes.
+This section presents a short tutorial based on the course introduced in last section. We describe one model for each of the three modeling paradigms, implement them in TerraME, and investigate their outcomes.
 
 ### Water in the tub
-The first model of this tutorial was initially proposed by Donella Meadows and is called water in the tube (Meadows, 2008). This very simple model uses System dynamics to describe how water flows out of a tube. Initially the tube is filled with 40 gallons of water. During the simulation, water flows out of the tube at a constant rate of 5 gallons per second. The idea is to implement a model to simulate the amount of water in the tube over time.
+The first model of this tutorial was initially proposed by Meadows (2008). It is called _water in the tub_. This very simple model uses System Dynamics to describe how water flows out of a tub. Initially the tub is filled with 40 gallons of water. During the simulation, water flows out of the tub at a constant rate of 5 gallons per second. The idea is to implement a model to simulate the amount of water in the tub over time.
 In TerraME, a stock is described as a variable within a `Model`. 
-The code below shows a declaration of a `Model` named `Tub` in TerraME with an attribute water. Note that the source code does not represent units of measurement explicitly. It is up to the modeler to define that a given stock is measured as gallons, liters, or any other unit, using or converting it accordingly when defining flows. In the case of `Tub`, water is measured in gallons.
+The code below shows a declaration of a `Model` named `Tub` in TerraME with three attributes: `water`, `flow`, and `finalTime`. Note that the source code does not represent units of measurement explicitly. It is up to the modeler to define that a given stock is measured as gallons, liters, or any other unit, using or converting it accordingly when defining flows. In the case of `Tub`, `water` and `flow` are measured in gallons, while `finalTime` is measured in seconds.
 
 ```lua
 Tub = Model{
@@ -55,18 +55,16 @@ Tub = Model{
     finalTime = 8,
 ```
 
+Next we need to describe how the simulation changes stocks in each time step. It simply reduces the amount of water in the tub according to `flow`. This function takes the model itself as argument and uses the operator `.` to access its variables.
+
 ```lua
     execute = function(model)
-        model.water = model.water - model.outFlow
-
-        if model.water < 0 then
-            model.water = 0
-        end
+        model.water = model.water - model.flow
     end,
 ```
 
-Before describing the flow, we need to indicate how the stock will be observed along the simula- tion. TerraME has a concept of Observer to indicate which and how outputs of the simulation will be visualized or saved to files or databases. The code below describes an observer of type chart to plot the attribute water from the subject tube. Every time the subject notifies the observer is updated, as shown in the last line. It is necessary to notify in time zero to draw the initial amount of water in the chart.
-The behavioral part of the model is described using the concepts of Event and Timer. Event is a time instant when the simulation engine executes operations. It contains a function named action that describes part of the behavior of the model. Timer is a clock that registers, manages, and executes a set of events over time. It manages an event queue ordered according to their priorities and timestamps. It is also used to run the simulation. In the case of System dynamics models, we use them to describe flows. The code below declares a timer with a single event that reduces the amount of water in the tube and notifies the observer of the tube. The action takes the event itself as argument and uses it to notify the observer with the current simulation time. In the end, the timer runs until it executes the event eight times.
+We need now to indicate how the stock will be observed along the simulation.
+TerraME has a concept of `Chart` to plot the attributes along the simulation. We then `select` attribute `"water"` of the `model` to be visualized.
 
 ```lua
     init = function (model)
@@ -74,20 +72,53 @@ The behavioral part of the model is described using the concepts of Event and Ti
             target = model,
             select = "water"
         }
+```
 
+The last concepts needed in this model are `Event` and `Timer`. `Event` is a time instant when the simulation engine executes operations. It contains a `function` named `action` that describes part of the behavior of the `Model`. `Timer` is a type that registers, manages, and executes a set of `Events` over time. It manages an `Event` queue ordered according to their priorities and timestamps. We create two `Events`: one to execute the `model` and the other to update `model.chart`.
+
+```lua
         model.timer = Timer{
             Event{action = model},
             Event{action = model.chart}
         }
-    end
-}
+    end -- init()
+} -- Model
 ```
 
-Figure below shows the output of a simulation. In the final time the amount of water in the tube is zero as five gallons of water are removed from the tube each time step. Note that, if we run the model until a time greater than eight, the simulation would produce a physically inconsistent output. As it keeps removing water out of the tube, the simulation would have negative amounts of water. Therefore, this simulation would be correct as long as we simulate the model to a time equal or less than the initial amount of water divided by the flow per second. Semantic problems such as this one are always up to the modeler, as the toolkit cannot identify them.
+To run the simulation we can just call:
 
-Executing the water in the tube gives the impression that time is continuous, as the observed chart is a line. However, in TerraME events are executed in discrete time steps. The default periodicity of each event is one, therefore it removes five gallons of water from the tube at once in each time step. We can see this clearly if we split the event in two, one for reducing the amount of water from the tube and another to observe the model with a more frequent period of observation. The observation event will now have a period 0.1, which means that it will occur ten times before water is taken out from the tube. Code below describes the new timer with two events.
+```lua
+Tub:run()
+```
 
-This new implementation has the same simple behavior of the previous one, but it has a different outcome, as shown in Figure below. Instead of having a straight line that could be thought as a continuous simulation, now we have what really happens in the simulation. As the observation time is more frequent than the behavior of the model, it will observe a couple of times the same amount of water before it flows out from the tube. This is a property of discrete event simulators that needs to be taken into account when developing any model. Each model has a temporal scale that should be defined a priori. In theoretical models it is possible to reduce the time scale by reducing the frequency of the events and the amount of flows. Models that use data usually have their temporal scale constrained by the frequency of data acquisition. In any case, one should never observe the model more frequently than it changes because it will not produce any new output.
+Figure below shows the output of a simulation. In the end, the amount of water in the tub is zero as five gallons of water are removed from the tub each time step.
+
+![](https://github.com/TerraME/docs-terrame/raw/master/Paradigms/tub.png)
+
+Note that, if we run the model until a time greater than eight, the simulation would produce a physically inconsistent output. As it keeps removing water out of the tub, the simulation will produce negative amounts of water. Therefore, this `Model` is correct as long as we simulate it to a time equal or less than the initial amount of water divided by the flow. Semantic problems such as this one are always up to the modeler, as the toolkit cannot identify them.
+
+```lua
+instance = Tub{
+    finalTime = 12
+}
+
+instance:run()
+```
+
+![](https://github.com/TerraME/docs-terrame/raw/master/Paradigms/tub-12.png)
+
+Executing the water in the tub gives the impression that time is continuous, as th `Chart` plots a line. However, in TerraME events are executed in discrete time steps. The default periodicity of each `Event` is one, therefore it removes five gallons of water from the tub at once in each time step. We can see this clearly if we reduce the observation event to a period of 0.1, which means that it will occur ten times before water is taken out from the tub. Code below describes the new `Timer`.
+
+```lua
+        model.timer = Timer{
+            Event{action = model},
+            Event{action = model.chart, period = 0.1}
+        }
+```
+
+This new implementation has the same simple behavior of the previous one, but it has a different outcome, as shown in Figure below. Instead of having a straight line that could be thought as a continuous simulation, now we have what really happens in the simulation. As the observation time is more frequent than the behavior of the model, it will observe a couple of times the same amount of water before it flows out from the tub. This is a property of discrete event simulators that needs to be taken into account when developing any model. Each model has a temporal scale that should be defined a priori. In theoretical models it is possible to reduce the time scale by reducing the frequency of the events and the amount of flows. Models that use data usually have their temporal scale constrained by the frequency of data acquisition. In any case, one should never observe the model more frequently than it changes because it will not produce any new output.
+
+![](https://github.com/TerraME/docs-terrame/raw/master/Paradigms/tub-period.png)
 
 By using the idea of a system composed by stocks and flows, it is possible to develop models that can produce complex behaviors. Flows can connect different stocks as well as a stock to itself to generate feedback loops, which is the main source of complexity in systems. TerraME also has other functionalities to deal with system dynamics such as events that have different initial times and observation of different attributes of a cell at the same time.
 
