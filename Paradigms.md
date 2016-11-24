@@ -238,14 +238,14 @@ GrowingSociety = Model{
     finalTime = 120,
 ```
 
-The central concept in TerraME to work with ABM is the idea of `Agent`. It is an autonomous individual that can have a set of attributes, relations with other agents as well as with spatial partitions, and autonomy to take decisions. The `Agent` in the population growth model has a single function execute that describes its behavior, as shown in the code below. First, it selects a random `Cell` from the neighborhood of its current `Cell` using `sample` over the `Neighborhood` of its current `Cell` (`getCell():getNeighborhood()`). If such `Cell` is empty, then with 30% of probability it reproduces and puts its child there. Then it gets another random neighbor `Cell` and moves to there if it is empty, leaving the previous `Cell` empty. Note that if the `Agent` is surrounded by other agents it cannot take any action.
+The central concept in TerraME to work with ABM is the idea of `Agent`. It is an autonomous individual that can have a set of attributes, relations with other agents as well as with spatial partitions, and autonomy to take decisions. The `Agent` in the population growth model has a single function execute that describes its behavior, as shown in the code below. First, it selects a random `Cell` from the neighborhood of its current `Cell` using `sample` over the `Neighborhood` of its current `Cell` (`getCell():getNeighborhood()`). If such `Cell` is empty, then with 30% of probability it reproduces and puts its child there. To implement this we use a `sample()` over a `Random` using a probability `p` of 0.3. After that, the `Agent` gets another random neighbor `Cell` and moves to there if it is empty, leaving the previous `Cell` empty. Note that if the `Agent` is surrounded by other agents it cannot take any action.
 
 ```lua
     init = function(model)
         model.agent = Agent{
             execute = function(self)
                 local cell = self:getCell():getNeighborhood():sample()
-                if cell:isEmpty() and Random():number() < 0.3 then
+                if cell:isEmpty() and Random{p = 0.3}:sample() then
                     local child = self:reproduce()
                     child:move(cell)
                 end
