@@ -128,7 +128,7 @@ This new implementation has the same simple behavior of the previous one, but it
 
 By using the idea of a system composed by stocks and flows, it is possible to develop models that can produce complex behaviors. Flows can connect different stocks as well as a stock to itself to generate feedback loops, which is the main source of complexity in systems. TerraME also has other functionalities to deal with system dynamics such as events that have different initial times and observation of different attributes of a cell at the same time.
 
-More examples related to System Dynamics in TerraME can be found in package (_sysdyn_)[http://www.terrame.org/packages/doc/sysdyn/doc/files/models.html].
+More examples related to System Dynamics in TerraME can be found in package [_sysdyn_])http://www.terrame.org/packages/doc/sysdyn/doc/files/models.html).
 
 ## Fire in the forest
 
@@ -225,7 +225,7 @@ the middle, we have the simulation after ten time steps, where the burning cells
 
 CA is useful when one wants to model continuous processes that take place in a given region under study. It is used to study environmental processes such as hydrology, vegetation dynamics, as well as human processes, such as deforestation or urban growth. TerraME also has functionalities to model complex CA. Some of them are database interface, creating cellular spaces stored in external sources, visualization of different attributes at the same time, and strategies to create complex neighbourhoods.
 
-More examples related to Cellular Automata in TerraME can be found in package _ca_.
+More examples related to Cellular Automata in TerraME can be found in package [_ca_])http://www.terrame.org/packages/doc/ca/doc/files/models.html).
 
 ## Population growth
 
@@ -305,7 +305,7 @@ Although very simple, this model generates an emergent behavior. Figure below su
 
 This model is non-deterministic, which means that every time it is simulated it will produce different outcomes. In this situation, it is always interesting to repeat the simulation and perform statistical analysis about the stability of the results. Despite its randomness, running this model different times will produce similar outcomes. Agent-based modeling has no limits in terms of what can be represented. Agents can represent any autonomous decision making entity. They can have a complex internal representation, message passing strategies, belong to social networks, and have multiple placements, among other capabilities. TerraME has functionalities to deal with all these challenges.
 
-More examples related to Agent-Based Modeling in TerraME can be found in package _logo_.
+More examples related to Agent-Based Modeling in TerraME can be found in package [_logo_])http://www.terrame.org/packages/doc/logo/doc/files/models.html).
 
 ## References
 
