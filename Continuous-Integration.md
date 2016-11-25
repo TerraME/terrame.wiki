@@ -151,7 +151,16 @@ Now, we must configure a URL for Jenkins receive GitHub requests. Whenever a cha
 
 
 #### 5. Jobs
-To make Jenkins working with TerraME for building and running application tests, we should separate them into specific jobs: a semantics analysis of code, a build job and test job. It will provides to GitHub a easily way for representing jenkins feedback’s.
+To make Jenkins working with TerraME for building and running application tests, we should separate them into specific jobs: 
+  - Code check (cppcheck);
+  - Build Dependency (TerraLib);
+  - Build TerraME;
+  - Code analysis of packages (Base/TerraLib);
+  - Doc generation (Base/TerraLib);
+  - Unittest (Base/TerraLib).
+
+It will provides to GitHub a easily way for representing jenkins feedback’s.
+
 Follow below commands to create a new job for TerraME:
 
 ##### 5.1. Syntax and semantics check
@@ -159,7 +168,6 @@ Follow below commands to create a new job for TerraME:
 - New Item;
   - Give a name of job:
     * For Cpp check : **terrame-syntaxcheck-cpp-linux-ubuntu-14.04**;
-    * For LUA check : **terrame-semantics-analyzer-lua-linux-ubuntu-14.04*.
   - Select Free-style project;
 - Fill out **GitHub project**.
 - In **Source Code Management**, mark **Git** option and add repository ```https://github.com/TerraME/terrame.git```. It is not necessary select a credential if you are using https.
@@ -173,26 +181,19 @@ Follow below commands to create a new job for TerraME:
     * Check **Use github hooks for build triggering** to true;
     * Check **Build every pull request automatically without asking** to true.
   - Click in **Trigger Setup** and select **Update commit status during build**.
-  - In **Commit Status Context** defines a tittle of GitHub tasks waiting:
-    * Type ```C++ syntax check```;
-    * Type ```LUA syntax check```;
+  - In **Commit Status Context** defines:
+    * Title: ```C++ Syntax```;
+    * Build Url: ```$BUILD_URL/consoleFull```
 - In **Build Steps** section:
-  - Click in **Add build step** and select **Conditional Step (single)** (for single command) or **Conditional Step (multiple)** (for multiple commands execution).
-  - In **Run?**, select **Execution Node** and mark **slave-ubuntu-14.04**. 
-    * In **Add step to condition**, select **Execute Shell** and paste below commands in text area:
+  - Click in **Add build step** and select **Execute Shell** and paste below commands in text area:
 
   **For cpp check**
   ```
   python /home/jenkins/Programs/cpplint/cpplint.py --filter=-whitespace/comments,-whitespace/tab,-whitespace/indent,-whitespace/braces,-build/namespaces,-build/header_guard,-whitespace/line_length,-readability/casting,-runtime/references,-build/include,-runtime/printf,-whitespace/newline,-runtime/explicit,-whitespace/parens,-runtime/int,-runtime/threadsafe --extensions=c,h,cpp `find src/ -name *.h -o -name *.c*` 
   ```
-
-  **For lua check**
-  ```
-/home/jenkins/Programs/luacheck/bin/luacheck src/lua/* `find packages -name "*.lua"` --config /home/jenkins/Configs/luachecker/configrc.lua
-  ```
 - In **Post build actions**:
   - Configure **Trigger parameterized builds on other projects** in order to trigger job **terrame-build** passing current commit hash (to build terrame on isolate directory) and Pull request RefSpec to fetch changes.
-    * In **Projects to build**, type **terrame-build-ENVIROMENT**;
+    * In **Projects to build**, type **terrame-terralib-build-ENVIROMENT**;
     * In **Trigger when build is**, select **Complete (Always)** since code analysis does not affect build condition;
     * Click in **Add parameters** and select **Predefined** using following script:
 
@@ -208,11 +209,18 @@ Follow below commands to create a new job for TerraME:
 - Save settings
 
 **Note**
-Once you configured Jenkins for building Pull Requests, the option **Build Now** in interface will not work.
+Once you configured Jenkins for building Pull Requests, the option **Build Now** in interface will not work since it depends JSON sent by GitHub.
 
 
 ##### 5.2. Build
-A TerraME build must run after **cppcheck** and **luacheck** executes, even on failure.
+
+###### 5.2.1. TerraLib
+
+A TerraLib build must run after [CppCheck](#51-syntax-and-semantics-check) both in success and failure step.
+
+###### 5.2.2. TerraME
+
+A TerraME build must run after [Build TerraLib](#521-terralib) but only in stable builds.
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-build-**enviroment**_ where **enviroment** means which operational system this job should run. For example:
@@ -227,33 +235,33 @@ A TerraME build must run after **cppcheck** and **luacheck** executes, even on f
   - In **Advanced** button:
     * Type **name** as **origin**;
     * In **Refspec**, type **`+refs/pull/*:refs/remotes/origin/pr/*`**;
+- In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
+```bash
+_TERRALIB_3RDPARTY_DIR=/home/jenkins/MyDevel/terralib5/3rdparty/libs/
+_TERRAME_DEPENDS_DIR=/home/jenkins/MyDevel/terrame/3rdparty/install/
+_TERRALIB_MODULES_DIR=$TERRALIB_PATH
+_QT5_DIR=/usr/lib/x86_64-linux-gnu/cmake/Qt5
+_TERRAME_INSTALL_PATH=/home/jenkins/Documents/$GIT_COMMIT/install
+_TERRAME_OUT_DIR=/home/jenkins/Documents/$GIT_COMMIT/build
+_TERRAME_GIT_DIR=$WORKSPACE
+```
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
 
 ```bash
-set +e # forcing shell to not exit immediately
+set +e # forcing to shell does not exit immediatly
+cp build/scripts/linux/terrame-conf.* .
 
-# Defining Context name to display in GitHub
+export _TERRAME_CREATE_INSTALLER=OFF
+export _TERRAME_BUILD_AS_BUNDLE=OFF
 STATUS_CONTEXT="Linux Compilation"
 
 # Send pending status
-/home/jenkins/Configs/terrame/status/send.sh $CURRENT_GIT_COMMIT "$STATUS_CONTEXT" "pending" "$BUILD_URL" "Build running."
-# Copy TerraME bash script to configure CMAKE enviroment and the build
-cp build/scripts/linux/terrame-conf.sh build/scripts/linux/terrame-conf.cmake .
-# Build and Install
-./terrame-conf.sh
-# Retrieve command exit code
-RESULT=$?
+/home/jenkins/Configs/terrame/status/send.sh $CURRENT_GIT_COMMIT "$STATUS_CONTEXT" "pending" "$BUILD_URL/consoleFull" "Build running."
 
-if [ $RESULT -eq 0 ]; then
-  GITHUB_DESCRIPTION="Build successfully"
-  GITHUB_STATUS="success"
-  mkdir -p $_TERRAME_INSTALL_PATH/bin/packages/base/log/linux
-  mkdir -p $_TERRAME_INSTALL_PATH/bin/packages/terralib/log/linux
-else
-  GITHUB_STATUS="failure"
-  GITHUB_DESCRIPTION="Build failure"
-  
- # remove dirs
+./terrame-conf.sh
+
+if [ ! $RESULT -eq 0 ]; then
+  # remove dirs
   rm -rf $_TERRAME_INSTALL_PATH $_TERRAME_OUT_DIR
 fi
 
