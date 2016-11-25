@@ -50,9 +50,9 @@ Direct Link: <https://jenkins.io/content/thank-you-downloading-windows-installer
 #### Test application
 Open a browser and check http://localhost:8080
 
-### Configuration
+## Configuration
 
-#### 1. Plugins
+### 1. Plugins
 Plugins aggregate extensibility providing extra features created by third-party developers. There are several plugins available for Jenkins provided by huge Jenkins community. In order to integrate with GitHub, we must install plugins described below:
 
 * **GitHub Plugin** - It integrates with GitHub API to provide a communication between Jenkins and GitHub platform.  The current version installed is 2.4.4;
@@ -63,7 +63,7 @@ Plugins aggregate extensibility providing extra features created by third-party 
 * **EnvInject Plugin** - It enables to export variables to using in build context.
 * **Publish over SSH** - It enables to send files through SSH communication. It will be used to deploy TerraME installers in open domain.
 
-#### 2. Security
+### 2. Security
 Jenkins has several security ways to handle and protect user configuration. By default, the Jenkins Dashboard does not have passport security, allowing anonymous user access to configure event delete your jobs.
 In this project, we are envisioning to use Matrix Responsibility View, which provides a user permission table, specifying who can build, configure even read only.
 
@@ -72,7 +72,7 @@ Adminstrator - Admin
 Anonymous - Overall reading;
 ```
 
-##### 2.1 How to configure matrix of responsibility
+#### 2.1 How to configure matrix of responsibility
 To enable Matrix Responsibility View as default security mode in Jenkins follow below steps:
 
 - Go To Jenkins Dashboard and click in "Manage Jenkins";
@@ -88,7 +88,7 @@ To enable Matrix Responsibility View as default security mode in Jenkins follow 
 
 Once it configured, you will be redirected to login page. Fill out user and Jenkins will redirect to dashboard to you type a password.
 
-##### 2.2 Reset security
+#### 2.2 Reset security
 
 If you are setting Jenkins security and an exception occurs, Jenkins may lock you out. That is, you will not able to log in. To reset Jenkins security you need go to $JENKINS_HOME (_/var/lib/jenkins_) and follow that commands:
 
@@ -100,7 +100,7 @@ If you are setting Jenkins security and an exception occurs, Jenkins may lock yo
 See more in [Jenkins Disable Security](https://wiki.jenkins-ci.org/display/JENKINS/Disable+security)
 
 
-#### 3. GitHub
+### 3. GitHub
 In order to integrate with GitHub, Jenkins uses GitHub API (available in https://developer.github.com/v3/) to authenticate through OAUTH concept to handle incomming operations of GitHub integration. That account should have a personal access token (https://github.com/blog/1509-personal-api-tokens) with specific features to trigger each one of builds and builds responses.
 With this purpose, we will create a GitHub account called terrame-bot to build and to delivery GitHub pull request status.
 
@@ -141,7 +141,7 @@ Now, we must configure a URL for Jenkins receive GitHub requests. Whenever a cha
   - Which events would you like to trigger this webhook?: Just the push event.
   - Mark as Active and confirm.
 
-#### 4. Creating new node
+### 4. Creating new node
 - Go to Jenkins Dashboard and click in "Manage Jenkins";
 - Click in "Manage Nodes" and click "New Node";
 - Type a name as "slave-ubuntu-14.04" and select "Dumb Slave".
@@ -149,8 +149,7 @@ Now, we must configure a URL for Jenkins receive GitHub requests. Whenever a cha
 - Set remote repository folds. (folder where sources code can be found) (/home/jenkins/build-projects)
 - Give a host and credential. Jenkins connects via SSH, and confirm
 
-
-#### 5. Jobs
+### 5. Jobs
 To make Jenkins working with TerraME for building and running application tests, we should separate them into specific jobs: 
   - Code check (cppcheck);
   - Build Dependency (TerraLib);
@@ -163,7 +162,7 @@ It will provides to GitHub a easily way for representing jenkins feedback’s.
 
 Follow below commands to create a new job for TerraME:
 
-##### 5.1. Syntax and semantics check
+#### 5.1. Syntax and semantics check
 - Go to Dashboard;
 - New Item;
   - Give a name of job:
@@ -212,9 +211,9 @@ Follow below commands to create a new job for TerraME:
 Once you configured Jenkins for building Pull Requests, the option **Build Now** in interface will not work since it depends JSON sent by GitHub.
 
 
-##### 5.2. Build
+#### 5.2. Build
 
-###### 5.2.1. TerraLib
+##### 5.2.1. TerraLib
 
 A TerraLib build must run after [CppCheck](#51-syntax-and-semantics-check) both in success and failure step.
 
@@ -277,7 +276,7 @@ PULL_REQUEST=$PULL_REQUEST
 TERRALIB_PATH=$_TERRALIB_INSTALL_PATH
 ```
 
-###### 5.2.2. TerraME
+##### 5.2.2. TerraME
 
 A TerraME build must run after [Build TerraLib](#521-terralib) but only in stable builds.
 
@@ -341,12 +340,17 @@ The file ```/home/jenkins/Configs/terrame/status/send.sh``` sends status to GitH
     CURRENT_GIT_COMMIT=$CURRENT_GIT_COMMIT
     PULL_REQUEST=$PULL_REQUEST
     ```
+##### 5.3. Doc generation
 
-##### 5.3. Test
+#### 5.3.1 Documentation of package terralib
+
+#### 5.3.2 Documentation of package base
+
+#### 5.4. UnitTest
 
 See [Testing section](../developing#Testing) for further details.
 
-##### 5.3.1 Functional test of package base
+##### 5.4.1 Functional test of package base
 
 A TerraME Functional Test of package base must run only if builds succeed. Otherwise, jenkins will not be able to call terrame executable.
 
@@ -403,15 +407,12 @@ rm -rf .terrame*
     PULL_REQUEST=$PULL_REQUEST
     ```
 
-##### 5.3.2 Functional test of package terralib
+##### 5.4.2 Functional test of package terralib
 
-##### 5.3.3 Documentation of package terralib
+#### 5.5 Execution Test
 
-##### 5.3.4 Documentation of package base
+#### 5.6 Repository Test
 
-##### 5.3.5 Execution Test
-
-##### 5.3.6 Repository Test
 
 ## Extra tools
 
