@@ -293,39 +293,22 @@ A TerraME Functional Test of package base must run only if builds succeed. Other
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
 
 ```bash
-set +e # forcing shell to not exit immediately
-# Github initial status
-GITHUB_STATUS="pending"
-# GitHub description status
-GITHUB_DESCRIPTION="Running tests."
-# Status Context: The display name
-STATUS_CONTEXT="Functional test of package base"
-# Build Job URL console
-TARGET_URL="$BUILD_DIR/consoleFull"
-# Directory where TerraME has built
-BUILD_TERRAME_DIR="/home/jenkins/Documents/$GITHUB_COMMIT"
-# Build Test directory
-BUILD_TEST_DIR="$BUILD_TERRAME_DIR/test-base"
-# send pending status
-/home/jenkins/Configs/terrame/status/send.sh ${CURRENT_GIT_COMMIT} "$STATUS_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
-# Exporting terrame vars
-export TME_PATH="$BUILD_TERRAME_DIR/install/bin"
+GITHUB_CONTEXT="Functional test of package base"
+TARGET_URL="$BUILD_URL/consoleFull"
+LOG_FOLDER=$TERRAME_PATH/../test
+
+export TME_PATH="$TERRAME_PATH/bin"
 export PATH=$PATH:$TME_PATH
 export LD_LIBRARY_PATH=$TME_PATH
-# Creating dummy folder
-mkdir "$BUILD_TEST_DIR"
-# Generating config.lua
-echo "password = \"POSTGRES_PASSWORD\"" > "$BUILD_TEST_DIR/config.lua"
-# Generating test.lua
-echo "
-examples = false
-lines = true
-" > "$BUILD_TEST_DIR/test.lua"
-cd "$BUILD_TEST_DIR"
-# Run TerraME unittest-base
-terrame -color -test test.lua 2>/dev/null
-# Retrieving terrame execution code
+
+cd $LOG_FOLDER
+
+/home/jenkins/Configs/terrame/status/send.sh $CURRENT_GIT_COMMIT "$GITHUB_CONTEXT" "pending" "$TARGET_URL" "Running tests."
+
+terrame -version
+terrame -color -test test.lua 2> /dev/null
 RESULT=$?
+
 if [ $RESULT -eq 0 ]; then
   GITHUB_STATUS="success"
   GITHUB_DESCRIPTION="Tests executed successfully"
@@ -336,10 +319,10 @@ else
   GITHUB_STATUS="failure"
   GITHUB_DESCRIPTION="$RESULT tests failed"
 fi
-# Sending build status
-/home/jenkins/Configs/terrame/status/send.sh ${CURRENT_GIT_COMMIT} "$STATUS_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
-# Returning appropriate exit code
-exit $RESULT
+
+rm -rf .terrame*
+
+/home/jenkins/Configs/terrame/status/send.sh $CURRENT_GIT_COMMIT "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
 ```
 
 - In **Post build actions**:
