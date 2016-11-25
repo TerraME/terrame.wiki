@@ -218,6 +218,65 @@ Once you configured Jenkins for building Pull Requests, the option **Build Now**
 
 A TerraLib build must run after [CppCheck](#51-syntax-and-semantics-check) both in success and failure step.
 
+- Go to dashboard and click in _Create Item_;
+- Type a name _terrame-terralib-build-**enviroment**_ where **enviroment** means which operational system this job should run. For example:
+  * ```windows-10``` for Windows 10 builds;
+  * ```ubuntu-14.04``` for Linux Ubuntu 14.04 builds;
+  * ```mac-el-captain``` for Mac OSX El Captain builds.
+- Fill out _GitHub project_ with **https://gitlab.dpi.inpe.br/rodrigo.avancini/terralib.git**;
+- In **Source Code Management**, mark **Git** option and add the repository URL: ```https://github.com/TerraME/terrame.git```:
+  - In **Branch Specifier (blank for 'any')**, type **release-5.1**;
+- In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
+```bash
+_TERRALIB_3RDPARTY_DIR=/home/jenkins/MyDevel/terralib5/3rdparty/libs/
+_TERRALIB_INSTALL_PATH=/home/jenkins/MyDevel/terralib5/build-cmake-terrame/terralib-fork-install
+_TERRALIB_OUT_DIR=$WORKSPACE/solution/build
+_TERRALIB_GIT_DIR=$WORKSPACE
+```
+- In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
+```bash
+set +e # forcing to shell does not exit immediatly
+
+STATUS_NAME="Linux TerraLib Compilation"
+# Status URL
+TARGET_URL="$BUILD_URL/consoleFull"
+/home/jenkins/Configs/terrame/status/send.sh $CURRENT_GIT_COMMIT "$STATUS_NAME" "pending" "$TARGET_URL" "Build running."
+
+# Clone terrame and set PR refspec
+git clone https://github.com/terrame/terrame.git > /dev/null
+
+cd terrame
+git fetch --tags --progress https://github.com/TerraME/terrame.git +refs/pull/*:refs/remotes/origin/pr/* > /dev/null
+git rev-parse $CURRENT_GIT_COMMIT
+git config core.sparsecheckout
+git checkout -f $CURRENT_GIT_COMMIT
+git rev-list $CURRENT_GIT_COMMIT > /dev/null
+cd ..
+
+cp terrame/build/scripts/linux/terralib-conf.* .
+
+# Removing TerraLib Mod Binding Lua in order to re-generate folder if there is
+rm -rf $_TERRALIB_OUT_DIR/terralib_mod_binding_lua
+
+./terralib-conf.sh
+RESULT=$?
+
+# Sending build status feedback to GitHub
+/home/jenkins/Configs/terrame/status/send.sh $CURRENT_GIT_COMMIT "$STATUS_NAME" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
+
+exit $RESULT
+```
+- In **Post build actions**:
+  - Configure **Trigger parameterized builds on other projects** in order to trigger job **terrame-build-environment** passing current commit hash (to build terrame on isolate directory), Pull request RefSpec to fetch changes.
+    * In **Projects to build**, type **terrame-build-ENVIROMENT**;
+    * In **Trigger when build is**, select **Stable** TerraME is not able to run any test without a built directory.
+    * Click in **Add parameters** and select **Predefined** using following script:
+```bash
+CURRENT_GIT_COMMIT=$CURRENT_GIT_COMMIT
+PULL_REQUEST=$PULL_REQUEST
+TERRALIB_PATH=$_TERRALIB_INSTALL_PATH
+```
+
 ###### 5.2.2. TerraME
 
 A TerraME build must run after [Build TerraLib](#521-terralib) but only in stable builds.
