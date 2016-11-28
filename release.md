@@ -9,7 +9,7 @@ This documents describes the steps to release TerraME and its packages.
 3. Make a small report about the solved issues. Count the number of bugs fixed in the new version.
 4. [Release](https://github.com/TerraME/terrame/releases) Terrame with a new version number. Add the version's number to the Release title (otherwise Github will add the last commit's title, argh!). 
 5. Update [terrame.org](http://www.terrame.org) with the newest version number and date.
-6. Update packages html files in terrame.org.
+6. Update base's and terralib's  html files in terrame.org using `repository/doc-base-terralib.lua`.
 7. Activate [Google's crawler](https://www.google.com/webmasters/tools/googlebot-fetch?hl=en&siteUrl=http://www.terrame.org/). Update `packages/doc/base/doc/index.html`, and submit it to indexing with "Crawl this URL and its direct links". Do the same for the other packages.
 
 ## Releasing a Package
