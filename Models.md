@@ -167,11 +167,9 @@ m1 = MyModel{
 Every model instance needs to have a numeric attribute `finalTime`. This attribute must be created inside `init()` or be a parameter of the `Model`. 
 When the Model has an argument `finalTime`, it means that it has a default final time for the simulation.
 
-###seed
+###random
 
-In the same way of `finalTime`, the `seed` has a semantic when it is a parameter of a `Model`. This parameter is useful when the model works with random numbers, selecting the initial seed to the random number generator. When the Model has a numeric argument `seed`, it means that the user can configure two runs of the model to produce the same final outcomes. 
-This attribute might be created inside `init()` or be a parameter of the `Model`. 
-If it is not defined in the `Model`, all instances will automatically create a random initial seed to be used by `Random`. In any case, any instance will always have a variable `seed`.
+In the same way of `finalTime`, `random` has a semantic when it is a parameter of a `Model`. This parameter is useful when the model works with random numbers, but it is optional. When the Model has an argument `random = true`, it means to TerraME that two simulations of this model with the same parameters can produce different outcomes. This argument is not available to be configured after the `Model` is implemented. It is useful when one wants to configure the `Model` through the graphical interface (see below). Whenever this argument is `true`, the code created by the automatic graphical interface sets a seed in order to guarantee that, if the user simulates the `Model` again using the saved script, it will produce the same results again.
 
 <a name='Init'/>
 ## Init
@@ -347,4 +345,3 @@ The string value ending with `".csv"` will have a button to select a csv file st
 </p>
 
 Note that the elements that do not belong to the table of `interface()` will not be shown in the graphical interface.
-
