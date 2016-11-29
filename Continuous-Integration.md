@@ -14,6 +14,7 @@ Jenkins is a continuous integration and continuous delivery platform that increa
 * **Build** is a job execution;
 * **Workspace** is a current directory used by a job.
 * **Node or Slave** is a computer that are set up to build projects. Jenkins handles each one node distributing loads to slave.
+* **Pipeline** is a work-flow of a project. In Jenkins, you can set a pipeline project in order to determine each stage of continuous integration process.
 
 ### Requirements
 * **Jenkins - 2.2.2**;
@@ -150,7 +151,7 @@ Now, we must configure a URL for Jenkins receive GitHub requests. Whenever a cha
 - Give a host and credential. Jenkins connects via SSH, and confirm
 
 ### 5. Jobs
-To make Jenkins working with TerraME for building and running application tests, we should separate them into specific jobs: 
+To make Jenkins working with TerraME for building and running application tests, we should separate them into specific jobs or Pipeline stages: 
   - Code check (cppcheck);
   - Build Dependency (TerraLib);
   - Build TerraME;
