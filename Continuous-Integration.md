@@ -157,7 +157,8 @@ To make Jenkins working with TerraME for building and running application tests,
   - Build TerraME;
   - Code analysis of packages (Base/TerraLib);
   - Doc generation (Base/TerraLib);
-  - Unittest (Base/TerraLib).
+  - Unittest (Base/TerraLib);
+  - Installer.
 
 It will provides to GitHub a easily way for representing jenkins feedback’s.
 
@@ -408,71 +409,82 @@ rm -rf .terrame*
     PULL_REQUEST=$PULL_REQUEST
     ```
 
-##### 5.4.2 Functional test of package terralib
+##### 5.4.2. Functional test of package terralib
 
-#### 5.5 Execution Test
+#### 5.5. Execution Test
 
-#### 5.6 Repository Test
+#### 5.6. Repository Test
 
+#### 5.7. Installer (daily)
+After TerraME workflow execution (build/doc and test). You must generate a installer of source code and provide to user. Currently, the daily installers are available in [TerraME Installers](http://www.dpi.inpe.br/jenkins-data/terrame/installers)
+- Go to dashboard and click in _Create Item_;
+- Type a name _terrame-installer-**enviroment**;
+- Fill out _GitHub project_ with **https://github.com/terrame/terrame**;
+- In **Source Code Management**, mark **Git** option and add the repository URL: ```https://github.com/TerraME/terrame.git```:
+  - In **Branch Specifier (blank for 'any')**, type **master**;
+  - In **Additional Behaviours**, select **Wipe out repository and force clone**. It is important since we need a clean workspace in order to generate a safe installer.
+- In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
+```bash
+_TERRALIB_3RDPARTY_DIR=/home/jenkins/MyDevel/terralib5/3rdparty/libs
+_TERRAME_DEPENDS_DIR=/home/jenkins/MyDevel/terrame/3rdparty/install
+_TERRALIB_MODULES_DIR=$TERRALIB_PATH
+_QT5_DIR=/usr/lib/x86_64-linux-gnu/cmake/Qt5
+_TERRAME_INSTALL_PATH=$WORKSPACE/solution/install
+_TERRAME_OUT_DIR=$WORKSPACE/solution/build
+_TERRAME_GIT_DIR=$WORKSPACE
+_TERRAME_CREATE_INSTALLER=ON
+_TERRAME_BUILD_AS_BUNDLE=OFF
+```
+- In **Build Steps** add **Add step to condition**:
+  - Select **Execute Shell** and paste below commands in text area:
+
+```bash
+set +e # forcing to shell does not exit immediatly
+# Copying TerraME build scripts from repository
+cp build/scripts/linux/terrame-conf.* .
+
+cp -rap $TERRAME_PATH/bin/packages/base/doc $_TERRAME_GIT_DIR/packages/base/doc
+cp -rap $TERRAME_PATH/bin/packages/terralib/doc $_TERRAME_GIT_DIR/packages/terralib/doc
+
+# Executing TerraME build script
+./terrame-conf.sh
+
+exit $?
+```
+  - Add new **step to condition** and select **CMake/CPack/CTest execution**:
+    * In **Tool**, type `CPack`;
+    * In **CMake installation**, type `In Search path` (Since on Linux Enviroment, CPack is already in PATH);
+    * In **Working Directory**, type `solution/build`;
+    * In **Arguments**, type:
+
+    ```bash
+    -G TGZ
+    -C Release
+    --config ./CPackConfig.cmake
+    ```
+  - Add new **step to condition** and select **Execute shell** with following code:
+
+  ```bash
+  cd solution/build
+  rm -f ~/Public/terrame/installers/*.tar.gz
+  mv terrame*.tar.gz ~/Public/terrame/installers/
+  ```
+
+**Note** 
+The file ```/home/jenkins/Configs/terrame/status/send.sh``` sends status to GitHub using REST API v3.
+
+- In **Post build actions**:
+  - Configure **Trigger parameterized builds on other projects** in order to trigger job **terrame-unittest-base** passing current commit hash (to build terrame on isolate directory) and Pull request RefSpec to fetch changes.
+    * In **Projects to build**, type **terrame-unittest-base-ENVIROMENT**;
+    * In **Trigger when build is**, select **Stable** TerraME is not able to run any test without a built directory.
+    * Click in **Add parameters** and select **Predefined** using following script:
+
+    ```bash
+    CURRENT_GIT_COMMIT=$CURRENT_GIT_COMMIT
+    PULL_REQUEST=$PULL_REQUEST
+    ```
 
 ## Extra tools
-
-### LuaCheck
-Luacheck is a static analyzer and a linter for Lua that detects various issues such as unused and undefined variables, unreachable code and so on. Luacheck works with a configuration file where there are options for defining custom project-related globals, for filtering warnings by type and name, etc. See more in [Official Luacheck Repository](https://github.com/mpeterv/luacheck)
-
-#### Installation
-For manual installation, clone [Official Luacheck Repository](https://github.com/mpeterv/luacheck) and go to luacheck directory.
-```bash
-git clone https://github.com/mpeterv/luacheck.git
-cd luacheck
-```
-Run ```./install.lua``` in order to work. If LUA is not in PATH, run with setting where it is. ```./install.lua LUAPATH```
-
-#### Configuration
-Luacheck provides several properties for handling the linter and analyzer. 
-
-TODO:
-
-See more in [Luacheck configuration](luacheck.readthedocs.io/en/stable/config.html).
-
-Currently, there is a config file in ```/home/jenkins/Configs/luachecker/configrc.lua``` with settings below:
-```
-std = "min"
-cache = true
-global = false
-```
-
-##### Modifying to retrieve errors as exit code status
-If you would like to Luacheck retrieve how many errors has been detected, you can manually change ```vim LUACHECKER_PATH/src/luacheck/main.lua``` file.
-In:
-```lua
-if report.fatals > 0 then
-    exit_code = 2
-elseif report.warnings > 0 or report.errors > 0 then
-    exit_code = 1
-else
-    exit_code = 0
-end
-
-os.exit(exit_code)
-```
-Replace to:
-```lua
-if report.fatals > 0 then
-   exit_code = report.fatals
-elseif report.warnings > 0 then
-   exit_code = report.warnings
-elseif report.errors > 0 then
-   exit_code = report.errors
-else
-   exit_code = 0
-end
-if exit_code >= 255 then
-   os.exit(255)
-else
-   os.exit(exit_code)
-end
-```
 
 ### Cpplint
 Cpplint is an automated checker to make sure C++ files follows Google's C++ style guide. [Google Style Guide](https://google.github.io/styleguide/cppguide.html). See more in [Official Google Style guide Cpplint](https://github.com/google/styleguide/tree/gh-pages/cpplint)
