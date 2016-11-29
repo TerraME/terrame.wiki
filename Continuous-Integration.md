@@ -398,6 +398,9 @@ rm -rf .terrame*
 /home/jenkins/Configs/terrame/status/send.sh $CURRENT_GIT_COMMIT "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
 ```
 
+**Note** 
+The file ```/home/jenkins/Configs/terrame/status/send.sh``` sends status to GitHub using REST API v3.
+
 - In **Post build actions**:
   - Configure **Trigger parameterized builds on other projects** in order to trigger job **terrame-unittest-terralib** passing current commit hash (to build terrame on isolate directory) and Pull request RefSpec to fetch changes.
     * In **Projects to build**, type **terrame-unittest-terralib-ENVIROMENT**;
@@ -469,20 +472,6 @@ exit $?
   rm -f ~/Public/terrame/installers/*.tar.gz
   mv terrame*.tar.gz ~/Public/terrame/installers/
   ```
-
-**Note** 
-The file ```/home/jenkins/Configs/terrame/status/send.sh``` sends status to GitHub using REST API v3.
-
-- In **Post build actions**:
-  - Configure **Trigger parameterized builds on other projects** in order to trigger job **terrame-unittest-base** passing current commit hash (to build terrame on isolate directory) and Pull request RefSpec to fetch changes.
-    * In **Projects to build**, type **terrame-unittest-base-ENVIROMENT**;
-    * In **Trigger when build is**, select **Stable** TerraME is not able to run any test without a built directory.
-    * Click in **Add parameters** and select **Predefined** using following script:
-
-    ```bash
-    CURRENT_GIT_COMMIT=$CURRENT_GIT_COMMIT
-    PULL_REQUEST=$PULL_REQUEST
-    ```
 
 ## Extra tools
 
