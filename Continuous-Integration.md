@@ -161,6 +161,9 @@ To make Jenkins working with TerraME for building and running application tests,
   - Installer.
 
 It will provides to GitHub a easily way for representing jenkins feedback’s.
+Before jobs creation, we adopted a job name pattern in order to group and to identify easily. The pattern is jobName-**task**-**environment**, where:
+  * **environment** represents which Operational System will execute: `linux-ubuntu-14.04`, `mac-el-captain`, `windows-10`;
+  * **task** Represents what will execute: `build`, `unittest`, `test-execution`, `doc` etc.
 
 Follow below commands to create a new job for TerraME:
 
@@ -220,10 +223,7 @@ Once you configured Jenkins for building Pull Requests, the option **Build Now**
 A TerraLib build must run after [CppCheck](#51-syntax-and-semantics-check) both in success and failure step.
 
 - Go to dashboard and click in _Create Item_;
-- Type a name _terrame-terralib-build-**enviroment**_ where **enviroment** means which operational system this job should run. For example:
-  * ```windows-10``` for Windows 10 builds;
-  * ```ubuntu-14.04``` for Linux Ubuntu 14.04 builds;
-  * ```mac-el-captain``` for Mac OSX El Captain builds.
+- Type a name _terrame-terralib-build-**enviroment**;
 - Fill out _GitHub project_ with **https://gitlab.dpi.inpe.br/rodrigo.avancini/terralib.git**;
 - In **Source Code Management**, mark **Git** option and add the repository URL: ```https://github.com/TerraME/terrame.git```:
   - In **Branch Specifier (blank for 'any')**, type **release-5.1**;
@@ -283,12 +283,7 @@ TERRALIB_PATH=$_TERRALIB_INSTALL_PATH
 A TerraME build must run after [Build TerraLib](#521-terralib) but only in stable builds.
 
 - Go to dashboard and click in _Create Item_;
-- Type a name _terrame-build-**enviroment**_ where **enviroment** means which operational system this job should run. For example:
-
-  - ```terrame-build-windows-10``` for Windows 10 builds;
-  - ```terrame-build-linux-ubuntu-14.04``` for Linux Ubuntu 14.04 builds;
-  - ```terrame-build-mac-el-captain``` for Mac OSX El Captain builds.
-
+- Type a name _terrame-build-**enviroment**;
 - Fill out _GitHub project_ with **https://github.com/terrame/terrame**;
 - In **Source Code Management**, mark **Git** option and add the repository URL: ```https://github.com/TerraME/terrame.git```:
   - In **Branch Specifier (blank for 'any')**, type **${CURRENT_GIT_COMMIT}**; (Retrieved from syntax check)
@@ -357,12 +352,7 @@ See [Testing section](../developing#Testing) for further details.
 A TerraME Functional Test of package base must run only if builds succeed. Otherwise, jenkins will not be able to call terrame executable.
 
 - Go to dashboard and click in _Create Item_;
-- Type a name _terrame-unittest-base-**enviroment**_ where **enviroment** means which operational system this job should run. For example: 
-
-  - ```terrame-unittest-base-windows-10``` for Windows 10 builds;
-  - ```terrame-unittest-base-linux-ubuntu-14.04``` for Linux Ubuntu 14.04 builds;
-  - ```terrame-unittest-base-mac-el-captain``` for Mac OSX El Captain builds.
-
+- Type a name _terrame-unittest-base-**enviroment**;
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
 
 ```bash
@@ -413,6 +403,48 @@ The file ```/home/jenkins/Configs/terrame/status/send.sh``` sends status to GitH
     ```
 
 ##### 5.4.2. Functional test of package terralib
+
+A TerraME Functional Test of package terralib after [Functional Test of Package Base](#541-functional-test-of-package-base), independent of build status.
+
+- Go to dashboard and click in _Create Item_;
+- Type a name _terrame-unittest-terralib-**enviroment**;
+- In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
+
+```bash
+set +e
+GITHUB_CONTEXT="Functional test of package terralib"
+TARGET_URL="$BUILD_URL/consoleFull"
+LOG_FOLDER=$TERRAME_PATH/../test
+
+export TME_PATH="$TERRAME_PATH/bin"
+export PATH=$PATH:$TME_PATH
+export LD_LIBRARY_PATH=$TME_PATH
+
+cd $LOG_FOLDER
+
+/home/jenkins/Configs/terrame/status/send.sh $CURRENT_GIT_COMMIT "$GITHUB_CONTEXT" "pending" "$TARGET_URL" "Running tests."
+
+terrame -version
+terrame -color -package terralib -test test.lua 2> /dev/null
+RESULT=$?
+
+if [ $RESULT -eq 0 ]; then
+  GITHUB_STATUS="success"
+  GITHUB_DESCRIPTION="Tests executed successfully"
+elif [ $RESULT -eq 255 ]; then
+  GITHUB_STATUS="failure"
+  GITHUB_DESCRIPTION="$RESULT or more errors found"
+else
+  GITHUB_STATUS="failure"
+  GITHUB_DESCRIPTION="$RESULT tests failed"
+fi
+
+rm -rf .terrame*
+
+/home/jenkins/Configs/terrame/status/send.sh $CURRENT_GIT_COMMIT "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
+
+exit $RESULT
+```
 
 #### 5.5. Execution Test
 
