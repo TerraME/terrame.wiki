@@ -474,9 +474,12 @@ exit $?
   ```
 ### 6. Demonstration
 
-#### 6.1. Daily builds
+#### 6.1. TerraME CI Integration
 
-The daily builds represents the same build type executed on multiple operational systems. It is necessary in order to guaranteed software stability on different environments. It was scheduled on 02:00 PM. A installer is created after TerraME tests execution. The installer can be downloaded from [http://www.dpi.inpe.br/jenkins-data/terrame/installers/]
+#### 6.2. Daily builds
+
+The daily builds represents the same build type executed on multiple operational systems. It is necessary in order to guaranteed software stability on different environments due TerraME is cross-platform. It was scheduled on 02:00 PM. A installer is created after TerraME tests execution. The installer can be downloaded from http://www.dpi.inpe.br/jenkins-data/terrame/installers/
+Basically, they are different jobs with similar configuration, except with setting file (config.lua) that contains extra options like `examples = true`, `time = true` and so on that requires additional time in execution.
 
 | Task            | Windows | Linux | Mac |
 |---|---|---|---|
@@ -494,6 +497,10 @@ The daily builds represents the same build type executed on multiple operational
 | installer | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-installer-windows-10">](http://www.dpi.inpe.br/jenkins/job/terrame-installer-windows-10/lastBuild/consoleFull) | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-installer-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-installer-linux-ubuntu-14.04/lastBuild/consoleFull) | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-installer-mac-el-captain">](http://www.dpi.inpe.br/jenkins/job/terrame-installer-mac-el-captain/lastBuild/consoleFull) |
 
 **Note** that some build tasks is not required for all environments due it represents only a code inspection
+
+#### 6.3. TerraME CI Packages
+
+TODO
 
 
 ## Extra tools
