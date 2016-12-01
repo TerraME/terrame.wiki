@@ -120,7 +120,7 @@ With this purpose, we will create a GitHub account called terrame-bot to build a
 - Go To Jenkins Dashboard and click **Manage Jenkins** and then **Configure System**;
 - Under **GitHub** section (Check if does not exists same configuration created before):
   - click in **Add new GitHub Server**;
-  - Fill out "API URL" as **https://api.github.com**;
+  - Fill out **API URL** as **https://api.github.com**;
   - Select credentials created before (step 8).
   - Mark **Manage hooks** and click in **Test connection** to check if connection is valid.
 - Under **GitHub Pull Request Builder**:
