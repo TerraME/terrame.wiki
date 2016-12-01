@@ -472,6 +472,7 @@ exit $?
   rm -f ~/Public/terrame/installers/*.tar.gz
   mv terrame*.tar.gz ~/Public/terrame/installers/
   ```
+
 ### 6. Demonstration
 
 #### 6.1. TerraME CI Integration
