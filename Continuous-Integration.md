@@ -508,7 +508,95 @@ exit $RESULT
 
 #### 5.5. Execution Test
 
+A TerraME Functional Execution Test must run after unittests, independent of build status.
+
+- Go to dashboard and click in _Create Item_;
+- Type a name _terrame-unittest-terralib-**enviroment**;
+- In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
+- In **Source Code Management**, mark **Git** option and add the repository URL: ```https://github.com/TerraME/terrame.git```:
+  - In **Branch Specifier (blank for 'any')**, type **${CURRENT_GIT_COMMIT}**; (Retrieved from syntax check)
+  - In **Advanced** button:
+    * Type **name** as **origin**;
+    * In **Refspec**, type **`+refs/pull/*:refs/remotes/origin/pr/*`**;
+
+```bash
+set +e
+
+#/home/jenkins/Configs/terrame/tests/execution/execute-github.sh ${CURRENT_GIT_COMMIT} $BUILD_URL $(pwd)
+TARGET_URL="$BUILD_URL/consoleFull"
+JOB_DIR="$WORKSPACE"
+BUILD_DIR="/home/jenkins/Documents/$CURRENT_GIT_COMMIT"
+TEST_DIR="$BUILD_DIR/test"
+GITHUB_CONTEXT="Execution Test"
+
+# send "pending" status
+/home/jenkins/Configs/terrame/status/send.sh $CURRENT_GIT_COMMIT "$GITHUB_CONTEXT" "pending" "$TARGET_URL" "Running tests."
+# Copying git/test files
+cp -r $WORKSPACE/test/* $TEST_DIR
+cd $TEST_DIR
+
+export TME_PATH="$BUILD_DIR/install/bin"
+export PATH=$PATH:$TME_PATH
+export LD_LIBRARY_PATH=$TME_PATH
+
+terrame -version
+terrame -color run.lua 2> /dev/null
+# Retrieving Execution exit code
+RESULT=$?
+
+if [ $RESULT -eq 0 ]; then
+  GITHUB_STATUS="success"
+  GITHUB_DESCRIPTION="Tests executed successfully"
+elif [ $RESULT -eq 255 ]; then
+  GITHUB_STATUS="failure"
+  GITHUB_DESCRIPTION="$RESULT or more errors found"
+else
+  GITHUB_STATUS="failure"
+  GITHUB_DESCRIPTION="$RESULT tests failed"
+fi
+
+# Sending Built Status to GitHub
+/home/jenkins/Configs/terrame/status/send.sh $CURRENT_GIT_COMMIT "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
+
+# Removing built dir
+rm -rf $BUILD_DIR
+
+# Returning appropriate exit code
+exit $RESULT
+```
+
 #### 5.6. Repository Test
+
+The TerraME repository test must not be integrated with GitHub.
+
+- Go to dashboard and click in _Create Item_;
+- Type a name _terrame-repository-test-terralib-**enviroment**;
+- In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
+- In **Source Code Management**, mark **Git** option and add the repository URL: ```https://github.com/TerraME/terrame.git```:
+  - In **Branch Specifier (blank for 'any')**, type **${CURRENT_GIT_COMMIT}**; (Retrieved from syntax check)
+  - In **Advanced** button:
+    * Type **name** as **origin**;
+    * In **Refspec**, type **`+refs/pull/*:refs/remotes/origin/pr/*`**;
+
+```bash
+set +e # forcing to shell does not exit immediately
+
+export TME_PATH="$TERRAME_PATH/bin"
+export PATH=$PATH:$TME_PATH
+export LD_LIBRARY_PATH=$TME_PATH
+
+cd repository
+
+terrame -version
+
+terrame -color test.lua 2> /dev/null
+
+RESULT=$?
+
+rm -rf .terrame*
+
+exit $RESULT
+```
 
 #### 5.7. Installer (daily)
 After TerraME workflow execution (build/doc and test). You must generate a installer of source code and provide to user. Currently, the daily installers are available in [TerraME Installers](http://www.dpi.inpe.br/jenkins-data/terrame/installers)
