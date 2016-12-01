@@ -328,24 +328,84 @@ exit $RESULT
 The file ```/home/jenkins/Configs/terrame/status/send.sh``` sends status to GitHub using REST API v3.
 
 - In **Post build actions**:
-  - Configure **Trigger parameterized builds on other projects** in order to trigger job **terrame-unittest-base** passing current commit hash (to build terrame on isolate directory) and Pull request RefSpec to fetch changes.
+  - Configure **Trigger parameterized builds on other projects** in order to trigger job **terrame-doc-terralib** passing current commit hash and Pull request RefSpec to fetch changes.
     * In **Projects to build**, type **terrame-unittest-base-ENVIROMENT**;
-    * In **Trigger when build is**, select **Stable** TerraME is not able to run any test without a built directory.
+    * In **Trigger when build is**, select **Stable**;
     * Click in **Add parameters** and select **Predefined** using following script:
 
     ```bash
     CURRENT_GIT_COMMIT=$CURRENT_GIT_COMMIT
     PULL_REQUEST=$PULL_REQUEST
     ```
-##### 5.3. Doc generation
+#### 5.3. Doc generation
 
-#### 5.3.1 Documentation of package terralib
+##### 5.3.1 Documentation of package terralib
 
-#### 5.3.2 Documentation of package base
+##### 5.3.2 Documentation of package base
+
+A TerraME Documentation of package base runs after TerraLib doc generation independent of build status.
+
+- Go to dashboard and click in _Create Item_;
+- Type a name _terrame-doc-base-**enviroment**;
+- In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
+
+```bash
+set +e
+GITHUB_CONTEXT="Documentation of package base"
+GITHUB_STATUS="pending"
+GITHUB_DESCRIPTION="Running."
+TARGET_URL=$BUILD_URL/consoleFull
+LOG_FOLDER=$TERRAME_PATH/../test
+# Sending pending status
+/home/jenkins/Configs/terrame/status/send.sh $CURRENT_GIT_COMMIT "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
+
+# Exporting terrame vars
+export TME_PATH="$TERRAME_PATH/bin"
+export PATH=$PATH:$TME_PATH
+export LD_LIBRARY_PATH=$TME_PATH
+
+cd $LOG_FOLDER
+
+terrame -version
+
+terrame -color -doc 2> /dev/null
+RESULT=$?
+rm -rf .terrame*
+
+if [ $RESULT -eq 0 ]; then
+  GITHUB_STATUS="success"
+  GITHUB_DESCRIPTION="Tests executed successfully"
+elif [ $RESULT -eq 255 ]; then
+  GITHUB_STATUS="failure"
+  GITHUB_DESCRIPTION="$RESULT or more errors found"
+else
+  GITHUB_STATUS="failure"
+  GITHUB_DESCRIPTION="$RESULT tests failed"
+fi
+
+/home/jenkins/Configs/terrame/status/send.sh $CURRENT_GIT_COMMIT "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
+
+exit $RESULT
+```
+
+- In **Post build actions**:
+  - Configure **Trigger parameterized builds on other projects** in order to trigger job **terrame-unittest-base** passing current commit hash and Pull request RefSpec to fetch changes.
+    * In **Projects to build**, type **terrame-unittest-base-ENVIROMENT**;
+    * In **Trigger when build is**, select **complete**;
+    * Click in **Add parameters** and select **Predefined** using following script:
+
+    ```bash
+    CURRENT_GIT_COMMIT=$CURRENT_GIT_COMMIT
+    PULL_REQUEST=$PULL_REQUEST
+    ```
 
 #### 5.4. UnitTest
 
-See [Testing section](../developing#Testing) for further details.
+See [Testing section](../developing#Testing) for further details. This tests requires a file `test.lua` with tests settings. In Continuous Integration tests, the configuration is:
+```lua
+examples = false
+time = true
+```
 
 ##### 5.4.1 Functional test of package base
 
