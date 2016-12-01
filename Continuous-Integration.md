@@ -106,29 +106,29 @@ In order to integrate with GitHub, Jenkins uses GitHub API (available in https:/
 With this purpose, we will create a GitHub account called terrame-bot to build and to delivery GitHub pull request status.
 
 - Create a new Github account.
-- Add this new user to the repository with admin privilege;
+- Add this new user to the repository with **admin privilege**;
 - Log in with new account and go to settings;
-- Create a new personal access token
-- Give a name of token and check: repo, admin:org, admin:public_key, admin:repo_hook
-- Copy the generated token and go to Jenkins Dashboard;
+- Create a new personal access token:
+  * Give a name of token and check: `repo`, `admin:org`, `admin:public_key`, `admin:repo_hook`
+  * Copy the generated token and go to Jenkins Dashboard;
 - Go to Jenkins Dashboard and click in "Credentials" and again in "Global Credentials (unrestricted)";
-- Click in "Add credentials" e fill out the form:
-  - In "Kind", select "Secret Text";
-  - In "Secret", paste the generated token;
-  - In "Description", type a description of key: "TerraME Bot Jenkins Token" and confirm.
+- Click in **Add credentials** e fill out the form:
+  - In **Kind**, select **Secret Text**;
+  - In **Secret**, paste the generated token;
+  - In **Description**, type a description of key: **TerraME Bot Jenkins Token** and confirm.
   - Save settings.
-- Go To Jenkins Dashboard and click "Manage Jenkins" and then "Configure System";
-- Under "GitHub" section (Check if does not exists same configuration created before):
-  - click in "Add new GitHub Server";
-  - Fill out "API URL" as "https://api.github.com"
+- Go To Jenkins Dashboard and click **Manage Jenkins** and then **Configure System**;
+- Under **GitHub** section (Check if does not exists same configuration created before):
+  - click in **Add new GitHub Server**;
+  - Fill out "API URL" as **https://api.github.com**;
   - Select credentials created before (step 8).
-  - Mark "Manage hooks" and click in "Test connection" to check if connection is valid.
-- Under "GitHub Pull Request Builder":
-  - Click in "Add" to create new server configuration. This is a global configuration that determines how to connect in GitHub API through this plugin.
-  - In "GitHub Server API URL", fill out "https://api.github.com";
-  - In "Credentials", select the credential created before (Step 8);
-  - You can validate connection, clicking in "Test Credential", marking "Test basic connection to GitHub" and then "Connect to API".
-  - Add description of global integration. i.e: "Jenkins - TerraME"
+  - Mark **Manage hooks** and click in **Test connection** to check if connection is valid.
+- Under **GitHub Pull Request Builder**:
+  - Click in **Add** to create new server configuration. This is a global configuration that determines how to connect in GitHub API through this plugin.
+  - In **GitHub Server API URL**, fill out **https://api.github.com**;
+  - In **Credentials**, select the credential created before (Step 8);
+  - You can validate connection, clicking in **Test Credential**, marking **Test basic connection to GitHub** and then **Connect to API**.
+  - Add description of global integration. i.e: **Jenkins - TerraME**
   - Save settings.
 
 
