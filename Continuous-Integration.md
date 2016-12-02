@@ -57,7 +57,7 @@ Open a browser and check http://localhost:8080
 Plugins aggregate extensibility providing extra features created by third-party developers. There are several plugins available for Jenkins provided by huge Jenkins community. In order to integrate with GitHub, we must install plugins described below:
 
 * **GitHub Plugin** - It integrates with GitHub API to provide a communication between Jenkins and GitHub platform.  The current version installed is 2.4.4;
-* **GitHub Pull Request Builder** - It provides a integration with GitHub pull requests, allowing jenkins to build pull requests and delivery a build status. The current version installed is 1.32.3;
+* **GitHub Pull Request Builder** - It provides a integration with GitHub pull requests, allowing Jenkins to build pull requests and delivery a build status. The current version installed is 1.32.3;
 * **Embeddable Build Status** - Plugin responsible for show build status icon. The current version installed is 1.9
 * **AnsiColor** - Plugin that adds support ANSI escape sequences, including color to Console Output. The current version installed is 0.4.2.
 * **Xvfb plugin** - It enables emulate a graphical interface. It is necessary in order to run TerraME tests;
@@ -99,7 +99,6 @@ If you are setting Jenkins security and an exception occurs, Jenkins may lock yo
 - Restart Jenkins: ```sudo service jenkins restart```
 
 See more in [Jenkins Disable Security](https://wiki.jenkins-ci.org/display/JENKINS/Disable+security)
-
 
 ### 3. GitHub
 In order to integrate with GitHub, Jenkins uses GitHub API (available in https://developer.github.com/v3/) to authenticate through OAUTH concept to handle incomming operations of GitHub integration. That account should have a personal access token (https://github.com/blog/1509-personal-api-tokens) with specific features to trigger each one of builds and builds responses.
