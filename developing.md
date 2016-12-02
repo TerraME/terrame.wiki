@@ -317,20 +317,21 @@ interface to handle packages. Execute the following tests:
 |Close the chart.|The focus will come back to the graphical interface.|
 |Select example `deforestation` and click in `Run`.| Amazonia will be shown as a Map simulating deforestation.|
 |Close the map.|The focus will come back to the graphical interface.|
-|Click in `Install package`. Select package `sysdyn` and press `Install`.|`Install`,`Install All` and `Cancel` button will be disabled. A message will be shown: `Package 'sysdyn' successfully installed. One additional dependency package was installed: - 'sci'.`|
+|Click in `Install package`. Select package `sysdyn` and press `Install`.|`Install`,`Install All` and `Close` button will be disabled. A message will be shown: `Package 'sysdyn' successfully installed. One additional dependency package was installed: - 'sci'.`|
 |Click in `OK`.|The package `sysdyn (already installed)` will be shown in package's list.|
-|Click in `Cancel`|The main screen will be enabled again.| 
-|Download the latest version of ca package from [here](http://www.terrame.org/packages). Click in `Install local package`, select the downloaded package and then click in `Open`.| A message will be shown: `Package 'ca' successfully installed.` After pressing ok package ca will be selected and `Configure` button will be enabled.|
+|Click in `Close`|The main screen will be enabled again.| 
+|Download the latest version of ca package from [here](http://www.terrame.org/packages). Click in `Install local package`, select the downloaded package and then click in `Open`.| A message will be shown: `Package 'ca' successfully installed.`|
 |Click in `Install package`. Select package `ca`.| `Install` button will be disabled. The main screen will be disabled.|
-|Click in `Install All`.|`Install`,`Install All` and `Cancel` button will be disabled. A message will be shown: `Package 'logo' successfully installed. If there are more packages, for each package will be shown the same message.|
-|Click in `OK`.|The package `logo (already installed)` will be shown in package's list.|
-|Click in `Cancel`.|The main screen will be enabled again.|
-|Click in `About`.|A message should be shown with the description of ca package.|`
-|Click in `Documentation`.|A web browser should be open with the main documentation of ca package.|
+|Click in `Install All`.|`Install`,`Install All` and `Close` button will be disabled. The following message will be shown: `Package 'logo' successfully installed.` If there are more available packages, the message will say that such packages were also installed.|
+|Click in `OK`.|The package `logo (already installed)` will be shown in package's list. `Install All` button will be disabled.|
+|Click in `Close`.|The main screen will be enabled again.|
+|Select package `ca`. Click in `About`.|A message should be shown with the description of `ca` package.|
+|Click in `Documentation`.|A web browser should be open with the main documentation of `ca` package.|
 |Select package `terralib` and repeat the two previous commands.|The same results for such package.|
-|Select project `cabecadeboi` and click in `Create`.|Creates a database. Itambé do Mato Dentro (Minas Gerais) will be shown as a Map.|
+|Select project `cabecadeboi` and click in `Create`.|Creates a database. Itambe do Mato Dentro (Minas Gerais) will be shown as a Map.|
 |Close the map.|The focus will come back to the graphical interface.|
-|Select package `sysdyn`. Select Model `Predator Prey`. Click in `Configure`. Change `Final Time` to 200. Click in `Run`.|Two charts will be shown, one with a circular red shape and the other with two lines for rabbits (red) and wolves (green).|
+|Select package `sysdyn`.| The list of projects will be clean.|
+| Select Model `Predator Prey`. Click in `Configure`. Change `Final Time` to 200. Click in `Run`.|Two charts will be shown, one with a circular red shape and the other with two lines for rabbits (red) and wolves (green).|
 |Close the wireless connection (if any) and remove the network cable (if connected). Press `Install package`.|An error message will be shown: `Could not download the package list. [...]`.|
 |Press `Quit` button. | TerraME should exit without any error.|
 
