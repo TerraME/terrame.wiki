@@ -708,7 +708,7 @@ exit $?
 
 #### 6.1. TerraME CI Integration
 
-The currently implementation is running only on Linux Environments because...
+The currently implementation is running only on Linux Environments due hardware resources limitation. The other machines `windows` and `mac` does not have much computational resources turning out impractical implementation in Pull Request Continuous integration. Note that *Repository Tests* is not tested in Continuous Integration since it is slow. 
 
 | Task            | Linux |
 |---|---|
