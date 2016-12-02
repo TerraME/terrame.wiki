@@ -101,16 +101,16 @@ If you are setting Jenkins security and an exception occurs, Jenkins may lock yo
 See more in [Jenkins Disable Security](https://wiki.jenkins-ci.org/display/JENKINS/Disable+security)
 
 ### 3. GitHub
-In order to integrate with GitHub, Jenkins uses GitHub API (available in https://developer.github.com/v3/) to authenticate through OAUTH concept to handle incomming operations of GitHub integration. That account should have a personal access token (https://github.com/blog/1509-personal-api-tokens) with specific features to trigger each one of builds and builds responses.
-With this purpose, we will create a GitHub account called terrame-bot to build and to delivery GitHub pull request status.
+In order to integrate with GitHub, Jenkins uses GitHub API available in https://developer.github.com/v3/) to authenticate through OAUTH concept to handle incomming operations of GitHub integration. In this way, a account is required to use this concept. The account should have a personal access token (https://github.com/blog/1509-personal-api-tokens) with specific features to trigger each one of builds and builds responses.
+With this purpose, we will create a GitHub account called `terrame-bot` to build and to delivery GitHub pull request status.
 
-- Create a new Github account.
+- Create a new Github account: **terrame-bot**.
 - Add this new user to the repository with **admin privilege**;
 - Log in with new account and go to settings;
 - Create a new personal access token:
   * Give a name of token and check: `repo`, `admin:org`, `admin:public_key`, `admin:repo_hook`
   * Copy the generated token and go to Jenkins Dashboard;
-- Go to Jenkins Dashboard and click in "Credentials" and again in "Global Credentials (unrestricted)";
+- Go to Jenkins Dashboard and click in **Credentials** and again in **Global Credentials (unrestricted)**;
 - Click in **Add credentials** e fill out the form:
   - In **Kind**, select **Secret Text**;
   - In **Secret**, paste the generated token;
@@ -131,22 +131,22 @@ With this purpose, we will create a GitHub account called terrame-bot to build a
   - Save settings.
 
 
-Now, we must configure a URL for Jenkins receive GitHub requests. Whenever a change is made in repository, GitHub can send change details via Http POST method. 
+Now, we must configure a URL for Jenkins receive GitHub requests. Whenever a change is made in repository, GitHub can send change details via HTTP POST method. 
 
-- Go to GitHub project and click in Settings
-- In "Webhooks & Services", add a new service "Jenkins GitHub plugin". Type a Jenkins hook url: http://www.dpi.inpe.br/jenkins/github-webhook/ and confirm.
-- Add new WebHook with same POST url:
-  - Payload URL: http://www.dpi.inpe.br/jenkins/github-webhook/
-  - Content type: application/json
+- Go to GitHub project and click in **Settings**
+- In **Webhooks & Services**, add a new service **Jenkins GitHub plugin**. Type a Jenkins hook url: **http://www.dpi.inpe.br/jenkins/github-webhook/** and confirm.
+- Add new WebHook with same POST URL:
+  - Payload URL: **http://www.dpi.inpe.br/jenkins/github-webhook/**
+  - Content type: **application/json**
   - Which events would you like to trigger this webhook?: Just the push event.
   - Mark as Active and confirm.
 
 ### 4. Creating new node
-- Go to Jenkins Dashboard and click in "Manage Jenkins";
-- Click in "Manage Nodes" and click "New Node";
-- Type a name as "slave-ubuntu-14.04" and select "Dumb Slave".
+- Go to Jenkins Dashboard and click in **Manage Jenkins**;
+- Click in **Manage Nodes** and click **New Node**;
+- Type a name as **slave-ubuntu-14.04** and select **Dumb Slave**.
 - Insert a number of executors - Number of jobs jenkins can perform;
-- Set remote repository folds. (folder where sources code can be found) (/home/jenkins/build-projects)
+- Set remote repository folders (folder where sources code can be found): **/home/jenkins/build-projects**
 - Give a host and credential. Jenkins connects via SSH, and confirm
 
 ### 5. Jobs
@@ -160,18 +160,16 @@ To make Jenkins working with TerraME for building and running application tests,
   - Installer.
 
 It will provides to GitHub a easily way for representing jenkins feedback’s.
-Before jobs creation, we adopted a job name pattern in order to group and to identify easily. The pattern is jobName-**task**-**environment**, where:
+Before jobs creation, we adopted a pattern for job name in order to group and to identify easily. The pattern is jobName-**task**-**environment**, where:
   * **environment** represents which Operational System will execute: `linux-ubuntu-14.04`, `mac-el-captain`, `windows-10`;
   * **task** Represents what will execute: `build`, `unittest`, `test-execution`, `doc` etc.
 
 Follow below commands to create a new job for TerraME:
 
 #### 5.1. Syntax and semantics check
-- Go to Dashboard;
-- New Item;
-  - Give a name of job:
-    * For Cpp check : **terrame-syntaxcheck-cpp-linux-ubuntu-14.04**;
-  - Select Free-style project;
+- Go to Dashboard and click in **New Item**:
+  - Give a name of job: **terrame-syntaxcheck-cpp-linux-ubuntu-14.04**;
+  - Select **Free-style project**;
 - Fill out **GitHub project**.
 - In **Source Code Management**, mark **Git** option and add repository ```https://github.com/TerraME/terrame.git```. It is not necessary select a credential if you are using https.
   - In **Branch Specifier (blank for 'any')**, type **${sha1}**. It tells to Jenkins that will check last commit from tree list given from GitHub. 
@@ -190,7 +188,6 @@ Follow below commands to create a new job for TerraME:
 - In **Build Steps** section:
   - Click in **Add build step** and select **Execute Shell** and paste below commands in text area:
 
-  **For cpp check**
   ```
   python /home/jenkins/Programs/cpplint/cpplint.py --filter=-whitespace/comments,-whitespace/tab,-whitespace/indent,-whitespace/braces,-build/namespaces,-build/header_guard,-whitespace/line_length,-readability/casting,-runtime/references,-build/include,-runtime/printf,-whitespace/newline,-runtime/explicit,-whitespace/parens,-runtime/int,-runtime/threadsafe --extensions=c,h,cpp `find src/ -name *.h -o -name *.c*` 
   ```
@@ -206,7 +203,7 @@ Follow below commands to create a new job for TerraME:
     ```
   - Configure to Jenkins send email from build result code. The recipients will receive a direct link to Build Status in Jenkins Dashboard (Optional).
     * Select **E-mail Notification** in **Add post-build actions**;
-    * Type recipients: **terrame.bot@gmail.com** (Use whitespace-separator for extra receivers).
+    * Type recipients: **terrame.bot@gmail.com** (Use white-space separator for extra receivers).
     * Mark true the **Send e-mail for every unstable build**
 
 - Save settings
@@ -710,6 +707,21 @@ exit $?
 ### 6. Demonstration
 
 #### 6.1. TerraME CI Integration
+
+The currently implementation is running only on Linux Environments because...
+
+| Task            | Linux |
+|---|---|
+| dependencies   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-terralib-build-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-terralib-build-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| cpp-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-syntaxcheck-cpp-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-syntaxcheck-cpp-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| compile   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-build-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-build-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| base-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-code-analysis-base-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-code-analysis-base-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| base-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-unittest-base-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-unittest-base-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| base-doc   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-doc-base-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-doc-base-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| terralib-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-code-analysis-terralib-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-code-analysis-terralib-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| terralib-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-unittest-terralib-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-unittest-terralib-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| terralib-doc   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-doc-terralib-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-doc-terralib-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| execution-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-test-execution-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-test-execution-linux-ubuntu-14.04/lastBuild/consoleFull) |
 
 #### 6.2. Daily builds
 
