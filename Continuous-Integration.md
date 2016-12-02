@@ -356,6 +356,8 @@ The file ```/home/jenkins/Configs/terrame/status/send.sh``` sends status to GitH
     CURRENT_GIT_COMMIT=$CURRENT_GIT_COMMIT
     PULL_REQUEST=$PULL_REQUEST
     ```
+
+
 #### 5.3. Doc generation
 
 ##### 5.3.1 Documentation of package TerraLib
@@ -473,6 +475,7 @@ exit $RESULT
     PULL_REQUEST=$PULL_REQUEST
     ```
 
+
 #### 5.4. UnitTest
 
 See [Testing section](../developing#Testing) for further details. This tests requires a file `test.lua` with tests settings. In Continuous Integration tests, the configuration is:
@@ -536,6 +539,7 @@ The file ```/home/jenkins/Configs/terrame/status/send.sh``` sends status to GitH
     PULL_REQUEST=$PULL_REQUEST
     ```
 
+
 ##### 5.4.2. Functional test of package terralib
 
 A TerraME Functional Test of package terralib after [Functional Test of Package Base](#541-functional-test-of-package-base), independent of build status.
@@ -579,6 +583,7 @@ rm -rf .terrame*
 
 exit $RESULT
 ```
+
 
 #### 5.5. Execution Test
 
@@ -639,6 +644,7 @@ rm -rf $BUILD_DIR
 exit $RESULT
 ```
 
+
 #### 5.6. Repository Test
 
 The TerraME repository test must not be integrated with GitHub.
@@ -671,6 +677,7 @@ rm -rf .terrame*
 
 exit $RESULT
 ```
+
 
 #### 5.7. Installer (daily)
 After TerraME workflow execution (build/doc and test). You must generate a installer of source code and provide to user. Currently, the daily installers are available in [TerraME Installers](http://www.dpi.inpe.br/jenkins-data/terrame/installers)
@@ -727,6 +734,7 @@ exit $?
   mv terrame*.tar.gz ~/Public/terrame/installers/
   ```
 
+
 ### 6. Demonstration
 
 #### 6.1. TerraME CI Integration
@@ -770,6 +778,10 @@ Basically, they are different jobs with similar configuration, except with setti
 
 #### 6.3. TerraME CI Packages
 
+The currently implementation is running only on Linux Environments due same reasons as TerraME CI. The packages are tested using last TerraME daily build. Jenkins only performs: 
+  * Code inspection;
+  * Doc generation;
+  * Unittest.
 
 | Task | Linux |
 |------|-------|
