@@ -565,10 +565,10 @@ exit $RESULT
 A TerraME Functional Execution Test must run after unittests, independent of build status.
 
 - Go to dashboard and click in _Create Item_;
-- Type a name _terrame-unittest-terralib-**enviroment**;
+- Type a name _terrame-test-execution-terralib-**enviroment**;
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
 - In **Source Code Management**, mark **Git** option and add the repository URL: ```https://github.com/TerraME/terrame.git```:
-  - In **Branch Specifier (blank for 'any')**, type **${CURRENT_GIT_COMMIT}**; (Retrieved from syntax check)
+  - In **Branch Specifier (blank for 'any')**, type **${CURRENT_GIT_COMMIT}**;
   - In **Advanced** button:
     * Type **name** as **origin**;
     * In **Refspec**, type **`+refs/pull/*:refs/remotes/origin/pr/*`**;
@@ -627,7 +627,7 @@ The TerraME repository test must not be integrated with GitHub.
 - Type a name _terrame-repository-test-terralib-**enviroment**;
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
 - In **Source Code Management**, mark **Git** option and add the repository URL: ```https://github.com/TerraME/terrame.git```:
-  - In **Branch Specifier (blank for 'any')**, type **${CURRENT_GIT_COMMIT}**; (Retrieved from syntax check)
+  - In **Branch Specifier (blank for 'any')**, type **${CURRENT_GIT_COMMIT}**;
   - In **Advanced** button:
     * Type **name** as **origin**;
     * In **Refspec**, type **`+refs/pull/*:refs/remotes/origin/pr/*`**;
@@ -713,8 +713,8 @@ exit $?
 
 #### 6.2. Daily builds
 
-The daily builds represents the same build type executed on multiple operational systems. It is necessary in order to guaranteed software stability on different environments due TerraME is cross-platform. It was scheduled on 02:00 PM. A installer is created after TerraME tests execution. The installer can be downloaded from http://www.dpi.inpe.br/jenkins-data/terrame/installers/
-Basically, they are different jobs with similar configuration, except with setting file (config.lua) that contains extra options like `examples = true`, `time = true` and so on that requires additional time in execution.
+The daily builds represents the same build type executed on multiple operational systems. It is necessary in order to guaranteed software stability on different environments due TerraME is cross-platform. It was scheduled on 02:00 PM. A installer is created after TerraME tests execution. The installer can be downloaded from http://www.dpi.inpe.br/jenkins-data/terrame/installers/·
+Basically, they are different jobs with similar configuration, except with setting file (test.lua) that contains extra options like `examples = true`, `time = true` and so on that requires additional time in execution.
 
 | Task            | Windows | Linux | Mac |
 |---|---|---|---|
