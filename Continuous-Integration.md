@@ -65,7 +65,7 @@ Plugins aggregate extensibility providing extra features created by third-party 
 * **Publish over SSH** - It enables to send files through SSH communication. It will be used to deploy TerraME installers in open domain.
 
 ### 2. Security
-Jenkins has several security ways to handle and protect user configuration. By default, the Jenkins Dashboard does not have passport security, allowing anonymous user access to configure event delete your jobs.
+Jenkins has several security ways to handle and protect user configuration. By default, the Jenkins Dashboard does not have passport security, defining anonymous user as Administrator access.
 In this project, we are envisioning to use Matrix Responsibility View, which provides a user permission table, specifying who can build, configure even read only.
 
 ```
@@ -76,15 +76,15 @@ Anonymous - Overall reading;
 #### 2.1 How to configure matrix of responsibility
 To enable Matrix Responsibility View as default security mode in Jenkins follow below steps:
 
-- Go To Jenkins Dashboard and click in "Manage Jenkins";
-- Click in "Configure Global Security";
-- Check "Enable security" to true:
-  - In "TCP port for JNLP slave agents" leave as "Random";
-  - Under "Access Control", "Security Realm", check to true the "Jenkins’ own user database" and uncheck "Allow users to sign up" if would not like to sign up new users.
-  - Under "Authorization", mark "Matrix-based security". (be aware in the next steps). By default, Jenkins has a anonymous user that can manage everything. You must unmark all checkboxes and check just "Overall - Read". Now, you should create a root account to manage jenkins.
-    * In "User/group to add", fill out a new user: "root";
-    * Check option "Administer" in "Overall" section.
-  - (Optional) In "Markup Formatter", change "Plain text" to "Raw HTML" to enable Jenkins render html within job description. It may be useful for display direct property as github pull request link.
+- Go To Jenkins Dashboard and click in **Manage Jenkins**;
+- Click in **Configure Global Security**;
+- Check **Enable security** to `true`:
+  - In **TCP port for JNLP slave agents** leave as **Random**;
+  - Under **Access Control**, **Security Realm**, check `true` to **Jenkins’ own user database** and mark to `false` in **Allow users to sign up** if would not like to sign up new users.
+  - Under **Authorization**, mark **Matrix-based security**. (be aware in the next steps). By default, Jenkins has a anonymous user that can manage everything. You must un-mark all checkboxes and check only **Overall - Read**. Now, you should create a root account to manage jenkins.
+    * In **User/group to add**, fill out a new user: **root**;
+    * Check option **Administer** in **Overall** section.
+  - (Optional) In **Markup Formatter**, change **Plain text** to **Raw HTML** to enable Jenkins render html within job description. It may be useful for display direct property as github pull request link.
   - Save settings.
 
 Once it configured, you will be redirected to login page. Fill out user and Jenkins will redirect to dashboard to you type a password.
@@ -93,9 +93,9 @@ Once it configured, you will be redirected to login page. Fill out user and Jenk
 
 If you are setting Jenkins security and an exception occurs, Jenkins may lock you out. That is, you will not able to log in. To reset Jenkins security you need go to $JENKINS_HOME (_/var/lib/jenkins_) and follow that commands:
 
-- Edit config.xml in $JENKINS_HOME
-- Remove all elements authorizationStrategy and securityRealm;
-- In ```<useSecurity>true</useSecurity>```, replace true to false.
+- Edit `config.xml` in `$JENKINS_HOME`
+- Remove all elements `authorizationStrategy` and `securityRealm`;
+- In ```<useSecurity>true</useSecurity>```, replace `true` to `false`.
 - Restart Jenkins: ```sudo service jenkins restart```
 
 See more in [Jenkins Disable Security](https://wiki.jenkins-ci.org/display/JENKINS/Disable+security)
