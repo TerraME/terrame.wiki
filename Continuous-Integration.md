@@ -783,32 +783,72 @@ The currently implementation is running only on Linux Environments due same reas
   * Doc generation;
   * Unittest.
 
+##### 6.3.1. Package CA
+
 | Task | Linux |
 |------|-------|
 | ca-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-ca-code-analysis-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-ca-code-analysis-linux-ubuntu-14.04/lastBuild/consoleFull) |
 | ca-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-ca-unittest-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-ca-unittest-linux-ubuntu-14.04/lastBuild/consoleFull) |
 | ca-doc   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-ca-doc-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-ca-doc-linux-ubuntu-14.04/lastBuild/consoleFull) |
+
+##### 6.3.2. Package Calibration
+
+| Task | Linux |
+|------|-------|
 | calibration-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-calibration-code-analysis-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-calibration-code-analysis-linux-ubuntu-14.04/lastBuild/consoleFull) |
 | calibration-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-calibration-unittest-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-calibration-unittest-linux-ubuntu-14.04/lastBuild/consoleFull) |
 | calibration-doc   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-calibration-doc-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-calibration-doc-linux-ubuntu-14.04/lastBuild/consoleFull) |
-| ca-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-ca-code-analysis-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-ca-code-analysis-linux-ubuntu-14.04/lastBuild/consoleFull) |
-| ca-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-ca-unittest-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-ca-unittest-linux-ubuntu-14.04/lastBuild/consoleFull) |
-| ca-doc   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-ca-doc-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-ca-doc-linux-ubuntu-14.04/lastBuild/consoleFull) |
+
+
+##### 6.3.3. Package gpm
+
+| Task | Linux |
+|------|-------|
 | gpm-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-gpm-code-analysis-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-gpm-code-analysis-linux-ubuntu-14.04/lastBuild/consoleFull) |
 | gpm-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-gpm-unittest-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-gpm-unittest-linux-ubuntu-14.04/lastBuild/consoleFull) |
 | gpm-doc   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-gpm-doc-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-gpm-doc-linux-ubuntu-14.04/lastBuild/consoleFull) |
+
+
+##### 6.3.4. Package logo
+
+| Task | Linux |
+|------|-------|
 | logo-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-logo-code-analysis-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-logo-code-analysis-linux-ubuntu-14.04/lastBuild/consoleFull) |
 | logo-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-logo-unittest-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-logo-unittest-linux-ubuntu-14.04/lastBuild/consoleFull) |
 | logo-doc   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-logo-doc-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-logo-doc-linux-ubuntu-14.04/lastBuild/consoleFull) |
+
+
+##### 6.3.5. Package publish
+
+| Task | Linux |
+|------|-------|
 | publish-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-publish-code-analysis-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-publish-code-analysis-linux-ubuntu-14.04/lastBuild/consoleFull) |
 | publish-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-publish-unittest-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-publish-unittest-linux-ubuntu-14.04/lastBuild/consoleFull) |
 | publish-doc   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-publish-doc-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-publish-doc-linux-ubuntu-14.04/lastBuild/consoleFull) |
+
+
+##### 6.3.6. Package rstats
+
+| Task | Linux |
+|------|-------|
 | rstats-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-rstats-code-analysis-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-rstats-code-analysis-linux-ubuntu-14.04/lastBuild/consoleFull) |
 | rstats-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-rstats-unittest-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-rstats-unittest-linux-ubuntu-14.04/lastBuild/consoleFull) |
 | rstats-doc   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-rstats-doc-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-rstats-doc-linux-ubuntu-14.04/lastBuild/consoleFull) |
+
+
+##### 6.3.7. Package sci
+
+| Task | Linux |
+|------|-------|
 | sci-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-sci-code-analysis-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-sci-code-analysis-linux-ubuntu-14.04/lastBuild/consoleFull) |
 | sci-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-sci-unittest-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-sci-unittest-linux-ubuntu-14.04/lastBuild/consoleFull) |
 | sci-doc   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-sci-doc-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-sci-doc-linux-ubuntu-14.04/lastBuild/consoleFull) |
+
+
+##### 6.3.8. Package sysdyn
+
+| Task | Linux |
+|------|-------|
 | sysdyn-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-sysdyn-code-analysis-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-sysdyn-code-analysis-linux-ubuntu-14.04/lastBuild/consoleFull) |
 | sysdyn-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-sysdyn-unittest-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-sysdyn-unittest-linux-ubuntu-14.04/lastBuild/consoleFull) |
 | sysdyn-doc   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-sysdyn-doc-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-sysdyn-doc-linux-ubuntu-14.04/lastBuild/consoleFull) |
