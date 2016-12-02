@@ -57,7 +57,7 @@ Open a browser and check http://localhost:8080
 Plugins aggregate extensibility providing extra features created by third-party developers. There are several plugins available for Jenkins provided by huge Jenkins community. In order to integrate with GitHub, we must install plugins described below:
 
 * **GitHub Plugin** - It integrates with GitHub API to provide a communication between Jenkins and GitHub platform.  The current version installed is 2.4.4;
-* **GitHub Pull Request Builder** - It provides a integration with GitHub pull requests, allowing jenkins to build pull requests and delivery a build status. The current version installed is 1.32.3;
+* **GitHub Pull Request Builder** - It provides a integration with GitHub pull requests, allowing Jenkins to build pull requests and delivery a build status. The current version installed is 1.32.3;
 * **Embeddable Build Status** - Plugin responsible for show build status icon. The current version installed is 1.9
 * **AnsiColor** - Plugin that adds support ANSI escape sequences, including color to Console Output. The current version installed is 0.4.2.
 * **Xvfb plugin** - It enables emulate a graphical interface. It is necessary in order to run TerraME tests;
@@ -100,18 +100,17 @@ If you are setting Jenkins security and an exception occurs, Jenkins may lock yo
 
 See more in [Jenkins Disable Security](https://wiki.jenkins-ci.org/display/JENKINS/Disable+security)
 
-
 ### 3. GitHub
-In order to integrate with GitHub, Jenkins uses GitHub API (available in https://developer.github.com/v3/) to authenticate through OAUTH concept to handle incomming operations of GitHub integration. That account should have a personal access token (https://github.com/blog/1509-personal-api-tokens) with specific features to trigger each one of builds and builds responses.
-With this purpose, we will create a GitHub account called terrame-bot to build and to delivery GitHub pull request status.
+In order to integrate with GitHub, Jenkins uses GitHub API available in https://developer.github.com/v3/) to authenticate through OAUTH concept to handle incomming operations of GitHub integration. In this way, a account is required to use this concept. The account should have a personal access token (https://github.com/blog/1509-personal-api-tokens) with specific features to trigger each one of builds and builds responses.
+With this purpose, we will create a GitHub account called `terrame-bot` to build and to delivery GitHub pull request status.
 
-- Create a new Github account.
+- Create a new Github account: **terrame-bot**.
 - Add this new user to the repository with **admin privilege**;
 - Log in with new account and go to settings;
 - Create a new personal access token:
   * Give a name of token and check: `repo`, `admin:org`, `admin:public_key`, `admin:repo_hook`
   * Copy the generated token and go to Jenkins Dashboard;
-- Go to Jenkins Dashboard and click in "Credentials" and again in "Global Credentials (unrestricted)";
+- Go to Jenkins Dashboard and click in **Credentials** and again in **Global Credentials (unrestricted)**;
 - Click in **Add credentials** e fill out the form:
   - In **Kind**, select **Secret Text**;
   - In **Secret**, paste the generated token;
@@ -132,22 +131,22 @@ With this purpose, we will create a GitHub account called terrame-bot to build a
   - Save settings.
 
 
-Now, we must configure a URL for Jenkins receive GitHub requests. Whenever a change is made in repository, GitHub can send change details via Http POST method. 
+Now, we must configure a URL for Jenkins receive GitHub requests. Whenever a change is made in repository, GitHub can send change details via HTTP POST method. 
 
-- Go to GitHub project and click in Settings
-- In "Webhooks & Services", add a new service "Jenkins GitHub plugin". Type a Jenkins hook url: http://www.dpi.inpe.br/jenkins/github-webhook/ and confirm.
-- Add new WebHook with same POST url:
-  - Payload URL: http://www.dpi.inpe.br/jenkins/github-webhook/
-  - Content type: application/json
+- Go to GitHub project and click in **Settings**
+- In **Webhooks & Services**, add a new service **Jenkins GitHub plugin**. Type a Jenkins hook url: **http://www.dpi.inpe.br/jenkins/github-webhook/** and confirm.
+- Add new WebHook with same POST URL:
+  - Payload URL: **http://www.dpi.inpe.br/jenkins/github-webhook/**
+  - Content type: **application/json**
   - Which events would you like to trigger this webhook?: Just the push event.
   - Mark as Active and confirm.
 
 ### 4. Creating new node
-- Go to Jenkins Dashboard and click in "Manage Jenkins";
-- Click in "Manage Nodes" and click "New Node";
-- Type a name as "slave-ubuntu-14.04" and select "Dumb Slave".
+- Go to Jenkins Dashboard and click in **Manage Jenkins**;
+- Click in **Manage Nodes** and click **New Node**;
+- Type a name as **slave-ubuntu-14.04** and select **Dumb Slave**.
 - Insert a number of executors - Number of jobs jenkins can perform;
-- Set remote repository folds. (folder where sources code can be found) (/home/jenkins/build-projects)
+- Set remote repository folders (folder where sources code can be found): **/home/jenkins/build-projects**
 - Give a host and credential. Jenkins connects via SSH, and confirm
 
 ### 5. Jobs
@@ -161,18 +160,16 @@ To make Jenkins working with TerraME for building and running application tests,
   - Installer.
 
 It will provides to GitHub a easily way for representing jenkins feedback’s.
-Before jobs creation, we adopted a job name pattern in order to group and to identify easily. The pattern is jobName-**task**-**environment**, where:
+Before jobs creation, we adopted a pattern for job name in order to group and to identify easily. The pattern is jobName-**task**-**environment**, where:
   * **environment** represents which Operational System will execute: `linux-ubuntu-14.04`, `mac-el-captain`, `windows-10`;
   * **task** Represents what will execute: `build`, `unittest`, `test-execution`, `doc` etc.
 
 Follow below commands to create a new job for TerraME:
 
 #### 5.1. Syntax and semantics check
-- Go to Dashboard;
-- New Item;
-  - Give a name of job:
-    * For Cpp check : **terrame-syntaxcheck-cpp-linux-ubuntu-14.04**;
-  - Select Free-style project;
+- Go to Dashboard and click in **New Item**:
+  - Give a name of job: **terrame-syntaxcheck-cpp-linux-ubuntu-14.04**;
+  - Select **Free-style project**;
 - Fill out **GitHub project**.
 - In **Source Code Management**, mark **Git** option and add repository ```https://github.com/TerraME/terrame.git```. It is not necessary select a credential if you are using https.
   - In **Branch Specifier (blank for 'any')**, type **${sha1}**. It tells to Jenkins that will check last commit from tree list given from GitHub. 
@@ -191,7 +188,6 @@ Follow below commands to create a new job for TerraME:
 - In **Build Steps** section:
   - Click in **Add build step** and select **Execute Shell** and paste below commands in text area:
 
-  **For cpp check**
   ```
   python /home/jenkins/Programs/cpplint/cpplint.py --filter=-whitespace/comments,-whitespace/tab,-whitespace/indent,-whitespace/braces,-build/namespaces,-build/header_guard,-whitespace/line_length,-readability/casting,-runtime/references,-build/include,-runtime/printf,-whitespace/newline,-runtime/explicit,-whitespace/parens,-runtime/int,-runtime/threadsafe --extensions=c,h,cpp `find src/ -name *.h -o -name *.c*` 
   ```
@@ -207,7 +203,7 @@ Follow below commands to create a new job for TerraME:
     ```
   - Configure to Jenkins send email from build result code. The recipients will receive a direct link to Build Status in Jenkins Dashboard (Optional).
     * Select **E-mail Notification** in **Add post-build actions**;
-    * Type recipients: **terrame.bot@gmail.com** (Use whitespace-separator for extra receivers).
+    * Type recipients: **terrame.bot@gmail.com** (Use white-space separator for extra receivers).
     * Mark true the **Send e-mail for every unstable build**
 
 - Save settings
@@ -566,10 +562,10 @@ exit $RESULT
 A TerraME Functional Execution Test must run after unittests, independent of build status.
 
 - Go to dashboard and click in _Create Item_;
-- Type a name _terrame-unittest-terralib-**enviroment**;
+- Type a name _terrame-test-execution-terralib-**enviroment**;
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
 - In **Source Code Management**, mark **Git** option and add the repository URL: ```https://github.com/TerraME/terrame.git```:
-  - In **Branch Specifier (blank for 'any')**, type **${CURRENT_GIT_COMMIT}**; (Retrieved from syntax check)
+  - In **Branch Specifier (blank for 'any')**, type **${CURRENT_GIT_COMMIT}**;
   - In **Advanced** button:
     * Type **name** as **origin**;
     * In **Refspec**, type **`+refs/pull/*:refs/remotes/origin/pr/*`**;
@@ -628,7 +624,7 @@ The TerraME repository test must not be integrated with GitHub.
 - Type a name _terrame-repository-test-terralib-**enviroment**;
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
 - In **Source Code Management**, mark **Git** option and add the repository URL: ```https://github.com/TerraME/terrame.git```:
-  - In **Branch Specifier (blank for 'any')**, type **${CURRENT_GIT_COMMIT}**; (Retrieved from syntax check)
+  - In **Branch Specifier (blank for 'any')**, type **${CURRENT_GIT_COMMIT}**;
   - In **Advanced** button:
     * Type **name** as **origin**;
     * In **Refspec**, type **`+refs/pull/*:refs/remotes/origin/pr/*`**;
@@ -712,10 +708,25 @@ exit $?
 
 #### 6.1. TerraME CI Integration
 
+The currently implementation is running only on Linux Environments due hardware resources limitation. The other machines `windows` and `mac` does not have much computational resources turning out impractical implementation in Pull Request Continuous integration. Note that *Repository Tests* is not tested in Continuous Integration since it is slow. It is usually executed in daily builds. 
+
+| Task            | Linux |
+|---|---|
+| dependencies   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-terralib-build-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-terralib-build-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| cpp-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-syntaxcheck-cpp-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-syntaxcheck-cpp-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| compile   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-build-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-build-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| base-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-code-analysis-base-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-code-analysis-base-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| base-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-unittest-base-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-unittest-base-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| base-doc   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-doc-base-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-doc-base-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| terralib-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-code-analysis-terralib-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-code-analysis-terralib-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| terralib-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-unittest-terralib-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-unittest-terralib-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| terralib-doc   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-doc-terralib-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-doc-terralib-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| execution-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-test-execution-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-test-execution-linux-ubuntu-14.04/lastBuild/consoleFull) |
+
 #### 6.2. Daily builds
 
-The daily builds represents the same build type executed on multiple operational systems. It is necessary in order to guaranteed software stability on different environments due TerraME is cross-platform. It was scheduled on 02:00 PM. A installer is created after TerraME tests execution. The installer can be downloaded from http://www.dpi.inpe.br/jenkins-data/terrame/installers/
-Basically, they are different jobs with similar configuration, except with setting file (config.lua) that contains extra options like `examples = true`, `time = true` and so on that requires additional time in execution.
+The daily builds represents the same build type executed on multiple operational systems. It is necessary in order to guaranteed software stability on different environments due TerraME is cross-platform. It was scheduled on 02:00 PM. A installer is created after TerraME tests execution. The installer can be downloaded from http://www.dpi.inpe.br/jenkins-data/terrame/installers/·
+Basically, they are different jobs with similar configuration, except with setting file (test.lua) that contains extra options like `examples = true`, `time = true` and so on that requires additional time in execution.
 
 | Task            | Windows | Linux | Mac |
 |---|---|---|---|
@@ -736,8 +747,36 @@ Basically, they are different jobs with similar configuration, except with setti
 
 #### 6.3. TerraME CI Packages
 
-TODO
 
+| Task | Linux |
+|------|-------|
+| ca-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-ca-code-analysis-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-ca-code-analysis-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| ca-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-ca-unittest-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-ca-unittest-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| ca-doc   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-ca-doc-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-ca-doc-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| calibration-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-calibration-code-analysis-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-calibration-code-analysis-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| calibration-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-calibration-unittest-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-calibration-unittest-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| calibration-doc   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-calibration-doc-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-calibration-doc-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| ca-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-ca-code-analysis-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-ca-code-analysis-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| ca-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-ca-unittest-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-ca-unittest-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| ca-doc   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-ca-doc-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-ca-doc-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| gpm-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-gpm-code-analysis-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-gpm-code-analysis-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| gpm-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-gpm-unittest-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-gpm-unittest-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| gpm-doc   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-gpm-doc-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-gpm-doc-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| logo-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-logo-code-analysis-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-logo-code-analysis-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| logo-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-logo-unittest-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-logo-unittest-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| logo-doc   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-logo-doc-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-logo-doc-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| publish-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-publish-code-analysis-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-publish-code-analysis-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| publish-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-publish-unittest-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-publish-unittest-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| publish-doc   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-publish-doc-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-publish-doc-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| rstats-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-rstats-code-analysis-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-rstats-code-analysis-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| rstats-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-rstats-unittest-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-rstats-unittest-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| rstats-doc   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-rstats-doc-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-rstats-doc-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| sci-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-sci-code-analysis-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-sci-code-analysis-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| sci-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-sci-unittest-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-sci-unittest-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| sci-doc   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-sci-doc-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-sci-doc-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| sysdyn-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-sysdyn-code-analysis-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-sysdyn-code-analysis-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| sysdyn-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-sysdyn-unittest-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-sysdyn-unittest-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| sysdyn-doc   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-sysdyn-doc-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-sysdyn-doc-linux-ubuntu-14.04/lastBuild/consoleFull) |
 
 ## Extra tools
 
