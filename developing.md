@@ -319,11 +319,11 @@ interface to handle packages. Execute the following tests:
 |Close the map.|The focus will come back to the graphical interface.|
 |Click in `Install package`. Select package `sysdyn` and press `Install`.|`Install`,`Install All` and `Close` button will be disabled. A message will be shown: `Package 'sysdyn' successfully installed. One additional dependency package was installed: - 'sci'.`|
 |Click in `OK`.|The package `sysdyn (already installed)` will be shown in package's list.|
-|Click in `Close`|The main screen will be enabled again.| 
+|Click in `Close`|The main screen will be enabled again. Package `sysdyn` will be selected.| 
 |Download the latest version of `ca` package from [here](http://www.terrame.org/packages). Click in `Install local package`, select the downloaded package and then click in `Open`.| A message will be shown: `Package 'ca' successfully installed.`  After pressing `OK`, package `ca` will be selected and `Configure` button will be enabled.|
 |Click in `Install package`. Select package `ca`.| `Install` button will be disabled. The main screen will be disabled.|
-|Click `Close`. Select model `Fire`. Set `Emtpy` to 0.2. Click `Run`.|A chart and a map will be shown with the simulation of fire in the forest model.|
-|Click in `Install All`.|`Install`,`Install All` and `Close` button will be disabled. The following message will be shown: `Package 'logo' successfully installed.` If there are more available packages, the message will say that such packages were also installed.|
+|Click `Close`. Select model `Fire`. Click in `Configure`. Set `Emtpy` to 0.2. Click `Run`.|A chart and a map will be shown with the simulation of fire in the forest model.|
+|Close the chart and map. Click in `Quit` to close the configuration of `Fire`. Click in `Install package`. Click in `Install All`.|`Install`,`Install All` and `Close` button will be disabled. The following message will be shown: `Package 'logo' successfully installed.` If there are more available packages, the message will say that such packages were also installed.|
 |Click in `OK`.|The package `logo (already installed)` will be shown in package's list. `Install All` button will be disabled.|
 |Click in `Close`.|The main screen will be enabled again.|
 |Select package `ca`. Click in `About`.|A message should be shown with the description of `ca` package.|
@@ -332,12 +332,11 @@ interface to handle packages. Execute the following tests:
 |Select project `cabecadeboi` and click in `Create`.|Creates a database. Itambe do Mato Dentro (Minas Gerais) will be shown as a Map.|
 |Close the map.|The focus will come back to the graphical interface.|
 |Select package `sysdyn`.| The list of projects will be clean.|
-| Select Model `Predator Prey`. Click in `Configure`. Change `Final Time` to 200. Click in `Run`.|Two charts will be shown, one with a circular red shape and the other with two lines for rabbits (red) and wolves (green).|
-| Select Model `SIR`. Click in `Configure`. Click in `Run`.| A chart will be shown with three lines (susceptible, infected, and recovered).|
-|Close the wireless connection (if any) and remove the network cable (if connected). Press `Install package`.|An error message will be shown: `Could not download the package list. [...]`.|
+| Select Model `PredatorPrey`. Click in `Configure`. Change `Final Time` to 200. Click in `Run`.|Two charts will be shown, one with a circular red shape and the other with two lines for rabbits (red) and wolves (green).|
+| Close the two charts. Click in `Quit` to close the configuration of `PredatorPrey`. Select Model `SIR`. Click in `Configure`. Click in `Run`.| A chart will be shown with three lines (susceptible, infected, and recovered).|
+| Close the chart and click `Quit` to close the configuration of `SIR`. Close the wireless connection (if any) and remove the network cable (if connected). Press `Install package`.|An error message will be shown: `Could not download the package list. [...]`.|
 |Press `Quit` button. | TerraME should exit without any error.|
-| Open the directory where TerraME run. | It might contain three files `Fire-instance.lua`, `PredatorPrey-instance.lua`, and `SIR-instance.lua`. These files must have the parameters set above. Additionally, `Fire-instance.lua` must create a `Random` value using a `seed`.|
-
+| Open the directory where TerraME run. | It might contain seven files. Four `cabecadeboi` (`shp`, `shx`, `dbf`, and `tview`). The other are `Fire-instance.lua`, `PredatorPrey-instance.lua`, and `SIR-instance.lua`. These files must have the parameters set above. Additionally, `Fire-instance.lua` must create a `Random` value using a `seed`.|
 
 <a name='Code'/>
 ## Source code style
