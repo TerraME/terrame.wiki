@@ -307,7 +307,7 @@ interface to handle packages. Execute the following tests:
 |Install TerraME.|TerraME should be successfully installed.|
 |Open terminal or prompt.| |
 |Set TerraME on Path - `Windows #>: set PATH=%PATH%;%TME_PATH%`; `Mac #>: export PATH=$PATH:/Application/terrame.app/Contents/bin` and `Linux #>: export TME_PATH=...place/to/terrame/bin & export PATH=$PATH:$TME_PATH & export LD_LIBRARY_PATH=$TME_PATH`| |
-|Enter in TerraME directory = `Windows #> cd %TME_PATH%`; `Linux and Mac #> cd $TME_PATH`| |
+|Enter in TerraME directory = `Windows #> cd %TME_PATH%`; `Linux #> cd $TME_PATH`| |
 |Execute the command `#> terrame -version` |The system will show the message: `It is not possible to execute TerraME within its directory. Please, run it from another place.`|
 |Go to another directory and run the same previous command.|The system will show the information about its version.|
 |Run the graphical interface from an empty directory.| A graphical interface should be shown with eight buttons (two disabled) and four comboboxes (two disabled).|
