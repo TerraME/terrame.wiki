@@ -49,5 +49,3 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
 * [[Creating releases|release]]
 
 * [[Old editors| editors]]
-
-* [[Downloads|downloads]]
