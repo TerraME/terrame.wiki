@@ -20,3 +20,4 @@ This documents describes the steps to release TerraME and its packages.
 4. Run `terrame -color updatePackages.lua`. Write your password for the `scp` command when asked.
 5. Update the log files in `terrame/repository/log` in the `master` branch for the daily tests.
 6. Run the daily tests again to ensure that everything is ok.
+7. Activate [Google's crawler](https://www.google.com/webmasters/tools/googlebot-fetch?hl=en&siteUrl=http://www.terrame.org/).
