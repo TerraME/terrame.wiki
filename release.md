@@ -15,6 +15,8 @@ This documents describes the steps to release TerraME and its packages.
 ## Releasing a Package
 
 1. Build the package with `terrame -build`.
-2. Copy the package to `ssh.dpi.inpe.br`, to the directory `/home/www/terrame/packages/<current-version>`.
-3. Update `packages.lua` with the information about the package.
-4. Install the package using TerraME's graphical interface.
+2. Copy the package to `terrame/repository`.
+3. Update the first lines of `terrame/repository/updatePackages.lua` with information about the connection.
+4. Run `terrame -color updatePackages.lua`. Write your password for the `scp` command when asked.
+5. Update the log files in `terrame/repository/log` in the `master` branch for the daily tests.
+6. Run the daily tests again to ensure that everything is ok.
