@@ -101,7 +101,7 @@ If you are setting Jenkins security and an exception occurs, Jenkins may lock yo
 See more in [Jenkins Disable Security](https://wiki.jenkins-ci.org/display/JENKINS/Disable+security)
 
 ### 3. GitHub
-In order to integrate with GitHub, Jenkins uses GitHub API available in https://developer.github.com/v3/) to authenticate through OAUTH concept to handle incomming operations of GitHub integration. In this way, a account is required to use this concept. The account should have a personal access token (https://github.com/blog/1509-personal-api-tokens) with specific features to trigger each one of builds and builds responses.
+Jenkins uses GitHub API available in https://developer.github.com/v3/) to authenticate through OAUTH concept to handle incomming operations of GitHub integration. In this way, a account is required to use this concept. The account should have a personal access token (https://github.com/blog/1509-personal-api-tokens) with specific features to trigger each one of builds and builds responses.
 With this purpose, we will create a GitHub account called `terrame-bot` to build and to delivery GitHub pull request status.
 
 - Create a new Github account: **terrame-bot**.
