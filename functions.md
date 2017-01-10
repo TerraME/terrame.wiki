@@ -64,9 +64,9 @@ The descriptions described in this document were extracted from [[Programming in
 * `rawset(t, k, v)`: sets the value `v` in key `k` of table `t` without invoking any metamethod. 
 * `setfenv`: Useful to work with [[non-global environments|http://www.lua.org/pil/14.3.html]].
 * `setmetatable`: Metatables are ordinary Lua tables that define the behavior of a value under certain special operations. The keys in a metatable are derived from event names; the corresponding values are called metamethods. Metatables control the operations listed next. Each operation is identified by its corresponding name.
-  * `__call`: When a table executed as a function, such as `myTable( 'foo' )` and the metatable has a function `__call`, such function is invoked (passing the table as the first argument, followed by any specified arguments) and the return value is returned.
+  * `__call`: When a table executed as a function, such as `myTable('foo')` and the metatable has a function `__call`, such function is invoked (passing the table as the first argument, followed by any specified arguments) and the return value is returned.
   * `__index`: A mechanism for inheritance-like methods. When accessing `myTable[key]` and `key` does not belong to the table, `__index` is activated. If `__index` is a function, it is called with the table and the key as arguments; the return value of such function is returned as the result. If `__index` is another table, the value of the key in that table is returned (and if it doesn't exist in that table, but that table's metatable has an `__index`, then it continues on up). `rawget` can be used to skip this metamethod.
-  * `__mode`: Control weak references. A string value with one or both of the characters `'k'` and `'v'` which specifies that the the `k`eys and/or `values in the table are weak references. 
+  * `__mode`: Control weak references. A string value with one or both of the characters `'k'` and `'v'` which specifies that the the `k`eys and/or `v`alues in the table are weak references. 
   * `__newindex`:  Metamethod called when one tries to assign to a key that does not exist in a table. If the key exists, the metamethod is not triggered. If `__newindex` does not set the key on the table (using `rawset`) then the value is not added to the table.
 
       ```lua
