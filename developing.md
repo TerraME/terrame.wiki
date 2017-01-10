@@ -332,11 +332,12 @@ interface to handle packages. Execute the following tests:
 |Select project `cabecadeboi` and click in `Create`.|Creates a database. Itambe do Mato Dentro (Minas Gerais) will be shown as a Map.|
 |Close the map.|The focus will come back to the graphical interface.|
 |Select package `sysdyn`.| The list of projects will be clean.|
-| Select Model `PredatorPrey`. Click in `Configure`. Change `Final Time` to 200. Click in `Run`.|Two charts will be shown, one with a circular red shape and the other with two lines for rabbits (red) and wolves (green).|
+| Select Model `PredatorPrey`. Click in `Configure`. Change `Final Time` to 200. Click in `Run`.|Two charts will be shown side by side, one with a circular red shape and the other with two lines for rabbits (red) and wolves (green).|
 | Close the two charts. Click in `Quit` to close the configuration of `PredatorPrey`. Select Model `SIR`. Click in `Configure`. Click in `Run`.| A chart will be shown with three lines (susceptible, infected, and recovered).|
 | Close the chart and click `Quit` to close the configuration of `SIR`. Close the wireless connection (if any) and remove the network cable (if connected). Press `Install package`.|An error message will be shown: `Could not download the package list. [...]`.|
 |Connect the Internet again and click in `Install package` one more time.|All package `(already installed)` will be shown normally.| 
-|Press `Quit` button. | TerraME should exit without any error.|
+|Press `Quit` button. | TerraME will ask if you want to delete seven files that were created during the execution of the graphical interface. 
+|Press `No`. TerraME should exit without any error.|
 | Open the directory where TerraME run. | It might contain seven files. Four `cabecadeboi` (`shp`, `shx`, `dbf`, and `tview`). The other are `Fire-instance.lua`, `PredatorPrey-instance.lua`, and `SIR-instance.lua`. These files must have the parameters set above. Additionally, `Fire-instance.lua` must create a `Random` value using a `seed`.|
 
 <a name='Code'/>
