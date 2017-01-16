@@ -7,8 +7,8 @@ This small tutorial describes the steps to build and configure TerraME from its 
 * [TerraLib 5.X](http://www.dpi.inpe.br/terralib5)
 * [Qt 5.X](http://qt-project.org/qt5)
 * [Protocol Buffers Library](https://developers.google.com/protocol-buffers)
-* [QtLua 2.0 (Customized version found on TerraME repository)](https://github.com/TerraME/libqtlua)
-* [QtLua-Extras (Customized version Found on TerraME repository)](https://github.com/TerraME/qtluae)
+* [QtLua 2.0 (Customized version found on TerraME repository)](https://github.com/TerraME/libqtlua) - Only Windows
+* [QtLua-Extras (Customized version Found on TerraME repository)](https://github.com/TerraME/qtluae) - Only Windows
 * [Luacheck](https://github.com/mpeterv/luacheck/releases)
 
 ## Optional
@@ -114,7 +114,7 @@ export _TERRALIB_3RDPARTY_DIR=/.../terralib/3rdparty/libs
 ```
 Go to `.../terralib/build-cmake` and run `terralib-conf.sh`.
 
-After that, the build directory that contains the TerraLib Xcode project `terralib.xcodeproj` will be created:
+After that, the build directory that contains the TerraLib Xcode project `terralib.xcodeproj` and an `/install` that contains all libraries of TerraLib will be created:
 ```
 -- terralib
      |
@@ -124,63 +124,9 @@ After that, the build directory that contains the TerraLib Xcode project `terral
            -- terralib-conf.cmake
            -- terralib-conf.sh
            -- build (created)
-      -- git 
-```
-
-Enter into build directory and open `terralib.xcodeproj`.
-
-Now in Xcode, firstly build `ALL_BUILD` and then build `install`.
-
-At this point the directory `/install` that contains all libraries of TerraLib will be created.
-```
--- terralib
-     |
-      -- 3rdparty
-      -- build-cmake
-          |
-           -- terralib-conf.cmake
-           -- terralib-conf.sh
-           -- build
            -- install (created)
       -- git 
 ``` 
-
-### libqtlua 2.0 (fork in TerraME repository)
-Download zip libqtlua from the following Git repository (you do not need to clone it):
-
-```
-https://github.com/TerraME/libqtlua
-```
-
-It is recommended to use the structure of directories created:
-```
--- terrame
-     |
-      -- depends
-          |
-           -- libqtlua (put here)
-      -- build-cmake
-      -- git 
-```
-
-### qtluae (fork in TerraME repository)
-Download zip file with qtluae from the following Git repository (you do not need to clone it):
-
-```
-https://github.com/TerraME/qtluae
-```
-
-It is recommended to use the structure of directories created:
-```
--- terrame
-     |
-      -- depends
-          |
-           -- libqtlua
-           -- qtluae (put here)
-      -- build-cmake
-      -- git 
-```
 
 ### Protobuf (ref. master)
 Download zip protobuf from the following Git repository (you do not need to clone it):
@@ -195,8 +141,6 @@ It is recommended to use the structure of directories created:
      |
       -- depends
           |
-           -- libqtlua
-           -- qtluae
            -- protobuf (put here)
       -- build-cmake
       -- git 
@@ -214,8 +158,6 @@ It is recommended to use the structure of directories created:
      |
       -- depends
           |
-           -- libqtlua
-           -- qtluae
            -- protobuf
            -- luacheck (extract here and rename)
       -- build-cmake
@@ -228,23 +170,11 @@ Copy the script `terrame-deps-conf.sh` from `.../terrame/git/terrame/build/scrip
      |
       -- depends
           |
-           -- libqtlua
-           -- qtluae
            -- protobuf
            -- luacheck
            -- terrame-deps-conf.sh (put here)
       -- build-cmake
       -- git 
-```
-
-Put Qt5 in the PATH environment variable:
-```
-export PATH=$PATH:/path/to/qt5/version/bin
-```
-
-Open `terrame-deps-conf.sh` and set LUA_PATH variable to where Lua is located, like:
-```
-LUA_PATH=.../terralib/3rdparty/libs
 ```
 
 Run `terrame-deps-conf.sh`. After that, the `/install` directory that contains the necessary libraries to compile TerraME will be created.
@@ -272,7 +202,7 @@ export _QT5_DIR=/path/to/qt5/version
 
 Go to `.../terrame/build-cmake` and run `terrame-conf.sh`.
 
-After that, the build directory that contains the TerraME Xcode project `terrame.xcodeproj` will be created:
+After that, the `build` directory that contains the TerraME Xcode project `terrame.xcodeproj` and the directory `install`, that contains all libraries and executable of TerraME, will be created:
 ```
 -- terrame
      |
@@ -281,23 +211,8 @@ After that, the build directory that contains the TerraME Xcode project `terrame
           |
            -- terrame-conf.cmake
            -- terrame-conf.sh
-           -- build (created here)
-      -- git 
-```
-
-Enter into `build` directory and open `terrame.xcodeproj`.
-
-Now in Xcode, firstly build `ALL_BUILD`. Second build `install`. At this point, the directory `install`, that contains all libraries and executable of TerraME, will be created.
-```
--- terrame
-     |
-      -- depends
-      -- build-cmake
-          |
-           -- terrame-conf.cmake
-           -- terrame-conf.sh
-           -- build
            -- install (created here)
+           -- build (created here)
       -- git 
 ```
 
@@ -609,7 +524,7 @@ set _MSYS_DIR=MinGW\msys\1.0\bin
 
 Go to `.../terrame/build-cmake` and run `terrame-conf.bat`.
 
-After that, a build directory will be created. It contains the TerraME Visual Studio soluction `terrame.sln`:
+After that, a `build` that contains the TerraME Visual Studio soluction `terrame.sln` and a directory `install` that contains all libraries and executable of TerraME will be created:
 ```
 -- terrame
      |
@@ -619,23 +534,6 @@ After that, a build directory will be created. It contains the TerraME Visual St
            -- terrame-conf.cmake
            -- terrame-conf.bat
            -- build (created here)
-      -- git 
-```
-
-Enter in build directory and open `terrame.sln`.
-
-Now in Visual Studio, firstly build `ALL_BUILD` and then build `INSTALL`.
-
-At this point, a directory `install` will be created. It contains all libraries and executable of TerraME.
-```
--- terrame
-     |
-      -- depends
-      -- build-cmake
-          |
-           -- terrame-conf.cmake
-           -- terrame-conf.bat
-           -- build
            -- install (created here)
       -- git 
 ```
@@ -656,10 +554,6 @@ In `terrame-conf.cmake`, set `TERRAME_BUILD_AS_BUNDLE` to `ON`.
 
 Go to `.../terrame/build-cmake` and run `terrame-conf.bat`.
     
-Enter in `build` directory and open `terrame.sln`.
-
-Build `INSTALL` in Visual Studio.
-
 To run the TerraME, it is necessary set some paths in environment like:
 ```bash
 set TME_PATH=.../terrame/build-cmake/install/bin
@@ -728,9 +622,6 @@ It is recommended to create a structure of directories like:
 
 Compile the dependencies of TerraLib folowing the instructions available at [Linux Ubuntu 14.04 found here](http://www.dpi.inpe.br/terralib5/wiki/doku.php?id=wiki:documentation:devguide:dependencies)*. 
 
-Get the `install-3rdparty-linux-ubuntu-14.04.sh` customized to TerraME in `.../terrame/git/terrame/build/scripts/linux`. 
-Get the `terralib-3rdparty-linux-ubuntu-14.04.tar.gz` customized to TerraME in <<TODO>>.
-
 It is recommended to use the structure of directories as follows:
 ```
 -- terralib
@@ -790,24 +681,6 @@ After that, the build and install directory that contains the project and all li
       -- git 
 ``` 
 
-### qtluae (fork in TerraME repository)
-Download zip file with qtluae from the following Git repository (you do not need to clone it):
-
-```
-https://github.com/TerraME/qtluae
-```
-
-It is recommended to use the structure of directories created:
-```
--- terrame
-     |
-      -- 3rdparty
-          |
-           -- qtluae (put here)
-      -- build-cmake
-      -- git 
-```
-
 ### Protobuf (ref. master)
 Download zip protobuf from the following Git repository (you do not need to clone it):
 
@@ -821,7 +694,6 @@ It is recommended to use the structure of directories created:
      |
       -- 3rdparty
           |
-           -- qtluae
            -- protobuf (put here)
       -- build-cmake
       -- git 
@@ -839,7 +711,6 @@ It is recommended to use the structure of directories created:
      |
       -- depends
           |
-           -- qtluae
            -- protobuf
            -- luacheck (extract here and rename)
       -- build-cmake
@@ -852,17 +723,11 @@ Copy the script `terrame-deps-conf.sh` from `.../terrame/git/terrame/build/scrip
      |
       -- 3rdparty
           |
-           -- qtluae
            -- protobuf
            -- luacheck
            -- terrame-deps-conf.sh (put here)
       -- build-cmake
       -- git 
-```
-
-Open `terrame-deps-conf.sh` and set LUA_PATH variable to where Lua is located, like:
-```
-LUA_PATH=.../terralib/3rdparty/libs
 ```
 
 Run `terrame-deps-conf.sh`. After that, the `/install` directory that contains the necessary libraries to compile TerraME will be created.
