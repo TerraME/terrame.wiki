@@ -549,24 +549,7 @@ set Qt5_DIR=Qt\5.X\msvc2013_64
 
 Run `terrame-deps-conf.bat`.
 
-After run, a `build` directory that contains the soluctions to compile QtLua and QtLua-Extras will exist. 
-
-Open `qtlua.sln` in Visual Studio and execute the following steps:
-
-1. build only qtlua;
-2. in `qtlua > Properties > Configuration Properties > General`change `Target Extension` to `.lib` and `Configuration Type` to `Static library (.lib)`;
-3. in `qtlua_app > Properties > Linker > System` change `SubSystem` to `Console (/SUBSYSTEM:CONSOLE)`.
-
-Build `ALL_BUILD` and next build `INSTALL`.      
-
-Open `qtlua-extras.sln` in Visual Studio. To build it, it is necessary the follow configuration: in `qtluae > Properties > Linker > Input > Additional Dependencies > edit` put the full path of Lua library, like:
-```
-D:\terralib\3rdparty\terralib5-3rdparty-msvc-2013-win64\lib\lua.lib  
-```
-
-Build `ALL_BUILD` and next build `INSTALL`. 
-
-After that, an `install` directory that contains QtLua and QtLua-Extras dependencies will exist.
+After run, a `build` and `install` directory that contains QtLua and QtLua-Extras dependencies will exist.
 
 ### Protobuf (ref. 2.6.1)
 Download zip protobuf from the following Git repository (you do not need to clone it):
