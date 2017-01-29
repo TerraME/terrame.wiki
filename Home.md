@@ -38,8 +38,6 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
 
 * [[Useful Lua functions|functions]]
 
-* [[Useful curl functions|curl]]
-
 * [[Dictionary|dictionary]]
 
 * [[Continuous Integration]]
