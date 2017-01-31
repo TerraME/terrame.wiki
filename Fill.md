@@ -345,16 +345,16 @@ Map{
 
 Map{
     target = cs,
-    select = "distroad",
+    select = "logpop",
     slices = 10,
-    color = "Reds"
+    color = "Purples"
 }
 
 Map{
     target = cs,
-    select = "logpop",
+    select = "distroad",
     slices = 10,
-    color = "Purples"
+    color = "Reds"
 }
 ```
 
