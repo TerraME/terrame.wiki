@@ -12,7 +12,6 @@
 * [[Creating installers|Installers]]
 * [[Developing TerraME|developing]]
 * [[Useful Lua functions|functions]]
-* [[Useful curl functions|curl]]
 * [[Dictionary|dictionary]]
 * [[Pdf versions]]
 * [[Continuous Integration]]
