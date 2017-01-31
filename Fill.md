@@ -38,7 +38,7 @@ Two types from this package are necessary to create cellular spaces in TerraME: 
 ## Project
 
 `Project` is a type to describe all the data to be used by a given model.
-Geospatialata can be stored in different sources, with different formats and different information to describe how to access data.
+Geospatial data can be stored in different sources, with different formats and different information to describe how to access data.
 For example, only a file name is needed to open a shapefile, while PostGIS tables require a host, port, user, password, and the name of the table. 
 A project encapsulates how to access such data and organises them, storing all the information related to each data source internally.
 
@@ -93,7 +93,7 @@ When the data used by the `Project` is stored in files, such as the one above,
 it is possible to declare `Layers` directly while creating a `Project`.
 In the code below, a `Project` is created with five layers, `altimetria`, `localidades`, `deforestation`, `roads`, and `setores`. 
 Two layers are stored as tif files, while the other three come from shapefiles.
-In this case, all the data is stored within the installation of itaituba package.
+In this case, all the data belongs terralib package.
 To access such data it is necessary to use function `filePath()`.
 
 ```lua
@@ -102,11 +102,9 @@ import("terralib")
 itaituba = Project{
     file = "itaituba.tview",
     clean = true,
-    deforestation = filePath("Desmatamento_2000.tif", "itaituba"),
-    altimetria = filePath("altimetria.tif", "itaituba"),
-    localidades = filePath("Localidades_pt.shp", "itaituba"),
-    roads = filePath("Rodovias_lin.shp", "itaituba"),
-    setores = filePath("Setores_Censitarios_2000_pol.shp", "itaituba")
+    localities = filePath("itaituba-localities.shp", "terralib"),
+    roads = filePath("itaituba-roads.shp", "terralib"),
+    census = filePath("itaituba-census.shp", "terralib")
 }
 ```
 
@@ -119,19 +117,43 @@ If data is available in a Web Feature Service (WFS), it is necessary to select
 a PostGIS table and from a WFS, respectively.
 
 ```lua
+-- [the code below cannot not run]
+
 Layer{
-    project = proj,
-    name = "roads",
+    project = itaituba,
+    name = "soil",
     user = "root",
     password = "abc123",
-    table = "roads"
+    table = "soil"
 }
 
 Layer{
-    project = proj,
-    name = "protected",
-    service = "http://terrabrasilis.info/redd-pac/wfs/wfs_biomes",
-    feature = "ProtectedAreas2000",
+    project = itaituba,
+    name = "biomes",
+    service = "http://terrabrasilis.info/wfs/wfs_biomes",
+    feature = "biomes",
+}
+```
+
+Another optional argument to create a `Layer` is related to its geospatial projection. When the data to be
+addeed to the `Project` does not have enough information about its projection, it is
+necessary to set a `srid`, which is an [EPSG](http://www.epsg.org) number. For example,
+in the two `Layers` below, it is necessary to indicate that their `srid` is `29191` to
+allow combining them with other geospatial data.
+
+```lua
+Layer{
+    project = itaituba,
+    name = "deforestation",
+    file = filePath("itaituba-deforestation.tif", "terralib"),
+    srid = 29191
+}
+
+Layer{
+    project = itaituba,
+    name = "elevation",
+    file = filePath("itaituba-elevation.tif", "terralib"),
+    srid = 29191
 }
 ```
 
@@ -184,25 +206,24 @@ between areas. Because of that, it is usually recommended to use a projection th
 coordinates instead of geographic coordinates (latitude and longitude). 
 
 It is possible to create a cellular space using the same `Layer` constructor as shown in the code below.
-The cellular space has 5000m of resolution, as the unit of measurement of the input layer is meters.
+The cellular space has 50km of resolution, as the unit of measurement of the input `Layer` is meters.
 Each cell will have three attributes: `"col"`, `"row"`, and `"id"`. Note the option `clean = true` to
 delete the shapefile if it already exists.
 
 ```lua
-cl = Layer{
+itaitubaCells = Layer{
     project = itaituba,
     name = "cells",
     clean = true,
     file = "itaituba.shp",
-    input = "setores",
+    input = "census",
     resolution = 5000
 }
 ```
 
-For example, amazonia script from terralib package creates the cells below. The input layer with a single
-polygon describing the whole amazonia area is also shown.
+The code above creates the cells below. `Layer` `"census"` is also shown.
 
-![amaz](https://github.com/TerraME/docs-terrame/raw/master/CreatingAndFillingCellularSpaces/amazonia-cells.png)
+![itaituba](https://github.com/TerraME/docs-terrame/raw/master/CreatingAndFillingCellularSpaces/itaituba-cells.png)
 
 There is a second option to create cells. 
 It is possible to set `box = true` to create cells based on the bounding box of the layer.
@@ -226,10 +247,10 @@ Argument `attribute` defines the name of the attribute to be created. See the co
 this code, the cellular space will have an additional attribute `"altim"` with a number value.
 
 ```lua
-cl:fill{
+itaitubaCells:fill{
     operation = "average",
-    layer = "altimetria",
-    attribute = "altim"
+    layer = "elevation",
+    attribute = "elevation"
 }
 ```
 
@@ -242,7 +263,7 @@ ranging from zero to one for each attribute. Note that the layer might have a du
 will be ignored by this operation.
 
 ```lua
-cl:fill{
+itaitubaCells:fill{
     operation = "coverage",
     layer = "deforestation",
     attribute = "defor"
@@ -254,10 +275,10 @@ nearest object using operation `distance`. The code below shows an example that
 creates attribute `"distr"`.
 
 ```lua
-cl:fill{
+itaitubaCells:fill{
     operation = "distance",
     layer = "roads",
-    attribute = "distr"
+    attribute = "distroad"
 }
 ```
 
@@ -265,14 +286,14 @@ The most important operation using polygonal data with attributes is `sum` using
 This operation distributes the values of a given `select` attribute from the polygons 
 to the cells given their intersection areas.
 It is particularly useful for data such as population because it conserves the total
-sum in the output attribute. See the code below.
+sum of the input in the output. See the code below.
 
 ```lua
-cl:fill{
+itaitubaCells:fill{
     operation = "sum",
-    layer = "setores",
-    attribute = "pop",
-    select = "Populacao",
+    layer = "census",
+    attribute = "population",
+    select = "population",
     area = true
 }
 ```
@@ -282,12 +303,21 @@ cl:fill{
 
 To visualize the attributes created by `Layer:fill()`, it is necessary to create a `CellularSpace`. As we now have
 a `Project`, we can use it directly with the name of the `Layer` to be read instead of describing where the
-data is stored. The code below reads layer `"cells"` from the project `itaituba.tview`.
+data is stored. The code below reads layer `"cells"` from the project `itaituba.tview`. The attribute `"population"`
+will be drawn using log scale, therefore we need to create a `Cell` to be used as `instance` of the `CellularSpace`.
+It will have a function `logpop` that returns the log of the `"population"`.
 
 ```lua
+cell = Cell{
+    logpop = function(self)
+        return math.log(self.population)
+    end
+}       
+    
 cs = CellularSpace{
-    project = proj,
-    layer = "cells"
+    project = itaituba,
+    layer = "cells",
+    instance = cell
 }
 ```
 
@@ -300,25 +330,38 @@ from operation `"coverage"` using pixels with value `"10"`.
 ```Lua
 Map{
     target = cs,
-    select = "altim",
-    slices = 10,
+    select = "elevation",
+    slices = 6,
     color = "Blues"
+}   
+
+Map{
+    target = cs,
+    select = "defor_87",
+    slices = 6,
+    invert = true,
+    color = "Greens"
 }
 
 Map{
     target = cs,
-    select = "distl",
+    select = "distroad",
     slices = 10,
     color = "Reds"
 }
 
 Map{
     target = cs,
-    select = "defor_0",
+    select = "logpop",
     slices = 10,
-    color = "Greens"
+    color = "Purples"
 }
 ```
+
+The outputs are shown below. It is also possible to reproduce these maps running `itaituba` project
+in package terralib.
+
+![maps](https://github.com/TerraME/docs-terrame/raw/master/CreatingAndFillingCellularSpaces/result-fill.png)
 
 <a name='Documentation'/>
 ## Documentation
@@ -335,15 +378,20 @@ To create a data package it is necessary to execute the following steps:
 
 1. Create a directory with the package's name.
 2. Create [`description.lua`](https://github.com/TerraME/terrame/wiki/Packages#Description) and fill it with the description of the package.
-4. Create [`data.lua`](https://github.com/TerraME/terrame/wiki/Packages#DataFiles) with the description of the package's data. Note that projects as well as cellular spaces created from scripts do not need to be documented.
+4. Create [`data.lua`](https://github.com/TerraME/terrame/wiki/Packages#DataFiles) with the description of the package's data. Projects as well as cellular spaces created from scripts do not need to be manually documented. They are automatically documented by TerraME.
 3. Create `data` directory and put data as well as fill scripts.
 
-For example, download [itaituba.zip](https://github.com/TerraME/docs-terrame/raw/master/CreatingAndFillingCellularSpaces/itaituba.zip) and
-unzip it. It has a script called `itaituba.lua` and all the necessary data to run this script.
-
+For example, it is possible to copy all the files related to Itaituba from terralib to create a package `itaituba`.
+The files are stored in `data` directory, together with `itaituba.lua` script.
 Package `itaituba` does not need to be installed in order to build documentation. If it is in the
 current directory then it is enough for TerraME. 
 Using the command prompt in the directory where you unzipped itaituba zip file, run:
+
+```bash
+terrame -package itaituba -projects
+```
+
+It executes `itaituba.lua` to create the cellular space and fill its attributes. Then run:
 
 ```bash
 terrame -package itaituba -doc
@@ -375,3 +423,4 @@ of [terralib package](http://www.terrame.org/packages/doc/terralib/doc/index.htm
 It also has some examples that create and fill cellular spaces. 
 It is possible to run them directly from TerraME's main graphical interface through the `Project` button.
 There are also links from the documentation of the package to the scripts to create cellular spaces.
+
