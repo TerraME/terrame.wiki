@@ -359,7 +359,8 @@ Map{
 ```
 
 The outputs are shown below. It is also possible to reproduce these maps running `itaituba` project
-in package terralib.
+in package terralib. The four figures clockwise from the top-left show the results of the
+`Maps` above, from top to bottom.
 
 ![maps](https://github.com/TerraME/docs-terrame/raw/master/CreatingAndFillingCellularSpaces/result-fill.png)
 
