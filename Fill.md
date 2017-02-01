@@ -419,9 +419,10 @@ well as `col` and `row`, related to the spatial location of each cell.
 
 ## Final remarks
 
-The complete documentation of `Project` and `Layer` is available in the documentation
-of [terralib package](http://www.terrame.org/packages/doc/terralib/doc/index.html).
-It also has some examples that create and fill cellular spaces. 
+In the documentation of [terralib package](http://www.terrame.org/packages/doc/terralib/doc/index.html),
+it is possible to find the complete documentation of
+[`Project`](http://www.terrame.org/packages/doc/terralib/doc/files/Project.html), [`Layer`](http://www.terrame.org/packages/doc/terralib/doc/files/Layer.html), and [`fill`](http://www.terrame.org/packages/doc/terralib/doc/files/Layer.html#fill).
+This package also has some examples that create and fill cellular spaces. 
 It is possible to run them directly from TerraME's main graphical interface through the `Project` button.
 There are also links from the documentation of the package to the scripts to create cellular spaces.
 
