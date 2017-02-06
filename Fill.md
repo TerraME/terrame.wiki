@@ -417,6 +417,16 @@ well as `col` and `row`, related to the spatial location of each cell.
 
 <kbd>![shp](https://github.com/TerraME/docs-terrame/raw/master/CreatingAndFillingCellularSpaces/itaituba-shp.png)</kbd>
 
+Once a script to create and fill a cellular space belongs to a package, it is possible to create new versions of the cellular space with other resolutions without changing the script by using the button `Create` in the graphical interface of TerraME when the package selected. Additionally, it is possible to execute it from the command line. For example, the following command executes the script using resolution 2500:
+
+```
+terrame -package itaituba -project itaituba 2500
+```
+
+The output is shown below:
+
+![low-resolution](https://github.com/TerraME/docs-terrame/raw/master/CreatingAndFillingCellularSpaces/result-fill-low-resolution.png)
+
 ## Final remarks
 
 In the documentation of [terralib package](http://www.terrame.org/packages/doc/terralib/doc/index.html),
@@ -425,4 +435,3 @@ it is possible to find the complete documentation of
 This package also has some examples that create and fill cellular spaces. 
 It is possible to run them directly from TerraME's main graphical interface through the `Project` button.
 There are also links from the documentation of the package to the scripts to create cellular spaces.
-
