@@ -295,7 +295,6 @@ All verifications were successfully executed.
 Summing up, all tests were successfully executed.
 ```
 
-
 <a name='Visual'/>
 ### Visual tests
 
@@ -329,16 +328,19 @@ interface to handle packages. Execute the following tests:
 |Select package `ca`. Click in `About`.|A message should be shown with the description of `ca` package.|
 |Click in `Documentation`.|A web browser should be open with the main documentation of `ca` package.|
 |Select package `terralib` and repeat the two previous commands.|The same results for such package.|
-|Select project `cabecadeboi` and click in `Create`.|Creates a database. Itambe do Mato Dentro (Minas Gerais) will be shown as a Map.|
+|Select project `cabecadeboi`. Click in `Create`. Click in `Run`. |Creates a database. Itambe do Mato Dentro (Minas Gerais) will be shown as a Map.|
+|Close the map. Click again in `Create`. Set the `Resolution` to `abc`. Click in `Run`. | An error message will be shown: `Error: Resolution must be a number.`|
+|Click in `OK`. Set the `Resolution` to `200`. Click in `Run`.|Creates a database with a different resolution.|
 |Close the map.|The focus will come back to the graphical interface.|
 |Select package `sysdyn`.| The list of projects will be clean.|
 | Select Model `PredatorPrey`. Click in `Configure`. Change `Final Time` to 200. Click in `Run`.|Two charts will be shown side by side, one with a circular red shape and the other with two lines for rabbits (red) and wolves (green).|
+| Close the two charts. Change `Final Time` to 100. Click in `Run`.|Two charts will be shown in the same location of the previous simulation.|
 | Close the two charts. Click in `Quit` to close the configuration of `PredatorPrey`. Select Model `SIR`. Click in `Configure`. Click in `Run`.| A chart will be shown with three lines (susceptible, infected, and recovered).|
 | Close the chart and click `Quit` to close the configuration of `SIR`. Close the wireless connection (if any) and remove the network cable (if connected). Press `Install package`.|An error message will be shown: `Could not download the package list. [...]`.|
 |Connect the Internet again and click in `Install package` one more time.|All package `(already installed)` will be shown normally.| 
 |Press `Quit` button. | TerraME will ask if you want to delete seven files that were created during the execution of the graphical interface. 
 |Press `No`. TerraME should exit without any error.|
-| Open the directory where TerraME run. | It might contain seven files. Four `cabecadeboi` (`shp`, `shx`, `dbf`, and `tview`). The other are `Fire-instance.lua`, `PredatorPrey-instance.lua`, and `SIR-instance.lua`. These files must have the parameters set above. Additionally, `Fire-instance.lua` must create a `Random` value using a `seed`.|
+| Open the directory where TerraME run. | It might contain eight files. Five `cabecadeboi` (`shp`, `shx`, `dbf`, `prj` and `tview`). The other are `Fire-instance.lua`, `PredatorPrey-instance.lua`, `PredatorPrey-instance-1.lua` and `SIR-instance.lua`. These files must have the parameters set above. Additionally, `Fire-instance.lua` must create a `Random` value using a `seed`.|
 
 <a name='Code'/>
 ## Source code style
