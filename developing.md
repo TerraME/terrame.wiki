@@ -309,7 +309,7 @@ interface to handle packages. Execute the following tests:
 |Enter in TerraME directory = `Windows #> cd %TME_PATH%`; `Linux #> cd $TME_PATH`| |
 |Execute the command `#> terrame -version` |The system will show the message: `It is not possible to execute TerraME within its directory. Please, run it from another place.`|
 |Go to another directory and run the same previous command.|The system will show the information about its version.|
-|Run the graphical interface from an empty directory.| A graphical interface should be shown with eight buttons (two disabled) and four comboboxes (two disabled).|
+|Run `terrame` to show the graphical interface from an empty directory.| A graphical interface should be shown with eight buttons (two disabled) and four comboboxes (two disabled).|
 |Click in `About`.|A message should be shown with the description of base package.|`
 |Click in `Documentation`.|A web browser should be open with the main documentation of TerraME.|
 |Select example `sir-basic` and then click `Run`.|A chart should be shown with three lines.|
@@ -340,7 +340,7 @@ interface to handle packages. Execute the following tests:
 |Connect the Internet again and click in `Install package` one more time.|All package `(already installed)` will be shown normally.| 
 |Press `Quit` button. | TerraME will ask if you want to delete four tme files that were created during the execution of the graphical interface. 
 |Press `No`. TerraME should exit without any error.|
-| Save the script below in the same directory TerraME run using the name `check.lua`. Run `terrame -color check.lua`.| No error should be found.|
+| In the same directory TerraME run, save the script below using the name `check.lua`. Run `terrame -color check.lua`.| No error should be found.|
 
 ```lua
 files = {
