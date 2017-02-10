@@ -305,8 +305,8 @@ interface to handle packages. Execute the following tests:
 | --------|---------|
 |Install TerraME.|TerraME should be successfully installed.|
 |Open terminal or prompt. Set TerraME on Path: In Windows: `#> set PATH=%PATH%;%TME_PATH%`, in Mac: `#> export PATH=$PATH:/Application/terrame.app/Contents/bin`, in Linux: `#> export TME_PATH=...place/to/terrame/bin & export PATH=$PATH:$TME_PATH & export LD_LIBRARY_PATH=$TME_PATH`. Enter in TerraME directory: In Windows: `#> cd %TME_PATH%`, in Linux: `#> cd $TME_PATH`. Execute the command `#> terrame -version`. |The system will show the message: `It is not possible to execute TerraME within its directory. Please, run it from another place.`|
-|Go to another directory and run the same previous command.|The system will show the information about its version.|
-|Run `terrame` to show the graphical interface from an empty directory.| A graphical interface should be shown with eight buttons (two disabled) and four comboboxes (two disabled).|
+|Go to another directory and run the same previous command (`terrame -version`).|The system will show the information about its version.|
+|Run `#> terrame` to show the graphical interface from an empty directory.| A graphical interface should be shown with eight buttons (two disabled) and four comboboxes (two disabled).|
 |Click in `About`.|A message should be shown with the description of base package.|`
 |Click in `Documentation`.|A web browser should be open with the main documentation of TerraME.|
 |Select example `sir-basic` and then click `Run`.|A chart should be shown with three lines.|
