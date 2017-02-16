@@ -6,7 +6,7 @@ This small tutorial describes the steps to build and configure TerraME from its 
 * [CMake 3.X](http://www.cmake.org)
 * [TerraLib 5.X](http://www.dpi.inpe.br/terralib5)
 * [Qt 5.X](http://qt-project.org/qt5)
-* [Protocol Buffers Library](https://developers.google.com/protocol-buffers)
+* [Protocol Buffers Library 3.1.0](https://developers.google.com/protocol-buffers)
 * [QtLua 2.0 (Customized version found on TerraME repository)](https://github.com/TerraME/libqtlua) - Only Windows
 * [QtLua-Extras (Customized version Found on TerraME repository)](https://github.com/TerraME/qtluae) - Only Windows
 * [Luacheck](https://github.com/mpeterv/luacheck/releases)
@@ -128,11 +128,11 @@ After that, the build directory that contains the TerraLib Xcode project `terral
       -- git 
 ``` 
 
-### Protobuf (ref. master)
+### Protobuf (3.1.0)
 Download zip protobuf from the following Git repository (you do not need to clone it):
 
 ```
-https://github.com/google/protobuf
+https://github.com/google/protobuf/releases/tag/v3.1.0
 ```
 
 It is recommended to use the structure of directories created:
@@ -146,7 +146,7 @@ It is recommended to use the structure of directories created:
       -- git 
 ```
 
-### Luacheck (ref 0.16.1)
+### Luacheck (ref 0.17.0)
 Download tar.gz luacheck from the following repository releases (you do not need to clone it):
 ```
 https://github.com/mpeterv/luacheck/releases
@@ -283,7 +283,7 @@ It is recommended to create a structure of directories like the one below:
            -- terrame (clone here)
 ```
 
-### TerraLib 5.X (ref. release-5.1)
+### TerraLib 5.X (ref. release-5.2)
 
 Clone TerraLib from git. If you are using Sourcetree, go to `Sourcetree`, `Preferences`, `Git`, and then check _Disable SSL certificate validation (note: potentially insecure)_ to allow downloading TerraLib.
 Clone it from the following Git repository:
@@ -424,7 +424,7 @@ It is recommended to use the created structure of directories:
       -- git 
 ```
 
-### Luacheck (ref 0.16.1)
+### Luacheck (ref 0.17.0)
 Download zip luacheck from the following repository releases (you do not need to clone it):
 ```
 https://github.com/mpeterv/luacheck/releases
@@ -466,11 +466,11 @@ Run `terrame-deps-conf.bat`.
 
 After run, a `build` and `install` directory that contains QtLua and QtLua-Extras dependencies will exist.
 
-### Protobuf (ref. 2.6.1)
+### Protobuf (ref. 3.1.0)
 Download zip protobuf from the following Git repository (you do not need to clone it):
 
 ```
-https://github.com/google/protobuf/releases/tag/v2.6.1
+https://github.com/google/protobuf/releases/tag/v3.1.0
 ```
 
 It is recommended to use the created structure of directories:
@@ -578,9 +578,9 @@ The installer is generated in `.../terrame/build-cmake/build` directory.
 ### CMake 3.X (ref. 3.5.2)
 ```
 sudo apt-get install build-essential
-wget http://www.cmake.org/files/v3.2/cmake-3.2.2.tar.gz
-tar xf cmake-3.2.2.tar.gz
-cd cmake-3.2.2
+wget http://www.cmake.org/files/v3.2/cmake-3.5.2.tar.gz
+tar xf cmake-3.5.2.tar.gz
+cd cmake-3.5.2
 ./configure
 make -j4
 sudo make install
@@ -602,7 +602,7 @@ It is recommended to create a structure of directories like:
            -- terrame (clone here)
 ```
 
-### TerraLib 5.X (ref. release-5.1)
+### TerraLib 5.X (ref. release-5.2)
 Clone TerraLib from the following Git repository:
 
 ```
@@ -681,11 +681,11 @@ After that, the build and install directory that contains the project and all li
       -- git 
 ``` 
 
-### Protobuf (ref. master)
+### Protobuf (ref. 3.1.0)
 Download zip protobuf from the following Git repository (you do not need to clone it):
 
 ```
-https://github.com/google/protobuf
+https://github.com/google/protobuf/releases/tag/v3.1.0
 ```
 
 It is recommended to use the structure of directories created:
@@ -699,7 +699,7 @@ It is recommended to use the structure of directories created:
       -- git 
 ```
 
-### Luacheck (ref 0.16.1)
+### Luacheck (ref 0.17.0)
 Download tar.gz luacheck from the following repository releases (you do not need to clone it):
 ```
 https://github.com/mpeterv/luacheck/releases
