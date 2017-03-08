@@ -321,8 +321,8 @@ interface to handle packages. Execute the following tests:
 |Click `Close`. Select model `Fire`. Click in `Configure`. Set `Emtpy` to 0.2. Click `Run`.|A chart and a map will be shown with the simulation of fire in the forest model.|
 |Close the chart and map. Click in `Quit` to close the configuration of `Fire`. Click in `Install package`. Click in `Install All`.|`Install`,`Install All` and `Close` button will be disabled. The following message will be shown: `Package 'logo' successfully installed.` If there are more available packages, the message will say that such packages were also installed.|
 |Click in `OK`.|The package `logo (already installed)` will be shown in package's list. `Install All` button will be disabled.|
-|Click in `Close`.|The main screen will be enabled again.|
-|Select package `ca`. Click in `About`.|A message should be shown with the description of `ca` package.|
+|Click in `Close`.|The main screen will be enabled again. Package `ca` will still be selected.|
+|Click in `About`.|A message should be shown with the description of `ca` package.|
 |Click in `Documentation`.|A web browser should be open with the main documentation of `ca` package.|
 |Select package `terralib` and repeat the two previous commands.|The same results for such package.|
 |Select project `cabecadeboi`. Click in `Create`. Click in `Run`. |Creates a database. Itambe do Mato Dentro (Minas Gerais) will be shown as a Map.|
@@ -335,7 +335,7 @@ interface to handle packages. Execute the following tests:
 | Close the two charts. Click in `Quit` to close the configuration of `PredatorPrey`. Select Model `SIR`. Click in `Configure`. Click in `Run`.| A chart will be shown with three lines (susceptible, infected, and recovered).|
 | Close the chart and click `Quit` to close the configuration of `SIR`. Close the wireless connection (if any) and remove the network cable (if connected). Press `Install package`.|An error message will be shown: `Could not download the package list. [...]`.|
 |Connect the Internet again and click in `Install package` one more time.|All package `(already installed)` will be shown normally.| 
-|Press `Quit` button. | TerraME will ask if you want to delete four tme files that were created during the execution of the graphical interface. 
+|Press `Quit` button. | TerraME will ask if you want to delete four Lua files that were created during the execution of the graphical interface. 
 |Press `No`.| TerraME should exit without any error.|
 | In the same directory TerraME run, save the script below using the name `check.lua`. Run `terrame -color check.lua`.| No error should be found.|
 
@@ -345,7 +345,7 @@ files = {
     ["PredatorPrey-instance-1.lua"] = false,
     ["PredatorPrey-instance.lua"] = false,
     ["SIR-instance.lua"] = false,
-    ["cabecadeboi200.dbf"] = false
+    ["cabecadeboi200.dbf"] = false,
     ["cabecadeboi200.prj"] = false,
     ["cabecadeboi200.qix"] = false,
     ["cabecadeboi200.shp"] = false,
