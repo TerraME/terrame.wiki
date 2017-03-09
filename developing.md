@@ -327,7 +327,7 @@ interface to handle packages. Execute the following tests:
 |Select package `terralib` and repeat the two previous commands.|The same results for such package.|
 |Select project `cabecadeboi`. Click in `Create`. Click in `Run`. |Creates a database. Itambe do Mato Dentro (Minas Gerais) will be shown as a Map.|
 |Close the map. Click again in `Create`. Set the `Resolution` to `abc`. Click in `Run`. | An error message will be shown: `Error: Resolution must be a number.`|
-|Click in `OK`. Set the `Resolution` to `200`. Click in `Run`.|Creates a database with a different resolution.|
+|Click in `OK`. Set the `Resolution` to `200`. Click in `Run`.|Creates a new database with a different resolution and it will be shown as a Map.|
 |Close the map.|The focus will come back to the graphical interface.|
 |Select package `sysdyn`.| The list of projects will be clean.|
 | Select Model `PredatorPrey`. Click in `Configure`. Change `Final Time` to 200. Click in `Run`.|Two charts will be shown side by side, one with a circular red shape and the other with two lines for rabbits (red) and wolves (green).|
@@ -335,7 +335,7 @@ interface to handle packages. Execute the following tests:
 | Close the two charts. Click in `Quit` to close the configuration of `PredatorPrey`. Select Model `SIR`. Click in `Configure`. Click in `Run`.| A chart will be shown with three lines (susceptible, infected, and recovered).|
 | Close the chart and click `Quit` to close the configuration of `SIR`. Close the wireless connection (if any) and remove the network cable (if connected). Press `Install package`.|An error message will be shown: `Could not download the package list. [...]`.|
 |Connect the Internet again and click in `Install package` one more time.|All packages `(already installed)` will be shown normally.| 
-|Press `Quit` button. | TerraME will ask if you want to delete four Lua files that were created during the execution of the graphical interface. 
+|`Close` `Install package` and press `Quit` button. | TerraME will ask if you want to delete four Lua files that were created during the execution of the graphical interface. 
 |Press `No`.| TerraME should exit without any error.|
 | In the same directory TerraME run, save the script below using the name `check.lua`. Run `terrame -color check.lua`.| No error should be found.|
 
