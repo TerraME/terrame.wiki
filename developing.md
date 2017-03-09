@@ -306,7 +306,7 @@ interface to handle packages. Execute the following tests:
 |Install TerraME.|TerraME should be successfully installed.|
 |Open terminal or prompt. Set TerraME on Path: In Windows: `#> set PATH=%PATH%;%TME_PATH%`, in Mac: `#> export PATH=$PATH:/Application/terrame.app/Contents/bin`, in Linux: `#> export TME_PATH=...place/to/terrame/bin & export PATH=$PATH:$TME_PATH & export LD_LIBRARY_PATH=$TME_PATH`. Enter in TerraME directory: In Windows: `#> cd %TME_PATH%`, in Linux: `#> cd $TME_PATH`. Execute the command `#> terrame -version`. |The system will show the message: `It is not possible to execute TerraME within its directory. Please, run it from another place.`|
 |Go to another directory and run the same previous command (`terrame -version`).|The system will show the information about its version.|
-|Run `#> terrame` to show the graphical interface from an empty directory.| A graphical interface should be shown with eight buttons (two disabled) and four comboboxes (two disabled).|
+|Run TerraME to show the graphical interface. Select TerraME Desktop icon in Windows. Run `#> terrame` command from an empty directory in Mac and Linux.| A graphical interface should be shown with eight buttons (two disabled) and four comboboxes (two disabled).|
 |Click in `About`.|A message should be shown with the description of base package.|`
 |Click in `Documentation`.|A web browser should be open with the main documentation of TerraME.|
 |Select example `sir-basic` and then click `Run`.|A chart should be shown with three lines.|
@@ -314,13 +314,13 @@ interface to handle packages. Execute the following tests:
 |Select example `deforestation` and click in `Run`.| Amazonia will be shown as a Map simulating deforestation.|
 |Close the map.|The focus will come back to the graphical interface.|
 |Click in `Install package`. Select package `sysdyn` and press `Install`.|`Install`,`Install All` and `Close` button will be disabled. A message will be shown: `Package 'sysdyn' successfully installed. One additional dependency package was installed: - 'sci'.`|
-|Click in `OK`.|The package `sysdyn (already installed)` will be shown in package's list.|
+|Click in `OK`.|The package `sysdyn and sci (already installed)` will be shown in package's list.|
 |Click in `Close`|The main screen will be enabled again. Package `sysdyn` will be selected.| 
 |Download the latest version of `ca` package from [here](http://www.terrame.org/packages). Click in `Install local package`, select the downloaded package and then click in `Open`.| A message will be shown: `Package 'ca' successfully installed.`  After pressing `OK`, package `ca` will be selected and `Configure` button will be enabled.|
 |Click in `Install package`. Select package `ca`.| `Install` button will be disabled. The main screen will be disabled.|
 |Click `Close`. Select model `Fire`. Click in `Configure`. Set `Emtpy` to 0.2. Click `Run`.|A chart and a map will be shown with the simulation of fire in the forest model.|
 |Close the chart and map. Click in `Quit` to close the configuration of `Fire`. Click in `Install package`. Click in `Install All`.|`Install`,`Install All` and `Close` button will be disabled. The following message will be shown: `Package 'logo' successfully installed.` If there are more available packages, the message will say that such packages were also installed.|
-|Click in `OK`.|The package `logo (already installed)` will be shown in package's list. `Install All` button will be disabled.|
+|Click in `OK`.|All packages `(already installed)` will be shown in package's list. `Install All` button will be disabled.|
 |Click in `Close`.|The main screen will be enabled again. Package `ca` will still be selected.|
 |Click in `About`.|A message should be shown with the description of `ca` package.|
 |Click in `Documentation`.|A web browser should be open with the main documentation of `ca` package.|
@@ -334,7 +334,7 @@ interface to handle packages. Execute the following tests:
 | Close the two charts. Change `Final Time` to 100. Click in `Run`.|Two charts will be shown in the same location of the previous simulation.|
 | Close the two charts. Click in `Quit` to close the configuration of `PredatorPrey`. Select Model `SIR`. Click in `Configure`. Click in `Run`.| A chart will be shown with three lines (susceptible, infected, and recovered).|
 | Close the chart and click `Quit` to close the configuration of `SIR`. Close the wireless connection (if any) and remove the network cable (if connected). Press `Install package`.|An error message will be shown: `Could not download the package list. [...]`.|
-|Connect the Internet again and click in `Install package` one more time.|All package `(already installed)` will be shown normally.| 
+|Connect the Internet again and click in `Install package` one more time.|All packages `(already installed)` will be shown normally.| 
 |Press `Quit` button. | TerraME will ask if you want to delete four Lua files that were created during the execution of the graphical interface. 
 |Press `No`.| TerraME should exit without any error.|
 | In the same directory TerraME run, save the script below using the name `check.lua`. Run `terrame -color check.lua`.| No error should be found.|
