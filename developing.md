@@ -304,11 +304,11 @@ interface to handle packages. Execute the following tests:
 | Test procedure | Expected results |
 | --------|---------|
 |Install TerraME.|TerraME should be successfully installed.|
-|Open terminal or prompt. Set TerraME on Path: In Windows: `#> set PATH=%PATH%;%TME_PATH%`, in Mac: `#> export PATH=$PATH:/Application/terrame.app/Contents/bin`, in Linux: `#> export TME_PATH=...place/to/terrame/bin & export PATH=$PATH:$TME_PATH & export LD_LIBRARY_PATH=$TME_PATH`. Enter in TerraME directory: In Windows: `#> cd %TME_PATH%`, in Linux: `#> cd $TME_PATH`. Execute the command `#> terrame -version`. |The system will show the message: `It is not possible to execute TerraME within its directory. Please, run it from another place.`|
+|Open terminal or prompt. Set TerraME on Path: In Windows: `#> set PATH=%PATH%;%TME_PATH%`, in Mac: `#> export PATH=$PATH:/Application/terrame.app/Contents/bin`, in Linux: `#> export TME_PATH=...place/to/terrame/bin & export PATH=$PATH:$TME_PATH & export LD_LIBRARY_PATH=$TME_PATH`. Enter in TerraME directory: In Windows: `#> cd %TME_PATH%`, in Linux: `#> cd $TME_PATH`. Execute the command `#> terrame -version`. |In Windows and Linux only, the system will show the message: `It is not possible to execute TerraME within its directory. Please, run it from another place.`|
 |Go to another directory and run the same previous command (`terrame -version`).|The system will show the information about its version.|
 |Run TerraME to show the graphical interface. Select TerraME Desktop icon in Windows. Run `#> terrame` command from an empty directory in Mac and Linux.| A graphical interface should be shown with eight buttons (two disabled) and four comboboxes (two disabled).|
 |Click in `About`.|A message should be shown with the description of base package.|`
-|Click in `Documentation`.|A web browser should be open with the main documentation of TerraME.|
+|Click in `Documentation`.|A web browser should be open with the main documentation of TerraME. The `Release` field must be today or yesterday.|
 |Select example `sir-basic` and then click `Run`.|A chart should be shown with three lines.|
 |Close the chart.|The focus will come back to the graphical interface.|
 |Select example `deforestation` and click in `Run`.| Amazonia will be shown as a Map simulating deforestation.|
