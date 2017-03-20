@@ -22,6 +22,7 @@ A package is stored as a directory. It might contain the following internal dire
 *  **font.lua:** A lua file that documents all fonts of the package. See section _Documentation_ for more details.
 * **images:** A directory that store image files related to the documentation.
 * **log:** A directory where signatures for the outputs of `UnitTest:assertSnapshot()`, `UnitTest:assertFile()`, and prints from examples are stored. The files can be stored directly within this directory or within internal directories with the name of the respective operational system (`"windows"`, `"linux"`, and/or `"mac"`). When using internal directories, the files directly within `log` are ignored.
+* **logo.png:** An optional image with the logo of the package to be shown in the HTML documentation. If this file does not exist, TerraME's logo will be shown in the HTML files.
 
 <a name='Description'></a>
 ## Package Description
@@ -32,7 +33,7 @@ All the information about the package is documented in file `description.lua`. I
 *  `date`: Date of the current version. If this argument does not exist, then TerraME will automatically create it when building the package.
 *  `authors`: Name of the author(s) of the package.
 * `depends`: A comma-separated list of package names which this package depends on. Those packages will be loaded before the current package when require is called. Each package name must be followed by a comment in parentheses specifying a version requirement. The comment must contain a comparison operator, whitespace and a valid version number. For example: `"terrame (>= 1.2)"`. 
-* `contact`: E-mail of one or more authors.
+* `contact`: E-mail of one or more authors (optional).
 * `content`: A description of the package.
 * `license`: Name of the package's license.
 * `url`: An optional variable with a webpage of the package.
@@ -388,8 +389,7 @@ Data files are documented in a file called data.lua. This file must have only ca
 *  `source`: Where the data was taken from.
 *  `image`: A string with a file name (stored in `images` directory of the package) to be displayed in the documentation.
 *  `reference`: A string describing a reference to be cited by those who want to use the file.
-*  `attributes`: A named table, with names representing the attributes of the data and values describing describing the respective attributes. When documenting raster data, bands are described as attributes, using strings in their names. Note that, when the names cannot be used
-An example of a `data.lua` is shown below:
+*  `attributes`: A named table, with names representing the attributes of the data and values describing describing the respective attributes. When documenting raster data, bands are described as attributes, using strings in their names. Note that, when the names cannot be used directly, such as `1 = ...` (Lua does not allow attribute names starting with numbers), it is necessary to use `["1"] = ...`, with the same semantics. An example of a `data.lua` is shown below:
 
 ```lua
 data{
@@ -407,6 +407,18 @@ data{
     summary = "Land cover data on Parque Nacional das Emas, Brazil",
     attributes = {
         ["1"] = "A band with the cover type. Zero means forest, one means deforested."
+    }
+}
+```
+
+When there is more than one attribute with the same description, it is possible to group them into a table. For example, a given file with attributes `defor2000`, `defor2005`, and `defor2010` can be documented as follows:
+
+```lua
+data{
+    file = "defor.shp",
+    summary = "Deforestation data",
+    attributes = {
+        {["defor2000", "defor2005", "defor2010"]} = "Deforestation for the years 2000, 2005, and 2010."
     }
 }
 ```
