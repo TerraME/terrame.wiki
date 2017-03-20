@@ -1,7 +1,7 @@
 # Developing TerraME
 _Pedro R. Andrade, Rodrigo Avancini_
 
-<a name='Github'/>
+<a name='Github'></a>
 ## Github
 
 Before starting, we strongly recommend you to see videos about [GitHub](https://www.youtube.com/watch?v=U8GBXvdmHT4) and [Pull Requests](https://www.youtube.com/watch?v=81uKcXZoQ2A) and practice a little bit with one of the available projects in [githubschool](https://github.com/githubschool). The idea is to work with forks in your own GitHub account and create pull requests that will be accepted by the project manager.
@@ -13,7 +13,7 @@ In order to work with Github, we recommend to use a client that helps a lot the 
 
 The process to develop TerraME requires each developer to create his or her own fork. In `TerraME/terrame`, click in `Fork` and create one into your own profile. Download this fork using SourceTree in your machine.
 
-<a name='Folder'/>
+<a name='Folder'></a>
 ## Folder structure
 
 TerraME has the following directory structure:
@@ -31,7 +31,7 @@ how this directory is organized in the documentation of [[Packages]].
 
 The root directory also has a file called `.gitignore`. It contains a list of files and directories that will be ignored by git.
 
-<a name='Issues'/>
+<a name='Issues'></a>
 ## Issues
 
 Every issue must be written in English. As TerraME uses American english, it is recommended to use its grammar. Each issue must belong to one of the four labels below:
@@ -60,7 +60,7 @@ Non-task and non-question issues that will not be closed by a commit must have o
 2. **Duplicate**: There is another issue with the same objective.
 3. **Wontfix**: Something that is not an error anymore.
 
-<a name='Testing'/>
+<a name='Testing'></a>
 ## Testing
 
 Once you have implemented something that worth to be verified, you will need to execute tests to make sure your changes work and it does not have some side effect. The protocol to test TerraME includes three steps:
@@ -295,7 +295,7 @@ All verifications were successfully executed.
 Summing up, all tests were successfully executed.
 ```
 
-<a name='Visual'/>
+<a name='Visual'></a>
 ### Visual tests
 
 Visual tests are the last step to guarantee that a release is correct. These tests need to be executed manually with the graphical
@@ -376,7 +376,7 @@ forEachElement(files, function(idx, value)
 end)
 ```
 
-<a name='Code'/>
+<a name='Code'></a>
 ## Source code style
 
 ### Why Should We Use Style And Conventions
@@ -511,7 +511,7 @@ Coming back to Google C++ Style Guide, only customized and not mandatory rules w
 |**Comments** | _Use the comments rules but together the syntax rules of the tool of documentation generator [to be defined]_|
 |**Formatting** |_Feel free to use Google or Java, both are cool._ **Line Length** (_Use 80 columns but with tolerance 90 at worst 100_) **Spaces vs. Tabs** (_Use tabs for indentation. Beware with fonts non-monospaced in IDE_) **Function Calls** (_Adjust with tabs and space not use only space_) **Conditionals** (_You must use also brace "{" in line below if_). **Loops and Switch Statements** (_Same as before also to for, while, switch, etc._) **Class Format** (_Do not use space before the keywords. You can use the same rule of brace "{" here too_) **Constructor Initializer Lists** (_Use tab and space not only spaces._) **Namespace Formatting** (_You can use the same rule of brace "{" here too_)|
 
-<a name='Committing'/>
+<a name='Committing'></a>
 ## Committing
 
 Whenever one or more lines of a source code file is changed, the Github client
@@ -532,7 +532,7 @@ in the beginning of the text because it guarantees that the issue number will al
 
 After that, you can send the changes to you fork in Githun by clicking in `Push` in Sourcetree. Note that these changes will update only your fork, but not TerraME's master fork.
 
-<a name='PR'/>
+<a name='PR'></a>
 ## Pull request
 
 To put your changes into TerraME's master fork, it is necessary to create a Pull request. Go to your fork's webpage in Github. It will have a message such as `This branch is X commits ahead TerraME:master.` If it also has `Y commits behind [...]`, you will need to update your fork to keep your pull request consistent. Follow the steps below to configure SourceTree:

@@ -43,7 +43,7 @@ instance2 = Tube{
 
 This tutorial describes how to create models and how they can be used.
 
-<a name='Arguments'/>
+<a name='Arguments'></a>
 ##Arguments
 
 Each model has a set of arguments. This section describe how to describe the arguments of a model in order to allow the user to create instances of the model.
@@ -171,7 +171,7 @@ When the Model has an argument `finalTime`, it means that it has a default final
 
 In the same way of `finalTime`, `random` has a semantic when it is a parameter of a `Model`. This parameter is useful when the model works with random numbers, but it is optional. When the Model has an argument `random = true`, it means to TerraME that two simulations of this model with the same parameters can produce different outcomes. This argument is not available to be configured after the `Model` is implemented. It is useful when one wants to configure the `Model` through the graphical interface (see below). Whenever this argument is `true`, the code created by the automatic graphical interface sets a seed in order to guarantee that, if the user simulates the `Model` again using the saved script, it will produce the same results again.
 
-<a name='Init'/>
+<a name='Init'></a>
 ## Init
 
 Models have only one compulsory function: `init()`. It takes as single argument the model instance itself, with all arguments set by the user. It might verifiy whether the model instance has the correct arguments, checking if the values follow some rules that cannot be determined by the rules of the arguments as stated above. For example, it can check whether a given numeric argument is greater than another argument. Then it can create the model instance given its parameters. All the created objects need to belong to the model instance. In the end, the model instance should have a Timer or an Environment with at least one Timer to be able to run the simulation. The returning value of this function (if any) will be ignored. An example is shown below:
@@ -209,7 +209,7 @@ forEachElement(Tube:getParameters(), function(idx, _, mtype)
 end)
 ```
 
-<a name='Simulations'/>
+<a name='Simulations'></a>
 ##Multiple simulations
 
 It is possible to run multiple simulations of a given `Model` using type `MultipleRuns` from package calibration. An example is shown below:
@@ -234,7 +234,7 @@ r = MultipleRuns{
 
 In this case, TerraME will simulate the same model 10 times. See more options in the documentation of the package.
 
-<a name='Interface'/>
+<a name='Interface'></a>
 ##Graphical Interface
 
 It is possible to create a graphical interface where the modeler can fill the arguments of models visually.

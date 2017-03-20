@@ -31,7 +31,7 @@ To implement a script that uses map algebra operations, it is necessary to under
 |[`split()`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#split)      |   |   |   |  X  |
 |[`Trajectory`](http://www.terrame.org/packages/doc/base/doc/files/Trajectory.html)      |   |   |   |  X  |
 
-<a name='Local'/>
+<a name='Local'></a>
 ## Local
 
 Local operations use existing attribute values to compute new attributes or to update existing ones.
@@ -173,14 +173,14 @@ Map{
 }
 ```
 
-<a name='Focal'/>
+<a name='Focal'></a>
 ## Focal
 
-<a name='Global'/>
+<a name='Global'></a>
 ## Global
 
-<a name='Zonal'/>
+<a name='Zonal'></a>
 ## Zonal
 
-<a name='Decision'/>
+<a name='Decision'></a>
 ## Decision Tree
