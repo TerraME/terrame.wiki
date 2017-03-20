@@ -388,7 +388,7 @@ According to our references:
 * Code conventions improve the readability of the software, allowing engineers to understand new code more quickly and thoroughly.
 * As every C++ programmer knows, the language has many powerful features, but this power comes with complexity, which in turn can make code more bug-prone and harder to read and maintain.
 
-###Lua
+### Lua
 This section describes some rules to write Lua source code in TerraME. Its main usage is for TerraME developers, but it can also be used by modelers in general or package developers.
 
 **I:** Source code should use tabs instead of spaces.

@@ -151,7 +151,7 @@ The descriptions described in this document were extracted from [[Programming in
 
     The only things that `require` fixes is the semicolon (as the component separator) and the interrogation mark; everything else (such as directory separators or file extensions) is defined in the path. To determine its path, `require` first checks the global variable `LUA_PATH`. If the value of `LUA_PATH` is a string, that string is the path. Otherwise, require checks the environment variable `LUA_PATH`. Finally, if both checks fail, require uses a fixed path (typically `"?;?.lua"`, although it is easy to change that when you compile Lua). 
 
-##String patterns
+## String patterns
 
 A character class is used to represent a set of characters. The following combinations are allowed in describing a character class:
 

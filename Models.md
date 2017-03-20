@@ -44,11 +44,11 @@ instance2 = Tube{
 This tutorial describes how to create models and how they can be used.
 
 <a name='Arguments'></a>
-##Arguments
+## Arguments
 
 Each model has a set of arguments. This section describe how to describe the arguments of a model in order to allow the user to create instances of the model.
 
-###number and boolean
+### number and boolean
 
 Number and boolean are the most basic arguments for a model. Whenever a model contains a variable number or boolean it means that the model has such argument with the respective default values. Additionally, any instance of the model that does not use the default values will need to have the same type of the default value. For example,  the model below (`MyModel`) has two arguments, `par1` and `par2`. The fist one is a number and has `3` as default value, while the second is a boolean, with `true` as default value (It is a convention that a `Model` should start with a capital letter to differentiate it from common functions).
 
@@ -69,7 +69,7 @@ m3 = MyModel{par1 = 0, par2 = false}
 m4 = MyModel{par1 = 2, par2 = 7}
 ```
 
-###string
+### string
 
 String works just like number and boolean. They define the type and the default value. Additionally, if the string is in the format `"*.a;*.b;..."`, it describes a set of file extensions. The modeler then has to use a filename as argument with one of the extensions defined by this string. In this case, the argument becomes mandatory. For example, using the model below:
 
@@ -125,7 +125,8 @@ m3 = MyModel{par1 = 3, par2 = "high", par3 = 10}
 m4 = MyModel{par1 = 6, par2 = "high"}
 m5 = MyModel{par1 = 2, par2 = 7}
 ```
-###Mandatory
+
+### Mandatory
 
 Type `Mandatory` defines a parameter that belongs to a given type but does not have a default value, and must be described by the modeler in the model instance. For example:
 
@@ -162,12 +163,12 @@ m1 = MyModel{
 }
 ```
 
-###finalTime
+### finalTime
 
 Every model instance needs to have a numeric attribute `finalTime`. This attribute must be created inside `init()` or be a parameter of the `Model`. 
 When the Model has an argument `finalTime`, it means that it has a default final time for the simulation.
 
-###random
+### random
 
 In the same way of `finalTime`, `random` has a semantic when it is a parameter of a `Model`. This parameter is useful when the model works with random numbers, but it is optional. When the Model has an argument `random = true`, it means to TerraME that two simulations of this model with the same parameters can produce different outcomes. This argument is not available to be configured after the `Model` is implemented. It is useful when one wants to configure the `Model` through the graphical interface (see below). Whenever this argument is `true`, the code created by the automatic graphical interface sets a seed in order to guarantee that, if the user simulates the `Model` again using the saved script, it will produce the same results again.
 
@@ -210,7 +211,7 @@ end)
 ```
 
 <a name='Simulations'></a>
-##Multiple simulations
+## Multiple simulations
 
 It is possible to run multiple simulations of a given `Model` using type `MultipleRuns` from package calibration. An example is shown below:
 
@@ -235,7 +236,7 @@ r = MultipleRuns{
 In this case, TerraME will simulate the same model 10 times. See more options in the documentation of the package.
 
 <a name='Interface'></a>
-##Graphical Interface
+## Graphical Interface
 
 It is possible to create a graphical interface where the modeler can fill the arguments of models visually.
 Each argument of the model will have an associated graphical component, according to its definition. See the table below:
@@ -304,7 +305,7 @@ instance = DaisyWorld{
 instance:run()
 ```
 
-###Interface
+### Interface
 
 It is possible to describe the order of each argument of the model using function `interface()`, within the description of a `Model`. If this function is not implemented in the Model, the components will be distributed automatically. This function should return a table with tables composed by strings. Each position of the table describes a column for the interface. The columns contain the name of the arguments of the model. When using a named table, all its elements will be placed together within a box. For example, in the code below, the graphical interface will have two columns. The first will have attributes `mapFile`, `distFile`, and a box will the attributes of `block`. The second one will have a box with the attributes of `agents`.
 
@@ -345,3 +346,4 @@ The string value ending with `".csv"` will have a button to select a csv file st
 </p>
 
 Note that the elements that do not belong to the table of `interface()` will not be shown in the graphical interface.
+
