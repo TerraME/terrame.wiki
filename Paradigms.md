@@ -147,7 +147,7 @@ Each `Cell` will initially have an attribute called `state` with value `"forest"
 ```lua
     init = function(model)
         model.cell = Cell{
-			state = "forest",
+            state = "forest",
             execute = function(self)
                 if self.past.state == "burning" then
                     self.state = "burned"
