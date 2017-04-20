@@ -335,46 +335,8 @@ interface to handle packages. Execute the following tests:
 | Close the two charts. Click in `Quit` to close the configuration of `PredatorPrey`. Select Model `SIR`. Click in `Configure`. Click in `Run`.| A chart will be shown with three lines (susceptible, infected, and recovered).|
 | Close the chart and click `Quit` to close the configuration of `SIR`. Close the wireless connection (if any) and remove the network cable (if connected). Press `Install package`.|An error message will be shown: `Could not download the package list. [...]`.|
 |Connect the Internet again and click in `Install package` one more time.|All packages `(already installed)` will be shown normally.| 
-|`Close` `Install package` and press `Quit` button. | TerraME will ask if you want to delete four Lua files that were created during the execution of the graphical interface. 
-|Press `No`.| TerraME should exit without any error.|
-| In the same directory TerraME run, save the script below using the name `check.lua`. Run `terrame -color check.lua`.| No error should be found.|
-
-```lua
-files = {
-    ["Fire-instance.lua"] = false,
-    ["PredatorPrey-instance-1.lua"] = false,
-    ["PredatorPrey-instance.lua"] = false,
-    ["SIR-instance.lua"] = false,
-    ["cabecadeboi200.dbf"] = false,
-    ["cabecadeboi200.prj"] = false,
-    ["cabecadeboi200.qix"] = false,
-    ["cabecadeboi200.shp"] = false,
-    ["cabecadeboi200.shx"] = false,
-    ["cabecadeboi.dbf"] = false,
-    ["cabecadeboi.qix"] = false,
-    ["cabecadeboi.shp"] = false,
-    ["cabecadeboi.shx"] = false,
-    ["cabecadeboi.prj"] = false,
-    ["cabecadeboi.tview"] = false,
-	["check.lua"] = false
-}
-
-forEachFile(".", function(file)
-    file = file:name()
-
-    if files[file] == nil then
-        _Gtme.printError("File '"..file.."' should not exist.")
-    else
-        files[file] = true
-    end
-end)
-
-forEachElement(files, function(idx, value)
-    if not value then
-        _Gtme.printError("File '"..idx.."' should exist.")
-    end
-end)
-```
+|`Close` `Install package` and press `Quit` button. | TerraME will ask if you want to delete 14 files that were created during the execution of the graphical interface (three Lua files, one tview, and two shapefiles - shp, shx, dbf, prj, qix files).| 
+|Unselect `SIR-instance.lua` and click `Delete Selected`.| TerraME should exit without any error. The current directory should contain only file `SIR-instance.lua`|
 
 <a name='Code'></a>
 ## Source code style
