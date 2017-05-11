@@ -238,10 +238,10 @@ cells will automatically be created from its bounding box.
 After creating a cellular layer, now it is possible to add attributes using the data available.
 Depending on the geometric representation and the semantics of the input data attributes, different operations can be applied.
 Some operations use geometry, some use only attributes of objects with some overlap, and
-some combine geometry and attributes.
-This section describes some examples.
+some combine geometry and attributes. It is also possible to fill any geospatial data that uses a vector format, even if it is not composed by rectangular objects.
+This section describes some examples of filling some attributes.
 
-Using raster data, it is possible to compute operations based on pixels whose centroid belongs to the cell.
+Using raster data as reference layer, it is possible to compute operations based on pixels whose centroid belongs to the cell.
 For example, operation `average` compute the average value of such pixels for each cell.
 Argument `attribute` defines the name of the attribute to be created. See the code below. After executing
 this code, the cellular space will have an additional attribute `"altim"` with a number value.
