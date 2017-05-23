@@ -8,7 +8,7 @@ _Pedro R. Andrade, Tiago G. S. Carneiro, Gilberto Camara_
 * **<a href="#Types">Basic Types and Functions</a>**
   * **<a href="#Random">Random</a>**
   * **<a href="#Cell">Cell</a>**
-  * **<a href="#CS">Cellular Space and Map</a>**
+  * **<a href="#CS">CellularSpace and Map</a>**
   * **<a href="#Traversing">Traversing a CellularSpace</a>**
   * **<a href="#Neighborhood">Neighborhood</a>**
   * **<a href="#Synchronizing">Synchronizing a CellularSpace</a>**
