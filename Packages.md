@@ -1,7 +1,37 @@
 # Building TerraME Packages
 _Pedro R. Andrade, Raian V. Maretto_
 
-<br>
+## Summary
+
+* **<a href="#Intro">Introduction</a>**
+* **<a href="#Structure">General Structure</a>**
+* **<a href="#Description">Package Description</a>**
+* **<a href="#Types">File Types</a>**
+* **<a href="#Tests">Tests</a>**
+  * **<a href="#Errors">Errors</a>**
+  * **<a href="#Random">Random numbers</a>**
+  * **<a href="#Data">Data</a>**
+  * **<a href="#Log">Log</a>**
+  * **<a href="#Examples">Examples</a>**
+  * **<a href="#Config">Configuration file</a>**
+  * **<a href="#Executing">Executing tests</a>**
+* **<a href="#Check">Source Code Verification</a>**
+* **<a href="#Documentation">Documentation</a>**
+  * **<a href="#Types">Types</a>**
+  * **<a href="#Notype">Files without type</a>**
+  * **<a href="#Models">Models</a>**
+  * **<a href="#DataFiles">Data Files</a>**
+  * **<a href="#Font">Font files</a>**
+  * **<a href="#Tables">HTML tables</a>**
+  * **<a href="#Links">Internal Links</a>**
+  * **<a href="#Images">Images</a>**
+  * **<a href="#Deprecated">Deprecated functions</a>**
+  * **<a href="#ExamplesDoc">Examples</a>**
+  * **<a href="#ExecDoc">Building documentation</a>**
+* **<a href="#Build">Building Package</a>**
+
+<a name='Intro'></a>
+## Introduction
 
 Contributions to TerraME can be made in the form of packages. A package encapsulates a set of functionalities, models, and (or) data with a given purpose. This report describes the rules for building and validating packages in TerraME. A good way to learn about how to build packages in TerraME is by studying the code of some of the available packages. Additional information about packages can be found in the TerraME documentation, more specifically in `UnitTest` and `Package`.
 
@@ -86,6 +116,7 @@ return{
 
 Each test function takes as argument an instance of `UnitTest`. This argument can be used to execute asserts, verifying results of the functions from the package. See the available asserts in the documentation of `UnitTest`.
 
+<a name='Errors'></a>
 ### Errors
 
 Functions usually require specific types or values in their arguments. If such requirements are not followed, they must stop the simulation with an error. In the documentation of `Package`, there are some useful functions to verify arguments of functions and to produce errors and warnings, such as `customError()`, `verify()`, and `invalidFileExtensionError()`.
@@ -113,10 +144,12 @@ return{
 ```
 Unit tests are run in the debug mode. It means that all warnings will be considered errors, being captured by `assertError`.
 
+<a name='Random'></a>
 ### Random numbers
 
 The internal random number generator of TerraME uses a seed with the current simulation time. It means that, as default, random numbers of two different simulations will not be the same. However, in the tests, it is necessary to have exactly the same random numbers to ensure that the asserts will not fail. Because of that, TerraME automatically sets the seed to zero before any test, to avoid that one test that uses random numbers affects the next ones. In any case, it is possible to set another seed along any test.
 
+<a name='Data'></a>
 ### Data
 
 Data tests require external files or connections to a DBMS. When the tests use files available in directory `data`, it is possible to implement tests using `filePath()`, available in TerraME (see its documentation in `Package`). For example, the following command creates a `CellularSpace` from a CSV file available in the package `base`, the core package of TerraME.
@@ -161,6 +194,7 @@ CellularSpace = function(unitTest)
 }
 ```
 
+<a name='Log'></a>
 ### Log
 
 The directory `log` stores all files that can be used as signatures for some tests. Three situations use such directory:
@@ -173,6 +207,7 @@ In each of these three cases, the tests verify if the file exist in the `log/sys
 output of the test with the signature within the `log` directory. Otherwise, it will copy the output to `log` and
 show an error indicating that the test should be executed again.
 
+<a name='Examples'></a>
 ### Examples
 
 Examples describe the main functionalities of a package. They are scripts that must run stand alone, needing to `import()` the package itself explicitly. 
@@ -183,6 +218,7 @@ After that, it tries to find a file with the same name in the log directory.
 If it exists, it checks if both have the same content.
 Otherwise, it will copy the file to log directory and show an error in the report pointing out that the tests must be run again to check if the same output will be produced again.
 
+<a name='Config'></a>
 ### Configuration file
 
 It is possible to run only part of the tests, or configure parts of its execution, using a file that might contain at lease one of the following optional variables:
@@ -203,6 +239,7 @@ file = {"CellularSpace.lua", "Society.lua"}
 test = {"synchronize", "add"}
 ```
 
+<a name='Executing'></a>
 ### Executing tests
 
 The command to test a package is:
@@ -241,7 +278,7 @@ The tool to test packages executes the following verifications:
 11. Check if all examples execute correctly. A package must have at least one example to be validated.
 
 <a name='Check'></a>
-## Source code verification
+## Source Code Verification
 
 Some minor problems in the source code cannot be verified using test functionalities. For example, when one declares a variable and does not use it. As Lua is an interpreted language, it might be possible that the user declared a variable with a name and is using it with a different name, which might produce an error. TerraME allows a package to be verified to find this kind of bug. To execute this functionality just run:
 
@@ -320,6 +357,7 @@ The documentation of this function is shown as follows. Note that `attrs.` is no
 <kbd><img src="https://github.com/TerraME/docs-terrame/raw/master/BuildingPackages/integrate.png"></kbd>
 </p>
 
+<a name='Types'></a>
 ### Types
 
 When a file defines a type, the function with the name of the type documents the type. It will be shown in the
@@ -362,6 +400,7 @@ will produce the following HTML documentation:
 <kbd><img src="https://github.com/TerraME/docs-terrame/raw/master/BuildingPackages/reseed.png"></kbd>
 </p>
 
+<a name='Notype'></a>
 ### Files without type
 
 Files without type are documented with `@header`:
@@ -373,6 +412,7 @@ Files without type are documented with `@header`:
 The `<text>` describes the content of a file. This argument does not require the `---` in the beginning of the comment.
 Files with functions must never use `self` as first argument in any of its functions, otherwise they will be ignored by the documentation.
 
+<a name='Models'></a>
 ### Models
 
 Models are documented in the same way of named functions. All the
@@ -436,6 +476,7 @@ The automatically created files will be documented by TerraME, and must
 not belong to `data.lua`. Lua files within data directory must also not be documented in
 `data.lua`.
 
+<a name='Font'></a>
 ### Font files
 
 Font files are documented in a file called `font.lua`. This file must have only calls to `font{}`, which gets the following named arguments:
@@ -476,6 +517,7 @@ font {
 }
 ```
 
+<a name='Tables'></a>
 ### HTML tables
 
 Every function with named arguments can have HTML tables. It is useful to describe arguments that represent strategies or options, described as strings.
@@ -504,6 +546,7 @@ The table below will then be created:
 <img src="https://github.com/TerraME/docs-terrame/raw/master/BuildingPackages/tabular.png">
 </p>
 
+<a name='Links'></a>
 ### Internal links
 
 It is possible to create internal links in the documentation. They can be created using `<file-without-.lua>::<function-name>`. The types defined in the package are identified along the documentation and links are automatically created in the HTML documentation. It is also possible to create links in the end of each function:
@@ -514,6 +557,7 @@ It is possible to create internal links in the documentation. They can be create
 
 Refers to the documentation of other functions. Every reference in `@see` must also follow the standard `<file-without-.lua>:<function-name>`.
 
+<a name='Images'></a>
 ### Images
 
 It is possible to add images to the documentation of examples and models.
@@ -524,6 +568,7 @@ It is possible to add images to the documentation of examples and models.
 
 The file needs to be stored in the `images` directory of the package.
 
+<a name='Deprecated'></a>
 ### Deprecated functions
 
 Deprecated functions are going to be removed from the package in the next versions. It is useful to 
@@ -536,6 +581,7 @@ have them to guarantee back compatibility and warn the user without producing an
 The `<link>` describes the function that can be used instead of the deprecated one. It can be an internal
 link or a description of what the user should use instead of the deprecated function.
 
+<a name='ExamplesDoc'></a>
 ### Examples
 Examples are documented using the tag `@example`.
 
@@ -545,6 +591,7 @@ Examples are documented using the tag `@example`.
 
 The `<text>` describes the example. This argument does not require the `---` in the beginning of the comment. It is possible to use character `\` to separate paragraphs in the description of an example. Examples can also have tags `@arg`, describing global values that could be used as arguments for the script. 
 
+<a name='ExecDoc'></a>
 ### Building documentation
 The command to build the documentation of a package is:
 
@@ -573,7 +620,7 @@ TerraME will automatically create a directory `doc` in the respective package an
 5. One webpage for the data.
 
 <a name='Build'></a>
-## Build Command
+## Building Package
 To build a package, we need to use the option -build:
 
 ```
