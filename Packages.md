@@ -422,14 +422,23 @@ Functions `init()` and `check()` should not be documented, as well as any other 
 <a name='DataFiles'></a>
 ### Data files
 
-Data files are documented in a file called data.lua. This file must have only calls to `data{}`, which gets the following named arguments:
+Data files are documented in a file called `data.lua`. This file must have only calls to `data{}` (to document files) or `directory{}` (to document directories). `data{}` gets the following named arguments:
 
 *  `file`: A string (or vector of strings) with the name(s) of the documented file(s).
 *  `summary`: A string describing the data. 
 *  `source`: Where the data was taken from.
 *  `image`: A string with a file name (stored in `images` directory of the package) to be displayed in the documentation.
 *  `reference`: A string describing a reference to be cited by those who want to use the file.
-*  `attributes`: A named table, with names representing the attributes of the data and values describing describing the respective attributes. When documenting raster data, bands are described as attributes, using strings in their names. Note that, when the names cannot be used directly, such as `1 = ...` (Lua does not allow attribute names starting with numbers), it is necessary to use `["1"] = ...`, with the same semantics. An example of a `data.lua` is shown below:
+*  `attributes`: A named table, with names representing the attributes of the data and values describing describing the respective attributes. When documenting raster data, bands are described as attributes, using strings in their names. Note that, when the names cannot be used directly, such as `1 = ...` (Lua does not allow attribute names starting with numbers), it is necessary to use `["1"] = ...`, with the same semantics.
+
+The files within a directory do not need to be documented. Function `directory{}` gets the following named arguments:
+
+*  `name`: A string with the name of the directory.
+*  `summary`: A string describing the directory. 
+*  `source`: Where the data within the directory was taken from.
+*  `reference`: A string describing a reference to be cited by those who want to use the data within the directory.
+
+An example of a `data.lua` is shown below:
 
 ```lua
 data{
@@ -449,9 +458,15 @@ data{
         ["1"] = "A band with the cover type. Zero means forest, one means deforested."
     }
 }
+
+directory{
+    name = "test",
+    summary = "Directory with files used only for internal tests.",
+    source = "TerraME team"
+}
 ```
 
-When there is more than one attribute with the same description, it is possible to group them into a table. For example, a given file with attributes `defor2000`, `defor2005`, and `defor2010` can be documented as follows:
+When there is more than one attribute with the same description of a given data, it is possible to group them into a table. For example, a given file with attributes `defor2000`, `defor2005`, and `defor2010` can be documented as follows:
 
 ```lua
 data{
@@ -466,8 +481,10 @@ data{
 TerraME will automatically add more information from such files to the HTML documentation. They are:
 
 * The geometry of the data and the number of objects,
-* The spatial projection of the files, and
-* The type of each attribute or band available within the files.
+* The geospatial projection, and
+* The type of each attribute or band available (for files), and 
+* The number of files, and 
+* The available file extensions (within directories).
 
 In data directory, it is also possible to have lua files to create TerraView projects and cellular
 layers using `terralib` package. One can run all Lua scripts of a package using argument `-project`,

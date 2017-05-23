@@ -1,7 +1,24 @@
 # Models and Instances of Models in TerraME
 _Pedro R. Andrade, Raian V. Maretto_
 
-<br>
+## Summary
+
+* **<a href="#Intro">Introduction</a>**
+* **<a href="#Arguments">Arguments</a>**
+  * **<a href="#Number">number and boolean</a>**
+  * **<a href="#String">string</a>**
+  * **<a href="#Choice">Choice</a>**
+  * **<a href="#Mandatory">Mandatory</a>**
+  * **<a href="#Named">Named tables</a>**
+  * **<a href="#Final">finalTime</a>**
+  * **<a href="#Random">random</a>**
+* **<a href="#Init">init()</a>**
+* **<a href="#Parameters">getParameters()</a>**
+* **<a href="#Simulations">Multiple Simulations</a>**
+* **<a href="#Interface">Graphical Interface</a>**
+
+<a name='Intro'></a>
+## Introduction
 
 In TerraME, `Model` is a top-level type useful to encapsulate the parameters of a model and
 how it can be created and executed. There are two main usages for this type: 
@@ -48,6 +65,24 @@ This tutorial describes how to create models and how they can be used.
 
 Each model has a set of arguments. This section describe how to describe the arguments of a model in order to allow the user to create instances of the model.
 
+## Summary
+
+* **<a href="#Intro">Introduction</a>**
+* **<a href="#Framework">Framework</a>**
+* **<a href="#Types">Basic Types and Functions</a>**
+  * **<a href="#Random">Random</a>**
+  * **<a href="#Cell">Cell</a>**
+  * **<a href="#CS">Cellular Space and Map</a>**
+  * **<a href="#Traversing">Traversing a CellularSpace</a>**
+  * **<a href="#Neighborhood">Neighborhood</a>**
+  * **<a href="#Synchronizing">Synchronizing a CellularSpace</a>**
+  * **<a href="#ET">Event and Timer</a>**
+* **<a href="#Model">Model</a>**
+  * **<a href="#SIR">SIR</a>**
+  * **<a href="#Life">Game of Life</a>**
+* **<a href="#References">References</a>**
+
+<a name='Number'></a>
 ### number and boolean
 
 Number and boolean are the most basic arguments for a model. Whenever a model contains a variable number or boolean it means that the model has such argument with the respective default values. Additionally, any instance of the model that does not use the default values will need to have the same type of the default value. For example,  the model below (`MyModel`) has two arguments, `par1` and `par2`. The fist one is a number and has `3` as default value, while the second is a boolean, with `true` as default value (It is a convention that a `Model` should start with a capital letter to differentiate it from common functions).
@@ -69,6 +104,7 @@ m3 = MyModel{par1 = 0, par2 = false}
 m4 = MyModel{par1 = 2, par2 = 7}
 ```
 
+<a name='String'></a>
 ### string
 
 String works just like number and boolean. They define the type and the default value. Additionally, if the string is in the format `"*.a;*.b;..."`, it describes a set of file extensions. The modeler then has to use a filename as argument with one of the extensions defined by this string. In this case, the argument becomes mandatory. For example, using the model below:
@@ -96,6 +132,7 @@ m1 = MyModel{}
 m2 = MyModel{par2 = "data.csv", par3 = "file.csv"}
 ```
 
+<a name='Choice'></a>
 ### Choice
 
 The type `Choice` allows the modeler to define a set of possible values for a given argument. It can be described as a vector of elements with the same type (number or string), or as a named table defining `min` and/or `max` (both are optional, but at least one must be used), `step` (optional, but requires `min` and `max`), and `default` (optional). The default default value is `min` if it exists, otherwise `max` if it exists, otherwise the first element of the vector. The value of this argument in the model instance should belong to the same type of the elements of the `Choice`. For instance, in the code below: 
@@ -126,6 +163,7 @@ m4 = MyModel{par1 = 6, par2 = "high"}
 m5 = MyModel{par1 = 2, par2 = 7}
 ```
 
+<a name='Mandatory'></a>
 ### Mandatory
 
 Type `Mandatory` defines a parameter that belongs to a given type but does not have a default value, and must be described by the modeler in the model instance. For example:
@@ -138,6 +176,7 @@ MyModel = Model{
 }
 ```
 
+<a name='Named'></a>
 ### Named tables
 
 Named tables group a set of arguments that have a  similar context in the model. They are useful when the model has many arguments. As an example, one can put arguments relative to properties of a given `Society` inside of a named table, and properties relative to a given `CellularSpace` in another. The elements inside of a named table follow the same rules defined above (but they cannot be a named table). For instance:
@@ -163,17 +202,19 @@ m1 = MyModel{
 }
 ```
 
+<a name='Final'></a>
 ### finalTime
 
 Every model instance needs to have a numeric attribute `finalTime`. This attribute must be created inside `init()` or be a parameter of the `Model`. 
 When the Model has an argument `finalTime`, it means that it has a default final time for the simulation.
 
+<a name='Random'></a>
 ### random
 
 In the same way of `finalTime`, `random` has a semantic when it is a parameter of a `Model`. This parameter is useful when the model works with random numbers, but it is optional. When the Model has an argument `random = true`, it means to TerraME that two simulations of this model with the same parameters can produce different outcomes. This argument is not available to be configured after the `Model` is implemented. It is useful when one wants to configure the `Model` through the graphical interface (see below). Whenever this argument is `true`, the code created by the automatic graphical interface sets a seed in order to guarantee that, if the user simulates the `Model` again using the saved script, it will produce the same results again.
 
 <a name='Init'></a>
-## Init
+## init()
 
 Models have only one compulsory function: `init()`. It takes as single argument the model instance itself, with all arguments set by the user. It might verifiy whether the model instance has the correct arguments, checking if the values follow some rules that cannot be determined by the rules of the arguments as stated above. For example, it can check whether a given numeric argument is greater than another argument. Then it can create the model instance given its parameters. All the created objects need to belong to the model instance. In the end, the model instance should have a Timer or an Environment with at least one Timer to be able to run the simulation. The returning value of this function (if any) will be ignored. An example is shown below:
 
@@ -191,8 +232,8 @@ Tube = Model{
 }
 ```
 
-## Accessing the Arguments of a Model
-
+<a name='Parameters'></a>
+## getParameters()
 It is possible to access the arguments of a Model directly in Lua by using `getParameters()`. For example:
 
 ```lua
@@ -304,8 +345,6 @@ instance = DaisyWorld{
 
 instance:run()
 ```
-
-### Interface
 
 It is possible to describe the order of each argument of the model using function `interface()`, within the description of a `Model`. If this function is not implemented in the Model, the components will be distributed automatically. This function should return a table with tables composed by strings. Each position of the table describes a column for the interface. The columns contain the name of the arguments of the model. When using a named table, all its elements will be placed together within a box. For example, in the code below, the graphical interface will have two columns. The first will have attributes `mapFile`, `distFile`, and a box will the attributes of `block`. The second one will have a box with the attributes of `agents`.
 
