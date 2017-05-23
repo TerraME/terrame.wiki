@@ -95,6 +95,7 @@ Calling `sample()` is useful to create attributes in the beginning of a simulati
 TerraME has some facilities when creating an initial representation of the model that avoids calling `sample()` explicitly. 
 Such facilities will be presented along this tutorial.
 
+<a name='Cell'></a>
 ### Cell
 
 A [`Cell`](http://www.terrame.org/packages/doc/base/doc/files/Cell.html) represents a spatial location, its properties, and its nearness relationships. 
@@ -139,9 +140,10 @@ print(mycell.cover) -- "deforested"
 Cells can have as many attributes as needed, and there is no restriction on the type of its attributes.
 It is also possible to add new attributes and functions after declaring the `Cell`. However, it is recommended to 
 declare them in the definition of the `Cell` because it increases
-readibility of the source code and speeds up the simulation.
+readability of the source code and speeds up the simulation.
 Cells also have additional built-in functions that are going to be presented later in this tutorial.
 
+<a name='CS'></a>
 ### CellularSpace and Map
 
 A [`CellularSpace`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html) is a set of Cells representing a given spatial region. The most basic way to create a `CellularSpace` is by defining
@@ -267,6 +269,7 @@ The output of this script is shown below.
 <img src="https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/amazonia.png">
 </p>
 
+<a name='Traversing'></a>
 ### Traversing a CellularSpace
 
 A common procedure when modelling is to apply a function over each `Cell` of the `CellularSpace`.
@@ -292,6 +295,7 @@ world = CellularSpace{
 world:rain()
 ```
 
+<a name='Neighborhoood'></a>
 ### Neighborhood
 
 Each `Cell` can have one or more neighborhoods to represent its proximity relations. 
@@ -334,6 +338,7 @@ forEachNeighbor(cell, function(cell, neigh)
 end)
 ```
 
+<a name='Synchronizing'></a>
 ### Synchronizing a CellularSpace
 
 When a given process occurs in parallel in space, the changes of a `Cell` in a given time instant must not affect the process that occur in any other `Cell` in the same instant.
@@ -353,6 +358,7 @@ This way, the neighbor's attributes are read-only. The flow of information is al
 <img src="https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/synchronize.png">
 </p>
 
+<a name='ET'></a>
 ### Event and Timer
 
 TerraME provides two types for building models that take into consideration several process that occurs over time.
@@ -427,6 +433,7 @@ A complete description of Model can be found [here](https://github.com/TerraME/t
 This section describes two basic models using different modelling paradigms: 
 System Dynamics and Cellular Automata.
 
+<a name='SIR'></a>
 ### SIR Model
 
 A [Susceptible-Infected-Recovered](https://en.wikipedia.org/wiki/Compartmental_models_in_epidemiology#The_SIR_model) model describes the spread of an infection. It is a 
@@ -564,7 +571,8 @@ The output is shown in the figure below. Note that each line comes from a differ
 <img src="https://github.com/TerraME/docs-terrame/raw/master/AnIntroductionToTerraME/sir-scenario.png" width=500>
 </p>
 
-### Conway’s Game of Life
+<a name='Life'></a>
+### Game of Life
 
 The next example is a Cellular Automata called [Game of Life](https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life).
 The game simulates a grid of cells, each one being _dead_ or _alive_.
@@ -667,6 +675,7 @@ Life:run()
 The same facilities available for `SIR` model above can also be used for `Life`.
 An extended version of this Model with a set of initial patterns is available in package [ca](http://www.terrame.org/packages/doc/ca/doc/files/models.html#Life).
 
+<a name='References'></a>
 ## References
 
 Gibson, C. C., E. Ostrom, et al. (2000). "The concept of scale and the human dimension of global change: a survey." Ecological Economic 32: 217-239.
