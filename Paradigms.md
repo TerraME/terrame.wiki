@@ -2,11 +2,27 @@
 
 _This tutorial is an updated version of the original tutorial described in Andrade et al. (2015)._
 
+## Summary
+
+* **<a href="#Intro">Introduction</a>**
+* **<a href="#System">System dynamics</a>**
+* **<a href="#CA">Cellular Automata</a>**
+* **<a href="#ABM">Agent-based Modeling</a>**
+* **<a href="#Tutorial">A Small Tutorial</a>**
+* **<a href="#Tube">Water in the tube</a>**
+* **<a href="#Fire">Fire in the Forest</a>**
+* **<a href="#Growth">Population Growth</a>**
+* **<a href="#References">References</a>**
+
+<a name='Intro'></a>
+## Introduction
+
 A model is generally understood as a purposeful and simplified representation of some system or any other aspect of the real world (Starfield et al., 1993). There are many types of models, including, among others, verbal, mathematical, and graphical representations. Building models is a well-known way of improving our understanding of the world.
 Computational simulation is a particular type of model. Unlike mathematical models, simulations are run rather than solved. Therefore, by overcoming many limitations imposed by mathematical tractability, simulation models allow researchers to address issues that require less simplified representations of the world (Railsback, Grimm, 2011). Such models introduce new possibilities to investigate coupled natural and human systems, including the ability of simulating the emergence of complex behaviors from relatively simple activities.
 
 There are different world views, also called _paradigms_, to develop computational models for coupled natural and human systems. The system under study is then represented with the definitions available for that paradigm. The modeler needs to take into account the advantages and the limitations of the available paradigms in order to choose one that best addresses the problem under study. This tutorial explores three modeling paradigms: _Systems dynamics_, _Cellular automata_, and _Agent-based modeling_, which are presented as follows.
 
+<a name='System'></a>
 ## System Dynamics
 
 _System dynamics_ is the most basic paradigm upon which all others are based. This paradigm starts from the assumption that a system under study can be isolated from the rest of the world. In this sense, we would have only linear dynamics between the system and the rest of the world. If the dynamics is not linear, it would need to be simplified to a linear dynamics or to be included in the model.
@@ -17,6 +33,7 @@ Using System dynamics models, it is possible to work with _what-if_ scenarios to
 
 The main disadvantage of this paradigm comes from its simplicity in representing the world as stocks. Individuals have to be aggregated in quantities, percentages, or averages. Space is constrained to measures of volume or area, with everything distributed homogeneously within the study area. The connections between stocks cannot change along the simulation. These constraints can be feasible in some studies, but they might become too much restricting if the spatial distribution of stocks is important to the problem under study, of when individuals need to take their own decisions autonomously. These constraints are relaxed by the next paradigms.
 
+<a name='CA'></a>
 ## Cellular Automata
 
 The _Cellular automata_ (CA) paradigm views the world as a space with a finite set of two-dimensional discrete and contiguous cells (Von Neumann, 1966). Each cell has a homogeneous internal con- tent, which includes zero or more stocks and an internal state machine, called _automaton_. The simulation then runs as a sequence of discrete steps. In each step, the automaton state changes according to transition rules, defined based on its own state and the state of its neighbors. These changes occur in parallel in space, which means that, when a cell changes its state in a given time step, this change cannot cause any effect in the decision of the other cells in the same time step.
@@ -27,6 +44,7 @@ This paradigm has become increasingly popular among environmental modelers becau
 
 Despite its ability to simulate the emergence of complex spatial patterns from simple local rules, the main disadvantage of this paradigm comes from the impossibility of representing mobile objects, once the cells are fixed in space. Models that use CA to study human behavior need to anthropomorphise the state variables of a cell, simulating human behavior as a physical processes. However, these adaptations might not be enough to represent the complexity of human behaviour.
 
+<a name='ABM'></a>
 ## Agent-based Modeling
 
 The _Agent-based modeling_ (ABM) paradigm views the world as multiple autonomous agents interacting within an environment. Agents can be understood as entities "_situated within and a part of an environment, that senses that environment and acts on it, over time, in pursuit of its own agenda_" (Franklin and Graesser, 1997). This definition emphasizes agent’s features that have been conventionally identified as important: _autonomy_, _social ability_, _reactivity_, and _proactivity_ (Wooldridge and Jennings, 1995). First, like CA, agents are autonomous. They are a separate locus of control, fully responsible for their actions and in charge of accomplishing their role. Although centralized authorities may exist as environmental constraints, there is no global or external flux of control dictating the agent’s actions. This _self-organization_ of autonomous agents is what promotes the emergence of global patterns from the bottom-up (Macy and Willer, 2002). Second, agents have social ability and are able to interact with each other. Third, agents are reactive and capable of responding to stimuli coming from their environment. Finally, agents are proactive, which means that they exhibit goal-directed behavior by taking their own initiative (Wooldridge and Jennings, 1995; Zamboneli et al., 2001).
@@ -37,10 +55,12 @@ Interactions are also fundamental for an ABM, as they represent the main feature
 
 The agent-based modeling paradigm separates the spatial representation from the individuals that take decision, which makes it more complex than the other two paradigms. It means that this paradigm is particularly powerful for representing the complexity of coupled natural and human systems, but also more challenging and time consuming in terms of development.
 
+<a name='Tutorial'></a>
 ## A Small Tutorial
 
 This section presents a short tutorial based on the course introduced in last section. We describe one model for each of the three modeling paradigms, implement them in TerraME, and investigate their outcomes.
 
+<a name='Water'></a>
 ### Water in the tub
 The first model of this tutorial was initially proposed by Meadows (2008). It is called _water in the tub_. This very simple model uses System Dynamics to describe how water flows out of a tub. Initially the tub is filled with 40 gallons of water. During the simulation, water flows out of the tub at a constant rate of 5 gallons per second. The idea is to implement a model to simulate the amount of water in the tub over time.
 In TerraME, a stock is described as a variable within a `Model`. 
@@ -128,6 +148,7 @@ By using the idea of a system composed by stocks and flows, it is possible to de
 
 More examples related to System Dynamics in TerraME can be found in package [_sysdyn_](http://www.terrame.org/packages/doc/sysdyn/doc/files/models.html).
 
+<a name='Fire'></a>
 ## Fire in the forest
 
 The second example simulates fire in a forest using CA paradigm. The simulation starts with a small fire in one random cell of a forest completely filled with trees. The fire then propagates to the neighboring forest cells on and on until all the forest is completely burned.
@@ -225,6 +246,7 @@ CA is useful when one wants to model continuous processes that take place in a g
 
 More examples related to Cellular Automata in TerraME can be found in package [_ca_](http://www.terrame.org/packages/doc/ca/doc/files/models.html).
 
+<a name='Growth'></a>
 ## Population growth
 
 In the last model of this tutorial we investigate a model of population growth that explicitly represents individuals through an agent-based model. In this model, agents can move freely in space and reproduce. The idea is to see how one can describe an agent-based model and investigate whether a very simple model can produce an emergent behaviour. This model has three parameters: `quantity`, representing the amount of agents in the beginning of the simulation, `dim`, describing the spatial dimensions, and `finalTime`.
@@ -344,6 +366,7 @@ Agent-based modeling has no limits in terms of what can be represented. Agents c
 
 More examples related to Agent-Based Modeling in TerraME can be found in package [_logo_](http://www.terrame.org/packages/doc/logo/doc/files/models.html).
 
+<a name='References'></a>
 ## References
 
 Andrade, P. R., Camara, G., Maretto, R. V., Monteiro, A. M. V., Carneiro, T. G. S., Feitosa, F. F. (2015)
