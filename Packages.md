@@ -17,7 +17,7 @@ _Pedro R. Andrade, Raian V. Maretto_
   * **<a href="#Executing">Executing tests</a>**
 * **<a href="#Check">Source Code Verification</a>**
 * **<a href="#Documentation">Documentation</a>**
-  * **<a href="#Types">Types</a>**
+  * **<a href="#Types">File Types</a>**
   * **<a href="#Notype">Files without type</a>**
   * **<a href="#Models">Models</a>**
   * **<a href="#DataFiles">Data Files</a>**
