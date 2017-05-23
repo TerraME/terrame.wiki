@@ -298,7 +298,7 @@ world = CellularSpace{
 world:rain()
 ```
 
-<a name='Neighborhoood'></a>
+<a name='Neighborhood'></a>
 ### Neighborhood
 
 Each `Cell` can have one or more neighborhoods to represent its proximity relations. 
@@ -437,7 +437,7 @@ This section describes two basic models using different modelling paradigms:
 System Dynamics and Cellular Automata.
 
 <a name='SIR'></a>
-### SIR Model
+### SIR
 
 A [Susceptible-Infected-Recovered](https://en.wikipedia.org/wiki/Compartmental_models_in_epidemiology#The_SIR_model) model describes the spread of an infection. It is a 
 System Dynamics model where a population is divided into three stocks: `susceptible`,
