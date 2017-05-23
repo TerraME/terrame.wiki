@@ -13,7 +13,10 @@ _Pedro R. Andrade, Tiago G. S. Carneiro, Gilberto Camara_
   * **<a href="#Neighborhood">Neighborhood</a>**
   * **<a href="#Synchronizing">Synchronizing a CellularSpace</a>**
   * **<a href="#ET">Event and Timer</a>**
-  * **<a href="#Model">Model</a>**
+* **<a href="#Model">Model</a>**
+  * **<a href="#SIR">SIR</a>**
+  * **<a href="#Life">Game of Life</a>**
+* **<a href="#References">References</a>**
 
 <a name='Intro'></a>
 ## Introduction
