@@ -1,18 +1,18 @@
-
-
-## Summary
-
-* **<a href="#Project">Project</a>**
-* **<a href="#Layer">Layer</a>**
-* **<a href='Cellular'>Cellular Space</a>**
-
-***
-
 # Creating and Filling Cellular Spaces in TerraME
 _Pedro R. Andrade, Rodrigo Avancini_
 
-<br>
+## Summary
 
+* **<a href="#Intro">Introduction</a>**
+* **<a href="#Project">Project</a>**
+* **<a href="#Layer">Layer</a>**
+* **<a href="#Cellular">Cellular Space</a>**
+* **<a href="#Fill">Filling cells</a>**
+* **<a href="#Visualizing">Visualising output</a>**
+* **<a href="#Documentation">Documentation</a>**
+* **<a href="#Final">Final remarks</a>**
+
+<a name='Intro'></a>
 ## Introduction
 
 When working with geospatial data with modeling purposes, it is very common to handle
@@ -439,6 +439,7 @@ The output is shown below:
 
 ![low-resolution](https://github.com/TerraME/docs-terrame/raw/master/CreatingAndFillingCellularSpaces/result-fill-low-resolution.png)
 
+<a name='Final'></a>
 ## Final remarks
 
 In the documentation of [terralib package](http://www.terrame.org/packages/doc/terralib/doc/index.html),
