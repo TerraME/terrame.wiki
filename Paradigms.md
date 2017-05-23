@@ -9,9 +9,9 @@ _This tutorial is an updated version of the original tutorial described in Andra
 * **<a href="#CA">Cellular Automata</a>**
 * **<a href="#ABM">Agent-based Modeling</a>**
 * **<a href="#Tutorial">A Small Tutorial</a>**
-* **<a href="#Tube">Water in the tube</a>**
-* **<a href="#Fire">Fire in the Forest</a>**
-* **<a href="#Growth">Population Growth</a>**
+  * **<a href="#Water">Water in the Tub</a>**
+  * **<a href="#Fire">Fire in the Forest</a>**
+  * **<a href="#Growth">Population Growth</a>**
 * **<a href="#References">References</a>**
 
 <a name='Intro'></a>
@@ -61,7 +61,7 @@ The agent-based modeling paradigm separates the spatial representation from the 
 This section presents a short tutorial based on the course introduced in last section. We describe one model for each of the three modeling paradigms, implement them in TerraME, and investigate their outcomes.
 
 <a name='Water'></a>
-### Water in the tub
+### Water in the Tub
 The first model of this tutorial was initially proposed by Meadows (2008). It is called _water in the tub_. This very simple model uses System Dynamics to describe how water flows out of a tub. Initially the tub is filled with 40 gallons of water. During the simulation, water flows out of the tub at a constant rate of 5 gallons per second. The idea is to implement a model to simulate the amount of water in the tub over time.
 In TerraME, a stock is described as a variable within a `Model`. 
 The code below shows a declaration of a `Model` named `Tub` in TerraME with three attributes: `water`, `flow`, and `finalTime`. Note that the source code does not represent units of measurement explicitly. It is up to the modeler to define that a given stock is measured as gallons, liters, or any other unit, using or converting it accordingly when defining flows. In the case of `Tub`, `water` and `flow` are measured in gallons, while `finalTime` is measured in seconds.
