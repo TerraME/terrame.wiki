@@ -8,7 +8,7 @@ _Pedro R. Andrade, Rodrigo Avancini_
 * **<a href="#Layer">Layer</a>**
 * **<a href="#Cellular">Cellular Space</a>**
 * **<a href="#Fill">Filling cells</a>**
-* **<a href="#Visualizing">Visualising output</a>**
+* **<a href="#Visualising">Visualising output</a>**
 * **<a href="#Documentation">Documentation</a>**
 * **<a href="#Final">Final remarks</a>**
 
