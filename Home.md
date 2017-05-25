@@ -9,6 +9,7 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
   * [[Agent-based Modeling in TerraME|ABM]] (_under development_)
   * [[Map Algebra Operations|MapAlgebra]] (_under development_)
   * [[Advanced Functionalities|Advanced]] (_under development_)
+  * [[Neighborhoods from Geospatial Data|GPM]] (_under development_)
 
 * Specifications
   * [[PostGIS installation|Postgis]]
