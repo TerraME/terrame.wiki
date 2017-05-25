@@ -1,5 +1,14 @@
 # Neighborhoods from Geospatial Data
 
+* **<a href="#Intro">Introduction</a>**
+* **<a href="#Basic">Basic Strategies</a>**
+  * **<a href="#Area">Intersection Area</a>**
+  * **<a href="#Euclidean">Euclidean Distance</a>**
+  * **<a href="#Length">Length</a>**
+* **<a href="#Network">Network</a>**
+* **<a href="save">Neighborhood Files</a>**
+
+<a name='Intro'></a>
 ## Introduction
 
 This tutorial describes how to create Generalized Proximity Matrixes (GPM) within TerraME.
@@ -14,10 +23,9 @@ operations over sets of spatial data. In the next sections, we will describe the
 and present some examples of creating proximity matrixes. 
 Before starting, we will read some spatial data.
 
-<<label="Loading package">>=
-require(aRT) 
-con=openConn(name="default")
-@
+```lua
+import("gpm")
+```
 
 <<label="Importing data",echo=FALSE,print=FALSE>>=
 db=createDb(con, "gpm", replace=TRUE)
@@ -94,6 +102,10 @@ plot(centroids, pch=23, bg="yellow",add=T)
 \label{fig:cells}
 \end{figure}
 
+<a name='basic'></a>
+# Basic Strategies
+
+<a name='Intersection'></a>
 ## Intersection area
 The first example of GPM starts with a strategy that uses the intersection area to create relations
 between cells and polygons. A cell is connected to the polygon that has
@@ -148,6 +160,7 @@ box()
 \label{fig:cellfarm}
 \end{figure}
 
+<a name='Euclidean'></a>
 ##Euclidean distance
 
 The second strategy uses the centroids to create relations between points
@@ -483,16 +496,6 @@ in Figure \ref{fig:gpmdistGWT}.
 <<label="Saving gpmdistance in a GWT file">>=
 saveGPM(gpmdistance, "gpmdistance.GWT", "lotes", attrib="distance")
 @
-
-\begin{figure}[htb]
-\begin{center}
-\fbox{
-\includegraphics[width=7cm]{./Images/gpmdistGWT.png}
-}
-\end{center}
-\caption{Stretch of the file \textit{gpmdistance.GWT}.}
-\label{fig:gpmdistGWT}
-\end{figure}
 
 More informations about the GAL and GWT formats can be found in the \href{www.unc.edu/~emch/gisph/geoda093.pdf}{GeoDa User's Guide} 
 and in the \href{http://www.biomedware.com/files/documentation/spacestat/data/export/Spatial_Weights_Files.htm}{SpaceStat documentation}.
