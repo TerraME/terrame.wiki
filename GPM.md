@@ -504,64 +504,66 @@ following the structure presented in Table \ref{GPMFile}:
 <a name='gal'></a>
 ### gal
 
-The structure of the GAL file is presented in Table \ref{GALFile}. It does not store informations about the attributes of
-the GPM, but only if two objects are neighbors or not. Furthermore, it does not support neighborhoods between objects 
+The structure of the GAL file is presented in Table \ref{GALFile}. It does not store information about the attributes of
+the GPM, but only if two objects are neighbors. Furthermore, it does not support neighborhoods between objects 
 of different layers. The first line of the file, as well as in the GPM file, is the header, and the GPM starts in 
 the second line. In the header, we have the following fields:
 
-\begin{itemize}
-\item \textbf{0} is not describe by the creators of the format (Detailed description can be found in the 
-\href{www.unc.edu/~emch/gisph/geoda093.pdf}{GeoDa User's Guide}). Thus, we save it as 0, and it is not used;
-
-\item \textbf{Num\_elements} is the number of objects of the \textit{Layer}; 
-
-\item \textbf{Layer} is the name of the layer for which the GPM was created;
-
-\item \textbf{Key\_Variable} is the name of the object attribute used as identifier of the objects. The default value is 
-"object\_id\_", which is the unique identifier of the objects in TerraLib.
-\end{itemize}
+1. The character "0" indicating that it is a neighborhood file.
+2. Number of objects of the data;
+3. Name of the layer for which the GPM was created;
+4. Name of the object attribute used as identifier of the objects. The default value is 
+`object_id_`.
 
 From the second line until the end of file, the relations are represented. The neighborhood of each object is represented
 in two lines. The first contains:
 
-\begin{itemize}
-\item \textbf{ID\_Object\_N} is the unique identifier of the N-th object;
-
-\item \textbf{Num\_Neighbors} is the number of neighbors of the N-th object;
-\end{itemize}
+1. Unique identifier of the N-th object;
+2. Number of neighbors of the N-th object.
 
 and the second line contains the unique identifier of the neighbors\\ 
-(ID\_Neighbor\_M) of the N-th object. The code below saves the GPM \textit{gpmdistance}, created in section \ref{EDistance}, 
-in the file "gpmdistance.GAL", presented in Figure \ref{fig:gpmdistGAL}.
+(ID\_Neighbor\_M) of the N-th object.
+
+```
+0 111 farms_cells.shp object_id_
+0 4
+0 1 2 3
+1 4
+0 1 2 3
+10 4
+0 1 2 3
+100 4
+0 1 2 3
+```
 
 <a name='gwt'></a>
 ### gwt
 
 The structure of the GWT file is presented in Table \ref{GWTFile}. It can store one of the attributes of the GPM, 
-which name is passed as parameter to the \code{saveGPM()} function. This format, even as the GAL file, does not 
-support neighborhoods objects of different layers. The header of the GWT format is the same of the GAL one. However, 
-from the second line until the end of file, it represent one connection by line, where it has the following fields:
+whose name is passed as parameter to the \code{saveGPM()} function. This format, even as the GAL file, does not 
+support neighborhood objects of different layers. The header of the GWT format is the same of GAL. 
+From the second line until the end of file, it stores one connection by line using the following fields:
 
-\begin{itemize}
-\item \textbf{ID\_Object\_N} is the unique identifier of the object N-th object;
+1. Unique identifier of the object N-th object;
+2. M-th neighbor of the N-th object;
+3. Weight (attribute value) of the relation between the N-th object and the M-th neighbor.
 
-\item \textbf{ID\_Neighbor\_M} is the M-th neighbor of the N-th object;
+An example of a GWT file is shown below. It starts with zero, followed by the number of objects (111), file name and attribute name in the first line. The second lines indicates that the object zero is connected to itself and has weight 5501.95.
 
-\item \textbf{Weight\_Neighbor\_M} is the weight (attribute value) of the relation between the N-th object and the
-M-th neighbor.
-\end{itemize}
+```
+0 111 farms_cells.shp object_id_
+0 0 5501.9562754449
+0 1 6153.7686145953
+0 2 10641.235146975
+0 3 13929.451501441
+1 0 7365.1627505185
+1 1 8020.7951384333
+1 2 9759.3030416018
+1 3 12486.174413104
+10 0 5012.8344428588
+```
 
-The code below save the gpm \textit{gpmdistance}, created in section \ref{EDistance} in the file "gpmnetwork.GWT", presented
-in Figure \ref{fig:gpmdistGWT}.
-
-<<label="Saving gpmdistance in a GWT file">>=
-saveGPM(gpmdistance, "gpmdistance.GWT", "lotes", attrib="distance")
-@
-
-More informations about the GAL and GWT formats can be found in the \href{www.unc.edu/~emch/gisph/geoda093.pdf}{GeoDa User's Guide} 
-and in the \href{http://www.biomedware.com/files/documentation/spacestat/data/export/Spatial_Weights_Files.htm}{SpaceStat documentation}.
-
-For more information on GAL format, see http://geodacenter.asu.edu/software/documentation.
+More informations about the GAL and GWT formats can be found at \href{www.unc.edu/~emch/gisph/geoda093.pdf}{GeoDa User's Guide} or \href{http://www.biomedware.com/files/documentation/spacestat/data/export/Spatial_Weights_Files.htm}{SpaceStat documentation}.
 
 
 \begin{landscape}
