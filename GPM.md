@@ -7,6 +7,7 @@ _Pedro R. Andrade_
 * **<a href="#Basic">Basic Strategies</a>**
   * **<a href="#Area">Intersection Area</a>**
   * **<a href="#Euclidean">Euclidean Distance</a>**
+  * **<a href="#Border">Border</a>**
   * **<a href="#Length">Length</a>**
 * **<a href="#Network">Network</a>**
 * **<a href="save">Neighborhood Files</a>**
@@ -49,6 +50,15 @@ This section presents the strategies that use euclidean spaces to create GPM. Al
 ```lua
 import("gpm")
 ```
+
+The available strategies depends on the spatial representation of the data. They are summarized in the table below.
+
+|From \ To      | Points | Lines | Polygons |
+|---|---|---|---|
+| **Points**    | <a href="#Euclidean">Euclidean Distance</a> | <a href="#Euclidean">Euclidean Distance</a> | <a href="#Euclidean">Euclidean Distance</a> |
+| **Lines**     | <a href="#Euclidean">Euclidean Distance</a> | <a href="#Euclidean">Euclidean Distance</a> | <a href="#Euclidean">Euclidean Distance</a> |
+| **Polygons**  | <a href="#Euclidean">Euclidean Distance</a> | <a href="#Euclidean">Euclidean Distance</a> | <a href="#Area">Intersection Area</a>, <a href="#Euclidean">Euclidean Distance</a> |
+
 
 <a name='Intersection'></a>
 ## Intersection area
@@ -125,7 +135,6 @@ map = Map{
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/area-farm.png">
 </p>
-
 
 <a name='Euclidean'></a>
 ## Euclidean distance
@@ -321,6 +330,7 @@ Finally, the GPM is effectively created by the \code{createGPM()} method, which 
 layer of lines passed as argument in the \code{connectLineToIntersectionPolygons()} function, and the result 
 returned by it. The code below creates a neighborhood between the layer "rodovias" and the layer "lotes".
 
+<a name='Border'></a>
 ## Border
 
 ```lua
