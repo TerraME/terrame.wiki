@@ -91,7 +91,9 @@ map = Map{
 }
 ```
 
-ADD FIGURE HERE.
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/area-quantity.png">
+</p>
 
 ```lua
 gpm:fill{
@@ -117,7 +119,10 @@ map = Map{
 }
 ```
 
-ADD FIGURE HERE.
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/area-farm.png">
+</p>
+
 
 <a name='Euclidean'></a>
 ## Euclidean distance
@@ -231,11 +236,11 @@ map3 = Map{
 }
 ```
 
-##Intersection with lines
+## Intersection with lines
 
 The strategy presented in this section computes neighborhoods based on the intersection between
-lines and cells. Each cell is connected with the line segments that intersects it. The function 
-\code{getNeighborsIntersectionLines()} can be used to generate the function that returns the neighbor 
+lines and cells. Each cell is connected with the line segments that intersects it. The `strategy` `"length"`
+can be used to generate the function that returns the neighbor 
 lines that intersects a given cell. It gets a layer of cells and a layer of lines as arguments
 and returns a function used to effectively create the GPM. Finally, the GPM is effectively created
 by the \code{createGPM()}, which receives as arguments the layer of cells passed as argument in the 
@@ -294,6 +299,10 @@ map = Map{
     color = {"lightGray", "blue"}
 }
 ```
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/contains.png">
+</p>
 
 ## Connecting lines with polygons
 
