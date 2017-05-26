@@ -5,10 +5,12 @@ _Pedro R. Andrade_
 
 * **<a href="#Intro">Introduction</a>**
 * **<a href="#Basic">Basic Strategies</a>**
-  * **<a href="#Area">Intersection Area</a>**
-  * **<a href="#Euclidean">Euclidean Distance</a>**
+  * **<a href="#Intersection">Intersection area</a>**
+  * **<a href="#Euclidean">Euclidean distance</a>**
+  * **<a href="#Length">Line length</a>**
+  * **<a href="#PWP">Points within polygons</a>**
+  * **<a href="#LWP">Lines with polygons</a>**
   * **<a href="#Border">Border</a>**
-  * **<a href="#Length">Length</a>**
 * **<a href="#Network">Network</a>**
 * **<a href="save">Neighborhood Files</a>**
 
@@ -42,8 +44,8 @@ cells       = CellularSpace{file = filePath("cells.shp", "gpm"),       geometry 
 
 Figure below shows them.
 
-<a name='basic'></a>
-# Basic Strategies
+<a name='Basic'></a>
+## Basic Strategies
 
 This section presents the strategies that use euclidean spaces to create GPM. All the code below uses `gpm` package, that can be loaded using:
 
@@ -61,7 +63,7 @@ The available strategies depends on the spatial representation of the data. They
 
 
 <a name='Intersection'></a>
-## Intersection area
+### Intersection area
 The first example of GPM starts with a strategy that uses the intersection area to create relations
 between cells and polygons. A cell is connected to the polygon that has
 the largest intersection area. We can create a `GPM` using `cells` as `origin`, `farms` as `destination`, and `area` as `strategy` to create relations based on the intersection area.
@@ -137,7 +139,7 @@ map = Map{
 </p>
 
 <a name='Euclidean'></a>
-## Euclidean distance
+### Euclidean distance
 
 The second strategy uses the centroids to create relations between points
 that are closer than 1000m. To accomplish that, we use \code{getNeighborsMaxDistanceFunction()} to
@@ -248,7 +250,8 @@ map3 = Map{
 }
 ```
 
-## Intersection with lines
+<a name='Length'></a>
+## Line length
 
 The strategy presented in this section computes neighborhoods based on the intersection between
 lines and cells. Each cell is connected with the line segments that intersects it. The `strategy` `"length"`
@@ -285,7 +288,8 @@ map = Map{
 <img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/length.png">
 </p>
 
-## Connecting cells with contained points
+<a name='PWP'></a>
+### Points within polygons
 
 In this section, we present a function that computes neighborhoods between a layer of cells and a layer
 of points based on the "contains" spatial relation. Thus, a cell is connected to the points located inside
@@ -320,7 +324,8 @@ map = Map{
 <img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/contains.png">
 </p>
 
-## Connecting lines with polygons
+<a name='LWP'></a>
+### Connecting lines with polygons
 
 In this section, we present an strategy to compute neighborhoods between a layer of lines and a layer of 
 polygons, in which each line has as neighbors the polygons intersected by it. The function \code{connectLineToIntersectionPolygons()}
@@ -346,7 +351,11 @@ local gpm = GPM{
     strategy = "border",
     progress = false
 }
+```
 
+This example uses the neighborhood relations directly.
+
+```lua
 forEachOrderedElement(gpm.neighbor, function(idx, neigh)
     print(states:get(idx).name)
 
@@ -356,8 +365,7 @@ forEachOrderedElement(gpm.neighbor, function(idx, neigh)
 end)
 ```
 
-this script will produce the following output:
-
+This script will produce the following output:
 
 ```
 MINAS GERAIS
@@ -379,7 +387,8 @@ ESPIRITO SANTO
 	RIO DE JANEIRO (0.11)
 ```
 
-# Networks
+<a name='Network'></a>
+# Network
 
 The last strategy presented in this vignette 
 computes neighborhoods based on the distance through a given network represented
@@ -443,7 +452,8 @@ There is a current known limitation in the current version of
 when the entry point on the network for a given point is the start or end
 of a line segment.
 
-# Saving GPM into files
+<a name='save'></a>
+# Neighborhood files
 
 ALSO LOAD THE FILE USING LOADNEIGHBORHOOD
 
