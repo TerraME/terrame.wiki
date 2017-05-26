@@ -20,7 +20,7 @@ Geoinformatics (GeoInfo'03)_.
 
 GPM is composed by a set of strategies that try to capture such spatial warp, computing 
 operations over sets of spatial data. In the next sections, we will describe the basic structure of the implementation and present some examples of creating proximity matrixes. 
-Before starting, we will read some spatial data available within `gpm` package:
+Before starting, we will read some spatial data available within `gpm` package (documentation available PUT HERE):
 * a set of lines, representing `roads`;
 * a set of points, representing the center of `communities`;
 * a set of polygons, representing `farms`.
@@ -29,14 +29,12 @@ Before starting, we will read some spatial data available within `gpm` package:
 All them must use `geometry = true` to load their geometries.
 
 ```lua
-roads = CellularSpace{file = filePath("roads.shp", "gpm"),       geometry = true}
-farms = CellularSpace{file = filePath("farms.shp", "gpm"),       geometry = true}
-cells = CellularSpace{file = filePath("cells.shp", "gpm"),       geometry = true}
-```
-```lua
+roads       = CellularSpace{file = filePath("roads.shp", "gpm"),       geometry = true}
 communities = CellularSpace{file = filePath("communities.shp", "gpm"), geometry = true}
-```
+farms       = CellularSpace{file = filePath("farms.shp", "gpm"),       geometry = true}
+cells       = CellularSpace{file = filePath("cells.shp", "gpm"),       geometry = true}
 
+```
 
 Figure below shows them.
 
@@ -119,6 +117,8 @@ map = Map{
 }
 ```
 
+ADD FIGURE HERE.
+
 <a name='Euclidean'></a>
 ## Euclidean distance
 
@@ -128,49 +128,108 @@ generate a function that returns the neighbors within a given distance.
 Finally we use \code{createGPM()} from the layer of polygons to  generate the results shown
 in Figure~\ref{fig:1000}.
 
-<<label="GPM cell lotes">>=
-get_neighbors_lotes   = getNeighborsMaxDistanceFunction(centroids, 1000)
-gpmdistance  = createGPM(llotes, get_neighbors_lotes)
-@
+```lua
 
-\begin{figure}[htb]
-\begin{center}
-<<echo=FALSE,print=FALSE,fig=TRUE>>=
-plot_neighborhood_lines = function(points, neighborhood)
-{
-    id_points = getID(points)
-
-    for(i in 1:length(id_points))
-    {
-        p1 = points@coords[i,]
-
-        neighbors = neighborhood[[id_points[i]]]$ids
-
-        for(j in 1:length(neighbors))
-        {
-            mywhich = which(neighbors[j] == id_points)
-            if(length(mywhich) > 0)
-            {
-                p2 = points@coords[mywhich,]
-                lines(c(p1[1],p2[1]), c(p1[2],p2[2]), lty=2)
-            }
-        }
-    }
+gpm = GPM{
+    origin = cells,
+    destination = communities,
+    strategy = "distance"
 }
 
-colors_lotes = sample(rainbow(length(getID(centroids))))
-par(mar=c(.5,.5,.5,.5))
+gpm:fill{
+    strategy = "minimum",
+    attribute = "dist",
+    copy = "LOCALIDADE"
+}
 
-plot(lotes, col=colors_lotes)
-plot_neighborhood_lines(centroids, gpmdistance)
-plot(centroids, pch=".", cex=3, add=T)
-plot(centroids, pch=".", cex=2, add=T, col=colors_lotes)
-box()
-@
-\end{center}
-\caption{Neighborhoods of centroids within 1000m of radius.}
-\label{fig:1000}
-\end{figure}
+map1 = Map{
+    target = cells,
+    select = "dist",
+    slices = 8,
+    min = 0,
+    max = 7000,
+    color = "YlOrRd",
+    invert = true
+}
+
+map2 = Map{
+    target = cells,
+    select = "LOCALIDADE",
+    value = {"Palhauzinho", "Santa Rosa", "Garrafao", "Mojui dos Campos"},
+    color = "Set1"
+}
+
+gpm:fill{
+    strategy = "all",
+    attribute = "d"
+}
+
+for i = 0, 3 do
+    Map{
+        target = cells,
+        select = "d_"..i,
+        slices = 8,
+        min = 0,
+        max = 10000,
+        color = "YlOrRd",
+        invert = true
+    }
+end
+```
+
+```lua
+gpm = GPM{
+    origin = cells,
+    destination = communities,
+    distance = 4000
+}
+
+gpm:fill{
+    strategy = "count",
+    attribute = "quantity"
+}
+
+gpm:fill{
+    strategy = "minimum",
+    attribute = "dist",
+    dummy = 7000,
+    copy = "LOCALIDADE"
+}
+
+-- as there is a limit of 4000m, those cells that are far
+-- from this distance will not have attribute LOCALIDADE
+forEachCell(cells, function(cell)
+    if not cell.LOCALIDADE then
+        cell.LOCALIDADE = "<none>"
+    end
+end)
+
+map1 = Map{
+    target = cells,
+    select = "quantity",
+    min = 0,
+    max = 5,
+    slices = 6,
+    color = "RdPu"
+}
+
+map2 = Map{
+    target = cells,
+    select = "dist",
+    slices = 8,
+    min = 0,
+    max = 7000,
+    color = "YlOrRd",
+    invert = true
+}
+
+map3 = Map{
+    target = cells,
+    select = "LOCALIDADE",
+    value = {"Palhauzinho", "Santa Rosa", "Garrafao", "Mojui dos Campos", "<none>"},
+    color = "Set1"
+}
+```
 
 ##Intersection with lines
 
@@ -183,13 +242,27 @@ by the \code{createGPM()}, which receives as arguments the layer of cells passed
 \code{getNeighborsIntersectionLines()} fuction, and the result returned by it. The code below creates
 a neighborhood between the layer "cells" and the layer "rodovias". 
 
-<<label="GPM intersection lines">>=
-get_neighbor_lines = getNeighborsIntersectionLines(lcells, lrodovias)
-gpm_intersection_lines = createGPM(lcells, get_neighbor_lines)
-@
+```lua
+gpm = GPM{
+    origin = cells,
+    strategy = "length",
+    destination = roads
+}
 
-This GPM can be saved in a file (.gpm, .GAL or .GWT) through the \code{saveGPM()} method, presented 
-in section \ref{saveGPM}.
+gpm:fill{
+    strategy = "count",
+    attribute = "quantity",
+    max = 1
+}
+
+map = Map{
+    target = cells,
+    select = "quantity",
+    value = {0, 1},
+    label = {"0", "1 or more"},
+    color = {"gray", "blue"}
+}
+```
 
 ## Connecting cells with contained points
 
@@ -202,15 +275,27 @@ and returns a function used to effectively compute the GPM. Finally, the GPM is 
 \code{getNeighborsContainedPoints()} function, and the result returned by it. The code below creates a 
 neighborhood between the layer "cells" and the layer "comunidades". 
 
-<<label="GPM contained points">>=
-get_neighbor_points = getNeighborsContainedPoints(lcells, lcomunidades)
-gpm_contained_points = createGPM(lcells, get_neighbor_points)
-@
+```lua
+gpm = GPM{
+    origin = cells,
+    strategy = "contains",
+    destination = communities
+}
 
-This GPM can be saved in a file (.gpm, .GAL or .GWT) through the \code{saveGPM()} method, presented in
-section \ref{saveGPM}.
+gpm:fill{
+    strategy = "count",
+    attribute = "quantity"
+}
 
-## Connecting lines with intersection polygons
+map = Map{
+    target = cells,
+    select = "quantity",
+    value = {0, 1},
+    color = {"lightGray", "blue"}
+}
+```
+
+## Connecting lines with polygons
 
 In this section, we present an strategy to compute neighborhoods between a layer of lines and a layer of 
 polygons, in which each line has as neighbors the polygons intersected by it. The function \code{connectLineToIntersectionPolygons()}
@@ -220,19 +305,7 @@ Finally, the GPM is effectively created by the \code{createGPM()} method, which 
 layer of lines passed as argument in the \code{connectLineToIntersectionPolygons()} function, and the result 
 returned by it. The code below creates a neighborhood between the layer "rodovias" and the layer "lotes".
 
-<<label="Silent",echo=FALSE,print=FALSE>>=
-aRTsilent(TRUE)
-@
-
-
-<<label="GPM intersection between lines and polygons">>=
-get_neighbor_lines_pols = connectLineToIntersectionPolygons(lrodovias, llotes)
-gpmLinePols = createGPM(lrodovias, get_neighbor_lines_pols)
-@
-
-<<label="Silent",echo=FALSE,print=FALSE>>=
-aRTsilent(FALSE)
-@
+## Border
 
 # Networks
 
@@ -248,16 +321,6 @@ that reduces the distance within the network by one fifth of the Euclidean dista
 by half on the others. The attribute \emph{pavimentada} of the table connected to the layer of lines indicates
 whether the road is paved or not.
 
-<<label="GPM open network">>=
-data = getData(openTable(lrodovias))
-
-network = createOpenNetwork(comunidades, rodovias, function(d, id) {
-  pos = which(data[,"OBJEID_57"] == id)
-  if(length(pos) == 1 && data[pos, "CD_PAVIMEN"] == "pavimentada")
-        return(d/5)
-  else  
-        return(d/2)
-})
 
 <<label="Open Network function">>=
 get_neighbors_net  = getNeighborsOpenNetworkFunction(centroids, network)
@@ -270,50 +333,9 @@ There is a current known limitation in the current version of
 when the entry point on the network for a given point is the start or end
 of a line segment.
 
-\begin{figure}[htb]
-\begin{center}
-<<echo=FALSE,print=FALSE,fig=TRUE>>=
-plot_neighborhood_points = function(start_points, end_points, end_points_colors, neighborhood, lines, border)
-{
-    id_end_points       = getID(end_points)
-    length_end_points   = length(id_end_points)
-    length_start_points = length(getID(start_points))
+# Saving GPM into files
 
-    plot(end_points)
-
-    for(i in 1:length_start_points)
-    {
-        mywhich = which(neighborhood[[i]]$ids == id_end_points)
-        if(length(mywhich) > 0)
-        {
-            col = end_points_colors[mywhich]
-            plot(lotes[i,], col=col, pch=20, add=T)
-        }
-    }
-
-    plot(lines, lwd=2, add=T)
-
-    for(i in 1:length_end_points)
-    {
-        col = end_points_colors[i]
-        id = getID(end_points)[i]
-        plot(end_points[i,], bg=col, pch=21, cex=3,add=T)
-        text(end_points@coords[i,1], end_points@coords[i,2], labels=i)
-    }
-}
-
-colors_comunidades = c("#FF004DFF", "#00FFB2FF", "#CCFF00FF", "#0066FFFF")
-par(mar=c(.5,.5,.5,.5))
-
-plot_neighborhood_points(centroids, comunidades, colors_comunidades, gpmnetwork, rodovias, lotes)
-box()
-@
-\end{center}
-\caption{A non-squared cellular space covering the box of the polygonal set.}
-\label{fig:network}
-\end{figure}
-
-# Saving GPM in files
+ALSO LOAD THE FILE USING LOADNEIGHBORHOOD
 
 Once we have created the GPM through one of the strategies presented above, we can save it in a file, which can be a GPM file (".gpm"),
 a GAL file (".gal" or ".GAL") or a GWT file (".gal" or ".GWT"), through the function `save()`. The arguments of this function are:
@@ -347,15 +369,6 @@ in Figure \ref{fig:gpmnetwork}.
 saveGPM(gpmnetwork, "gpmnetwork.gpm", "lotes", "comunidades")
 @
 
-\begin{figure}[htb]
-\begin{center}
-\fbox{
-\includegraphics[width=8cm]{./Images/gpmnetwork.png}
-}
-\end{center}
-\caption{Stretch of the file \textit{gpmnetwork.gpm}.}
-\label{fig:gpmnetwork}
-\end{figure}
 
 The structure of the GPM file is presented in Table \ref{GPMFile}. The first line is the header, and the GPM starts in 
 the second line. In the header, we have the following fields:
@@ -421,19 +434,9 @@ and the second line contains the unique identifier of the neighbors\\
 (ID\_Neighbor\_M) of the N-th object. The code below saves the GPM \textit{gpmdistance}, created in section \ref{EDistance}, 
 in the file "gpmdistance.GAL", presented in Figure \ref{fig:gpmdistGAL}.
 
-<<label="Saving gpmdistance in a GAL file">>=
-saveGPM(gpmdistance, "gpmdistance.GAL", "lotes")
-@
 
-\begin{figure}[htb]
-\begin{center}
-\fbox{
-\includegraphics[width=12cm]{./Images/gpmdistGAL.png}
-}
-\end{center}
-\caption{Stretch of the file \textit{gpmdistance.GAL}.}
-\label{fig:gpmdistGAL}
-\end{figure}
+
+
 
 The structure of the GWT file is presented in Table \ref{GWTFile}. It can store one of the attributes of the GPM, 
 which name is passed as parameter to the \code{saveGPM()} function. This format, even as the GAL file, does not 
