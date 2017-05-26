@@ -13,6 +13,9 @@ _Pedro R. Andrade_
   * **<a href="#Border">Border</a>**
 * **<a href="#Network">Network</a>**
 * **<a href="#save">Neighborhood Files</a>**
+  * **<a href="#gpm">gpm</a>**
+  * **<a href="#gal">gal</a>**
+  * **<a href="#gwt">gwt</a>**
 
 <a name='Intro'></a>
 ## Introduction
@@ -388,7 +391,7 @@ ESPIRITO SANTO
 ```
 
 <a name='Network'></a>
-# Network
+## Network
 
 The last strategy presented in this vignette 
 computes neighborhoods based on the distance through a given network represented
@@ -453,42 +456,16 @@ when the entry point on the network for a given point is the start or end
 of a line segment.
 
 <a name='save'></a>
-# Neighborhood files
+## Neighborhood files
 
 ALSO LOAD THE FILE USING LOADNEIGHBORHOOD
 
 Once we have created the GPM through one of the strategies presented above, we can save it in a file, which can be a GPM file (".gpm"),
-a GAL file (".gal" or ".GAL") or a GWT file (".gal" or ".GWT"), through the function `save()`. The arguments of this function are:
+a GAL file (".gal" or ".GAL") or a GWT file (".gal" or ".GWT"), through the function `save()`. The only argument of this function is
+the file name to be saved.
 
-\begin{itemize}
-\item \textbf{gpm}: the gpm object to be saved;
-
-\item \textbf{filename}: a string containing the name of the file to be created. The extension is automatically
-recognized. If you wants to save the file in the current directory, the string would contain just the filename, 
-followed by the extension. If you wants to specify the location where the file will be saved, the string would 
-contain the complete path to the file, followed by the filename and extension; 
-
-\item \textbf{layer1}: a string containing the name of the layer of objects for which the GPM was created;
-
-\item \textbf{leyer2}: a string containing the name of the layer where the objects of \textit{layer1} has neighbors.
-This parameter is optional. If it is NULL, it is supposed to be the \textit{layer1}, i. e., the neighborhood is not 
-between two layers, but between objects of the same layer (\textit{layer1});
-
-\item \textbf{key}: a string containing the name of the object attribute used as identifier in the file to be saved. This 
-argument is used only for GAL and GWT extrtensions, and its default value is "object\_id\_", which is the TerraLib unique 
-identifier for the objects of a layer.
-
-\item \textbf{attrib}: a string containing the name of the gpm attribute used as weight. This argument is used only for GWT 
-extension. It defines what attribute of the gpm will be used as weight when saving the GWT file.
-\end{itemize}
-
-The code below saves the GPM \textit{gpmnetwork}, created in section \ref{Networks} in the file "gpmnetwork.gpm", presented
-in Figure \ref{fig:gpmnetwork}.
-
-<<label="Saving gpmnetwork in a GPM file">>=
-saveGPM(gpmnetwork, "gpmnetwork.gpm", "lotes", "comunidades")
-@
-
+<a name='gpm'></a>
+### gpm
 
 The structure of the GPM file is presented in Table \ref{GPMFile}. The first line is the header, and the GPM starts in 
 the second line. In the header, we have the following fields:
@@ -524,6 +501,9 @@ following the structure presented in Table \ref{GPMFile}:
 \item \textbf{Attrib\_K\_Neigh\_M} is the value of the k-th attribute of the M-th neighbor;
 \end{itemize}
 
+<a name='gal'></a>
+### gal
+
 The structure of the GAL file is presented in Table \ref{GALFile}. It does not store informations about the attributes of
 the GPM, but only if two objects are neighbors or not. Furthermore, it does not support neighborhoods between objects 
 of different layers. The first line of the file, as well as in the GPM file, is the header, and the GPM starts in 
@@ -554,9 +534,8 @@ and the second line contains the unique identifier of the neighbors\\
 (ID\_Neighbor\_M) of the N-th object. The code below saves the GPM \textit{gpmdistance}, created in section \ref{EDistance}, 
 in the file "gpmdistance.GAL", presented in Figure \ref{fig:gpmdistGAL}.
 
-
-
-
+<a name='gwt'></a>
+### gwt
 
 The structure of the GWT file is presented in Table \ref{GWTFile}. It can store one of the attributes of the GPM, 
 which name is passed as parameter to the \code{saveGPM()} function. This format, even as the GAL file, does not 
