@@ -12,7 +12,7 @@ _Pedro R. Andrade_
   * **<a href="#LWP">Lines with polygons</a>**
   * **<a href="#Border">Border</a>**
 * **<a href="#Network">Network</a>**
-* **<a href="save">Neighborhood Files</a>**
+* **<a href="#save">Neighborhood Files</a>**
 
 <a name='Intro'></a>
 ## Introduction
@@ -251,7 +251,7 @@ map3 = Map{
 ```
 
 <a name='Length'></a>
-## Line length
+### Line length
 
 The strategy presented in this section computes neighborhoods based on the intersection between
 lines and cells. Each cell is connected with the line segments that intersects it. The `strategy` `"length"`
@@ -336,7 +336,7 @@ layer of lines passed as argument in the \code{connectLineToIntersectionPolygons
 returned by it. The code below creates a neighborhood between the layer "rodovias" and the layer "lotes".
 
 <a name='Border'></a>
-## Border
+### Border
 
 ```lua
 local states = CellularSpace{
