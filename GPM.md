@@ -307,6 +307,52 @@ returned by it. The code below creates a neighborhood between the layer "rodovia
 
 ## Border
 
+```lua
+local states = CellularSpace{
+    file = filePath("partofbrazil.shp", "gpm"),
+    geometry = true
+}
+```
+
+```lua
+local gpm = GPM{
+    origin = states,
+    strategy = "border",
+    progress = false
+}
+
+forEachOrderedElement(gpm.neighbor, function(idx, neigh)
+    print(states:get(idx).name)
+
+    forEachOrderedElement(neigh, function(midx, weight)
+        print("\t"..states:get(midx).name.." ("..string.format("%.2f", weight)..")")
+    end)
+end)
+```
+
+this script will produce the following output:
+
+
+```
+MINAS GERAIS
+	RIO DE JANEIRO (0.10)
+	SAO PAULO (0.25)
+	ESPIRITO SANTO (0.12)
+PARANA
+	SAO PAULO (0.32)
+RIO DE JANEIRO
+	MINAS GERAIS (0.29)
+	SAO PAULO (0.14)
+	ESPIRITO SANTO (0.09)
+SAO PAULO
+	MINAS GERAIS (0.38)
+	PARANA (0.26)
+	RIO DE JANEIRO (0.07)
+ESPIRITO SANTO
+	MINAS GERAIS (0.48)
+	RIO DE JANEIRO (0.11)
+```
+
 # Networks
 
 The last strategy presented in this vignette 
@@ -321,11 +367,49 @@ that reduces the distance within the network by one fifth of the Euclidean dista
 by half on the others. The attribute \emph{pavimentada} of the table connected to the layer of lines indicates
 whether the road is paved or not.
 
+```lua
+network = Network{
+    target = communities,
+    lines = roads,
+    weight = function(distance, cell)
+        if cell.STATUS == "paved" then
+            return distance / 5
+        else
+            return distance / 2
+        end
+    end,
+    outside = function(distance) return distance * 4 end
+}
+```
 
-<<label="Open Network function">>=
-get_neighbors_net  = getNeighborsOpenNetworkFunction(centroids, network)
-gpmnetwork   = createGPM(llotes, get_neighbors_net)
-@
+```lua
+gpm = GPM{
+    network = network,
+    origin = cells
+}
+
+gpm:fill{
+    strategy = "minimum",
+    attribute = "dist",
+    copy = "LOCALIDADE"
+}
+
+map1 = Map{
+    target = cells,
+    select = "dist",
+    slices = 10,
+    min = 0,
+    max = 14000,
+    color = "YlOrBr"
+}
+
+map2 = Map{
+    target = cells,
+    select = "LOCALIDADE",
+    value = {"Palhauzinho", "Santa Rosa", "Garrafao", "Mojui dos Campos"},
+    color = "Set1"
+}
+```
 
 Figure~\ref{fig:network} shows the polygons drawn with the color of the closest point through the network.
 There is a current known limitation in the current version of 
