@@ -30,10 +30,13 @@ All them must use `geometry = true` to load their geometries.
 
 ```lua
 roads       = CellularSpace{file = filePath("roads.shp", "gpm"),       geometry = true}
-communities = CellularSpace{file = filePath("communities.shp", "gpm"), geometry = true}
 farms       = CellularSpace{file = filePath("farms.shp", "gpm"),       geometry = true}
 cells       = CellularSpace{file = filePath("cells.shp", "gpm"),       geometry = true}
 ```
+```lua
+communities = CellularSpace{file = filePath("communities.shp", "gpm"), geometry = true}
+```
+
 
 Figure below shows them.
 
