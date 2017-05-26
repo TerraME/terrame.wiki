@@ -1,4 +1,7 @@
 # Neighborhoods from Geospatial Data
+_Pedro R. Andrade_
+
+## Summary
 
 * **<a href="#Intro">Introduction</a>**
 * **<a href="#Basic">Basic Strategies</a>**
@@ -20,7 +23,7 @@ Geoinformatics (GeoInfo'03)_.
 
 GPM is composed by a set of strategies that try to capture such spatial warp, computing 
 operations over sets of spatial data. In the next sections, we will describe the basic structure of the implementation and present some examples of creating proximity matrixes. 
-Before starting, we will read some spatial data available within `gpm` package (documentation available PUT HERE):
+Before starting, we will read some spatial data available within `gpm` package (documentation available [here](http://www.terrame.org/packages/doc/gpm/doc/files/data.html)):
 * a set of lines, representing `roads`;
 * a set of points, representing the center of `communities`;
 * a set of polygons, representing `farms`.
@@ -268,6 +271,10 @@ map = Map{
     color = {"gray", "blue"}
 }
 ```
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/length.png">
+</p>
 
 ## Connecting cells with contained points
 
