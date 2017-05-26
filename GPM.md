@@ -19,149 +19,105 @@ Relations by Generalized Proximity Matrices. Proceedings of V Brazilian Symposiu
 Geoinformatics (GeoInfo'03)_.
 
 GPM is composed by a set of strategies that try to capture such spatial warp, computing 
-operations over sets of spatial data. In the next sections, we will describe the basic structure of the implementation
-and present some examples of creating proximity matrixes. 
-Before starting, we will read some spatial data.
+operations over sets of spatial data. In the next sections, we will describe the basic structure of the implementation and present some examples of creating proximity matrixes. 
+Before starting, we will read some spatial data available within `gpm` package:
+* a set of lines, representing `roads`;
+* a set of points, representing the center of `communities`;
+* a set of polygons, representing `farms`.
+* a set of `cells`, create from the farms using script `cells.lua` available in the data directory of `gpm` package.
+
+All them must use `geometry = true` to load their geometries.
+
+```lua
+roads       = CellularSpace{file = filePath("roads.shp", "gpm"),       geometry = true}
+communities = CellularSpace{file = filePath("communities.shp", "gpm"), geometry = true}
+farms       = CellularSpace{file = filePath("farms.shp", "gpm"),       geometry = true}
+cells       = CellularSpace{file = filePath("cells.shp", "gpm"),       geometry = true}
+```
+
+Figure below shows them.
+
+<a name='basic'></a>
+# Basic Strategies
+
+This section presents the strategies that use euclidean spaces to create GPM. All the code below uses `gpm` package, that can be loaded using:
 
 ```lua
 import("gpm")
 ```
 
-<<label="Importing data",echo=FALSE,print=FALSE>>=
-db=createDb(con, "gpm", replace=TRUE)
-
-llotes = createLayer(db, "lotes")
-lcomunidades = createLayer(db, "comunidades")
-lrodovias = createLayer(db, "rodovias")
-
-comufn = system.file("shapes/comunidades_UTM.shp", package="aRT")
-rodofn = system.file("shapes/rodovias_UTM.shp", package="aRT")
-lotefn = system.file("shapes/lotes_UTM.shp", package="aRT")
-
-addShape(lcomunidades, tab="comus", file=comufn, ID="objeid_37")
-addShape(lrodovias, tab="rodos", file=rodofn,       ID="objeid_57")
-addShape(llotes, tab="lotes", file=lotefn,       ID="id")
-
-rm(db)
-invisible(gc())
-@
-
-<<label="Opening database">>=
-db=openDb(con, "gpm")
-
-llotes = openLayer(db, "lotes")
-lcomunidades = openLayer(db, "comunidades")
-lrodovias = openLayer(db, "rodovias")
-
-rodovias    = getLines(lrodovias)
-comunidades = getPoints(lcomunidades)
-lotes       = getPolygons(llotes)
-@
-
-The database, shown in Figure~\ref{fig:database}, contains:
-\begin{enumerate}
-\item a set of lines, representing roads;
-\item a set of points, representing the center of communities;
-\item a set of polygons, representing farms.
-\end{enumerate}
-
-\begin{figure}[!h]
-\begin{center}
-<<echo=FALSE,print=FALSE,fig=TRUE>>=
-par(mar=c(.5,.5,.5,.5))
-
-plot(llotes, col="dark green")
-plot(lrodovias, add=T, col="red", lwd=2)
-plot(lcomunidades, pch=22, add=T, bg = "blue", col="blue")
-@
-\end{center}
-\caption{Database that will be used to compute spatial relations.}
-\label{fig:database}
-\end{figure}
-
-From the set of polygons, we create a set of points with
-their centroids and a layer of cells, shown in Figure~\ref{fig:cells}.
-
-<<label="Importing data">>=
-lcells = createLayer(llotes, "cells", 150) ## ORIGINAL IS 150
-cells  = getCells(lcells, slice=3000) # le de 3000 em 3000, fica bem mais rapido
-centroids = getOperation(llotes, operation="centroid")
-@
-
-\begin{figure}[htb]
-\begin{center}
-<<echo=FALSE,print=FALSE,fig=TRUE>>=
-par(mar=c(.5,.5,.5,.5))
-
-plot(llotes, lty=0, col="dark green")
-plot(lcells, add=T)
-plot(centroids, pch=23, bg="yellow",add=T)
-@
-\end{center}
-\caption{Data generated form the layer of polygons.}
-\label{fig:cells}
-\end{figure}
-
-<a name='basic'></a>
-# Basic Strategies
-
 <a name='Intersection'></a>
 ## Intersection area
 The first example of GPM starts with a strategy that uses the intersection area to create relations
 between cells and polygons. A cell is connected to the polygon that has
-the largest intersection area. \code{connectToBiggerIntersectionArea()} can be used to 
-compute this operation. It gets a set of cells and a layer of polygons as arguments 
-and returns a table with two columns: the object id of the polygon with largest
-intersection area and the intersection area itself.
-<<label="GPM cell lotes">>=
-mytable = connectToBiggerIntersectionArea(cells, llotes)
+the largest intersection area. We can create a `GPM` using `cells` as `origin`, `farms` as `destination`, and `area` as `strategy` to create relations based on the intersection area.
 
-get_property_from_cell = function(id)
-{
-    list(ids=mytable[id,"father"], area = mytable[id,"area"])
+```lua
+gpm = GPM{
+    origin = cells,
+    strategy = "area",
+    destination = farms
 }
-@
+```
 
-After creating the function that generates the neighbors of a given object, the GPM can be created 
-straightforwardly by calling \code{createGPM()}. It takes two arguments: the database
-layer with the dataset and the function that creates the neighborhood. 
-The GPM stores the neighborhoods of all objects, with other atributes according to the adopted strategy, 
-such as the `area,' in this case.
+This GPM can be saved as a `.gal` file by using `save()`, presented 
+in more details in <a href="save">last</a> section. This neighborhood can then be loaded into a simulation using `CellularSpace:loadNeighborhood()`.
 
-<<label="GPM cell lotes">>=
-gpmcellsprop = createGPM(lcells, get_property_from_cell)
-as.data.frame(gpmcellsprop[1:2])
-@
+```lua
+gpm:save("cell-neighborhood.gpm")
+```
 
-This GPM, shown in Figure~\ref{fig:cellfarm}, can be saved as a .gpm, GAL or GWT file by using \code{saveGPM()}, presented 
-in more details in section \ref{saveGPM}. The code below saves it in a .gpm file:
+`GPM` can also be used to create new attributes for the `CellularSpace` using `fill()`. For example, if we want to count how many polygons cover each cell, we can use `strategy = "count"`. In this case, we will also use an optional argument `max = 5` to indicate that, if a given cell has more than five neighbors, it will use five as the output value.
 
-% \footnote{For more information on GAL format, see \url{http://geodacenter.asu.edu/software/documentation}.}
+```lua
+gpm:fill{
+    strategy = "count",
+    attribute = "quantity",
+    max = 5
+}
+```
 
-<<label="Save GPM">>=
-saveGPM(gpmcellsprop, "cell-neighborhood.gpm", "cells", "lotes")
-@
+We can then create a `Map` to visualize the output.
 
-\begin{figure}[htb]
-\begin{center}
-<<echo=FALSE,print=FALSE,fig=TRUE>>=
-fat= as.numeric(mytable[,"father"])
-colors_lotes = sample(rainbow(3239))
-real_colors = colors_lotes[fat]
-real_colors[which(is.na(real_colors))]= "white"
-par(mar=c(.5,.5,.5,.5))
+```lua
+map = Map{
+    target = gpm.origin,
+    select = "quantity",
+    min = 0,
+    max = 5,
+    slices = 6,
+    color = "Reds"
+}
+```
 
-plot(cells, col=real_colors)
-plot(lotes, add=T)
-box()
-@
-\end{center}
-\caption{Relations from cells to the polygon with larger intersection area.}
-\label{fig:cellfarm}
-\end{figure}
+ADD FIGURE HERE.
+
+```lua
+gpm:fill{
+    strategy = "maximum",
+    attribute = "max",
+    copy = {farm = "id"}
+}
+```
+
+```lua
+-- to paint them with different colores, we use the rest of division by 9
+forEachCell(gpm.origin, function(cell)
+    cell.farm = tonumber(cell.farm) % 9
+end)
+
+map = Map{
+    target = gpm.origin,
+    select = "farm",
+    min = 0,
+    max = 8,
+    slices = 9,
+    color = "Set1"
+}
+```
 
 <a name='Euclidean'></a>
-##Euclidean distance
+## Euclidean distance
 
 The second strategy uses the centroids to create relations between points
 that are closer than 1000m. To accomplish that, we use \code{getNeighborsMaxDistanceFunction()} to
@@ -232,7 +188,7 @@ gpm_intersection_lines = createGPM(lcells, get_neighbor_lines)
 This GPM can be saved in a file (.gpm, .GAL or .GWT) through the \code{saveGPM()} method, presented 
 in section \ref{saveGPM}.
 
-##Connecting cells with contained points
+## Connecting cells with contained points
 
 In this section, we present a function that computes neighborhoods between a layer of cells and a layer
 of points based on the "contains" spatial relation. Thus, a cell is connected to the points located inside
@@ -251,7 +207,7 @@ gpm_contained_points = createGPM(lcells, get_neighbor_points)
 This GPM can be saved in a file (.gpm, .GAL or .GWT) through the \code{saveGPM()} method, presented in
 section \ref{saveGPM}.
 
-##Connecting lines with intersection polygons
+## Connecting lines with intersection polygons
 
 In this section, we present an strategy to compute neighborhoods between a layer of lines and a layer of 
 polygons, in which each line has as neighbors the polygons intersected by it. The function \code{connectLineToIntersectionPolygons()}
@@ -275,7 +231,7 @@ gpmLinePols = createGPM(lrodovias, get_neighbor_lines_pols)
 aRTsilent(FALSE)
 @
 
-##Networks
+# Networks
 
 The last strategy presented in this vignette 
 computes neighborhoods based on the distance through a given network represented
@@ -354,7 +310,7 @@ box()
 \label{fig:network}
 \end{figure}
 
-#Saving GPM in files
+# Saving GPM in files
 
 Once we have created the GPM through one of the strategies presented above, we can save it in a file, which can be a GPM file (".gpm"),
 a GAL file (".gal" or ".GAL") or a GWT file (".gal" or ".GWT"), through the function `save()`. The arguments of this function are:
@@ -499,6 +455,9 @@ saveGPM(gpmdistance, "gpmdistance.GWT", "lotes", attrib="distance")
 
 More informations about the GAL and GWT formats can be found in the \href{www.unc.edu/~emch/gisph/geoda093.pdf}{GeoDa User's Guide} 
 and in the \href{http://www.biomedware.com/files/documentation/spacestat/data/export/Spatial_Weights_Files.htm}{SpaceStat documentation}.
+
+For more information on GAL format, see http://geodacenter.asu.edu/software/documentation.
+
 
 \begin{landscape}
 
