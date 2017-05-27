@@ -145,10 +145,7 @@ map = Map{
 ### Euclidean distance
 
 The second strategy uses the centroids to create relations between points
-that are closer than 1000m. To accomplish that, we use \code{getNeighborsMaxDistanceFunction()} to
-generate a function that returns the neighbors within a given distance.
-Finally we use \code{createGPM()} from the layer of polygons to  generate the results shown
-in Figure~\ref{fig:1000}.
+that are closer than 4000m. To accomplish that, we use strategy "distance".
 
 ```lua
 
@@ -257,13 +254,9 @@ map3 = Map{
 ### Line length
 
 The strategy presented in this section computes neighborhoods based on the intersection between
-lines and cells. Each cell is connected with the line segments that intersects it. The `strategy` `"length"`
-can be used to generate the function that returns the neighbor 
-lines that intersects a given cell. It gets a layer of cells and a layer of lines as arguments
-and returns a function used to effectively create the GPM. Finally, the GPM is effectively created
-by the \code{createGPM()}, which receives as arguments the layer of cells passed as argument in the 
-\code{getNeighborsIntersectionLines()} fuction, and the result returned by it. The code below creates
-a neighborhood between the layer "cells" and the layer "rodovias". 
+lines and cells. Each cell is connected with the line segments that intersects it by using `strategy` `"length"`. It gets a layer of cells and a layer of lines as arguments
+and returns a function used to effectively create the GPM. The code below creates
+a neighborhood between layer "cells" and layer "rodovias". 
 
 ```lua
 gpm = GPM{
@@ -294,13 +287,10 @@ map = Map{
 <a name='PWP'></a>
 ### Points within polygons
 
-In this section, we present a function that computes neighborhoods between a layer of cells and a layer
-of points based on the "contains" spatial relation. Thus, a cell is connected to the points located inside
+In this section, we present a function that computes neighborhoods between a layer of polygons and a layer
+of points based on spatial relation "contains". A cell is connected to the points located inside
 its area. The function \code{getNeighborsContainedPoints} generates the function that returns the neighbor
-points located inside the area of a given cell. It gets a layer of cells and a layer of points as arguments
-and returns a function used to effectively compute the GPM. Finally, the GPM is effectively created by the 
-\code{createGPM()} method, which receives as arguments the layer of cells passed as argument in the 
-\code{getNeighborsContainedPoints()} function, and the result returned by it. The code below creates a 
+points located inside the area of a given cell. The code below creates a 
 neighborhood between the layer "cells" and the layer "comunidades". 
 
 ```lua
@@ -331,12 +321,7 @@ map = Map{
 ### Connecting lines with polygons
 
 In this section, we present an strategy to compute neighborhoods between a layer of lines and a layer of 
-polygons, in which each line has as neighbors the polygons intersected by it. The function \code{connectLineToIntersectionPolygons()}
-generates the function that returns the neighbor polygons intersected by a given line. It gets a layer of
-lines and a layer of polygons as arguments and returns a function used to effectively compute the GPM. 
-Finally, the GPM is effectively created by the \code{createGPM()} method, which receives as arguments the 
-layer of lines passed as argument in the \code{connectLineToIntersectionPolygons()} function, and the result 
-returned by it. The code below creates a neighborhood between the layer "rodovias" and the layer "lotes".
+polygons, in which each line has as neighbors the polygons intersected by it. The code below creates a neighborhood between the layer "rodovias" and the layer "lotes".
 
 <a name='Border'></a>
 ### Border
@@ -398,11 +383,11 @@ computes neighborhoods based on the distance through a given network represented
 by a set of lines. The original data has to be very well represented, with the starting and ending
 points of two lines being connected to one another when they share the same position in space.
 In this type of network, it is possible to enter and leave the roads in any position.
-\code{createOpenNetwork()} is then used to generate the network. It takes as arguments
+The type Network is used to generate the network. It takes as arguments
 the destination (reference) points, the lines that will be used to represent the network, and a function that
 computes the distance on the network given the length of the lines and their id. The code below creates a network
 that reduces the distance within the network by one fifth of the Euclidean distance for paved roads and
-by half on the others. The attribute \emph{pavimentada} of the table connected to the layer of lines indicates
+by half on the others. The attribute "paved" of the table connected to the layer of lines indicates
 whether the road is paved or not.
 
 ```lua
@@ -449,9 +434,8 @@ map2 = Map{
 }
 ```
 
-Figure~\ref{fig:network} shows the polygons drawn with the color of the closest point through the network.
-There is a current known limitation in the current version of 
-\code{createOpenNetwork()}, that does not work properly
+Figure below shows the polygons drawn with the color of the closest point through the network.
+There is a current known limitation in the current version of GPM that does not work properly
 when the entry point on the network for a given point is the start or end
 of a line segment.
 
@@ -486,20 +470,14 @@ created between cells of the same layer, then the name of \textit{Layer\_1} is r
 From the second line until the end of the file, the GPM is represented. The neighborhood of each object is represented 
 in two lines. The first contains:
 
-\begin{itemize}
-\item \textbf{ID\_Object\_N} is the unique  identifier of the N-th object;
-
-\item \textbf{Num\_Neighbors} is the number of neighbors of the N-th object;
-\end{itemize}
+1. Unique identifier of the N-th object;
+2. Number of neighbors of the N-th object;
 
 and the second contais the neighborhood of the object which ID is in the previous line, represented by the fields below, 
 following the structure presented in Table \ref{GPMFile}:
 
-\begin{itemize}
-\item \textbf{ID\_Neighbor\_M} is the M-th neighbor of the N-th object;
-
-\item \textbf{Attrib\_K\_Neigh\_M} is the value of the k-th attribute of the M-th neighbor;
-\end{itemize}
+1. M-th neighbor of the N-th object;
+2. Value of the k-th attribute of the M-th neighbor;
 
 <a name='gal'></a>
 ### gal
