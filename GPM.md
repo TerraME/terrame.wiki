@@ -64,8 +64,8 @@ The available strategies depends on the spatial representation of the data. They
 |From      | To Points | To Lines | To Polygons |
 |---|---|---|---|
 | **Points**    | <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> | <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> | <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> |
-| **Lines**     | <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> | <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> | <a href="#Euclidean">Distance</a>, <a href="#Length">Length</a>, <a href="#Network">Network</a> |
-| **Polygons**  |  <a href="#PWP">Contains</a>, <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> | <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> | <a href="#Area">Area</a>, <a href="#Border">Border</a>, <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> |
+| **Lines**     | <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> | <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> | <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> |
+| **Polygons**  |  <a href="#PWP">Contains</a>, <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> | <a href="#Euclidean">Distance</a>, <a href="#Length">Length</a>, <a href="#Network">Network</a> | <a href="#Area">Area</a>, <a href="#Border">Border</a>, <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> |
 
 <a name='Intersection'></a>
 ### Area
