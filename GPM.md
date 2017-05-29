@@ -172,31 +172,45 @@ map1 = Map{
     color = "YlOrRd",
     invert = true
 }
+```
 
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/distance_all_dist.png">
+</p>
+
+```lua
 map2 = Map{
     target = cells,
     select = "LOCALIDADE",
     value = {"Palhauzinho", "Santa Rosa", "Garrafao", "Mojui dos Campos"},
     color = "Set1"
 }
+```
 
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/distance_all_loc.png">
+</p>
+
+```lua
 gpm:fill{
     strategy = "all",
     attribute = "d"
 }
 
-for i = 0, 3 do
-    Map{
-        target = cells,
-        select = "d_"..i,
-        slices = 8,
-        min = 0,
-        max = 10000,
-        color = "YlOrRd",
-        invert = true
-    }
-end
+Map{
+    target = cells,
+    select = "d_0",
+    slices = 8,
+    min = 0,
+    max = 10000,
+    color = "YlOrRd",
+    invert = true
+}
 ```
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/distance_all_0.png">
+</p>
 
 ```lua
 gpm = GPM{
@@ -426,7 +440,14 @@ map1 = Map{
     max = 14000,
     color = "YlOrBr"
 }
+```
 
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/network_dist.png">
+</p>
+
+
+```lua
 map2 = Map{
     target = cells,
     select = "LOCALIDADE",
@@ -434,6 +455,10 @@ map2 = Map{
     color = "Set1"
 }
 ```
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/network_localidata.png">
+</p>
 
 Figure below shows the polygons drawn with the color of the closest point through the network.
 There is a current known limitation in the current version of GPM that does not work properly
