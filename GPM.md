@@ -292,8 +292,7 @@ map = Map{
 
 In this section, we present a function that computes neighborhoods between a layer of polygons and a layer
 of points based on spatial relation "contains". A cell is connected to the points located inside
-its area. The function \code{getNeighborsContainedPoints} generates the function that returns the neighbor
-points located inside the area of a given cell. The code below creates a 
+its area. The code below creates a 
 neighborhood between the layer "cells" and the layer "comunidades". 
 
 ```lua
@@ -453,7 +452,7 @@ the file name to be saved.
 <a name='gal'></a>
 ### gal
 
-The structure of the GAL file is presented in Table \ref{GALFile}. It does not store information about the attributes of
+The structure of GAL file does not store information about the attributes of
 the GPM, but only if two objects are neighbors. Furthermore, it does not support neighborhoods between objects 
 of different layers. The first line of the file, as well as in the GPM file, is the header, and the GPM starts in 
 the second line. In the header, we have the following fields:
@@ -513,7 +512,7 @@ The structure is presended below.
 |`...`	|	|	| |
 |`ID_Object_1`	|`ID_Neighbor_N`	|`Weight_Neighbor_N`	| |
 |`ID_Object_2`	|`ID_Neighbor_1`	|`Weight_Neighbor_1`	| |
-|...	|	|	| |
+|`...`	|	|	| |
 
 An example of a GWT file is shown below. It starts with zero, followed by the number of objects (111), file name and attribute name in the first line. The second lines indicates that the object zero is connected to itself and has weight 5501.95.
 
@@ -535,8 +534,7 @@ More informations about the GAL and GWT formats can be found at [GeoDa User's Gu
 <a name='gpm'></a>
 ### gpm
 
-The structure of the GPM file is presented in Table \ref{GPMFile}. The first line is the header, and the GPM starts in 
-the second line. In the header, we have the following fields:
+The structure of the GPM file contains a header in the first line, with the following fields:
 
 1. Number of attributes of the relations. In the GPM, each relation can have several 
 attributes.
@@ -558,9 +556,9 @@ The second line contais the neighborhood of the object which ID is in the previo
 The structure of a GPM file is summarized below.
 
 |`Num_attributes`	|`Layer_1`	|`Layer_2`	|`Attribute_1`	|`Attribute_2`	|`...`	|`Attribute_N`|
-|`ID_Object_1`	|`Num\_Neighbors`	|	|	|	|	|
-|`ID_Neighbor_1`	|`Attrib_1_Neigh_1`	|`Attrib_2_Neigh_1`	|`...`	|`Attrib_N_Neigh_1`	|`ID_Neighbor_2`	|`...`|
+|---|---|---|---|---|---|---|
+|`ID_Object_1`	|`Num_Neighbors`	|	|	|	|	|
+|`ID_Neighbor_1` |`Attrib_1_Neigh_1`	|`Attrib_2_Neigh_1`	|`...`	|`Attrib_N_Neigh_1`	|`ID_Neighbor_2`	|`...`|
 |`ID_Object_2`	|`...`	|	|	|	|	|
 |`...`	|	|	|	|	|	|
-
 
