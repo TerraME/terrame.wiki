@@ -8,7 +8,7 @@ _Pedro R. Andrade_
   * **<a href="#Intersection">Area</a>**
   * **<a href="#Euclidean">Distance</a>**
   * **<a href="#Length">Length</a>**
-  * **<a href="#PWP">Within</a>**
+  * **<a href="#PWP">Contains</a>**
   * **<a href="#LWP">Lines with polygons</a>**
   * **<a href="#Border">Border</a>**
 * **<a href="#Network">Network</a>**
@@ -61,14 +61,14 @@ import("gpm")
 
 The available strategies depends on the spatial representation of the data. They are summarized in the table below.
 
-|To      | From Points | From Lines | From Polygons |
+|From      | To Points | To Lines | To Polygons |
 |---|---|---|---|
 | **Points**    | <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> | <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> | <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> |
 | **Lines**     | <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> | <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> | <a href="#Euclidean">Distance</a>, <a href="#Length">Length</a>, <a href="#Network">Network</a> |
-| **Polygons**  | <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> | <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> | <a href="#Area">Area</a>, <a href="#Border">Border</a>, <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> |
+| **Polygons**  |  <a href="#PWP">Contains</a>, <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> | <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> | <a href="#Area">Area</a>, <a href="#Border">Border</a>, <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> |
 
 <a name='Intersection'></a>
-### Intersection area
+### Area
 The first example of GPM starts with a strategy that uses the intersection area to create relations
 between cells and polygons. Two spatial objects are connected if they have some intersection area.
 We can declare a `GPM` using `cells` as `origin`, `farms` as `destination`, and `area` as `strategy` to create relations based on the intersection area.
@@ -253,7 +253,7 @@ map3 = Map{
 ```
 
 <a name='Length'></a>
-### Line length
+### Length
 
 The strategy presented in this section computes neighborhoods based on the intersection between
 lines and cells. Each cell is connected with the line segments that intersects it by using `strategy` `"length"`. It gets a layer of cells and a layer of lines as arguments
@@ -287,7 +287,7 @@ map = Map{
 </p>
 
 <a name='PWP'></a>
-### Points within polygons
+### Contains
 
 In this section, we present a function that computes neighborhoods between a layer of polygons and a layer
 of points based on spatial relation "contains". A cell is connected to the points located inside
@@ -561,3 +561,14 @@ The structure of a GPM file is summarized below.
 |`ID_Object_2`	|`...`	|	|	|	|	|
 |`...`	|	|	|	|	|	|
 
+An example of a GPM file with one attribute is shown below.
+
+```
+111 farms_cells.shp communities.shp object_id_
+0 4
+0 5501.9562754449 1 6153.7686145953 2 10641.235146975 3 13929.451501441
+1 4
+0 7365.1627505185 1 8020.7951384333 2 9759.3030416018 3 12486.174413104
+10 4
+0 5012.8344428588 1 3069.7189628308 2 9426.2638737062 3 15346.631146027
+```
