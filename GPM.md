@@ -20,22 +20,27 @@ _Pedro R. Andrade_
 <a name='Intro'></a>
 ## Introduction
 
+Neighborhoods describe how spatial entities are connected. They summarize (possibly complex) 
+geospatial relations into a simple representation that makes the simulation faster.
 This tutorial describes how to create Generalized Proximity Matrixes (GPM) within TerraME.
 GPM is based on the idea that Euclidean spaces are not enough to describe the relations
-that take place within the geographical space. For more information on GPM, see
+that take place within the geographical space
+GPM is composed by a set of strategies that try to capture such spatial warp, computing 
+operations over sets of spatial data. 
+
+In the next sections, we will describe the basic structure of the implementation and present some examples of creating proximity matrixes. For more information about GPM, see
 _Aguiar et al. (2003); Modeling Spatial
 Relations by Generalized Proximity Matrices. Proceedings of V Brazilian Symposium in
 Geoinformatics (GeoInfo'03)_.
 
-GPM is composed by a set of strategies that try to capture such spatial warp, computing 
-operations over sets of spatial data. In the next sections, we will describe the basic structure of the implementation and present some examples of creating proximity matrixes. 
-Before starting, we will read some spatial data available within `gpm` package (documentation available [here](http://www.terrame.org/packages/doc/gpm/doc/files/data.html)):
+
+Before starting, we need to use some spatial data available within `gpm` package (documentation available [here](http://www.terrame.org/packages/doc/gpm/doc/files/data.html)):
 * a set of lines, representing `roads`;
 * a set of points, representing the center of `communities`;
 * a set of polygons, representing `farms`.
 * a set of `cells`, create from the farms using script `cells.lua` available in the data directory of `gpm` package.
 
-All them must use `geometry = true` to load their geometries.
+Note that all them are declared using `geometry = true` to load their geometries.
 
 ```lua
 roads       = CellularSpace{file = filePath("roads.shp", "gpm"),       geometry = true}
@@ -50,7 +55,7 @@ Figure below shows them.
 <a name='Basic'></a>
 ## Basic Strategies
 
-This section presents the strategies that use euclidean spaces to create GPM. All the code below uses `gpm` package, that can be loaded using:
+This section presents the strategies that use Euclidean spaces to create GPM. All the code below uses `gpm` package, that can be loaded using:
 
 ```lua
 import("gpm")
@@ -64,12 +69,11 @@ The available strategies depends on the spatial representation of the data. They
 | **Lines**     | <a href="#Euclidean">Euclidean Distance</a> | <a href="#Euclidean">Euclidean Distance</a> | <a href="#Euclidean">Euclidean Distance</a> |
 | **Polygons**  | <a href="#Euclidean">Euclidean Distance</a> | <a href="#Euclidean">Euclidean Distance</a> | <a href="#Area">Intersection Area</a>, <a href="#Euclidean">Euclidean Distance</a> |
 
-
 <a name='Intersection'></a>
 ### Intersection area
 The first example of GPM starts with a strategy that uses the intersection area to create relations
-between cells and polygons. A cell is connected to the polygon that has
-the largest intersection area. We can create a `GPM` using `cells` as `origin`, `farms` as `destination`, and `area` as `strategy` to create relations based on the intersection area.
+between cells and polygons. Two spatial objects are connected if they have some intersection area.
+We can declare a `GPM` using `cells` as `origin`, `farms` as `destination`, and `area` as `strategy` to create relations based on the intersection area.
 
 ```lua
 gpm = GPM{
