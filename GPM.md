@@ -13,9 +13,9 @@ _Pedro R. Andrade_
   * **<a href="#Border">Border</a>**
 * **<a href="#Network">Network</a>**
 * **<a href="#save">Neighborhood Files</a>**
-  * **<a href="#gpm">gpm</a>**
   * **<a href="#gal">gal</a>**
   * **<a href="#gwt">gwt</a>**
+  * **<a href="#gpm">gpm</a>**
 
 <a name='Intro'></a>
 ## Introduction
@@ -47,7 +47,6 @@ roads       = CellularSpace{file = filePath("roads.shp", "gpm"),       geometry 
 communities = CellularSpace{file = filePath("communities.shp", "gpm"), geometry = true}
 farms       = CellularSpace{file = filePath("farms.shp", "gpm"),       geometry = true}
 cells       = CellularSpace{file = filePath("cells.shp", "gpm"),       geometry = true}
-
 ```
 
 Figure below shows them.
@@ -448,40 +447,8 @@ of a line segment.
 
 ALSO LOAD THE FILE USING LOADNEIGHBORHOOD
 
-Once we have created the GPM through one of the strategies presented above, we can save it in a file, which can be a GPM file (".gpm"),
-a GAL file (".gal" or ".GAL") or a GWT file (".gal" or ".GWT"), through the function `save()`. The only argument of this function is
+Once we have created the GPM through one of the strategies presented above, we can save it in a file, which can be a GAL file (`".gal"` or `".GAL"`), a GWT file (`".gal"` or `".GWT"`), of a GPM file (`".gpm"`) through the function `save()`. The only argument of this function is
 the file name to be saved.
-
-<a name='gpm'></a>
-### gpm
-
-The structure of the GPM file is presented in Table \ref{GPMFile}. The first line is the header, and the GPM starts in 
-the second line. In the header, we have the following fields:
-
-\begin{itemize}
-\item \textbf{Num\_attributes} is the number of attributes of the relations. In the GPM, each relation can have several 
-attributes, which represent its properties.
-
-\item \textbf{Layer\_1} is the name of the layer for which the GPM was created. 
-
-\item \textbf{Layer\_2} is the name of the layer where the objects of \textit{Layer\_1} has neighbors. If the GPM was
-created between cells of the same layer, then the name of \textit{Layer\_1} is repeated in this field, i. e., 
-\textit{Layer\_2} = \textit{Layer\_1}.
-
-\item \textbf{Attribute\_1, ..., Attribute\_N} are the names of the GPM attributes. 
-\end{itemize}
-
-From the second line until the end of the file, the GPM is represented. The neighborhood of each object is represented 
-in two lines. The first contains:
-
-1. Unique identifier of the N-th object;
-2. Number of neighbors of the N-th object;
-
-and the second contais the neighborhood of the object which ID is in the previous line, represented by the fields below, 
-following the structure presented in Table \ref{GPMFile}:
-
-1. M-th neighbor of the N-th object;
-2. Value of the k-th attribute of the M-th neighbor;
 
 <a name='gal'></a>
 ### gal
@@ -503,8 +470,16 @@ in two lines. The first contains:
 1. Unique identifier of the N-th object;
 2. Number of neighbors of the N-th object.
 
-and the second line contains the unique identifier of the neighbors\\ 
-(ID\_Neighbor\_M) of the N-th object.
+and the second line contains the unique identifier of the neighbors
+(`ID_Neighbor_M`) of the N-th object.
+
+|`0`	|`Num_elements`	|`Layer`	|`Key_Variable`	|
+|---|---|---|---|
+|`ID_Object_1`	|`Num_Neighbors`	|	   | |
+|`ID_Neighbor_1`	|`ID_Neighbor_2`	|`...`	|`ID_Neighbor_N` |
+|`...`	|	|	| |
+
+A small example of a GAL file is shown below.
 
 ```
 0 111 farms_cells.shp object_id_
@@ -521,14 +496,24 @@ and the second line contains the unique identifier of the neighbors\\
 <a name='gwt'></a>
 ### gwt
 
-The structure of the GWT file is presented in Table \ref{GWTFile}. It can store one of the attributes of the GPM, 
-whose name is passed as parameter to the \code{saveGPM()} function. This format, even as the GAL file, does not 
+GWT format also does not 
 support neighborhood objects of different layers. The header of the GWT format is the same of GAL. 
 From the second line until the end of file, it stores one connection by line using the following fields:
 
 1. Unique identifier of the object N-th object;
 2. M-th neighbor of the N-th object;
 3. Weight (attribute value) of the relation between the N-th object and the M-th neighbor.
+
+The structure is presended below. 
+
+|`0`	|`Num_elements`	|`Layer`	|`Key_Variable` |
+|---|---|---|---|
+|`ID_Object_1`	|`ID_Neighbor_1`	|`Weight_Neighbor_1`	| |
+|`ID_Object_1`	|`ID_Neighbor_2`	|`Weight_Neighbor_2`	| |
+|`...`	|	|	| |
+|`ID_Object_1`	|`ID_Neighbor_N`	|`Weight_Neighbor_N`	| |
+|`ID_Object_2`	|`ID_Neighbor_1`	|`Weight_Neighbor_1`	| |
+|...	|	|	| |
 
 An example of a GWT file is shown below. It starts with zero, followed by the number of objects (111), file name and attribute name in the first line. The second lines indicates that the object zero is connected to itself and has weight 5501.95.
 
@@ -545,69 +530,37 @@ An example of a GWT file is shown below. It starts with zero, followed by the nu
 10 0 5012.8344428588
 ```
 
-More informations about the GAL and GWT formats can be found at \href{www.unc.edu/~emch/gisph/geoda093.pdf}{GeoDa User's Guide} or \href{http://www.biomedware.com/files/documentation/spacestat/data/export/Spatial_Weights_Files.htm}{SpaceStat documentation}.
+More informations about the GAL and GWT formats can be found at [GeoDa User's Guide](www.unc.edu/~emch/gisph/geoda093.pdf) or [SpaceStat documentation](http://www.biomedware.com/files/documentation/spacestat/data/export/Spatial_Weights_Files.htm).
+
+<a name='gpm'></a>
+### gpm
+
+The structure of the GPM file is presented in Table \ref{GPMFile}. The first line is the header, and the GPM starts in 
+the second line. In the header, we have the following fields:
+
+1. Number of attributes of the relations. In the GPM, each relation can have several 
+attributes.
+2. Name of the first layer for which the GPM was created. If the data was loaded directly from a shapefile, it will be the name of the file.
+3. Name of the second layer. Connections are established from the first layer to the second one. If the GPM was
+created from a single layer, then the name of the first layer will be repeated in this field.
+4. Names of the GPM attributes. 
+
+The second line until the end of the file describe the connections. The neighborhood of each object uses two lines. The first one contains:
+
+1. Unique identifier of the N-th object;
+2. Number of neighbors of the N-th object.
+
+The second line contais the neighborhood of the object which ID is in the previous line, represented by the fields below.
+
+1. M-th neighbor of the N-th object;
+2. Value of the k-th attribute of the M-th neighbor.
+
+The structure of a GPM file is summarized below.
+
+|`Num_attributes`	|`Layer_1`	|`Layer_2`	|`Attribute_1`	|`Attribute_2`	|`...`	|`Attribute_N`|
+|`ID_Object_1`	|`Num\_Neighbors`	|	|	|	|	|
+|`ID_Neighbor_1`	|`Attrib_1_Neigh_1`	|`Attrib_2_Neigh_1`	|`...`	|`Attrib_N_Neigh_1`	|`ID_Neighbor_2`	|`...`|
+|`ID_Object_2`	|`...`	|	|	|	|	|
+|`...`	|	|	|	|	|	|
 
 
-\begin{landscape}
-
-\begin{table}
-\begin{center}
-\begin{tabular}{|c|c|c|c|c|c|c|}
-\hline
-Num\_attributes	&Layer\_1	&Layer\_2	&Attribute\_1	&Attribute\_2	&...	&Attribute\_N\\
-\hline
-ID\_Object\_1	&Num\_Neighbors	&	&	&	&	&	\\
-\hline
-ID\_Neighbor\_1	&Attrib\_1\_Neigh\_1	&Attrib\_2\_Neigh\_1	&...	&Attrib\_N\_Neigh\_1	&ID\_Neighbor\_2	&...	\\
-\hline
-ID\_Object\_2	&...	&	&	&	&	&	\\
-\hline
-...	&	&	&	&	&	&	\\
-\hline
-\end{tabular}
-\caption{Structure of the GPM format}
-\label{GPMFile}
-\end{center}
-\end{table}
-
-\begin{table}
-\begin{center}
-\begin{tabular}{|c|c|c|c|}
-\hline
-0	&Num\_elements	&Layer	&Key\_Variable	\\
-\hline
-ID\_Object\_1	&Num\_Neighbors	&	   &	\\
-\hline
-ID\_Neighbor\_1	&ID\_Neighbor\_2	&...	&ID\_Neighbor\_N\\
-\hline
-...	&	&	&	\\
-\hline
-\end{tabular}
-\caption{Structure of the GAL format}
-\label{GALFile}
-\end{center}
-\end{table}
-
-\begin{table}
-\begin{center}
-\begin{tabular}{|c|c|c|c|}
-\hline
-0	&Num\_elements	&Layer	&Key\_Variable\\
-\hline
-ID\_Object\_1	&ID\_Neighbor\_1	&Weight\_Neighbor\_1	&	\\
-\hline
-ID\_Object\_1	&ID\_Neighbor\_2	&Weight\_Neighbor\_2	&	\\
-\hline
-...	&	&	&	\\
-\hline
-ID\_Object\_1	&ID\_Neighbor\_N	&Weight\_Neighbor\_N	&	\\
-\hline
-ID\_Object\_2	&ID\_Neighbor\_1	&Weight\_Neighbor\_1	&	\\
-\hline
-...	&	&	&	\\
-\hline
-\end{tabular}
-\caption{Structure of the GWT format}
-\label{GWTFile}
-\end{center}
-\end{table}
