@@ -5,10 +5,10 @@ _Pedro R. Andrade_
 
 * **<a href="#Intro">Introduction</a>**
 * **<a href="#Basic">Basic Strategies</a>**
-  * **<a href="#Intersection">Intersection area</a>**
-  * **<a href="#Euclidean">Euclidean distance</a>**
-  * **<a href="#Length">Line length</a>**
-  * **<a href="#PWP">Points within polygons</a>**
+  * **<a href="#Intersection">Area</a>**
+  * **<a href="#Euclidean">Distance</a>**
+  * **<a href="#Length">Length</a>**
+  * **<a href="#PWP">Within</a>**
   * **<a href="#LWP">Lines with polygons</a>**
   * **<a href="#Border">Border</a>**
 * **<a href="#Network">Network</a>**
@@ -32,7 +32,6 @@ In the next sections, we will describe the basic structure of the implementation
 _Aguiar et al. (2003); Modeling Spatial
 Relations by Generalized Proximity Matrices. Proceedings of V Brazilian Symposium in
 Geoinformatics (GeoInfo'03)_.
-
 
 Before starting, we need to use some spatial data available within `gpm` package (documentation available [here](http://www.terrame.org/packages/doc/gpm/doc/files/data.html)):
 * a set of lines, representing `roads`;
@@ -62,11 +61,11 @@ import("gpm")
 
 The available strategies depends on the spatial representation of the data. They are summarized in the table below.
 
-|From \ To      | Points | Lines | Polygons |
+|To      | From Points | From Lines | From Polygons |
 |---|---|---|---|
-| **Points**    | <a href="#Euclidean">Euclidean Distance</a> | <a href="#Euclidean">Euclidean Distance</a> | <a href="#Euclidean">Euclidean Distance</a> |
-| **Lines**     | <a href="#Euclidean">Euclidean Distance</a> | <a href="#Euclidean">Euclidean Distance</a> | <a href="#Euclidean">Euclidean Distance</a> |
-| **Polygons**  | <a href="#Euclidean">Euclidean Distance</a> | <a href="#Euclidean">Euclidean Distance</a> | <a href="#Area">Intersection Area</a>, <a href="#Euclidean">Euclidean Distance</a> |
+| **Points**    | <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> | <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> | <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> |
+| **Lines**     | <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> | <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> | <a href="#Euclidean">Distance</a>, <a href="#Length">Length</a>, <a href="#Network">Network</a> |
+| **Polygons**  | <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> | <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> | <a href="#Area">Area</a>, <a href="#Border">Border</a>, <a href="#Euclidean">Distance</a>, <a href="#Network">Network</a> |
 
 <a name='Intersection'></a>
 ### Intersection area
@@ -145,7 +144,7 @@ map = Map{
 </p>
 
 <a name='Euclidean'></a>
-### Euclidean distance
+### Distance
 
 The second strategy uses the centroids to create relations between points
 that are closer than 4000m. To accomplish that, we use strategy "distance".
