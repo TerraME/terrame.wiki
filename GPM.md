@@ -84,12 +84,10 @@ gpm = GPM{
 }
 ```
 
-This GPM can be saved as a `.gal` file by using `save()`, presented 
-in more details in <a href="save">last</a> section.
-
-```lua
-gpm:save("cell-neighborhood.gpm")
-```
+While `gpm` is being created, TerraME shows messages on the screen indicating which object is being processed.
+To avoid such messages, it is possible to set argument `progress = false`.
+The GPM stored in object `gpm` can then be saved as a `.gal` file by using `save()`, presented 
+in more details in <a href="#save">last</a> section.
 
 `GPM` can also be used to create new attributes for the `CellularSpace` using `fill()`. For example, if we want to count how many polygons cover each cell, we can use `strategy = "count"`. In this case, we will also use an optional argument `max = 5` to indicate that, if a given cell has more than five neighbors, it will use five as the output value.
 
@@ -105,7 +103,7 @@ This function creates an attribute named `quantity`in the `origin` of the `gpm` 
 We can then create a `Map` to visualize the output.
 
 ```lua
-map = Map{
+Map{
     target = cells,
     select = "quantity",
     min = 0,
@@ -144,7 +142,7 @@ forEachCell(gpm.origin, function(cell)
     cell.farm = tonumber(cell.farm) % 9
 end)
 
-map = Map{
+Map{
     target = gpm.origin,
     select = "farm",
     min = 0,
@@ -187,7 +185,7 @@ gpm:fill{
     copy = "LOCALIDADE"
 }
 
-map1 = Map{
+Map{
     target = cells,
     select = "dist",
     slices = 8,
@@ -208,7 +206,7 @@ It is also possible to visualize the closest community using the copied attribut
 `"LOCALIDADE"`.
 
 ```lua
-map2 = Map{
+Map{
     target = cells,
     select = "LOCALIDADE",
     value = {"Palhauzinho", "Santa Rosa", "Garrafao", "Mojui dos Campos"},
@@ -220,14 +218,21 @@ map2 = Map{
 <img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/distance_all_loc.png">
 </p>
 
-As we created an attribute using all
+As we created an attribute using all destinations, it is possible to create one attribute
+per destination in the `origin`, using the distances as values. For example, the code below
+creates four attributes, `"d_0"`,`"d_1"`, `"d_2"`, and `"d_3"`, with the distance
+to the respective points.
 
 ```lua
 gpm:fill{
     strategy = "all",
     attribute = "d"
 }
+```
 
+The code and image below shows the values of attribute `"d_0"` using eight slices.
+
+```lua
 Map{
     target = cells,
     select = "d_0",
@@ -243,7 +248,7 @@ Map{
 <img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/distance_all_0.png">
 </p>
 
-It is also possible to compute relations given a maximum distance. The code below 
+Another option to compute distance relations is to use a threshold with a given a maximum distance. The code below 
 creates relations only when the distance is at most 4000m.
 
 ```lua
@@ -252,28 +257,18 @@ gpm = GPM{
     destination = communities,
     distance = 4000
 }
+```
 
+Note that now cells can have different quantities of neighbors.
+The code below creates an attribute counting how many neighbors each cell has.
+
+```lua
 gpm:fill{
     strategy = "count",
     attribute = "quantity"
 }
 
-gpm:fill{
-    strategy = "minimum",
-    attribute = "dist",
-    dummy = 7000,
-    copy = "LOCALIDADE"
-}
-
--- as there is a limit of 4000m, those cells that are far
--- from this distance will not have attribute LOCALIDADE
-forEachCell(cells, function(cell)
-    if not cell.LOCALIDADE then
-        cell.LOCALIDADE = "<none>"
-    end
-end)
-
-map1 = Map{
+Map{
     target = cells,
     select = "quantity",
     min = 0,
@@ -281,24 +276,49 @@ map1 = Map{
     slices = 6,
     color = "RdPu"
 }
+```
 
-map2 = Map{
-    target = cells,
-    select = "dist",
-    slices = 8,
-    min = 0,
-    max = 7000,
-    color = "YlOrRd",
-    invert = true
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/distance_limit_quant.png">
+</p>
+
+To plot the nearest neighbor, it is necessary to compute the closest neighbor first.
+The code below creates attribute `"dist"`, copying attribute `"LOCALIDADE"` and
+using value 7000 in those cells that do not have any nearest neighbor (those that
+are far from 4000m from the closest community).
+
+```lua
+gpm:fill{
+    strategy = "minimum",
+    attribute = "dist",
+    dummy = 7000,
+    copy = "LOCALIDADE"
 }
+```
 
-map3 = Map{
+As this operation can create some nil values, those cells that do not have attribute LOCALIDADE
+need to be filled with some value. The code below fills them with a value called `"<none>"`,
+and draws a Map using `"LOCALIDADE"`. Note that the cells in the left and in the right limits
+have this value.
+
+```lua
+forEachCell(cells, function(cell)
+    if not cell.LOCALIDADE then
+        cell.LOCALIDADE = "<none>"
+    end
+end)
+
+Map{
     target = cells,
     select = "LOCALIDADE",
     value = {"Palhauzinho", "Santa Rosa", "Garrafao", "Mojui dos Campos", "<none>"},
     color = "Set1"
 }
 ```
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/distance_limit_loc.png">
+</p>
 
 <a name='Length'></a>
 ### Length
@@ -325,7 +345,7 @@ gpm:fill{
     max = 1
 }
 
-map = Map{
+Map{
     target = cells,
     select = "quantity",
     value = {0, 1},
@@ -352,19 +372,26 @@ gpm = GPM{
     strategy = "contains",
     destination = communities
 }
+```
 
+It then creates an attribute `"quantity"` that counts the number of points within each polygon and
+draws this attribute within a map.
+
+```lua
 gpm:fill{
     strategy = "count",
     attribute = "quantity"
 }
 
-map = Map{
+Map{
     target = cells,
     select = "quantity",
     value = {0, 1},
     color = {"lightGray", "blue"}
 }
 ```
+
+The output is shown in the figure below.
 
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/contains.png">
@@ -373,14 +400,16 @@ map = Map{
 <a name='Border'></a>
 ### Border
 
+The strategy `"border"` computes relations between polygons based on their common border. The example below
+uses a set of five polygons stored in file `"partofbrazil.shp"`, within `gpm` package, represented by object `states`.
+It creates a `GPM` from `states` to themselves by omitting the `destination`.
+
 ```lua
 local states = CellularSpace{
     file = filePath("partofbrazil.shp", "gpm"),
     geometry = true
 }
-```
 
-```lua
 local gpm = GPM{
     origin = states,
     strategy = "border",
@@ -388,7 +417,11 @@ local gpm = GPM{
 }
 ```
 
-This example uses the neighborhood relations directly.
+This example manipulates the relations stored within `gpm` directly.
+This object has an attribute `neighbor`, a table whose indexes are
+unique identifiers from the `origin`, and whose value are named tables
+mapping the neighbors (indexes) to the weight (values). Code below
+shows how to retrieve such values from a `GPM`.
 
 ```lua
 forEachOrderedElement(gpm.neighbor, function(idx, neigh)
@@ -400,7 +433,9 @@ forEachOrderedElement(gpm.neighbor, function(idx, neigh)
 end)
 ```
 
-This script will produce the following output:
+This script will produce the following output, showing some Brazilian states
+and their neighbors. The value between parenthesis indicates the percentage
+of the origin's border shared with the given destination.
 
 ```
 MINAS GERAIS
@@ -425,17 +460,27 @@ ESPIRITO SANTO
 <a name='Network'></a>
 ## Network
 
-The last strategy presented in this vignette 
-computes neighborhoods based on the distance through a given network represented
-by a set of lines. The original data has to be very well represented, with the starting and ending
-points of two lines being connected to one another when they share the same position in space.
+In human-environment models, usually Euclidean spaces are not enough to describe the relations
+that take place in the geographic space. 
+Networks can then be used to better compute such relations.
+
+
+1. The original data has to be very well represented, with the starting and ending
+points of two lines being connected to one another only when they share the same position in space.
+2. A given path from an origin to a destination enters in the `Network` only once. Because of this,
+the `Network` must be fully connected.
+
 In this type of network, it is possible to enter and leave the roads in any position.
-The type Network is used to generate the network. It takes as arguments
+
+The type `Network` is used to generate the network. It takes as arguments
 the destination (reference) points, the lines that will be used to represent the network, and a function that
-computes the distance on the network given the length of the lines and their id. The code below creates a network
+computes the distance on the network given the length of the lines and their id. The code below creates a `Network`
 that reduces the distance within the network by one fifth of the Euclidean distance for paved roads and
-by half on the others. The attribute "paved" of the table connected to the layer of lines indicates
+by half on the others. The attribute `"STATUS"` of the table connected to the layer of lines indicates
 whether the road is paved or not.
+
+When we use Networks, the created attributes are not distances (unless the weight and outside functions return the distance
+itself). Usually it has a meaning of _cost_.
 
 ```lua
 network = Network{
@@ -452,9 +497,11 @@ network = Network{
 }
 ```
 
+A `GPM` can then be created using the `Network` as `destination`.
+
 ```lua
 gpm = GPM{
-    network = network,
+    destination = network,
     origin = cells
 }
 
@@ -464,7 +511,7 @@ gpm:fill{
     copy = "LOCALIDADE"
 }
 
-map1 = Map{
+Map{
     target = cells,
     select = "dist",
     slices = 10,
@@ -480,7 +527,7 @@ map1 = Map{
 
 
 ```lua
-map2 = Map{
+Map{
     target = cells,
     select = "LOCALIDADE",
     value = {"Palhauzinho", "Santa Rosa", "Garrafao", "Mojui dos Campos"},
@@ -488,14 +535,11 @@ map2 = Map{
 }
 ```
 
+Figure below shows the polygons drawn with the color of the closest point through the network.
+
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/network_localidata.png">
 </p>
-
-Figure below shows the polygons drawn with the color of the closest point through the network.
-There is a current known limitation in the current version of GPM that does not work properly
-when the entry point on the network for a given point is the start or end
-of a line segment.
 
 <a name='save'></a>
 ## Neighborhood files
@@ -508,7 +552,7 @@ the file name to be saved.
 <a name='gal'></a>
 ### gal
 
-The structure of GAL file does not store information about the attributes of
+The structure of GAL files does not store information about the attributes of
 the GPM, but only if two objects are neighbors. Furthermore, it does not support neighborhoods between objects 
 of different layers. The first line of the file, as well as in the GPM file, is the header, and the GPM starts in 
 the second line. In the header, we have the following fields:
