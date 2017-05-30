@@ -9,7 +9,6 @@ _Pedro R. Andrade_
   * **<a href="#Euclidean">Distance</a>**
   * **<a href="#Length">Length</a>**
   * **<a href="#PWP">Contains</a>**
-  * **<a href="#LWP">Lines with polygons</a>**
   * **<a href="#Border">Border</a>**
 * **<a href="#Network">Network</a>**
 * **<a href="#save">Neighborhood Files</a>**
@@ -33,11 +32,11 @@ _Aguiar et al. (2003); Modeling Spatial
 Relations by Generalized Proximity Matrices. Proceedings of V Brazilian Symposium in
 Geoinformatics (GeoInfo'03)_.
 
-Before starting, we need to use some spatial data available within `gpm` package (documentation available [here](http://www.terrame.org/packages/doc/gpm/doc/files/data.html)):
+In this tutorial, we use some spatial data available within `gpm` package (documentation available [here](http://www.terrame.org/packages/doc/gpm/doc/files/data.html)):
 * a set of lines, representing `roads`;
 * a set of points, representing the center of `communities`;
 * a set of polygons, representing `farms`.
-* a set of `cells`, create from the farms using script `cells.lua` available in the data directory of `gpm` package.
+* a set of `cells` (created from `farms` using script `cells.lua` within the package itself).
 
 Note that all them are declared using `geometry = true` to load their geometries.
 
@@ -50,6 +49,10 @@ cells       = CellularSpace{file = filePath("cells.shp", "gpm"),       geometry 
 
 Figure below shows them.
 
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/data.png">
+</p>
+
 <a name='Basic'></a>
 ## Basic Strategies
 
@@ -59,7 +62,7 @@ This section presents the strategies that use Euclidean spaces to create GPM. Al
 import("gpm")
 ```
 
-The available strategies depends on the spatial representation of the data. They are summarized in the table below.
+Neighborhoods can be built from any vectorial data. Different strategies are available according to the spatial representation of the origin and destination to be connected. They are summarized in the table below.
 
 |From      | To Points | To Lines | To Polygons |
 |---|---|---|---|
@@ -70,7 +73,7 @@ The available strategies depends on the spatial representation of the data. They
 <a name='Intersection'></a>
 ### Area
 The first example of GPM starts with a strategy that uses the intersection area to create relations
-between cells and polygons. Two spatial objects are connected if they have some intersection area.
+between polygons. Two spatial objects are connected if they have some intersection area.
 We can declare a `GPM` using `cells` as `origin`, `farms` as `destination`, and `area` as `strategy` to create relations based on the intersection area.
 
 ```lua
@@ -82,7 +85,7 @@ gpm = GPM{
 ```
 
 This GPM can be saved as a `.gal` file by using `save()`, presented 
-in more details in <a href="save">last</a> section. This neighborhood can then be loaded into a simulation using `CellularSpace:loadNeighborhood()`.
+in more details in <a href="save">last</a> section.
 
 ```lua
 gpm:save("cell-neighborhood.gpm")
@@ -98,11 +101,12 @@ gpm:fill{
 }
 ```
 
+This function creates an attribute named `quantity`in the `origin` of the `gpm` (i.e., `cells`).
 We can then create a `Map` to visualize the output.
 
 ```lua
 map = Map{
-    target = gpm.origin,
+    target = cells,
     select = "quantity",
     min = 0,
     max = 5,
@@ -111,9 +115,18 @@ map = Map{
 }
 ```
 
+The output is shown below. Note that this attibute was not yet saved into a file. To do so, it is necessary to call
+[CellularSpace:save()](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#save) explicitly.
+
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/area-quantity.png">
 </p>
+
+
+Some `fill` strategies have the option to copy attributes from the destination to the origin. For example, if we
+want to create an attribute with the `maximum` intersection area, as it is related to a single destination, we can
+copy an attribute of this destination to the origin. The code below uses this strategy and copies the attribute
+`"id"` from the destination to the origin. This attribute will be called `"farm"` in the origin.
 
 ```lua
 gpm:fill{
@@ -123,8 +136,10 @@ gpm:fill{
 }
 ```
 
+To paint them with different colors, we use the rest of division of the id by 9. In the code below, we replace
+the value of `farms` with this content and then create a `Map` with nine colors to visualize the output.
+
 ```lua
--- to paint them with different colores, we use the rest of division by 9
 forEachCell(gpm.origin, function(cell)
     cell.farm = tonumber(cell.farm) % 9
 end)
@@ -139,6 +154,10 @@ map = Map{
 }
 ```
 
+The output is shown below. Note that it is possible to recognize the largest farms in this figure.
+If it is necessary to better represent the relations to smaller farms, it is necessary to use cells
+with a smaller resolution.
+
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/area-farm.png">
 </p>
@@ -146,17 +165,22 @@ map = Map{
 <a name='Euclidean'></a>
 ### Distance
 
-The second strategy uses the centroids to create relations between points
-that are closer than 4000m. To accomplish that, we use strategy "distance".
+The strategy `"distance"`, as default, computes the Euclidean distance between each pair of object to
+create relations. It can be used with any geometry because it uses the centroids of the objects.
+The example below creates relations between `cells` and `communities` based on their distances.
 
 ```lua
-
 gpm = GPM{
     origin = cells,
     destination = communities,
     strategy = "distance"
 }
+```
 
+An attribute can then be created using the community closest to each cell using the code below.
+This funcion also copies the attribute `"LOCALIDADE"` of the closest community to the `cells`.
+
+```lua
 gpm:fill{
     strategy = "minimum",
     attribute = "dist",
@@ -174,9 +198,14 @@ map1 = Map{
 }
 ```
 
+The output is shown below.
+
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/distance_all_dist.png">
 </p>
+
+It is also possible to visualize the closest community using the copied attribute
+`"LOCALIDADE"`.
 
 ```lua
 map2 = Map{
@@ -190,6 +219,8 @@ map2 = Map{
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/distance_all_loc.png">
 </p>
+
+As we created an attribute using all
 
 ```lua
 gpm:fill{
@@ -211,6 +242,9 @@ Map{
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/distance_all_0.png">
 </p>
+
+It is also possible to compute relations given a maximum distance. The code below 
+creates relations only when the distance is at most 4000m.
 
 ```lua
 gpm = GPM{
@@ -270,9 +304,8 @@ map3 = Map{
 ### Length
 
 The strategy presented in this section computes neighborhoods based on the intersection between
-lines and cells. Each cell is connected with the line segments that intersects it by using `strategy` `"length"`. It gets a layer of cells and a layer of lines as arguments
-and returns a function used to effectively create the GPM. The code below creates
-a neighborhood between layer "cells" and layer "rodovias". 
+lines and cells. Each cell is connected with the line segments that intersects it by using `strategy` `"length"`. The code below creates
+a neighborhood between "cells" and "rodovias". 
 
 ```lua
 gpm = GPM{
@@ -280,7 +313,12 @@ gpm = GPM{
     strategy = "length",
     destination = roads
 }
+```
 
+To visualize the output, the code below counts the number of neighbors, using a maximum of one (any cell with more than
+one neighbor will have one as attribute value).
+
+```lua
 gpm:fill{
     strategy = "count",
     attribute = "quantity",
@@ -331,12 +369,6 @@ map = Map{
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/contains.png">
 </p>
-
-<a name='LWP'></a>
-### Connecting lines with polygons
-
-In this section, we present an strategy to compute neighborhoods between a layer of lines and a layer of 
-polygons, in which each line has as neighbors the polygons intersected by it. The code below creates a neighborhood between the layer "rodovias" and the layer "lotes".
 
 <a name='Border'></a>
 ### Border
@@ -468,7 +500,7 @@ of a line segment.
 <a name='save'></a>
 ## Neighborhood files
 
-ALSO LOAD THE FILE USING LOADNEIGHBORHOOD
+This neighborhood can then be loaded into a simulation using `CellularSpace:loadNeighborhood()`.
 
 Once we have created the GPM through one of the strategies presented above, we can save it in a file, which can be a GAL file (`".gal"` or `".GAL"`), a GWT file (`".gal"` or `".GWT"`), of a GPM file (`".gpm"`) through the function `save()`. The only argument of this function is
 the file name to be saved.
