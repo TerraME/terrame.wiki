@@ -17,6 +17,7 @@ _Pedro R. Andrade_
   * **<a href="#gal">gal</a>**
   * **<a href="#gwt">gwt</a>**
   * **<a href="#gpm">gpm</a>**
+* **<a href="#References">References</a>**
 
 <a name='Intro'></a>
 ## Introduction
@@ -29,10 +30,7 @@ that take place within the geographical space
 GPM is composed by a set of strategies that try to capture such spatial warp, computing 
 operations over sets of spatial data. 
 
-In the next sections, we will describe the basic structure of the implementation and present some examples of creating proximity matrixes. For more information about GPM, see
-_Aguiar et al. (2003); Modeling Spatial
-Relations by Generalized Proximity Matrices. Proceedings of V Brazilian Symposium in
-Geoinformatics (GeoInfo'03)_.
+In the next sections, we will describe the basic structure of the implementation and present some examples of creating proximity matrixes. For more information about GPM, see Aguiar et al. (2003).
 
 In this tutorial, we use some spatial data available within `gpm` package (documentation available [here](http://www.terrame.org/packages/doc/gpm/doc/files/data.html)):
 * a set of lines, representing `roads`;
@@ -549,50 +547,46 @@ Nighborhoods created from geospatial data usually takes a considerable time to b
 As it is normally considered as an exogenous property of the model and will not change
 along a simulation, it is usually recommended to save them into files to be loaded in
 the beginning of the simulation.
-Once we have created the GPM through one of the strategies presented above, we can save it in a file, which can be a gal file (`".gal"), a gwt file (`".gwt"`), of a gpm file (`".gpm"`) through the function `save()`. The only argument of this function is
-the file name to be saved.
+Once we have created a GPM through one of the strategies presented above, we can save it in 
+a file, which can be a gal file (`".gal"`), a gwt file (`".gwt"`), of a gpm file (`".gpm"`)
+through the function `save()`. The only argument of this function is the file name to be saved.
 
 ```lua
-save("myfile.gal")
+gpm:save("myfile.gal")
 ```
 
 This neighborhood can then be loaded into a simulation using `CellularSpace:loadNeighborhood()`.
 
 ```lua
-cs:loadNeighborhood("myfile.gal")
+cs:loadNeighborhood{file = "myfile.gal"}
 ```
 
-The three available file extensions are described as follows.
+The three available file extensions are summarized below and described as follows.
 
-|Property|gal|gwt|gpm|
+|  |gal|gwt|gpm|
 |---|---|---|---|
 |Number of attributes| Zero | One | Zero or more |
 |How many layers does it connect? | One | One | One or two |
-
+|Author | Anselin (2005) | Anselin (2005) | TerraME team |
 
 <a name='gal'></a>
 ### gal
 
-The structure of GAL files does not store information about the attributes of
-the GPM, but only if two objects are neighbors. Furthermore, it does not support neighborhoods between objects 
-of different layers. The first line of the file, as well as in the GPM file, is the header, and the GPM starts in 
-the second line. In the header, we have the following fields:
+GAL files store connections between objects, without using weight.
+These objects must belong to the same dataset, which means that a `GPM` must
+be created with `origin` being equals to `destination`.
+The first line of the file contains a header with the following fields:
 
-1. The character "0" indicating that it is a neighborhood file.
+1. Character "0" indicating that it is a neighborhood file.
 2. Number of objects in the data;
 3. Name of the layer (or file) over which GPM was created;
-4. Name of the object attribute used as unique identifier for the objects. The default value is 
-`object_id_`.
+4. Name of the object attribute used as unique identifier for the objects.
 
-From the second line until the end of file, the relations are described. 
-
-The neighborhood of each object is represented
-in two lines. The first contains:
-
-1. Unique identifier of the object;
-2. Number of neighbors of the object.
-
-The second line contains the unique identifier of each of its connections. 
+The relations are described from the second line until the end of file.
+Each relation uses two lines. The first contains an unique identifier of the object and
+then the number of neighbors of the object.
+The second line contains the unique identifier of each of its connections. See a general
+descripttion below.
 
 |`0`	|`Num_Objects`	|`Layer`	|`Key_Variable`	|
 |---|---|---|---|
@@ -600,25 +594,29 @@ The second line contains the unique identifier of each of its connections.
 |`ID_Neighbor_1`	|`ID_Neighbor_2`	|`...`	|`ID_Neighbor_N` |
 |`...`	|	|	| |
 
-A small example of a GAL file is shown below.
+A small example of a GAL file is shown below. This file was created from the output of
+the GPM created in section <a href="#Border">Border</a>.
 
 ```
-0 111 farms_cells.shp object_id_
-0 4
-0 1 2 3
-1 4
-0 1 2 3
-10 4
-0 1 2 3
-100 4
-0 1 2 3
+0 5 partofbrazil.shp object_id_
+0 3
+2 3 4
+1 1
+3
+2 3
+0 3 4
+3 3
+0 1 2
+4 2
+0 2
 ```
 
 <a name='gwt'></a>
 ### gwt
 
-GWT format also does not 
-support neighborhood objects of different layers. The header of the GWT format is the same of GAL. 
+Gwt format describes relations using an additional value indicating the connection weight.
+It also requires that the objects must belong to the same dataset (`origin` equals to `destination`).
+The header of the gwt format is the same of gal. 
 From the second line until the end of file, it stores one connection by line using the following fields:
 
 1. Unique identifier of the object N-th object;
@@ -636,32 +634,35 @@ The structure is presended below.
 |`ID_Object_2`	|`ID_Neighbor_1`	|`Weight_Neighbor_1`	| |
 |`...`	|	|	| |
 
-An example of a GWT file is shown below. It starts with zero, followed by the number of objects (111), file name and attribute name in the first line. The second lines indicates that the object zero is connected to itself and has weight 5501.95.
+A small example of a GWT file is shown below. This file was created from the output of
+the GPM created in section <a href="#Border">Border</a>.
 
 ```
-0 111 farms_cells.shp object_id_
-0 0 5501.9562754449
-0 1 6153.7686145953
-0 2 10641.235146975
-0 3 13929.451501441
-1 0 7365.1627505185
-1 1 8020.7951384333
-1 2 9759.3030416018
-1 3 12486.174413104
-10 0 5012.8344428588
+0 5 partofbrazil.shp object_id_
+0 2 0.096047689354866
+0 3 0.25358518320813
+0 4 0.12346779200856
+1 3 0.3231305819424
+2 0 0.28661770283377
+2 3 0.13545641162995
+2 4 0.085637388476816
+3 0 0.38457681249402
+3 1 0.26322254348472
+3 2 0.06884029109318
+4 0 0.4839820977464
+4 2 0.11249233755161
 ```
-
-More informations about the GAL and GWT formats can be found at [GeoDa User's Guide](www.unc.edu/~emch/gisph/geoda093.pdf) or [SpaceStat documentation](http://www.biomedware.com/files/documentation/spacestat/data/export/Spatial_Weights_Files.htm).
 
 <a name='gpm'></a>
 ### gpm
 
+Gpm is a more general format that can connects two different layers and store any
+amount of attributes to each connection.
 The structure of the GPM file contains a header in the first line, with the following fields:
 
-1. Number of attributes of the relations. In the GPM, each relation can have several 
-attributes.
-2. Name of the first layer for which the GPM was created. If the data was loaded directly from a shapefile, it will be the name of the file.
-3. Name of the second layer. Connections are established from the first layer to the second one. If the GPM was
+1. Number of attributes associated to each relation
+2. Name of the first layer (origin) of GPM. If the data was loaded directly from a shapefile, it will be the name of the file.
+3. Name of the second layer (destination). Connections are established from the first layer to the second one. If the GPM was
 created from a single layer, then the name of the first layer will be repeated in this field.
 4. Names of the GPM attributes. 
 
@@ -684,7 +685,8 @@ The structure of a GPM file is summarized below.
 |`ID_Object_2`	|`...`	|	|	|	|	|
 |`...`	|	|	|	|	|	|
 
-An example of a GPM file with one attribute is shown below.
+An example of a GPM file with one attribute is shown below. This output is part of the file produced by the
+GPM created in section <a href="#Network">Network</a>.
 
 ```
 111 farms_cells.shp communities.shp object_id_
@@ -694,4 +696,20 @@ An example of a GPM file with one attribute is shown below.
 0 7365.1627505185 1 8020.7951384333 2 9759.3030416018 3 12486.174413104
 10 4
 0 5012.8344428588 1 3069.7189628308 2 9426.2638737062 3 15346.631146027
+100 4
+0 19168.291791002 1 8013.275527337 2 3320.4380158657 3 10619.245311459
+101 4
+0 18116.038549794 1 6568.2057569898 2 4562.1923447465 3 8744.1659540264
 ```
+
+<a name='References'></a>
+## References
+
+Aguiar et al. (2003) Modeling Spatial
+Relations by Generalized Proximity Matrices. Proceedings of V Brazilian Symposium in
+Geoinformatics (GeoInfo'03).
+
+Anselin, L. (2005)
+Exploring Spatial Data with GeoDaTM : A Workbook.
+http://www.csiss.org/clearinghouse/GeoDa/geodaworkbook.pdf
+
