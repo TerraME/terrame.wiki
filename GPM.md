@@ -1,6 +1,8 @@
 # Neighborhoods from Geospatial Data
 _Pedro R. Andrade_
 
+**This tutorial is under development. It uses code that will work properly only in the next release of TerraME.**
+
 ## Summary
 
 * **<a href="#Intro">Introduction</a>**
@@ -153,7 +155,7 @@ Map{
 ```
 
 The output is shown below. Note that it is possible to recognize the largest farms in this figure.
-If it is necessary to better represent the relations to smaller farms, it is necessary to use cells
+If one wants to better represent the relations to smaller farms, it is necessary to use cells
 with a smaller resolution.
 
 <p align="center">
