@@ -1,9 +1,22 @@
-**This document is under development.**
+**This tutorial is under development. It uses code that will work properly only in the next release of TerraME.**
 
 # Agent-Based Modeling with TerraME
 _Pedro R. Andrade_
 
-<br>
+## Summary
+
+Introduction
+Basic Types
+Group
+SocialNetwork
+Messaging
+Life span
+Database Access
+Multiple Placements
+Indirect Relations
+
+
+## Introduction
 
 TerraME is a multi-paradigm toolkit for developing dynamic models of geospatial phenomena.
 In social simulation, the lowest level of modeling where it is possible to describe the minimum entities that act over space is through agent-based modeling, or simply ABM.
@@ -18,7 +31,6 @@ The main components and functions of the architecture for ABM that will be prese
 Some basic definitions related to the syntax adopted in this document are noteworthy.
 To allow a smooth reading, we use names of classes and objects in plain English, avoiding capital letters and words without space between them whenever possible (e.g. cellular space instead of CellularSpace).
 Functions are always described with `()` in the end, with the ones that belong to types being described as `Type:function().`
-The complete source code of each example is also available at www.terrame.org.
 
 ## Basic Types
 
@@ -173,7 +185,7 @@ biggersFirst:rebuild()
 biggersFirst:execute()
 ```
 
-Parameter select is optional, making possible to create a group covering the whole society to establish a new traversing order according to some rule.
+Argument select is optional, making possible to create a group covering the whole society to establish a new traversing order according to some rule.
 Sort is also optional, which is useful when one wants to create subsets of a society where the execution order makes difference, or when the group needs to be executed randomly by calling Group:randomize(), as shown in Code below.
 Groups inherit all functions of society, allowing them to call functions such as Society:execute() directly, applying such functions only for the agents within the group.
 
@@ -624,4 +636,3 @@ N. Gilbert (2007). Agent-Based Models (Quantitative Applications in the Social S
 N. Gilbert and K. G. Troitzsch (2005). Simulation for the Social Scientist. Open University Press.
 
 P. Torrens and I. Benenson (2005). Geographical automata systems. International Journal of Geographical Information Science (IJGIS), v. 19, n. 4, p. 385–412.
-
