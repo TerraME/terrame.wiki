@@ -298,8 +298,7 @@ gpm:fill{
 
 As this operation can create some nil values, those cells that do not have attribute LOCALIDADE
 need to be filled with some value. The code below fills them with a value called `"<none>"`,
-and draws a Map using `"LOCALIDADE"`. Note that the cells in the left and in the right limits
-have this value.
+and draws a Map using `"LOCALIDADE"`. The cells painted with orange have this value.
 
 ```lua
 forEachCell(cells, function(cell)
@@ -544,10 +543,30 @@ Figure below shows the polygons drawn with the color of the closest point throug
 <a name='save'></a>
 ## Neighborhood files
 
+Nighborhoods created from geospatial data usually takes a considerable time to be computed.
+As it is normally considered as an exogenous property of the model and will not change
+along a simulation, it is usually recommended to save them into files to be loaded in
+the beginning of the simulation.
+Once we have created the GPM through one of the strategies presented above, we can save it in a file, which can be a gal file (`".gal"), a gwt file (`".gwt"`), of a gpm file (`".gpm"`) through the function `save()`. The only argument of this function is
+the file name to be saved.
+
+```lua
+save("myfile.gal")
+```
+
 This neighborhood can then be loaded into a simulation using `CellularSpace:loadNeighborhood()`.
 
-Once we have created the GPM through one of the strategies presented above, we can save it in a file, which can be a GAL file (`".gal"` or `".GAL"`), a GWT file (`".gal"` or `".GWT"`), of a GPM file (`".gpm"`) through the function `save()`. The only argument of this function is
-the file name to be saved.
+```lua
+cs:loadNeighborhood("myfile.gal")
+```
+
+The three available file extensions are described as follows.
+
+|Property|gal|gwt|gpm|
+|---|---|---|---|
+|Number of attributes| Zero | One | Zero or more |
+|How many layers does it connect? | One | One | One or two |
+
 
 <a name='gal'></a>
 ### gal
@@ -558,21 +577,22 @@ of different layers. The first line of the file, as well as in the GPM file, is 
 the second line. In the header, we have the following fields:
 
 1. The character "0" indicating that it is a neighborhood file.
-2. Number of objects of the data;
-3. Name of the layer for which the GPM was created;
-4. Name of the object attribute used as identifier of the objects. The default value is 
+2. Number of objects in the data;
+3. Name of the layer (or file) over which GPM was created;
+4. Name of the object attribute used as unique identifier for the objects. The default value is 
 `object_id_`.
 
-From the second line until the end of file, the relations are represented. The neighborhood of each object is represented
+From the second line until the end of file, the relations are described. 
+
+The neighborhood of each object is represented
 in two lines. The first contains:
 
-1. Unique identifier of the N-th object;
-2. Number of neighbors of the N-th object.
+1. Unique identifier of the object;
+2. Number of neighbors of the object.
 
-and the second line contains the unique identifier of the neighbors
-(`ID_Neighbor_M`) of the N-th object.
+The second line contains the unique identifier of each of its connections. 
 
-|`0`	|`Num_elements`	|`Layer`	|`Key_Variable`	|
+|`0`	|`Num_Objects`	|`Layer`	|`Key_Variable`	|
 |---|---|---|---|
 |`ID_Object_1`	|`Num_Neighbors`	|	   | |
 |`ID_Neighbor_1`	|`ID_Neighbor_2`	|`...`	|`ID_Neighbor_N` |
@@ -605,7 +625,7 @@ From the second line until the end of file, it stores one connection by line usi
 
 The structure is presended below. 
 
-|`0`	|`Num_elements`	|`Layer`	|`Key_Variable` |
+|`0`	|`Num_Objects`	|`Layer`	|`Key_Variable` |
 |---|---|---|---|
 |`ID_Object_1`	|`ID_Neighbor_1`	|`Weight_Neighbor_1`	| |
 |`ID_Object_1`	|`ID_Neighbor_2`	|`Weight_Neighbor_2`	| |
