@@ -149,23 +149,24 @@ Layer{
 
 Another optional argument to create a `Layer` is related to its geospatial projection. When the data to be
 addeed to the `Project` does not have enough information about its projection, it is
-necessary to set a `srid`, which is an [EPSG](http://www.epsg.org) number. For example,
-in the two `Layers` below, it is necessary to indicate that their `srid` is `29191` to
-allow combining them with other geospatial data.
+necessary to set a `epsg`, which is an [EPSG](http://www.epsg.org) number. For example,
+in the two `Layers` below, it is necessary to indicate that their `epsg` is `29191` to
+allow combining them with other geospatial data. A list with the supported `epsg` numbers
+in the latest TerraME version is available [here](http://www.terrame.org/projections.html).
 
 ```lua
 Layer{
     project = itaituba,
     name = "deforestation",
     file = filePath("itaituba-deforestation.tif", "terralib"),
-    srid = 29191
+    epsg = 29191
 }
 
 Layer{
     project = itaituba,
     name = "elevation",
     file = filePath("itaituba-elevation.tif", "terralib"),
-    srid = 29191
+    epsg = 29191
 }
 ```
 
