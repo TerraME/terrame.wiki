@@ -77,7 +77,7 @@ import("terralib")
 
 proj = Project{
     file = "myproject.tview",
-	clean = true
+    clean = true
 }
 ```
 
