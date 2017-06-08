@@ -87,8 +87,8 @@ there is one agent) is painted as blue and the other cells are painted as gray.
 map = Map{
     target = cs,
     grouping = "placement",
-	value = {0, 1},
-	color = {"gray", "blue"}
+    value = {0, 1},
+    color = {"gray", "blue"}
 }
 ```
 
@@ -130,7 +130,7 @@ myAgent = Agent{
         end
 
         forEachNeighbor(cell, function(neigh)
-			if neigh:isEmpty() then return end
+            if neigh:isEmpty() then return end
 
             if neigh:getAgent().name == "foo" then
                 print("Found a foo agent")
@@ -155,18 +155,18 @@ Controlling the maximum along the simulation is always up to the modeler in Terr
 
 ```lua
 cell = Cell{
-	owner = function(self)
-		if self:isEmpty() then
-			return "none"
-		else
-			return self:getAgent().name
-		end
-	end
+    owner = function(self)
+        if self:isEmpty() then
+            return "none"
+        else
+            return self:getAgent().name
+        end
+    end
 }
 
 cs = CellularSpace{
     xdim = 20,
-	instance = cell
+    instance = cell
 }
 
 cs:createNeighborhood{} -- Moore neighborhood as default
@@ -177,10 +177,10 @@ env:createPlacement{}
 
 map = Map{
     target = cs,
-	select = "owner",
-	value = {"none", "foo", "nonfoo"},
-	color = {"gray", "blue", "yellow"},
-	grid = true
+    select = "owner",
+    value = {"none", "foo", "nonfoo"},
+    color = {"gray", "blue", "yellow"},
+    grid = true
 }
 
 t = Timer{
@@ -285,7 +285,7 @@ end)
 Each `Agent` can have one or more social networks attached to it.
 They are indexed as strings, having an implicit value of `"1"` if not specified when calling `Agent:addSocialNetwork()`.
 Therefore, whenever the modeler wants to have more than one social network per agent, it is necessary to use explicit indexes.
-Every function of TerraME that uses social networks has an optional argument to describe which index will be used, such as the second parameter of `Agent:addSocialNetwork()`, as shown in Code below.
+Every function of TerraME that uses social networks has an optional argument to describe which index will be used, such as the second parameter of `Agent:addSocialNetwork()`, as shown in code below.
 Note that `forEachConnection()` has a construction that takes three arguments instead of two, shifting the function to third argument in order to add the index before it.
 Using this strategy one can choose from a set of SocialNetworks, representing, for instance, family, friends, and colleagues.
 
