@@ -71,9 +71,6 @@ cs:createNeighborhood{} -- Moore neighborhood as default
 To connect `singleFooAgent` and `cs`, it is necessary to create an `Environment`.
 Then, `Environment:createPlacement()` can put every agent within the environment in random cells, as shown in the code below.
 
-
-In the end, we create a `Timer` with an `Event` to activate `singleFooAgent` ten times.
-
 ```lua
 e = Environment{
     cs,
@@ -83,7 +80,8 @@ e = Environment{
 e:createPlacement{} -- random
 ```
 
-To visualize where `singleFooAgent` is located, we can create a `Map` over `cs`:
+To visualize where `singleFooAgent` is located, we can create a `Map` over `cs`. The location of `singleFooAgent` (where
+there is one agent) is painted as blue and the other cells are painted as gray.
 
 ```lua
 map = Map{
@@ -93,6 +91,9 @@ map = Map{
 	color = {"gray", "blue"}
 }
 ```
+
+In the end, we create a `Timer` with two `Events`, one to activate `singleFooAgent` and the other to update the `map`.
+The simulation then executes for a hundred times.
 
 ```lua
 t = Timer{
@@ -105,7 +106,10 @@ t:run(100)
 
 This simulation will produce the output shown below.
 
-![singleFoo](https://github.com/TerraME/docs-terrame/raw/master/AgentBasedModelingWithTerraME/singleFoo.png)
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/AgentBasedModelingWithTerraME/singleFoo.png">
+</p>
 
 Creating agents as presented above is simple, but it may be contraproductive when one needs to have even a small set of agents acting and interacting with each other.
 The type that represents a collection of agents with the same set of properties and temporal resolution is called `Society`.
@@ -114,31 +118,33 @@ This table can also have an optional function `init()`, called when the agent is
 The simplest way to create a society and its agents is by using a description of an instance and a quantity of agents to be created. Code below describes a non-foo society with 50 agents that look for a foo agent in the cellular space they belong. In this example, every agent will start with name “nonfoo” and a random age from a uniform random integer in the range [1, 10]. Note that if age were created outside init() then each agent would have the same age (although generated randomly from one to ten). Any other property or function can be added to non-foo agent within or outside init().
 
 ```lua
-nonFooAgent = Agent{
+myAgent = Agent{
     name = "nonfoo",
-    init = function(self)
-        self.age = math.random(10)
-    end,
+    age = Random{min = 0, max = 10, step = 1},
     execute = function(self)
         self.age = self.age + 1
 
-        local cell = self:getCell()
-        if cell.placement:size() == 0 then -- empty cell
+        local cell = self:getCell():getNeighborhood():sample()
+        if cell:isEmpty() then
             self:move(cell)
         end
 
-        forEachAgent(self:getCell(), function(agent)
-            if agent.name == "foo" then
+        forEachNeighbor(cell, function(neigh)
+			if neigh:isEmpty() then return end
+
+            if neigh:getAgent().name == "foo" then
                 print("Found a foo agent")
             end
         end)
     end
 }
 
-nonFooSociety = Society{
-    instance = nonFooAgent,
+mySociety = Society{
+    instance = myAgent,
     quantity = 50
 }
+
+mySociety:sample().name = "foo"
 ```
 
 The same procedure of the last example can be used to distribute the society over space, as shown below.
@@ -148,17 +154,46 @@ Note that this restriction is only applied only to the placement at the beginnin
 Controlling the maximum along the simulation is always up to the modeler in TerraME.
 
 ```lua
-env = Environment{nonFooSociety, cs, singleFooAgent}
-
-env:createPlacement{strategy = "random", max = 1}
-
-t = Timer{
-    Event{action = nonFooSociety},
-    Event{action = singleFooAgent}
+cell = Cell{
+	owner = function(self)
+		if self:isEmpty() then
+			return "none"
+		else
+			return self:getAgent().name
+		end
+	end
 }
 
-t:execute(10)
+cs = CellularSpace{
+    xdim = 20,
+	instance = cell
+}
+
+cs:createNeighborhood{} -- Moore neighborhood as default
+
+env = Environment{mySociety, cs}
+
+env:createPlacement{}
+
+map = Map{
+    target = cs,
+	select = "owner",
+	value = {"none", "foo", "nonfoo"},
+	color = {"gray", "blue", "yellow"},
+	grid = true
+}
+
+t = Timer{
+    Event{action = mySociety},
+    Event{action = map}
+}
+
+t:run(10)
 ```
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/AgentBasedModelingWithTerraME/singleSociety.png">
+</p>
 
 <a name='Group'></a>
 ## Group

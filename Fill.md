@@ -236,7 +236,9 @@ itaitubaCells = Layer{
 
 The code above creates the cells below. `Layer` `"census"` is also shown.
 
-![itaituba](https://github.com/TerraME/docs-terrame/raw/master/CreatingAndFillingCellularSpaces/itaituba-cells.png)
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/CreatingAndFillingCellularSpaces/itaituba-cells.png">
+</p>
 
 There is a second option to create cells. 
 It is possible to set `box = true` to create cells based on the bounding box of the layer.
