@@ -11,6 +11,7 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
   * [[Advanced Functionalities|Advanced]] (_under development_)
   * [[Neighborhoods from Geospatial Data|GPM]] (_under development_)
   * [[Publishing Geospatial Data|Publish]] (_under development_)
+  * Integration with R
   * Modeling Cycle
 
 * Specifications
