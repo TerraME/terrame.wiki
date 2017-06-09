@@ -33,6 +33,7 @@ The main components and functions of the architecture for ABM that will be prese
 Some basic definitions related to the syntax adopted in this document are noteworthy.
 To allow a smooth reading, we use names of classes and objects in plain English, avoiding capital letters and words without space between them whenever possible (e.g. cellular space instead of CellularSpace).
 Functions are always described with `()` in the end, with the ones that belong to types being described as `Type:function().`
+The code presented in this tutorial does not use the concept of `Model`. For versions using `Model`, please see the package [abm](http://www.terrame.org/packages/doc/abm/doc/files/index.html).
 
 <a name='Agent'></a>
 ## Agent
@@ -157,7 +158,6 @@ The `map` now has three possible values: `"no"` (cells not visited by the agent)
 Note also that we `select` the function `"state"`. As it is a function, `Map` draws
 the returning value of this function in each `Cell`. 
 
-
 ```lua
 map = Map{
     target = cs,
@@ -181,24 +181,20 @@ The final output is shown below.
 
 Creating agents as presented above is simple, but it may be contraproductive when one needs to have even a small set of agents acting and interacting with each other.
 The type that represents a collection of agents with the same set of properties and temporal resolution is called `Society`.
-The constructor of a `Society` always requires a table that contains the basic properties and function `execute()` to describe the general behavior of each instance to be created.
-This table can also have an optional function `init()`, called when the agent is created, which is useful when one wants to generate properties that have heterogeneous values within a society.
-The simplest way to create a society and its agents is by using a description of an instance and a quantity of agents to be created. Code below describes a non-foo society with 50 agents that look for a foo agent in the cellular space they belong. In this example, every agent will start with name “nonfoo” and a random age from a uniform random integer in the range [1, 10]. Note that if age were created outside init() then each agent would have the same age (although generated randomly from one to ten). Any other property or function can be added to non-foo agent within or outside init().
+The constructor of a `Society` always requires a `quantity` and an `instance` that contains the basic properties and function `execute()`.
+Code below describes a non-foo society with 50 agents that look for an `Agent` named `"foo"` in their neighborhood. In this example, every agent will start with name `"nonfoo"`. In the `execute()`, the agent selects a random neighbor and moves to it if empty (`walkIfEmpty()`). Then it looks in the neighborhood of its current cell (`getCell`) using `forEachNeighbor`. Each time an `Agent` finds an agent named `"foo"` in the neighborhood of the `Cell` it belongs , it prints `"Found a foo agent in the neighborhood"` in the screen.
 
 ```lua
 myAgent = Agent{
     name = "nonfoo",
     execute = function(self)
-        local cell = self:getCell():getNeighborhood():sample()
-        if cell:isEmpty() then
-            self:move(cell)
-        end
+        self:walkIfEmpty()
 
-        forEachNeighbor(cell, function(neigh)
+        forEachNeighbor(self:getCell(), function(neigh)
             if neigh:isEmpty() then return end
 
             if neigh:getAgent().name == "foo" then
-                print("Found a foo agent in the neighborhood!")
+                print("Found a foo agent in the neighborhood")
             end
         end)
     end
@@ -212,11 +208,10 @@ mySociety = Society{
 mySociety:sample().name = "foo"
 ```
 
-The same procedure of the last example can be used to distribute the society over space, as shown below.
-A call to `Environment:createPlacement()` puts every agent within the environment in the cellular space, including every agent of non-foo society and foo agent. 
-The only difference of the new code is that the allocation now forces having at most one agent within any cell (`max = 1`), what could not happen in the last example.
-Note that this restriction is only applied only to the placement at the beginning of the model.
-Controlling the maximum along the simulation is always up to the modeler in TerraME.
+Each `Cell` of the `CellularSpace` will now have an `owner`, which is `"none"` if it `isEmpty()`, otherwise
+the owner will be the name of the `Agent` within the `Cell`. The `CellularSpace` will have 400 cells and
+von Neumann neighborhoods. The `wrap` argument connects the opposite borders,
+guaranteeing that all `Cells` will have exactly four neighbors.
 
 ```lua
 cell = Cell{
@@ -234,12 +229,29 @@ cs = CellularSpace{
     instance = cell
 }
 
-cs:createNeighborhood{} -- Moore neighborhood as default
+cs:createNeighborhood{
+	strategy = "vonneumann",
+	wrap = true
+}
+```
 
+The same procedure of the last example can be used to distribute the society over `Space`, as shown below.
+A call to `Environment:createPlacement()` puts every agent within the `Environment` in the `CellularSpace`. 
+The default allocation puts at most one `Agent` in each `Cell`. 
+Note that this restriction is only applied to the placement at the beginning of the simulation.
+Controlling the maximum number of `Agents` in each `Cell` along the simulation is always up to the modeler in TerraME.
+
+```lua
 env = Environment{mySociety, cs}
 
 env:createPlacement{}
+```
 
+The final part of the code creates a `Map` with the `owner` of each `Cell`. It displays a `grid` arount each `Cell` and
+uses three colors, `"gray"` where there is no agent, `"blue"` for `"foo"` and `"yellow"` for the other agents. The
+simulation has two `Events` and simulates for `100` time steps.
+
+```lua
 map = Map{
     target = cs,
     select = "owner",
@@ -253,12 +265,21 @@ t = Timer{
     Event{action = map}
 }
 
-t:run(10)
+t:run(100)
 ```
+
+The simulation prints `"Found a foo agent in the neighborhood"` in the screen a couple of times.
+The final state is shown below. Note that there is only one blue cell, where the `"foo"` agent is located.
 
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/AgentBasedModelingWithTerraME/singleSociety.png">
 </p>
+
+Sets of attributes.
+and a random age from a uniform random integer in the range [1, 10]. 
+
+Note that if age were created outside init() then each agent would have the same age (although generated randomly from one to ten). Any other property or function can be added to non-foo agent within or outside init().
+This table can also have an optional function `init()`, called when the agent is created, which is useful when one wants to generate properties that have heterogeneous values within a society.
 
 <a name='Group'></a>
 ## Group
@@ -342,7 +363,7 @@ myself:addSocialNetwork(friends) -- adding two connections to myself
 
 print(myself:getSocialNetwork():size())
 
-forEachConnection(myself, function(self, friend)
+forEachConnection(myself, function(friend)
     print(friend.name)
 end)
 ```
@@ -368,11 +389,11 @@ friends:add(Richard)
 
 myself:addSocialNetwork(friends, "friends")
 
-forEachConnection(myself, "family", function(self, familyMember)
+forEachConnection(myself, "family", function(familyMember)
     -- ...
 end)
 
-forEachConnection(myself, "friends", function(self, friend)
+forEachConnection(myself, "friends", function(friend)
     -- ...
 end)
 ```
@@ -390,7 +411,7 @@ soc:createSocialNetwork{quantity = 5, name = "veryfriendones"}
 
 ag = soc:sample()
 
-forEachConnection(ag, "veryfriendones", function(ag, friend)
+forEachConnection(ag, "veryfriendones", function(friend)
     friend.veryfriendones = friend.veryfriendones + 1
 end)
 ```
@@ -425,7 +446,7 @@ This function can be called everywhere inside the description of the Agent’s b
 ```lua
 myagent = Agent{
     execute = function(self)
-        forEachConnection(self, "friends", function(self, friend)
+        forEachConnection(self, "friends", function(friend)
             self:message{receiver = friend, content = "beertonight"}
         end
     end
@@ -717,7 +738,7 @@ Although they are quite different from static relations, once the criteria that 
 ```lua
 runfunction = function(agent)
     local rs = SocialNetwork()
-    forEachNeighbor(agent:getCell(), function(cell, neigh)
+    forEachNeighbor(agent:getCell(), function(neigh)
          forEachAgent(neigh, function(agentwithin)
              rs:add(agentwithin)
          end)
@@ -727,7 +748,7 @@ end
 
 agent:addSocialNetwork(runfunction, "neighborhood")
 
-forEachConnection(agent, "neighborhood", function(agent, other)
+forEachConnection(agent, "neighborhood", function(other)
     -- ...
 end)
 ```
@@ -744,7 +765,7 @@ soc:createSocialNetwork{
 
 agent = soc:sample()
 
-forEachConnection(agent, "byneighbor", function(agent, other)
+forEachConnection(agent, "byneighbor", function(other)
     -- ...
 end)
 ```
