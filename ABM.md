@@ -101,7 +101,8 @@ t = Timer{
 t:run(100)
 ```
 
-This simulation will produce the output shown below.
+This simulation will produce the output shown below. The complete source code of this example is available
+ [here](https://github.com/TerraME/docs-terrame/raw/master/AgentBasedModelingWithTerraME/singleFoo.lua).
 
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/AgentBasedModelingWithTerraME/singleFoo.png">
