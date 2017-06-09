@@ -154,7 +154,8 @@ cs = CellularSpace{
 The `map` now has three possible values: `"no"` (cells not visited by the agent), 
 `"yes"` (cells visited by the agent), and `"foo"` (where the agent is).
 Note also that we `select` the function `"state"`. As it is a function, `Map` draws
-the returning value of this function in each `Cell`. The final output is shown below.
+the returning value of this function in each `Cell`. 
+
 
 ```lua
 map = Map{
@@ -164,6 +165,11 @@ map = Map{
     color = {"lightGray", "gray", "blue"}
 }
 ```
+
+It is also necessary to create an `Environment`, call `createPlacement`, and instantiate a `Timer` with two
+`Events` as in the previous example. The complete source code of this example is available
+ [here](https://github.com/TerraME/docs-terrame/raw/master/AgentBasedModelingWithTerraME/singleFoo2.lua).
+The final output is shown below.
 
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/AgentBasedModelingWithTerraME/singleFoo2.png">
