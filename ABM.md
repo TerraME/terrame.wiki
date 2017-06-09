@@ -230,8 +230,8 @@ cs = CellularSpace{
 }
 
 cs:createNeighborhood{
-	strategy = "vonneumann",
-	wrap = true
+    strategy = "vonneumann",
+    wrap = true
 }
 ```
 

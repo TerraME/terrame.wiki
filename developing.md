@@ -391,7 +391,7 @@ This section describes some rules to write Lua source code in TerraME. Its main 
 
 **VI:** Second order functions should use only one indentation, as it adds only one scope. All arguments should be declared in the first line, with the function being the last argument. The last line of the second order function should have `end)`, in the following way:
 ```lua
-forEachNeighbor(cell, "id", function(cell, neighbor)
+forEachNeighbor(cell, "id", function(neighbor)
     neighbor.value = neighbor.value + 1
 end)
 ```

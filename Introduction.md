@@ -328,7 +328,7 @@ csCabecaDeBoi:loadNeighborhood(filePath("cabecadeboi-neigh.gpm"))
 
 Independently on the way the neighborhood was built, it is possible to traverse the neighbors of a given cell by using a second-order function (a function that takes another function as argument).
 Function [`forEachNeighbor()`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachNeighbor)
-takes as argument a `Cell` and a user-defined function that takes the cell and a neighbor as argument. For
+takes as argument a `Cell` and a user-defined function that takes a neighbor as argument. For
 example, the code below sums the amount of `forest` in the neighbors of `cell`.
 
 ```lua
@@ -336,7 +336,7 @@ cell = amazonia:sample()
 
 neighForest = 0
 
-forEachNeighbor(cell, function(cell, neigh)
+forEachNeighbor(cell, function(neigh)
     neighForest = neighForest + neigh.forest
 end)
 ```
@@ -610,7 +610,7 @@ Note that it must read the state of its neighbors in the `past` in order to guar
             execute = function(cell)
                 local alive = 0
 
-                forEachNeighbor(cell, function(_, neigh)
+                forEachNeighbor(cell, function(neigh)
                     if neigh.past.state == "alive" then
                         alive = alive + 1 
                     end 

@@ -163,7 +163,7 @@ Fire = Model{
 ```
 
 Function `init` must then initialize a `Cell` that describes the attributes and functions of each spatial partition.
-Each `Cell` will initially have an attribute called `state` with value `"forest"`. It also has an `execute` function to describe the behavior of the `Cell` in each time step, implementing the transition rules of the automaton. In this function, the `Cell` verifies its internal state. In the case of being `"forest"`, it needs to check whether any neighbor is `"burning"`. It uses a second order function called `forEachNeighbor` to transverse its `Neighborhood`. A second order function is a function that takes another function as argument. This function takes the `Cell` itself and a neighbor `Cell` and is executed for each of its neighbors. If any of the neighbor cells has a burning `state` then the `Cell` also becomes `"burning"`. Otherwise, if the `state` of the `Cell` is burning then it becomes `"burned"`. If the state is `"burned"` it will not change, therefore this situation is not described in the source code.
+Each `Cell` will initially have an attribute called `state` with value `"forest"`. It also has an `execute` function to describe the behavior of the `Cell` in each time step, implementing the transition rules of the automaton. In this function, the `Cell` verifies its internal state. In the case of being `"forest"`, it needs to check whether any neighbor is `"burning"`. It uses a second order function called `forEachNeighbor` to transverse its `Neighborhood`. A second order function is a function that takes another function as argument. This function takes a neighbor `Cell` as argument and is called for each of its neighbors. If any of the neighbor cells has a burning `state` then the `Cell` also becomes `"burning"`. Otherwise, if the `state` of the `Cell` is burning then it becomes `"burned"`. If the state is `"burned"` it will not change, therefore this situation is not described in the source code.
 
 ```lua
     init = function(model)
@@ -173,7 +173,7 @@ Each `Cell` will initially have an attribute called `state` with value `"forest"
                 if self.past.state == "burning" then
                     self.state = "burned"
                 elseif self.past.state == "forest" then
-                    forEachNeighbor(self, function(_, neigh)
+                    forEachNeighbor(self, function(neigh)
                         if neigh.past.state == "burning" then
                             self.state = "burning"
                         end
