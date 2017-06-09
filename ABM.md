@@ -107,9 +107,10 @@ This simulation will produce the output shown below.
 <img src="https://github.com/TerraME/docs-terrame/raw/master/AgentBasedModelingWithTerraME/singleFoo.png">
 </p>
 
-This output above could also represent the beginning of the simulation, as it only shows where `singleFooAgent` is located.
-To make them different, let us trace the cells where `singleFooAgent` was along the simulation. Its behaveior
-now sets attribute `washere` of its current cell (`getCell()`) to `"yes"` before walking.
+The output above could also represent the beginning of the simulation, as it only shows where `singleFooAgent` is located.
+Let us now trace the cells where `singleFooAgent` was along the simulation. Its behaveior
+now sets attribute `washere` of its current cell (`getCell()`) to `"yes"` before walking, to indicate
+that `singleFooAgent` has visited the cell along the simulation.
 
 ```lua
 singleFooAgent = Agent{
@@ -120,6 +121,10 @@ singleFooAgent = Agent{
 }
 ```
 
+In the beginning of the simulation, it is necessary to indicate that no cell was visited. The code below declares
+a `Cell` named `cell`, that initializes attribute `washere` with `"no"`. It also has a function named `state`, that
+gets itself as argument and returns the value of `washere` if it `isEmpty`. Otherwise, when `singleFooAgent` is
+within the cell, it returns `"foo"`.
 
 ```lua
 cell = Cell{
@@ -134,6 +139,9 @@ cell = Cell{
 }
 ```
 
+To allow every `Cell` of the `CellularSpace` to have these properties, it is necessary to set argument
+`instance` when the `CellularSpace` is created, as shown below. By doing so, every `Cell` will have
+the same properties defined in the `instance`.
 This idea of `instance` is also used for agents, as presented in the next examples.
 
 ```lua
@@ -142,6 +150,11 @@ cs = CellularSpace{
     instance = cell
 }
 ```
+
+The `map` now has three possible values: `"no"` (cells not visited by the agent), 
+`"yes"` (cells visited by the agent), and `"foo"` (where the agent is).
+Note also that we `select` the function `"state"`. As it is a function, `Map` draws
+the returning value of this function in each `Cell`. The final output is shown below.
 
 ```lua
 map = Map{
