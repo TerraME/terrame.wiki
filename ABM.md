@@ -6,7 +6,8 @@ _Pedro R. Andrade_
 ## Summary
 
 * **<a href="#Intro">Introduction</a>**
-* **<a href="#Basic">Basic Types</a>**
+* **<a href="#Agent">Agent</a>**
+* **<a href="#Society">Society</a>**
 * **<a href="#Group">Group</a>**
 * **<a href="#Network">SocialNetwork</a>**
 * **<a href="#Messaging">Messaging</a>**
@@ -33,43 +34,39 @@ Some basic definitions related to the syntax adopted in this document are notewo
 To allow a smooth reading, we use names of classes and objects in plain English, avoiding capital letters and words without space between them whenever possible (e.g. cellular space instead of CellularSpace).
 Functions are always described with `()` in the end, with the ones that belong to types being described as `Type:function().`
 
-<a name='Basic'></a>
-## Basic Types
+<a name='Agent'></a>
+## Agent
 
 The basic entity of any agent-based model is the agent.
 In TerraME, one agent can be built simply by using a table with attributes and functions, instantiated using the constructor `Agent`.
 It enables the agent to perform basic actions that will be described along this chapter.
-The only restriction is that it must own at least a function named `execute()`, which gets the agent itself as argument and describes its behavior.
+The only restriction is that it must own at least a user-defined function named `execute()`, which gets the agent itself as argument and describes its behavior.
 Take as example the code below.
-In this simple script, a `singleFooAgent` is created with two properties, `size` and `name`, plus an execution function that increases its size and performs a random walk.
-The constructor `Agent` provides basic structures for foo agent such as `Agent:walk()`, used in this example.
-A random walk then takes place moving foo agent to a random neighbor of its current cell.
+In this simple script, a `singleFooAgent` has no attributes and performs a random walk each time step.
+The constructor `Agent` provides basic functions such as `Agent:walk()`, used in this example.
 More available functions can be found [here](http://www.terrame.org/packages/doc/base/doc/files/Agent.html).
 
 ```lua
 singleFooAgent = Agent{
-    size = 10,
-    name = "foo",
     execute = function(self)
-        self.size = self.size + 1
         self:walk()
     end
 }
 ```
 
 Before performing any action, `singleFooAgent` needs to belong to a `Cell`, as it will use `walk()` to change its spatial location.
-Let us put it in a random cell of a 10x10 `CellularSpace` with Moore neighborhood.
+Let us put it in a random `Cell` of a 10x10 `CellularSpace` with Moore neighborhood.
 
 ```lua
 cs = CellularSpace{
-    xdim = 10
+    xdim = 10 -- ydim equals to xdim as default
 }
 
 cs:createNeighborhood{} -- Moore neighborhood as default
 ```
 
 To connect `singleFooAgent` and `cs`, it is necessary to create an `Environment`.
-Then, `Environment:createPlacement()` can put every agent within the environment in random cells, as shown in the code below.
+Then, `Environment:createPlacement()` puts every `Agent` within the `Environment` in random cells, as shown in the code below.
 
 ```lua
 e = Environment{
@@ -77,17 +74,17 @@ e = Environment{
     singleFooAgent
 }
 
-e:createPlacement{} -- random
+e:createPlacement{} -- randomly as default
 ```
 
-To visualize where `singleFooAgent` is located, we can create a `Map` over `cs`. The location of `singleFooAgent` (where
+To visualize where `singleFooAgent` is located, we can create a `Map` using `cs` as `target`. The location of `singleFooAgent` (the `Cell` where
 there is one agent) is painted as blue and the other cells are painted as gray.
 
 ```lua
 map = Map{
     target = cs,
     grouping = "placement",
-    value = {0, 1},
+    value = {0, 1}, -- zero agents or one agent
     color = {"gray", "blue"}
 }
 ```
@@ -106,10 +103,61 @@ t:run(100)
 
 This simulation will produce the output shown below.
 
-
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/AgentBasedModelingWithTerraME/singleFoo.png">
 </p>
+
+This output above could also represent the beginning of the simulation, as it only shows where `singleFooAgent` is located.
+To make them different, let us trace the cells where `singleFooAgent` was along the simulation. Its behaveior
+now sets attribute `washere` of its current cell (`getCell()`) to `"yes"` before walking.
+
+```lua
+singleFooAgent = Agent{
+    execute = function(self)
+        self:getCell().washere = "yes"
+        self:walk()
+    end
+}
+```
+
+
+```lua
+cell = Cell{
+    washere = "no",
+    state = function(self)
+        if self:isEmpty() then
+            return self.washere
+        else
+            return "foo" -- singleFooAgent is here
+        end
+    end
+}
+```
+
+This idea of `instance` is also used for agents, as presented in the next examples.
+
+```lua
+cs = CellularSpace{
+    xdim = 10,
+    instance = cell
+}
+```
+
+```lua
+map = Map{
+    target = cs,
+    select = "state",
+    value = {"no", "yes", "foo"},
+    color = {"lightGray", "gray", "blue"}
+}
+```
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/AgentBasedModelingWithTerraME/singleFoo2.png">
+</p>
+
+<a name='Society'></a>
+## Society
 
 Creating agents as presented above is simple, but it may be contraproductive when one needs to have even a small set of agents acting and interacting with each other.
 The type that represents a collection of agents with the same set of properties and temporal resolution is called `Society`.
@@ -120,10 +168,7 @@ The simplest way to create a society and its agents is by using a description of
 ```lua
 myAgent = Agent{
     name = "nonfoo",
-    age = Random{min = 0, max = 10, step = 1},
     execute = function(self)
-        self.age = self.age + 1
-
         local cell = self:getCell():getNeighborhood():sample()
         if cell:isEmpty() then
             self:move(cell)
@@ -133,7 +178,7 @@ myAgent = Agent{
             if neigh:isEmpty() then return end
 
             if neigh:getAgent().name == "foo" then
-                print("Found a foo agent")
+                print("Found a foo agent in the neighborhood!")
             end
         end)
     end
