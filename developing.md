@@ -17,7 +17,7 @@ _Pedro R. Andrade, Rodrigo Avancini_
   * **<a href="#Lua">Lua</a>**
   * **<a href="#Cpp">C++</a>**
 * **<a href="#Committing">Committing</a>**
-* **<a href="PR#">Pull Request</a>**
+* **<a href="#PR">Pull Request</a>**
 
 <a name='Github'></a>
 ## GitHub
@@ -212,7 +212,7 @@ Summing up, all the documentation was successfully built.
 ```
 
 <a name='Execution'></a>
-### Execution Tests
+### Execution tests
 
 Execution tests ensure that individual runs of TerraME work properly. 
 It basically verifies if the files in `src/lua` are correctly implemented, testing TerraME with options like `-doc`, `-test`, `-build`, traceback in scripts with error, and so one.
