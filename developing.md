@@ -1,8 +1,26 @@
 # Developing TerraME
 _Pedro R. Andrade, Rodrigo Avancini_
 
+## Summary
+
+* **<a href="#Github">GitHub</a>**
+* **<a href="#Folder">Folder structure</a>**
+* **<a href="#Issues">Issues</a>**
+* **<a href="#Testing">Testing</a>**
+  * **<a href="#Unit">Unit tests</a>**
+  * **<a href="#Doc">Documentation</a>**
+  * **<a href="#Execution">Execution tests</a>**
+  * **<a href="#Repository">Repository tests</a>**
+  * **<a href="#Visual">Visual tests</a>**
+* **<a href="#Code">Source Code Style</a>**
+  * **<a href="#Conventions">Why should we use style and conventions</a>**
+  * **<a href="#Lua">Lua</a>**
+  * **<a href="#Cpp">C++</a>**
+* **<a href="#Committing">Committing</a>**
+* **<a href="PR#">Pull Request</a>**
+
 <a name='Github'></a>
-## Github
+## GitHub
 
 Before starting, we strongly recommend you to see videos about [GitHub](https://www.youtube.com/watch?v=U8GBXvdmHT4) and [Pull Requests](https://www.youtube.com/watch?v=81uKcXZoQ2A) and practice a little bit with one of the available projects in [githubschool](https://github.com/githubschool). The idea is to work with forks in your own GitHub account and create pull requests that will be accepted by the project manager.
 
@@ -73,7 +91,8 @@ Once you have implemented something that worth to be verified, you will need to 
 
 They are described as follows.
 
-### Unit Tests
+<a name='Unit'></a>
+### Unit tests
 
 For basic information about test files, the verifications made in each test, and configuration files, see the document [[Building TerraME Packages|Packages#Tests]].
 
@@ -149,6 +168,7 @@ the number of files in the `data` directory:
 - `tests/core/basics/FileSystem.lua`, in functions `dir()` and `runCommand()`, and
 - `tests/core/basics/Package.lua`, in function `filesByExtension()` (only if it is a csv file).
 
+<a name='Doc'></a>
 ### Documentation
 
 For basic information about how to document each function and the verifications made, see the tutorial [[Building TerraME Packages|Packages#Documentation]].
@@ -191,6 +211,7 @@ All 22 examples are correctly documented.
 Summing up, all the documentation was successfully built.
 ```
 
+<a name='Execution'></a>
 ### Execution Tests
 
 Execution tests ensure that individual runs of TerraME work properly. 
@@ -256,7 +277,8 @@ All files and packages are used at least once in the tests.
 Summing up, all tests were successfully executed.
 ```
 
-### Repository Tests
+<a name='Repository'></a>
+### Repository tests
 
 Repository tests make sure that all the [official packages](http://www.terrame.org/packages) work properly. 
 It downloads, installs, and tests all those packages. Note that this kind of test should be executed only when the 
@@ -339,9 +361,11 @@ interface to handle packages. Execute the following tests:
 |Unselect `SIR-instance.lua` and `cabecadeboi.shp` and then click `Delete Selected`.| TerraME should exit without any error. The current directory should contain `SIR-instance.lua`, `cabecadeboi.shp`, and other four files related to `cabecadeboi.shp` (with extensions `shx`, `dbf`, `qix`, and `prj`).|
 
 <a name='Code'></a>
-## Source code style
+## Source Code Style
 
-### Why Should We Use Style And Conventions
+<a name='Conventions'></a>
+### Why should we use style and conventions
+
 According to our references:
 
 * One way in which we can keep the code base manageable is by enforcing consistency. It is very important that any programmer be able to look at another's code and quickly understand it.
@@ -350,7 +374,9 @@ According to our references:
 * Code conventions improve the readability of the software, allowing engineers to understand new code more quickly and thoroughly.
 * As every C++ programmer knows, the language has many powerful features, but this power comes with complexity, which in turn can make code more bug-prone and harder to read and maintain.
 
+<a name='Lua'></a>
 ### Lua
+
 This section describes some rules to write Lua source code in TerraME. Its main usage is for TerraME developers, but it can also be used by modelers in general or package developers.
 
 **I:** Source code should use tabs instead of spaces.
@@ -457,6 +483,7 @@ function round(...) end
 
 **XXIX:** Functions of a file should be declared in alphabetical order whenever possible.
 
+<a name='Cpp'></a>
 ### C++
 
 TerraME C++ code uses [Google C++ Style Guide](https://google-styleguide.googlecode.com/svn/trunk/cppguide.html) with some clearance. Not all rules are mandatory and some are cutomized. The TerraME is build in OO paradigm, so another style that help is [Code Conventions for the Java Programming Language](http://www.oracle.com/technetwork/java/javase/documentation/codeconventions-139411.html). There are similar rules for other programming languages. Although Google Style is our main reference, the naming rules aren't cool. We prefer Java, just remember that Java has its peculiarities, so you will not to need them. Java has others cool things that you can use in C++. So read up all stuff and free your mind!
@@ -495,7 +522,7 @@ in the beginning of the text because it guarantees that the issue number will al
 After that, you can send the changes to you fork in Githun by clicking in `Push` in Sourcetree. Note that these changes will update only your fork, but not TerraME's master fork.
 
 <a name='PR'></a>
-## Pull request
+## Pull Request
 
 To put your changes into TerraME's master fork, it is necessary to create a Pull request. Go to your fork's webpage in Github. It will have a message such as `This branch is X commits ahead TerraME:master.` If it also has `Y commits behind [...]`, you will need to update your fork to keep your pull request consistent. Follow the steps below to configure SourceTree:
 
