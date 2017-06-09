@@ -31,23 +31,10 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
   * [[Linux (Ubunutu) Environment|Building-and-Configuring#Linux-Environment]]
 
 * [[Creating installers|Installers]]
-
 * [[Developing TerraME|developing]]
-  * [[Folder structure|developing#Folder]]
-  * [[Issues|developing#Issues]]
-  * [[Testing|developing#Testing]]
-  * [[Source code style|developing#Code]]
-  * [[Committing|developing#Committing]]
-  * [[Pull Request|developing#PR]]
-
 * [[Useful Lua functions|functions]]
-
 * [[Dictionary|dictionary]]
-
 * [[Continuous Integration]]
-
 * [[Packages|pkgstatus]]
-
 * [[Creating releases|release]]
-
 * [[Old editors| editors]]
