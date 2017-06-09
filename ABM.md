@@ -275,11 +275,63 @@ The final state is shown below. Note that there is only one blue cell, where the
 <img src="https://github.com/TerraME/docs-terrame/raw/master/AgentBasedModelingWithTerraME/singleSociety.png">
 </p>
 
-Sets of attributes.
-and a random age from a uniform random integer in the range [1, 10]. 
+Argument `instance` can also be used to easily create initial attributes for agents from statistical distributions.
+For example, a population whose individuals have two attributes, `age` and number of `children`. The `age` is based
+on a normal distribution with mean 30 and standard deviation 4, while the number of `children` is
+based on a Poisson distribution with lambda 2. The two attributes can be described as their distributions, as shown
+in the code below, using `Random`. When the `population` is created, each of its `Agents` has as initial value
+a `Random:sample()` over these distributions.
 
-Note that if age were created outside init() then each agent would have the same age (although generated randomly from one to ten). Any other property or function can be added to non-foo agent within or outside init().
-This table can also have an optional function `init()`, called when the agent is created, which is useful when one wants to generate properties that have heterogeneous values within a society.
+In each time step, an `Agent` increases its `age` by one. If it has less than 50 years old it can have a
+new child with 10% of probability (`p = 0.1`), according to `reproduce`.
+
+```lua
+reproduce = Random{p = 0.1}
+
+person = Agent{
+    age = Random{mean = 30, sd = 4},
+    children = Random{lambda = 2},
+    execute = function(self)
+        self.age = self.age + 1
+
+        if self.age < 50 and reproduce:sample() then
+            self.children = self.children + 1
+        end
+    end
+}
+
+population = Society{
+    instance = person,
+    quantity = 100
+}
+```
+
+To see how the number of `children` evolves over time, we can create a `Chart` using `population` as
+`target` and simulate the model for 30 time steps.
+
+```lua
+chart = Chart{
+    target = population,
+    select = "children"
+}
+
+t = Timer{
+    Event{action = chart},
+    Event{action = population}
+}
+
+t:run(30)
+```
+
+The output of a simulation is shown in the figure below.
+
+In TerraME, agents can also have an optional user-defined function `Agent:init()`,
+called when the `Agent` is created. It is useful when one wants to create more complex properties,
+such as values that depend on other attributes of the `Agent` itself.
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/AgentBasedModelingWithTerraME/population.png">
+</p>
 
 <a name='Group'></a>
 ## Group
