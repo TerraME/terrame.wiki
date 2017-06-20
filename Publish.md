@@ -120,6 +120,13 @@ Each geospatial entity, be it a point, line, or polygon, can have a `Report` ass
         end
 ```
 
+The report above produces the application available [here](http://www.goo.gl/97IOIC). Note that now it is possible
+to click in the communities to see a report like the one shown below.
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/Publish/report.png">
+</p>
+
 <a name='Git'></a>
 ## Making Application Available
 
