@@ -90,7 +90,7 @@ Publish automatically reprojects data to projection **EPSG:4326** (i.e. GCS_WGS_
 <a name='Report'></a>
 ## Report
 
-Each geospatial entity, be it a point, line, or polygon, can have a `Report` associated to it. A `Report` converts a set of information associated to the geometry to a more readable format that can be used to communicate the data to the end user.
+Each geospatial entity, be it a point, line, or polygon, can have a `Report` associated to it. A `Report` converts a set of information associated to the geometry to a more readable format that can be used to communicate the data to the end user. Every `View` can have a user-defined function called `report` that gets a `Cell` and returns a `Report`. A `Report` has a `title` and an `author`. There are two basic functions to add information to the `Report`: `addImage` and `addText`. See the example below. When TerraME runs a script that contains a `Report`, it creates a report for each geospatial object of the `Layer`.
 
 ```lua
         report = function(cell)
@@ -121,7 +121,7 @@ Each geospatial entity, be it a point, line, or polygon, can have a `Report` ass
 ```
 
 The report above produces the application available [here](http://www.goo.gl/97IOIC). Note that now it is possible
-to click in the communities to see a report like the one shown below.
+to click in the communities to see reports like the one shown below.
 
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/Publish/report.png">
