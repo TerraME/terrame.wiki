@@ -7,13 +7,33 @@ _Pedro R. Andrade, Heitor Guerra_
 * **<a href="#Intro">Introduction</a>**
 * **<a href="#Application">Application and View</a>**
 * **<a href="#Report">Report</a>**
+* **<a href="#Git">Making Application Available</a>**
+* **<a href="#Editing">Editing the Final Application</a>**
 
 <a name='Intro'></a>
 ## Introduction
 
-Communicating geospatial data produced by scientific projects is a difficult task. Solutions usually involve publishing the data using standard formats such as shapefiles or geotiff. Any more elaborate solution requires some programming knowledge in languages such as Javascript. This tutorial presents a simple way to publish geospatial data as a Google Maps application.
+Communicating geospatial data produced by scientific projects is a difficult task. Solutions usually involve publishing the data using standard formats such as shapefiles or geotiff. Any more elaborate solution requires some programming knowledge in languages such as Javascript and HTML. This tutorial presents a simple way to publish geospatial data as a Google Maps applications.
 
-Every application is built using a [Project](https://github.com/TerraME/terrame/wiki/Fill#Project), stored as a `tview` file. It defines a set of layers that indicate the location where each data is stored. The idea is that, once the project is created, the user only manages the layer name when creating an `Application`. The code below shows a project stored in file `brazil.tview`. It has two layers, `biomes` and `states`, that use data stored in publish package.
+Every application is built using a [Project](https://github.com/TerraME/terrame/wiki/Fill#Project), stored as a `tview` file. It defines a set of [Layers](https://github.com/TerraME/terrame/wiki/Fill#Layer) that indicate the location where each data is stored. The idea is that, once the project is created, the user only manages the layer name when creating an `Application`. The code below shows a project stored in file `brazil.tview`. Layer `biomes` is stored in the
+same directory where the script is saved (and where `brazil.tview` will be created after running the script),
+while `states` is stored in directory `c:/mydata`. It is usually recommended to
+store the data in the same directory of the script to facilitate describing the layers.
+
+```lua
+import("terralib")
+
+project = Project{
+	file = "brazil.tview",
+	clean = true,
+	biomes = "br_biomes.shp",
+	states = "c:/mydata/br_states.shp"
+}
+```
+
+In this tutorial, we are going to use two layers, `biomes` and `states`, that use data stored in publish package. 
+It is possible to use `filePath()` to refer to this data instead of describing its location in the computer. See
+the code below.
 
 ```lua
 import("terralib")
@@ -29,7 +49,11 @@ project = Project{
 <a name='Application'></a>
 ## Application and View
 
-The main concept of publish package is `Application`. An `Application` represents a Google Maps instance with a set of additional information defined by the script. The code below shows a very simple `Application` using the `project` above. It has a `title` to be displayed in the top of the application, a `description`, to be shown when the application is initialized, an `output` where the final application will be stored, and two `Views` describing how the data will be displayed. The name of each `View` must match a `Layer` in the `Project`. `View` `biomes` will be painted according to the value of attribute `name`, using colors described by `Set2`. All `states` will be all drawn with `yellow`.
+The main concept of publish package is `Application`. An `Application` represents a Google Maps instance with a set of additional information defined by the script. The code below shows a very simple `Application` using file `brazil.tview` as defined above. Ituses the following arguments:
+* A `title` to be displayed in the top of the application.
+* A `description` to be shown when the application is initialized (the user has to press `Ok` after the description to start using the application).
+* An `output` where the final application will be stored;
+* Two `Views` describing how the data will be displayed. The name of each `View` must match the name of a `Layer` in the `Project`. `View` `biomes` will be painted according to the values of attribute `name`, using colors described by `Set2`. All `states` will be all drawn with `yellow`. Each of them also has a `description` to be shown in the left panel.
 
 ```lua
 import("publish")
@@ -52,11 +76,12 @@ Application{
 }
 ```
 
-When this script is executed in TerraME, it creates directory `BrazilWebMap` in the same directory where the script is stored. This directory has the following content:
-* `index.html`: The file that executes the Application. You can double click it to execute the Application in your web browser. The next files are important if the user wants to change the layout afterwards. 
-* `data`: A directory with all the `geojson` files that represent each `View`. These files will be downloaded to the computer of the final user when the application is initialized. 
-* `assets`: A directory with the 
-* `config.js`: A Javascript with a set of configuration variables for the application.
+When this script is executed in TerraME, it creates directory `BrazilWebMap` in the same directory where the script is stored.
+By opening `index.html` within this directory, the browser will display an application as below after pressing `Ok` (you can run the application by clicking [here](https://rawgit.com/TerraME/publish/master/examples/BrazilWebMap/index.html)):
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/Publish/brazil-initial.png">
+</p>
 
 Publish automatically reprojects data to projection **EPSG:4326** (i.e. GCS_WGS_1984). If the final visualization does not work properly, please reproject the input data to this projection before creating the application. This is usually the main problem in the data. 
 
@@ -92,3 +117,20 @@ Each geospatial entity, be it a point, line, or polygon, can have a `Report` ass
             return mreport
         end
 ```
+
+<a name='Git'></a>
+## Making Application Available
+
+After creating an application, it is possible to make it available in the Internet by copying it to a web server. This section shows how to make it freely available using GitHub.
+
+<a name='Editing'></a>
+## Editing the Final Application
+
+The applications created by `publish` can be edited afterwards. This session contains information about the internal content of the created files.
+
+The created directory of a Google Maps application has the following content:
+* `index.html`: The file that executes the Application. You can double click it to execute the Application in your web browser. The next files are important if the user wants to change the layout afterwards. 
+* `data`: A directory with all the `geojson` files that represent each `View`. These files will be downloaded to the computer of the final user when the application is initialized. 
+* `assets`: A directory with the 
+* `config.js`: A Javascript with a set of configuration variables for the application.
+
