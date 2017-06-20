@@ -136,7 +136,7 @@ Your repository will look like as follows:
 
 4. Click in `Upload files`. Drag and drop all the files within the directory of the created application to GitHub and then click in the green button `Commit changes`.
 6. You can visualize your application in the following address: `https://rawgit.com/YOUR-USER-NAME/YOUR-REPOSITORY-NAME/master/index.html`
-7. It is also possible to create a short url using [Google URL Shortener](https://goo.gl/), such as the one with the following link: [goo.gl/juzfwx](goo.gl/juzfwx).
+7. It is also possible to create a short url using [Google URL Shortener](https://goo.gl/), such as the one with the following link: [goo.gl/juzfwx](http://www.goo.gl/juzfwx).
 
 <a name='Editing'></a>
 ## Editing the Final Application
