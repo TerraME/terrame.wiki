@@ -24,10 +24,10 @@ TerraME is a multi-paradigm toolkit for developing dynamic models of geospatial 
 In social simulation, the lowest level of modeling where it is possible to describe the minimum entities that act over space is through agent-based modeling, or simply ABM.
 This tutorial describes the main TerraME functionalities related to this topic.
 Some good introductions to ABM can be found in Gilbert (2007) and Gilbert and Troitzsch (2005).
-The main components and functions of the architecture for ABM that will be presented in this document are shown below.
+The concepts of the architecture for ABM that will be presented in this document are shown below.
 
 <p align="center">
-<img src="https://github.com/TerraME/docs-terrame/raw/master/AgentBasedModelingWithTerraME/types-functions.png">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/AgentBasedModelingWithTerraME/entities-and-relations.png">
 </p>
 
 Some basic definitions related to the syntax adopted in this document are noteworthy.
