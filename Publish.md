@@ -125,7 +125,7 @@ Each geospatial entity, be it a point, line, or polygon, can have a `Report` ass
 
 After creating an application, it is possible to make it available in the Internet by copying it to a web server. This section shows how to make it freely available using GitHub. The following steps make the application available. Some of them might be unnecessary if you already have used the necessary tools.
 
-1. Create a GitHub account (here)[https://github.com] if you do not have one.
+1. Create a GitHub account [here](https://github.com) if you do not have one.
 2. Once you have logged in, click in the green button to create a `New repository`.
 3. Choose a name for your repository, click in `Initialize this repository with a README` and then click in `Create repository`.
 Your repository will look like as follows:
@@ -136,7 +136,7 @@ Your repository will look like as follows:
 
 4. Click in `Upload files`. Drag and drop all the files within the directory of the created application to GitHub and then click in the green button `Commit changes`.
 6. You can visualize your application in the following address: `https://rawgit.com/YOUR-USER-NAME/YOUR-REPOSITORY-NAME/master/index.html`
-7. It is also possible to create a short url using [Google URL Shortener](https://goo.gl/), such as the one with the following link: (goo.gl/juzfwx)[goo.gl/juzfwx].
+7. It is also possible to create a short url using [Google URL Shortener](https://goo.gl/), such as the one with the following link: [goo.gl/juzfwx](goo.gl/juzfwx).
 
 <a name='Editing'></a>
 ## Editing the Final Application
