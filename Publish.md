@@ -1,7 +1,7 @@
 **This tutorial is under development. It uses code that will work properly only in the next release of TerraME.**
 
 # Publishing Geospatial Data
-_Pedro R. Andrade, Heitor Guerra_
+_Pedro R. Andrade, Heitor Carneiro_
 
 ## Summary
 * **<a href="#Intro">Introduction</a>**
@@ -153,6 +153,6 @@ The applications created by `publish` can be edited afterwards. This session con
 The created directory of a Google Maps application has the following content:
 * `index.html`: The file that executes the Application. You can double click it to execute the Application in your web browser. The next files are important if the user wants to change the layout afterwards. 
 * `data`: A directory with all the `geojson` files that represent each `View`. These files will be downloaded to the computer of the final user when the application is initialized. 
-* `assets`: A directory with the 
+* `assets`: A directory with configuration variables for the application.
 * `config.js`: A Javascript with a set of configuration variables for the application.
 
