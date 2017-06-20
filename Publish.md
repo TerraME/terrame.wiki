@@ -78,6 +78,8 @@ Application{
 
 When this script is executed in TerraME, it creates directory `BrazilWebMap` in the same directory where the script is stored.
 By opening `index.html` within this directory, the browser will display an application as below after pressing `Ok` (you can run the application by clicking [here](https://rawgit.com/TerraME/publish/master/examples/BrazilWebMap/index.html)):
+This application has all features of a Google Maps, such as pane, zoom, and select a base map. Additionally, it is possible to 
+configure which data of the application will be visualized using the left panel.
 
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/Publish/brazil-initial.png">
@@ -121,7 +123,20 @@ Each geospatial entity, be it a point, line, or polygon, can have a `Report` ass
 <a name='Git'></a>
 ## Making Application Available
 
-After creating an application, it is possible to make it available in the Internet by copying it to a web server. This section shows how to make it freely available using GitHub.
+After creating an application, it is possible to make it available in the Internet by copying it to a web server. This section shows how to make it freely available using GitHub. The following steps make the application available. Some of them might be unnecessary if you already have used the necessary tools.
+
+1. Create a GitHub account (here)[https://github.com] if you do not have one.
+2. Once you have logged in, click in the green button to create a `New repository`.
+3. Choose a name for your repository, click in `Initialize this repository with a README` and then click in `Create repository`.
+Your repository will look like as follows:
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/Publish/new-git-project.png">
+</p>
+
+4. Click in `Upload files`. Drag and drop all the files within the directory of the created application to GitHub and then click in the green button `Commit changes`.
+6. You can visualize your application in the following address: `https://rawgit.com/YOUR-USER-NAME/YOUR-REPOSITORY-NAME/master/index.html`
+7. It is also possible to create a short url using [Google URL Shortener](https://goo.gl/), such as the one with the following link: (goo.gl/juzfwx)[goo.gl/juzfwx].
 
 <a name='Editing'></a>
 ## Editing the Final Application
