@@ -13,6 +13,7 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
   * [[Publishing Geospatial Data|Publish]] (_under development_)
   * Integration with R
   * Modeling Cycle
+  * Creating HTML documentation of geospatial data files
 
 * Specifications
   * [[PostGIS installation|Postgis]]
