@@ -212,8 +212,8 @@ Follow below commands to create a new job for TerraME:
   - Click in **Add build step** and select **Execute Shell** and paste below commands in text area:
 
   ```bash
-cd jenkins/linux
-./terrame-syntaxcheck-cpp-linux-ubuntu-14.04.sh
+  cd jenkins/linux
+  ./terrame-syntaxcheck-cpp-linux-ubuntu-14.04.sh
   ```
 - In **Post build actions**:
   - Configure **Trigger parameterized builds on other projects** in order to trigger job **terrame-build** passing current commit hash (to build terrame on isolate directory) and Pull request RefSpec to fetch changes.
