@@ -230,10 +230,7 @@ Follow below commands to create a new job for TerraME:
 **Note**
 Once you configured Jenkins for building Pull Requests, the option **Build Now** in interface will not work since it depends JSON sent by GitHub.
 
-
-#### 5.2. Build
-
-##### 5.2.1. TerraLib
+##### 5.2 TerraLib
 
 A TerraLib build must run after [CppCheck](#51-syntax-and-semantics-check) both in success and failure step.
 
@@ -270,7 +267,7 @@ cd jenkins/linux
     * In **Trigger when build is**, select **Stable** TerraME is not able to run any test without a built directory.
     * Click in **Add parameters** and select **Predefined**.
 
-##### 5.2.2. TerraME Build
+##### 5.3 TerraME Build
 
 A TerraME build must run after [Build TerraLib](#521-terralib) but only in stable builds.
 
@@ -295,45 +292,20 @@ _TERRAME_GIT_DIR=$WORKSPACE
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
 
 ```bash
-set +e # forcing to shell does not exit immediatly
-cp build/scripts/linux/terrame-conf.* .
-
-export _TERRAME_CREATE_INSTALLER=OFF
-export _TERRAME_BUILD_AS_BUNDLE=OFF
-STATUS_CONTEXT="Linux Compilation"
-
-# Send pending status
-/home/jenkins/Configs/terrame/status/send.sh $CURRENT_GIT_COMMIT "$STATUS_CONTEXT" "pending" "$BUILD_URL/consoleFull" "Build running."
-
-./terrame-conf.sh
-
-if [ ! $RESULT -eq 0 ]; then
-  # remove dirs
-  rm -rf $_TERRAME_INSTALL_PATH $_TERRAME_OUT_DIR
-fi
-
-/home/jenkins/Configs/terrame/status/send.sh ${CURRENT_GIT_COMMIT} "$STATUS_CONTEXT" "$GITHUB_STATUS" "$BUILD_URL/consoleFull" "$GITHUB_DESCRIPTION"
-exit $RESULT
+cd $_TERRAME_GIT_DIR/jenkins/linux
+./terrame-build-linux-ubuntu-14.04.sh
 ```
 
 **Note** 
 The file ```/home/jenkins/Configs/terrame/status/send.sh``` sends status to GitHub using REST API v3.
 
 - In **Post build actions**:
-  - Configure **Trigger parameterized builds on other projects** in order to trigger job **terrame-doc-terralib** passing current commit hash and Pull request RefSpec to fetch changes.
+  - Configure **Trigger parameterized builds on other projects** with following statement.
     * In **Projects to build**, type **terrame-unittest-base-ENVIROMENT**;
     * In **Trigger when build is**, select **Stable**;
     * Click in **Add parameters** and select **Predefined** using following script:
 
-    ```bash
-    CURRENT_GIT_COMMIT=$CURRENT_GIT_COMMIT
-    PULL_REQUEST=$PULL_REQUEST
-    ```
-
-
-#### 5.3. Doc generation
-
-##### 5.3.1 Documentation of package TerraLib
+#### 5.4. Documentation of package TerraLib
 
 A TerraME Documentation of TerraLib base runs after [Build Step](#522-terrame-build) doc generation independent of build status.
 
@@ -390,7 +362,7 @@ fi
 exit $RESULT
 ```
 
-##### 5.3.2 Documentation of package base
+#### 5.5 Documentation of package base
 
 A TerraME Documentation of package base runs after TerraLib doc generation independent of build status.
 
@@ -448,16 +420,7 @@ exit $RESULT
     PULL_REQUEST=$PULL_REQUEST
     ```
 
-
-#### 5.4. UnitTest
-
-See [Testing section](../developing#Testing) for further details. This tests requires a file `test.lua` with tests settings. In Continuous Integration tests, the configuration is:
-```lua
-examples = false
-time = true
-```
-
-##### 5.4.1 Functional test of package base
+#### 5.6 Functional test of package base
 
 A TerraME Functional Test of package base must run only if builds succeed. Otherwise, jenkins will not be able to call terrame executable.
 
@@ -513,7 +476,7 @@ The file ```/home/jenkins/Configs/terrame/status/send.sh``` sends status to GitH
     ```
 
 
-##### 5.4.2. Functional test of package terralib
+#### 5.7 Functional test of package terralib
 
 A TerraME Functional Test of package terralib after [Functional Test of Package Base](#541-functional-test-of-package-base), independent of build status.
 
@@ -557,8 +520,7 @@ rm -rf .terrame*
 exit $RESULT
 ```
 
-
-#### 5.5. Execution Test
+#### 5.8. Execution Test
 
 A TerraME Functional Execution Test must run after unittests, independent of build status.
 
@@ -618,7 +580,7 @@ exit $RESULT
 ```
 
 
-#### 5.6. Repository Test
+#### 5.9. Repository Test
 
 The TerraME repository test must not be integrated with GitHub.
 
@@ -652,7 +614,7 @@ exit $RESULT
 ```
 
 
-#### 5.7. Installer (daily)
+#### 5.10. Installer (daily)
 After TerraME workflow execution (build/doc and test). You must generate a installer of source code and provide to user. Currently, the daily installers are available in [TerraME Installers](http://www.dpi.inpe.br/jenkins-data/terrame/installers)
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-installer-**enviroment**;
