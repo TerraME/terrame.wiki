@@ -174,13 +174,15 @@ After that, we must access Windows machine, go to Jenkins Dashboard and Download
 
 ### 5. Jobs
 To make Jenkins working with TerraME for building and running application tests, we should separate them into specific jobs or Pipeline stages: 
-  - Code check (cppcheck);
   - Build Dependency (TerraLib);
+  - Code check (cppcheck);
   - Build TerraME;
   - Code analysis of packages (Base/TerraLib);
   - Doc generation (Base/TerraLib);
   - Unittest (Base/TerraLib);
-  - Installer.
+  - Test Execution
+  - Repository Tests
+  - Installer
 
 It will provides to GitHub a easily way for representing jenkins feedback’s.
 Before jobs creation, we adopted a pattern for job name in order to group and to identify easily. The pattern is jobName-**task**-**environment**, where:
@@ -189,10 +191,13 @@ Before jobs creation, we adopted a pattern for job name in order to group and to
 
 Follow below commands to create a new job for TerraME:
 
-#### 5.1. Syntax and semantics check
-- Go to Dashboard and click in **New Item**:
-  - Give a name of job: **terrame-syntaxcheck-cpp-linux-ubuntu-14.04**;
-  - Select **Free-style project**;
+#### 5.1 TerraLib
+
+A TerraLib build must run after [CppCheck](#51-syntax-and-semantics-check) both in success and failure step.
+
+- Go to dashboard and click in _Create Item_;
+- Type a name _terrame-terralib-build-**enviroment**;
+- Fill out _GitHub project_ with **https://gitlab.dpi.inpe.br/rodrigo.avancini/terralib.git**;
 - Fill out **GitHub project**.
 - In **Source Code Management**, mark **Git** option and add repository ```https://github.com/TerraME/terrame.git```. *It is not necessary select a credential if you are using https*.
   - In **Branch Specifier (blank for 'any')**, type **${ghprbActualCommit}**. It tells to Jenkins to check latest commit from git tree. 
@@ -208,37 +213,6 @@ Follow below commands to create a new job for TerraME:
   - In **Commit Status Context** defines:
     * Title: ```C++ Syntax```;
     * Build Url: ```$BUILD_URL/consoleFull```
-- In **Build Steps** section:
-  - Click in **Add build step** and select **Execute Shell** and paste below commands in text area:
-
-  ```bash
-  cd jenkins/linux
-  ./terrame-syntaxcheck-cpp-linux-ubuntu-14.04.sh
-  ```
-- In **Post build actions**:
-  - Configure **Trigger parameterized builds on other projects** in order to trigger job **terrame-build** passing current commit hash (to build terrame on isolate directory) and Pull request RefSpec to fetch changes.
-    * In **Projects to build**, type **terrame-terralib-build-ENVIROMENT**;
-    * In **Trigger when build is**, select **Complete (Always)** since code analysis does not affect build condition;
-    * Click in **Add parameters** and select **Predefined**. It is only required because a job must contain at least a block parameters, otherwise it wont work properly.
-  - Configure to Jenkins send email from build result code. The recipients will receive a direct link to Build Status in Jenkins Dashboard (Optional).
-    * Select **E-mail Notification** in **Add post-build actions**;
-    * Type recipients: **terrame.bot@gmail.com** (Use white-space separator for extra receivers).
-    * Mark true the **Send e-mail for every unstable build**
-
-- Save settings
-
-**Note**
-Once you configured Jenkins for building Pull Requests, the option **Build Now** in interface will not work since it depends JSON sent by GitHub.
-
-##### 5.2 TerraLib
-
-A TerraLib build must run after [CppCheck](#51-syntax-and-semantics-check) both in success and failure step.
-
-- Go to dashboard and click in _Create Item_;
-- Type a name _terrame-terralib-build-**enviroment**;
-- Fill out _GitHub project_ with **https://gitlab.dpi.inpe.br/rodrigo.avancini/terralib.git**;
-- In **Source Code Management**, mark **Git** option and add the repository URL: ```https://github.com/TerraME/terrame.git```:
-  - In **Branch Specifier (blank for 'any')**, type **release-5.1**;
 - In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
 ```bash_ROOT_BUILD_DIR=/home/jenkins/MyDevel/terrame/ci
 _TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
@@ -267,27 +241,56 @@ cd jenkins/linux
     * In **Trigger when build is**, select **Stable** TerraME is not able to run any test without a built directory.
     * Click in **Add parameters** and select **Predefined**.
 
-##### 5.3 TerraME Build
+**Note**
+Once you configured Jenkins for building Pull Requests, the option **Build Now** in interface will not work since it depends JSON sent by GitHub.
+
+#### 5.2. Syntax and semantics check
+- Go to Dashboard and click in **New Item**:
+  - Give a name of job: **terrame-syntaxcheck-cpp-linux-ubuntu-14.04**;
+  - Select **Free-style project**;
+- In **Build Steps** section:
+  - Click in **Add build step** and select **Execute Shell** and paste below commands in text area:
+
+  ```bash
+  cd jenkins/linux
+  ./terrame-syntaxcheck-cpp-linux-ubuntu-14.04.sh
+  ```
+- In **Post build actions**:
+  - Configure **Trigger parameterized builds on other projects** in order to trigger job **terrame-build** passing current commit hash (to build terrame on isolate directory) and Pull request RefSpec to fetch changes.
+    * In **Projects to build**, type **terrame-build-ENVIROMENT**;
+    * In **Trigger when build is**, select **Complete (Always)** since code analysis does not affect build condition;
+    * Click in **Add parameters** and select **Predefined**. It is only required because a job must contain at least a block parameters, otherwise it wont work properly.
+  - Configure to Jenkins send email from build result code. The recipients will receive a direct link to Build Status in Jenkins Dashboard (Optional).
+    * Select **E-mail Notification** in **Add post-build actions**;
+    * Type recipients: **terrame.bot@gmail.com** (Use white-space separator for extra receivers).
+    * Mark true the **Send e-mail for every unstable build**
+
+- Save settings
+
+#### 5.3 TerraME Build
 
 A TerraME build must run after [Build TerraLib](#521-terralib) but only in stable builds.
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-build-**enviroment**;
 - Fill out _GitHub project_ with **https://github.com/terrame/terrame**;
-- In **Source Code Management**, mark **Git** option and add the repository URL: ```https://github.com/TerraME/terrame.git```:
-  - In **Branch Specifier (blank for 'any')**, type **${CURRENT_GIT_COMMIT}**; (Retrieved from syntax check)
-  - In **Advanced** button:
-    * Type **name** as **origin**;
-    * In **Refspec**, type **`+refs/pull/*:refs/remotes/origin/pr/*`**;
 - In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
 ```bash
-_TERRALIB_3RDPARTY_DIR=/home/jenkins/MyDevel/terralib5/3rdparty/libs/
-_TERRAME_DEPENDS_DIR=/home/jenkins/MyDevel/terrame/3rdparty/install/
-_TERRALIB_MODULES_DIR=$TERRALIB_PATH
-_QT5_DIR=/usr/lib/x86_64-linux-gnu/cmake/Qt5
-_TERRAME_INSTALL_PATH=/home/jenkins/Documents/$GIT_COMMIT/install
-_TERRAME_OUT_DIR=/home/jenkins/Documents/$GIT_COMMIT/build
-_TERRAME_GIT_DIR=$WORKSPACE
+_ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
+_TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
+_TERRAME_BUILD_BASE=$_ROOT_BUILD_DIR/terrame
+_TERRALIB_3RDPARTY_DIR=/home/jenkins/MyDevel/terrame/ci/3rdparty/5.2
+_TERRALIB_INSTALL_PATH=$_TERRALIB_BUILD_BASE/solution/install
+_TERRALIB_MODULES_DIR=$_TERRALIB_INSTALL_PATH
+_TERRALIB_OUT_DIR=$_TERRALIB_BUILD_BASE/solution/build
+_TERRALIB_GIT_DIR=$_TERRALIB_BUILD_BASE/git
+_TERRAME_GIT_DIR=$_TERRAME_BUILD_BASE/git
+_TERRAME_DEPENDS_DIR=/home/jenkins/MyDevel/terrame/daily/terrame/3rdparty/install
+_TERRAME_OUT_DIR=$_TERRAME_BUILD_BASE/solution/build
+_TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
+_TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
+_TERRAME_REPOSITORY_DIR=$_TERRAME_BUILD_BASE/repository
+_TERRAME_EXECUTION_DIR=$_TERRAME_BUILD_BASE/test
 ```
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
 
@@ -296,12 +299,9 @@ cd $_TERRAME_GIT_DIR/jenkins/linux
 ./terrame-build-linux-ubuntu-14.04.sh
 ```
 
-**Note** 
-The file ```/home/jenkins/Configs/terrame/status/send.sh``` sends status to GitHub using REST API v3.
-
 - In **Post build actions**:
   - Configure **Trigger parameterized builds on other projects** with following statement.
-    * In **Projects to build**, type **terrame-unittest-base-ENVIROMENT**;
+    * In **Projects to build**, type **terrame-code-analysis-*base|terralib*-ENVIROMENT**;
     * In **Trigger when build is**, select **Stable**;
     * Click in **Add parameters** and select **Predefined** using following script:
 
@@ -311,56 +311,28 @@ A TerraME Documentation of TerraLib base runs after [Build Step](#522-terrame-bu
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-doc-terralib-**enviroment**;
+- In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
+```bash
+_ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
+_TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
+_TERRAME_BUILD_BASE=$_ROOT_BUILD_DIR/terrame
+_TERRAME_GIT_DIR=$_TERRAME_BUILD_BASE/git
+_TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
+_TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
+```
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
 
 
 ```bash
-set +e
-GITHUB_CONTEXT="Documentation of package terralib"
-GITHUB_STATUS="pending"
-GITHUB_DESCRIPTION="Running."
-TARGET_URL=$BUILD_URL/consoleFull
-LOG_FOLDER=$TERRAME_PATH/../test
-# Sending pending status
-/home/jenkins/Configs/terrame/status/send.sh $CURRENT_GIT_COMMIT "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
-
-# Exporting terrame vars
-export TME_PATH="$TERRAME_PATH/bin"
-export PATH=$PATH:$TME_PATH
-export LD_LIBRARY_PATH=$TME_PATH
-
-mkdir $LOG_FOLDER
-cd $LOG_FOLDER
-
-echo "
-lines = true
-examples = false
-" > test.lua
-
-cp /home/jenkins/Configs/terrame/tests/files/config.lua .
-
-terrame -version
-terrame -color -package terralib -projects 2> /dev/null
-terrame -color -package terralib -doc 2> /dev/null
-RESULT=$?
-
-rm -rf .terrame*
-
-if [ $RESULT -eq 0 ]; then
-  GITHUB_STATUS="success"
-  GITHUB_DESCRIPTION="Tests executed successfully"
-elif [ $RESULT -eq 255 ]; then
-  GITHUB_STATUS="failure"
-  GITHUB_DESCRIPTION="$RESULT or more errors found"
-else
-  GITHUB_STATUS="failure"
-  GITHUB_DESCRIPTION="$RESULT tests failed"
-fi
-
-/home/jenkins/Configs/terrame/status/send.sh $CURRENT_GIT_COMMIT "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
-
-exit $RESULT
+cd $_TERRAME_GIT_DIR/jenkins/linux
+./terrame-doc-linux-ubuntu-14.04.sh "terralib"
 ```
+
+- In **Post build actions**:
+  - Configure **Trigger parameterized builds on other projects** with following statement.
+    * In **Projects to build**, type **terrame-doc-base*-ENVIROMENT**;
+    * In **Trigger when build is**, select **Stable**;
+    * Click in **Add parameters** and select **Predefined**
 
 #### 5.5 Documentation of package base
 
@@ -368,57 +340,28 @@ A TerraME Documentation of package base runs after TerraLib doc generation indep
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-doc-base-**enviroment**;
+- In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
+```bash
+_ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
+_TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
+_TERRAME_BUILD_BASE=$_ROOT_BUILD_DIR/terrame
+_TERRAME_GIT_DIR=$_TERRAME_BUILD_BASE/git
+_TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
+_TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
+```
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
 
 ```bash
-set +e
-GITHUB_CONTEXT="Documentation of package base"
-GITHUB_STATUS="pending"
-GITHUB_DESCRIPTION="Running."
-TARGET_URL=$BUILD_URL/consoleFull
-LOG_FOLDER=$TERRAME_PATH/../test
-# Sending pending status
-/home/jenkins/Configs/terrame/status/send.sh $CURRENT_GIT_COMMIT "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
-
-# Exporting terrame vars
-export TME_PATH="$TERRAME_PATH/bin"
-export PATH=$PATH:$TME_PATH
-export LD_LIBRARY_PATH=$TME_PATH
-
-cd $LOG_FOLDER
-
-terrame -version
-
-terrame -color -doc 2> /dev/null
-RESULT=$?
-rm -rf .terrame*
-
-if [ $RESULT -eq 0 ]; then
-  GITHUB_STATUS="success"
-  GITHUB_DESCRIPTION="Tests executed successfully"
-elif [ $RESULT -eq 255 ]; then
-  GITHUB_STATUS="failure"
-  GITHUB_DESCRIPTION="$RESULT or more errors found"
-else
-  GITHUB_STATUS="failure"
-  GITHUB_DESCRIPTION="$RESULT tests failed"
-fi
-
-/home/jenkins/Configs/terrame/status/send.sh $CURRENT_GIT_COMMIT "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
-
-exit $RESULT
+cd $_TERRAME_GIT_DIR/jenkins/linux
+./terrame-doc-linux-ubuntu-14.04.sh
 ```
 
 - In **Post build actions**:
-  - Configure **Trigger parameterized builds on other projects** in order to trigger job **terrame-unittest-base** passing current commit hash and Pull request RefSpec to fetch changes.
-    * In **Projects to build**, type **terrame-unittest-base-ENVIROMENT**;
-    * In **Trigger when build is**, select **complete**;
-    * Click in **Add parameters** and select **Predefined** using following script:
+  - Configure **Trigger parameterized builds on other projects** with following statement.
+    * In **Projects to build**, type **terrame-unittest-base*-ENVIROMENT**;
+    * In **Trigger when build is**, select **Stable**;
+    * Click in **Add parameters** and select **Predefined**
 
-    ```bash
-    CURRENT_GIT_COMMIT=$CURRENT_GIT_COMMIT
-    PULL_REQUEST=$PULL_REQUEST
-    ```
 
 #### 5.6 Functional test of package base
 
@@ -426,55 +369,27 @@ A TerraME Functional Test of package base must run only if builds succeed. Other
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-unittest-base-**enviroment**;
+- In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
+```bash
+_ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
+_TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
+_TERRAME_BUILD_BASE=$_ROOT_BUILD_DIR/terrame
+_TERRAME_GIT_DIR=$_TERRAME_BUILD_BASE/git
+_TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
+_TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
+```
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
 
 ```bash
-GITHUB_CONTEXT="Functional test of package base"
-TARGET_URL="$BUILD_URL/consoleFull"
-LOG_FOLDER=$TERRAME_PATH/../test
-
-export TME_PATH="$TERRAME_PATH/bin"
-export PATH=$PATH:$TME_PATH
-export LD_LIBRARY_PATH=$TME_PATH
-
-cd $LOG_FOLDER
-
-/home/jenkins/Configs/terrame/status/send.sh $CURRENT_GIT_COMMIT "$GITHUB_CONTEXT" "pending" "$TARGET_URL" "Running tests."
-
-terrame -version
-terrame -color -test test.lua 2> /dev/null
-RESULT=$?
-
-if [ $RESULT -eq 0 ]; then
-  GITHUB_STATUS="success"
-  GITHUB_DESCRIPTION="Tests executed successfully"
-elif [ $RESULT -eq 255 ]; then
-  GITHUB_STATUS="failure"
-  GITHUB_DESCRIPTION="$RESULT or more errors found"
-else
-  GITHUB_STATUS="failure"
-  GITHUB_DESCRIPTION="$RESULT tests failed"
-fi
-
-rm -rf .terrame*
-
-/home/jenkins/Configs/terrame/status/send.sh $CURRENT_GIT_COMMIT "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
+cd $_TERRAME_GIT_DIR/jenkins
+./terrame-unittest-linux-ubuntu-14.04.sh
 ```
 
-**Note** 
-The file ```/home/jenkins/Configs/terrame/status/send.sh``` sends status to GitHub using REST API v3.
-
 - In **Post build actions**:
-  - Configure **Trigger parameterized builds on other projects** in order to trigger job **terrame-unittest-terralib** passing current commit hash (to build terrame on isolate directory) and Pull request RefSpec to fetch changes.
-    * In **Projects to build**, type **terrame-unittest-terralib-ENVIROMENT**;
-    * In **Trigger when build is**, select **Stable** TerraME is not able to run any test without a built directory.
-    * Click in **Add parameters** and select **Predefined** using following script:
-
-    ```bash
-    CURRENT_GIT_COMMIT=$CURRENT_GIT_COMMIT
-    PULL_REQUEST=$PULL_REQUEST
-    ```
-
+  - Configure **Trigger parameterized builds on other projects** with following statement.
+    * In **Projects to build**, type **terrame-unittest-terralib*-ENVIROMENT**;
+    * In **Trigger when build is**, select **Stable**;
+    * Click in **Add parameters** and select **Predefined**
 
 #### 5.7 Functional test of package terralib
 
@@ -482,43 +397,27 @@ A TerraME Functional Test of package terralib after [Functional Test of Package 
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-unittest-terralib-**enviroment**;
+- In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
+```bash
+_ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
+_TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
+_TERRAME_BUILD_BASE=$_ROOT_BUILD_DIR/terrame
+_TERRAME_GIT_DIR=$_TERRAME_BUILD_BASE/git
+_TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
+_TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
+```
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
 
 ```bash
-set +e
-GITHUB_CONTEXT="Functional test of package terralib"
-TARGET_URL="$BUILD_URL/consoleFull"
-LOG_FOLDER=$TERRAME_PATH/../test
-
-export TME_PATH="$TERRAME_PATH/bin"
-export PATH=$PATH:$TME_PATH
-export LD_LIBRARY_PATH=$TME_PATH
-
-cd $LOG_FOLDER
-
-/home/jenkins/Configs/terrame/status/send.sh $CURRENT_GIT_COMMIT "$GITHUB_CONTEXT" "pending" "$TARGET_URL" "Running tests."
-
-terrame -version
-terrame -color -package terralib -test test.lua 2> /dev/null
-RESULT=$?
-
-if [ $RESULT -eq 0 ]; then
-  GITHUB_STATUS="success"
-  GITHUB_DESCRIPTION="Tests executed successfully"
-elif [ $RESULT -eq 255 ]; then
-  GITHUB_STATUS="failure"
-  GITHUB_DESCRIPTION="$RESULT or more errors found"
-else
-  GITHUB_STATUS="failure"
-  GITHUB_DESCRIPTION="$RESULT tests failed"
-fi
-
-rm -rf .terrame*
-
-/home/jenkins/Configs/terrame/status/send.sh $CURRENT_GIT_COMMIT "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
-
-exit $RESULT
+cd $_TERRAME_GIT_DIR/jenkins/linux
+./terrame-unittest-linux-ubuntu-14.04.sh "terralib"
 ```
+
+- In **Post build actions**:
+  - Configure **Trigger parameterized builds on other projects** with following statement.
+    * In **Projects to build**, type **terrame-test-execution*-ENVIROMENT**;
+    * In **Trigger when build is**, select **Stable**;
+    * Click in **Add parameters** and select **Predefined**
 
 #### 5.8. Execution Test
 
@@ -526,59 +425,27 @@ A TerraME Functional Execution Test must run after unittests, independent of bui
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-test-execution-terralib-**enviroment**;
+- In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
+```bash
+_ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
+_TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
+_TERRAME_BUILD_BASE=$_ROOT_BUILD_DIR/terrame
+_TERRAME_GIT_DIR=$_TERRAME_BUILD_BASE/git
+_TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
+_TERRAME_EXECUTION_DIR=$_TERRAME_BUILD_BASE/test
+```
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
-- In **Source Code Management**, mark **Git** option and add the repository URL: ```https://github.com/TerraME/terrame.git```:
-  - In **Branch Specifier (blank for 'any')**, type **${CURRENT_GIT_COMMIT}**;
-  - In **Advanced** button:
-    * Type **name** as **origin**;
-    * In **Refspec**, type **`+refs/pull/*:refs/remotes/origin/pr/*`**;
 
 ```bash
-set +e
-
-#/home/jenkins/Configs/terrame/tests/execution/execute-github.sh ${CURRENT_GIT_COMMIT} $BUILD_URL $(pwd)
-TARGET_URL="$BUILD_URL/consoleFull"
-JOB_DIR="$WORKSPACE"
-BUILD_DIR="/home/jenkins/Documents/$CURRENT_GIT_COMMIT"
-TEST_DIR="$BUILD_DIR/test"
-GITHUB_CONTEXT="Execution Test"
-
-# send "pending" status
-/home/jenkins/Configs/terrame/status/send.sh $CURRENT_GIT_COMMIT "$GITHUB_CONTEXT" "pending" "$TARGET_URL" "Running tests."
-# Copying git/test files
-cp -r $WORKSPACE/test/* $TEST_DIR
-cd $TEST_DIR
-
-export TME_PATH="$BUILD_DIR/install/bin"
-export PATH=$PATH:$TME_PATH
-export LD_LIBRARY_PATH=$TME_PATH
-
-terrame -version
-terrame -color run.lua 2> /dev/null
-# Retrieving Execution exit code
-RESULT=$?
-
-if [ $RESULT -eq 0 ]; then
-  GITHUB_STATUS="success"
-  GITHUB_DESCRIPTION="Tests executed successfully"
-elif [ $RESULT -eq 255 ]; then
-  GITHUB_STATUS="failure"
-  GITHUB_DESCRIPTION="$RESULT or more errors found"
-else
-  GITHUB_STATUS="failure"
-  GITHUB_DESCRIPTION="$RESULT tests failed"
-fi
-
-# Sending Built Status to GitHub
-/home/jenkins/Configs/terrame/status/send.sh $CURRENT_GIT_COMMIT "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
-
-# Removing built dir
-rm -rf $BUILD_DIR
-
-# Returning appropriate exit code
-exit $RESULT
+cd $_TERRAME_GIT_DIR/jenkins/linux
+./terrame-test-execution-linux-ubuntu-14.04.sh
 ```
 
+- In **Post build actions**:
+  - Configure **Trigger parameterized builds on other projects** with following statement.
+    * In **Projects to build**, type **terrame-repository-test*-ENVIROMENT**;
+    * In **Trigger when build is**, select **Stable**;
+    * Click in **Add parameters** and select **Predefined**
 
 #### 5.9. Repository Test
 
@@ -586,88 +453,58 @@ The TerraME repository test must not be integrated with GitHub.
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-repository-test-terralib-**enviroment**;
+- In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
+```bash
+_ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
+_TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
+_TERRAME_BUILD_BASE=$_ROOT_BUILD_DIR/terrame
+_TERRAME_GIT_DIR=$_TERRAME_BUILD_BASE/git
+_TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
+_TERRAME_REPOSITORY_DIR=$_TERRAME_BUILD_BASE/repository
+```
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
-- In **Source Code Management**, mark **Git** option and add the repository URL: ```https://github.com/TerraME/terrame.git```:
-  - In **Branch Specifier (blank for 'any')**, type **${CURRENT_GIT_COMMIT}**;
-  - In **Advanced** button:
-    * Type **name** as **origin**;
-    * In **Refspec**, type **`+refs/pull/*:refs/remotes/origin/pr/*`**;
 
 ```bash
-set +e # forcing to shell does not exit immediately
-
-export TME_PATH="$TERRAME_PATH/bin"
-export PATH=$PATH:$TME_PATH
-export LD_LIBRARY_PATH=$TME_PATH
-
-cd repository
-
-terrame -version
-
-terrame -color test.lua 2> /dev/null
-
-RESULT=$?
-
-rm -rf .terrame*
-
-exit $RESULT
+cd $_TERRAME_GIT_DIR/jenkins/linux
+./terrame-repository-test-linux-ubuntu-14.04.sh
 ```
 
+
+- In **Post build actions**:
+  - Configure **Trigger parameterized builds on other projects** with following statement.
+    * In **Projects to build**, type **terrame-installer*-ENVIROMENT**;
+    * In **Trigger when build is**, select **Stable**;
+    * Click in **Add parameters** and select **Predefined**
 
 #### 5.10. Installer (daily)
 After TerraME workflow execution (build/doc and test). You must generate a installer of source code and provide to user. Currently, the daily installers are available in [TerraME Installers](http://www.dpi.inpe.br/jenkins-data/terrame/installers)
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-installer-**enviroment**;
 - Fill out _GitHub project_ with **https://github.com/terrame/terrame**;
-- In **Source Code Management**, mark **Git** option and add the repository URL: ```https://github.com/TerraME/terrame.git```:
-  - In **Branch Specifier (blank for 'any')**, type **master**;
-  - In **Additional Behaviours**, select **Wipe out repository and force clone**. It is important since we need a clean workspace in order to generate a safe installer.
 - In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
 ```bash
-_TERRALIB_3RDPARTY_DIR=/home/jenkins/MyDevel/terralib5/3rdparty/libs
-_TERRAME_DEPENDS_DIR=/home/jenkins/MyDevel/terrame/3rdparty/install
-_TERRALIB_MODULES_DIR=$TERRALIB_PATH
-_QT5_DIR=/usr/lib/x86_64-linux-gnu/cmake/Qt5
-_TERRAME_INSTALL_PATH=$WORKSPACE/solution/install
-_TERRAME_OUT_DIR=$WORKSPACE/solution/build
-_TERRAME_GIT_DIR=$WORKSPACE
-_TERRAME_CREATE_INSTALLER=ON
-_TERRAME_BUILD_AS_BUNDLE=OFF
+_ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
+_TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
+_TERRAME_BUILD_BASE=$_ROOT_BUILD_DIR/terrame
+_TERRALIB_3RDPARTY_DIR=/home/jenkins/MyDevel/terrame/ci/3rdparty/5.2
+_TERRALIB_INSTALL_PATH=$_TERRALIB_BUILD_BASE/solution/install
+_TERRALIB_MODULES_DIR=$_TERRALIB_INSTALL_PATH
+_TERRALIB_OUT_DIR=$_TERRALIB_BUILD_BASE/solution/build
+_TERRALIB_GIT_DIR=$_TERRALIB_BUILD_BASE/git
+_TERRAME_GIT_DIR=$_TERRAME_BUILD_BASE/git
+_TERRAME_DEPENDS_DIR=/home/jenkins/MyDevel/terrame/daily/terrame/3rdparty/install
+_TERRAME_OUT_DIR=$_TERRAME_BUILD_BASE/solution/build
+_TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
+_TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
+_TERRAME_REPOSITORY_DIR=$_TERRAME_BUILD_BASE/repository
+_TERRAME_EXECUTION_DIR=$_TERRAME_BUILD_BASE/test
 ```
-- In **Build Steps** add **Add step to condition**:
-  - Select **Execute Shell** and paste below commands in text area:
-
+- In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
 ```bash
-set +e # forcing to shell does not exit immediatly
-# Copying TerraME build scripts from repository
-cp build/scripts/linux/terrame-conf.* .
-
-cp -rap $TERRAME_PATH/bin/packages/base/doc $_TERRAME_GIT_DIR/packages/base/doc
-cp -rap $TERRAME_PATH/bin/packages/terralib/doc $_TERRAME_GIT_DIR/packages/terralib/doc
-
-# Executing TerraME build script
-./terrame-conf.sh
-
-exit $?
+cd $_TERRAME_GIT_DIR/jenkins/linux
+./terrame-installer-linux-ubuntu-14.04.sh
 ```
-  - Add new **step to condition** and select **CMake/CPack/CTest execution**:
-    * In **Tool**, type `CPack`;
-    * In **CMake installation**, type `In Search path` (Since on Linux Enviroment, CPack is already in PATH);
-    * In **Working Directory**, type `solution/build`;
-    * In **Arguments**, type:
 
-    ```bash
-    -G TGZ
-    -C Release
-    --config ./CPackConfig.cmake
-    ```
-  - Add new **step to condition** and select **Execute shell** with following code:
-
-  ```bash
-  cd solution/build
-  rm -f ~/Public/terrame/installers/*.tar.gz
-  mv terrame*.tar.gz ~/Public/terrame/installers/
-  ```
 
 
 ### 6. Demonstration
