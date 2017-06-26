@@ -195,8 +195,6 @@ Follow below commands to create a new job for TerraME:
 
 #### 5.1 TerraLib
 
-A TerraLib build must run after [CppCheck](#51-syntax-and-semantics-check) both in success and failure step.
-
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-terralib-build-**enviroment**;
 - Fill out _GitHub project_ with **https://gitlab.dpi.inpe.br/rodrigo.avancini/terralib.git**;
