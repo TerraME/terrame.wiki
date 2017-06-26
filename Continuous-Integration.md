@@ -189,7 +189,7 @@ Before jobs creation, we adopted a pattern for job name in order to group and to
   * **environment** represents which Operational System will execute: `linux-ubuntu-14.04`, `mac-el-captain`, `windows-10`;
   * **task** Represents what will execute: `build`, `unittest`, `test-execution`, `doc` etc.
 
-Each job contains a manual configuration for GitHub Integration defined in bash. It was required since Jenkins GitHub Pull Request Plugin does not support TerraME requirements status handler. In order to customize **GitHub Status Notification Name**, you must change value from `GITHUB_CONTEXT` variable. 
+Each job contains a manual configuration for GitHub Integration defined in bash (except first job - TerraME TerraLib Compilation). It was required since Jenkins GitHub Pull Request Plugin does not support TerraME requirements status handler. In order to customize **GitHub Status Notification Name**, you must change value from `GITHUB_CONTEXT` variable. 
 
 Follow below commands to create a new job for TerraME:
 
@@ -213,7 +213,7 @@ A TerraLib build must run after [CppCheck](#51-syntax-and-semantics-check) both 
     * Check **Build every pull request automatically without asking** to true.
   - Click in **Trigger Setup** and select **Update commit status during build**.
   - In **Commit Status Context** defines:
-    * Title: ```C++ Syntax```;
+    * Title: ```Linux TerraLib Compilation```;
     * Build Url: ```$BUILD_URL/consoleFull```
 - In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
 ```bash_ROOT_BUILD_DIR=/home/jenkins/MyDevel/terrame/ci
