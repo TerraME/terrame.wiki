@@ -189,6 +189,8 @@ Before jobs creation, we adopted a pattern for job name in order to group and to
   * **environment** represents which Operational System will execute: `linux-ubuntu-14.04`, `mac-el-captain`, `windows-10`;
   * **task** Represents what will execute: `build`, `unittest`, `test-execution`, `doc` etc.
 
+Each job contains a manual configuration for GitHub Integration defined in bash. It was required since Jenkins GitHub Pull Request Plugin does not support TerraME requirements status handler. In order to customize **GitHub Status Notification Name**, you must change value from `GITHUB_CONTEXT` variable. 
+
 Follow below commands to create a new job for TerraME:
 
 #### 5.1 TerraLib
