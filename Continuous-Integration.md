@@ -1,9 +1,22 @@
+# Continuous Integration
+
+_Raphael Santos, Rodrigo Avancini_
+
+## Summary
+* **<a href="#Overview">Overview</a>**
+* **<a href="#Links">Links</a>**
+* **<a href="#Jenkins">Jenkins</a>**
+* **<a href="#Configuration">Configuration</a>**
+* **<a href="#Extra">Extra Tools</a>**
+
+<a name='Overview'></a>
 ## Overview
 
 Continuous Integration (CI) is a development practice that requires developers to integrate code into a shared repository several times a day. With GitHub, the developers can integrate their changes through _Pull Requests_. Every time you make a new commit and send it to a Pull Request, a continuous integration server attempts to build, to test and to execute the entire product to guaranteed the changes made in pull works properly. Integrating regularly, you can detect errors quickly, and to trace ways to solve them easily.
 
 Current implementation can be viewed in http://www.dpi.inpe.br/jenkins 
 
+<a name='Links'></a>
 ## Links
 * [[Plugins|Continuous-Integration#1-plugins]]
 * [[Security|Continuous-Integration#2-security]]
@@ -13,6 +26,7 @@ Current implementation can be viewed in http://www.dpi.inpe.br/jenkins
 * [[Nodes|Continuous-Integration#4-nodes]]
 * [[Jobs|Continuous-Integration#5-jobs]]
 
+<a name='Jenkins'></a>
 ## Jenkins
 
 Jenkins is a continuous integration and continuous delivery platform that increases productivity, building and running software applications continuously, providing easier project changes. Jenkins has written in Java, providing a multi-platform and a huge community support.
@@ -60,6 +74,7 @@ Direct Link: <https://jenkins.io/content/thank-you-downloading-windows-installer
 #### Test application
 Open a browser and check http://localhost:8080
 
+<a name='Configuration'></a>
 ## Configuration
 
 ### 1. Plugins
@@ -666,6 +681,7 @@ The currently implementation is running only on Linux Environments due same reas
 | sysdyn-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-sysdyn-unittest-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-sysdyn-unittest-linux-ubuntu-14.04/lastBuild/consoleFull) |
 | sysdyn-doc   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-sysdyn-doc-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-sysdyn-doc-linux-ubuntu-14.04/lastBuild/consoleFull) |
 
+<a name='Extra'></a>
 ## Extra tools
 
 ### Cpplint
