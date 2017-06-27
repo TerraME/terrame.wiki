@@ -9,7 +9,6 @@
 **Development**
 
 * [[Building and Configuring]]
-* [[Creating installers|Installers]]
 * [[Developing TerraME|developing]]
 * [[Useful Lua functions|functions]]
 * [[Dictionary|dictionary]]
