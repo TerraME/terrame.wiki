@@ -261,6 +261,10 @@ Once you configured Jenkins for building Pull Requests, the option **Build Now**
 - Go to Dashboard and click in **New Item**:
   - Give a name of job: **terrame-syntaxcheck-cpp-linux-ubuntu-14.04**;
   - Select **Free-style project**;
+  - In **Restrict where this project can be run**, select:
+    * **ubuntu-14.04-terrame-reader** for GitHub CI;
+    * **ubuntu-14.04-terrame** for daily execution.
+
 - In **Build Steps** section:
   - Click in **Add build step** and select **Execute Shell** and paste below commands in text area:
 
@@ -287,6 +291,9 @@ A TerraME build must run after [C++ Syntax Check](#52-syntax-and-semantics-check
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-build-**enviroment**;
 - Fill out _GitHub project_ with **https://github.com/terrame/terrame**;
+- In **Restrict where this project can be run**, select:
+  * **ubuntu-14.04-terrame-reader** for GitHub CI;
+  * **ubuntu-14.04-terrame** for daily execution.
 - In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
 ```bash
 _ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
@@ -324,6 +331,9 @@ A TerraME Documentation of TerraLib runs after [TerraME Build](#53-terrame-build
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-doc-terralib-**enviroment**;
+- In **Restrict where this project can be run**, select:
+  * **ubuntu-14.04-terrame-reader** for GitHub CI;
+  * **ubuntu-14.04-terrame** for daily execution.
 - In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
 ```bash
 _ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
@@ -349,10 +359,13 @@ cd $_TERRAME_GIT_DIR/jenkins/linux
 
 #### 5.5 Documentation of package base
 
-A TerraME Documentation of TerraLib base runs after [Doc TerraLib](#54-documentation-of-package-terralib) independent of build status.
+A TerraME Documentation of base runs after [Doc TerraLib](#54-documentation-of-package-terralib) independent of build status.
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-doc-base-**enviroment**;
+- In **Restrict where this project can be run**, select:
+  * **ubuntu-14.04-terrame-reader** for GitHub CI;
+  * **ubuntu-14.04-terrame** for daily execution.
 - In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
 ```bash
 _ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
@@ -382,6 +395,9 @@ A TerraME Functional Test of package base must run only if builds succeed. Other
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-unittest-base-**enviroment**;
+- In **Restrict where this project can be run**, select:
+  * **ubuntu-14.04-terrame-reader** for GitHub CI;
+  * **ubuntu-14.04-terrame** for daily execution.
 - In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
 ```bash
 _ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
@@ -410,6 +426,9 @@ A TerraME Functional Test of package terralib after [Functional Test of Package 
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-unittest-terralib-**enviroment**;
+- In **Restrict where this project can be run**, select:
+  * **ubuntu-14.04-terrame-reader** for GitHub CI;
+  * **ubuntu-14.04-terrame** for daily execution.
 - In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
 ```bash
 _ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
@@ -438,6 +457,9 @@ A TerraME Functional Execution Test must run after unittests, independent of bui
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-test-execution-terralib-**enviroment**;
+- In **Restrict where this project can be run**, select:
+  * **ubuntu-14.04-terrame-reader** for GitHub CI;
+  * **ubuntu-14.04-terrame** for daily execution.
 - In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
 ```bash
 _ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
@@ -466,6 +488,9 @@ The TerraME repository test must not be integrated with GitHub.
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-repository-test-terralib-**enviroment**;
+- In **Restrict where this project can be run**, select:
+  * **ubuntu-14.04-terrame-reader** for GitHub CI;
+  * **ubuntu-14.04-terrame** for daily execution.
 - In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
 ```bash
 _ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
@@ -493,6 +518,9 @@ cd $_TERRAME_GIT_DIR/jenkins/linux
 After TerraME workflow execution (build/doc and test). You must generate a installer of source code and provide to user. Currently, the daily installers are available in [TerraME Installers](http://www.dpi.inpe.br/jenkins-data/terrame/installers)
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-installer-**enviroment**;
+- In **Restrict where this project can be run**, select:
+  * **ubuntu-14.04-terrame-reader** for GitHub CI;
+  * **ubuntu-14.04-terrame** for daily execution.
 - Fill out _GitHub project_ with **https://github.com/terrame/terrame**;
 - In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
 ```bash
