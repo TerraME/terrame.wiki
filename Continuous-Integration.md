@@ -296,13 +296,43 @@ Once you configured Jenkins for building Pull Requests, the option **Build Now**
     * **ubuntu-14.04-terrame-reader** for GitHub CI;
     * **ubuntu-14.04-terrame** for daily execution.
 
-- In **Build Steps** section:
-  - Click in **Add build step** and select **Execute Shell** and paste below commands in text area:
+- In **Build Steps** section, click in **Add build step** and select **Execute Shell** and paste below commands in text area:
 
+  * For CI, use following statements:
+   
   ```bash
+  set +e # Force to shell do not close immediately on error execution. You must end with "exit SOME_INT_CODE"
+
+  GITHUB_CONTEXT="C++ Syntax"  # GitHub Status Name
+
+  # Notify GitHub with job started execution
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "" "$BUILD_URL" "Code inspection running."
   cd jenkins/linux
   ./terrame-syntaxcheck-cpp-linux-ubuntu-14.04.sh
+  RESULT=$?  # Retrieving Script Execution Exit Code
+
+  # Identifying Execution Status Alias name
+  if [ $RESULT -eq 0 ]; then
+    GITHUB_DESCRIPTION="Build successfully"
+    GITHUB_STATUS="success"
+  else
+    GITHUB_STATUS="failure"
+    GITHUB_DESCRIPTION="Build failure"
+  fi
+
+  # Reporting Job execution to GitHub
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$BUILD_URL/consoleFull" "$GITHUB_DESCRIPTION"
+
+  exit $RESULT # Finishing Job execution with correct status
   ```
+  
+  * For daily execution:
+
+  ```bash
+  cd $_TERRAME_GIT_DIR/jenkins/linux
+  ./terrame-syntaxcheck-cpp-linux-ubuntu-14.04.sh
+  ```
+
 - In **Post build actions**:
   - Configure **Trigger parameterized builds on other projects** in order to trigger job **terrame-build** passing current commit hash (to build terrame on isolate directory) and Pull request RefSpec to fetch changes.
     * In **Projects to build**, type **terrame-build-ENVIROMENT**;
@@ -346,10 +376,37 @@ _TERRAME_EXECUTION_DIR=$_TERRAME_BUILD_BASE/test
 ```
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
 
-```bash
-cd $_TERRAME_GIT_DIR/jenkins/linux
-./terrame-build-linux-ubuntu-14.04.sh
-```
+  * For CI, use following statements:
+  ```bash
+  set +e # Force to shell do not close immediately on error execution. You must end with "exit SOME_INT_CODE"
+
+  GITHUB_CONTEXT="Linux Compilation"  # GitHub Status Name
+  
+  # Notify GitHub with job started execution
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "$BUILD_URL" "Build running."
+  cd $_TERRAME_GIT_DIR/jenkins/linux
+  ./terrame-build-linux-ubuntu-14.04.sh
+
+  RESULT=$?
+  # Identifying Execution Status Alias name
+  if [ $RESULT -eq 0 ]; then
+    GITHUB_DESCRIPTION="Build successfully"
+    GITHUB_STATUS="success"
+  else
+    GITHUB_STATUS="failure"
+    GITHUB_DESCRIPTION="Build failure"
+  fi
+
+  /home/jenkins/Configs/terrame/status/send.sh ${ghprbActualCommit} "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$BUILD_URL/consoleFull" "$GITHUB_DESCRIPTION"
+  exit $RESULT
+  ```
+
+  * For daily execution:
+ 
+  ```bash
+  cd $_TERRAME_GIT_DIR/jenkins/linux
+  ./terrame-build-linux-ubuntu-14.04.sh
+  ```
 
 - In **Post build actions**:
   - Configure **Trigger parameterized builds on other projects** with following statement.
@@ -378,10 +435,42 @@ _TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
 ```
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
 
-```bash
-cd $_TERRAME_GIT_DIR/jenkins/linux
-./terrame-doc-linux-ubuntu-14.04.sh "terralib"
-```
+  * For CI, use following statements:
+  
+  ```bash
+  set +e # Force to shell do not close immediately on error execution. You must end with "exit SOME_INT_CODE"
+
+  GITHUB_CONTEXT="Documentation of package terralib"  # GitHub Status Name
+
+  # Notify GitHub with job started execution
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "pending" "$BUILD_URL" "Running."
+
+  cd $_TERRAME_GIT_DIR/jenkins/linux
+  ./terrame-doc-linux-ubuntu-14.04.sh "terralib"
+
+  RESULT=$?
+  
+  if [ $RESULT -eq 0 ]; then
+    GITHUB_STATUS="success"
+    GITHUB_DESCRIPTION="Tests executed successfully"
+  elif [ $RESULT -eq 255 ]; then
+    GITHUB_STATUS="failure"
+    GITHUB_DESCRIPTION="$RESULT or more errors found"
+  else
+    GITHUB_STATUS="failure"
+    GITHUB_DESCRIPTION="$RESULT tests failed"
+  fi
+
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
+  exit $RESULT
+  ```
+
+  * For daily execution:
+
+  ```bash
+  cd $_TERRAME_GIT_DIR/jenkins/linux
+  ./terrame-doc-linux-ubuntu-14.04.sh "terralib"
+  ```
 
 - In **Post build actions**:
   - Configure **Trigger parameterized builds on other projects** with following statement.
@@ -410,10 +499,42 @@ _TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
 ```
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
 
-```bash
-cd $_TERRAME_GIT_DIR/jenkins/linux
-./terrame-doc-linux-ubuntu-14.04.sh
-```
+  * For CI, use following statements:
+  
+  ```bash
+  set +e # Force to shell do not close immediately on error execution. You must end with "exit SOME_INT_CODE"
+
+  GITHUB_CONTEXT="Documentation of package base"  # GitHub Status Name
+
+  # Notify GitHub with job started execution
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "pending" "$BUILD_URL" "Running."
+
+  cd $_TERRAME_GIT_DIR/jenkins/linux
+  ./terrame-doc-linux-ubuntu-14.04.sh
+
+  RESULT=$?
+  
+  if [ $RESULT -eq 0 ]; then
+    GITHUB_STATUS="success"
+    GITHUB_DESCRIPTION="Tests executed successfully"
+  elif [ $RESULT -eq 255 ]; then
+    GITHUB_STATUS="failure"
+    GITHUB_DESCRIPTION="$RESULT or more errors found"
+  else
+    GITHUB_STATUS="failure"
+    GITHUB_DESCRIPTION="$RESULT tests failed"
+  fi
+
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
+  exit $RESULT
+  ```
+
+  * For daily execution:
+
+  ```bash
+  cd $_TERRAME_GIT_DIR/jenkins/linux
+  ./terrame-doc-linux-ubuntu-14.04.sh
+  ```
 
 - In **Post build actions**:
   - Configure **Trigger parameterized builds on other projects** with following statement.
@@ -441,11 +562,41 @@ _TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
 _TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
 ```
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
+  
+  * For CI, use following statements:
 
-```bash
-cd $_TERRAME_GIT_DIR/jenkins
-./terrame-unittest-linux-ubuntu-14.04.sh
-```
+  ```bash
+  set +e # Force to shell do not close immediately on error execution. You must end with "exit SOME_INT_CODE"
+
+  GITHUB_CONTEXT="Functional test of package base"  # GitHub Status Name
+
+  # Notify GitHub with job started execution
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "pending" "$BUILD_URL" "Running."
+
+  cd $_TERRAME_GIT_DIR/jenkins
+  ./terrame-unittest-linux-ubuntu-14.04.sh
+
+  RESULT=$?
+  if [ $RESULT -eq 0 ]; then
+    GITHUB_STATUS="success"
+    GITHUB_DESCRIPTION="Tests executed successfully"
+  elif [ $RESULT -eq 255 ]; then
+    GITHUB_STATUS="failure"
+    GITHUB_DESCRIPTION="$RESULT or more errors found"
+  else
+    GITHUB_STATUS="failure"
+    GITHUB_DESCRIPTION="$RESULT tests failed"
+  fi
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
+  exit $RESULT
+  ```
+
+  * For daily execution:
+
+  ```bash
+  cd $_TERRAME_GIT_DIR/jenkins
+  ./terrame-unittest-linux-ubuntu-14.04.sh
+  ```
 
 - In **Post build actions**:
   - Configure **Trigger parameterized builds on other projects** with following statement.
@@ -474,10 +625,40 @@ _TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
 ```
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
 
-```bash
-cd $_TERRAME_GIT_DIR/jenkins/linux
-./terrame-unittest-linux-ubuntu-14.04.sh "terralib"
-```
+* For CI, use following statements:
+
+  ```bash
+  set +e # Force to shell do not close immediately on error execution. You must end with "exit SOME_INT_CODE"
+
+  GITHUB_CONTEXT="Functional test of package terralib"  # GitHub Status Name
+
+  # Notify GitHub with job started execution
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "pending" "$BUILD_URL" "Running."
+
+  cd $_TERRAME_GIT_DIR/jenkins
+  ./terrame-unittest-linux-ubuntu-14.04.sh "terralib"
+
+  RESULT=$?
+  if [ $RESULT -eq 0 ]; then
+    GITHUB_STATUS="success"
+    GITHUB_DESCRIPTION="Tests executed successfully"
+  elif [ $RESULT -eq 255 ]; then
+    GITHUB_STATUS="failure"
+    GITHUB_DESCRIPTION="$RESULT or more errors found"
+  else
+    GITHUB_STATUS="failure"
+    GITHUB_DESCRIPTION="$RESULT tests failed"
+  fi
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
+  exit $RESULT
+  ```
+
+  * For daily execution:
+
+  ```bash
+  cd $_TERRAME_GIT_DIR/jenkins
+  ./terrame-unittest-linux-ubuntu-14.04.sh "terralib"
+  ```
 
 - In **Post build actions**:
   - Configure **Trigger parameterized builds on other projects** with following statement.
@@ -506,10 +687,40 @@ _TERRAME_EXECUTION_DIR=$_TERRAME_BUILD_BASE/test
 ```
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
 
-```bash
-cd $_TERRAME_GIT_DIR/jenkins/linux
-./terrame-test-execution-linux-ubuntu-14.04.sh
-```
+* For CI, use following statements:
+
+  ```bash
+  set +e # Force to shell do not close immediately on error execution. You must end with "exit SOME_INT_CODE"
+
+  GITHUB_CONTEXT="Test Execution"  # GitHub Status Name
+
+  # Notify GitHub with job started execution
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "pending" "$BUILD_URL" "Running."
+
+  cd $_TERRAME_GIT_DIR/jenkins/linux
+  ./terrame-test-execution-linux-ubuntu-14.04.sh
+
+  RESULT=$?
+  if [ $RESULT -eq 0 ]; then
+    GITHUB_STATUS="success"
+    GITHUB_DESCRIPTION="Tests executed successfully"
+  elif [ $RESULT -eq 255 ]; then
+    GITHUB_STATUS="failure"
+    GITHUB_DESCRIPTION="$RESULT or more errors found"
+  else
+    GITHUB_STATUS="failure"
+    GITHUB_DESCRIPTION="$RESULT tests failed"
+  fi
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
+  exit $RESULT
+  ```
+
+  * For daily execution:
+
+  ```bash
+  cd $_TERRAME_GIT_DIR/jenkins/linux
+  ./terrame-test-execution-linux-ubuntu-14.04.sh
+  ```
 
 - In **Post build actions**:
   - Configure **Trigger parameterized builds on other projects** with following statement.
