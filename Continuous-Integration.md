@@ -279,7 +279,7 @@ Once you configured Jenkins for building Pull Requests, the option **Build Now**
 
 #### 5.3 TerraME Build
 
-A TerraME build must run after [Build TerraLib](#521-terralib) but only in stable builds.
+A TerraME build must run after [C++ Syntax Check](#52-syntax-and-semantics-check) independent of build status since it is static analyze.
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-build-**enviroment**;
@@ -317,7 +317,7 @@ cd $_TERRAME_GIT_DIR/jenkins/linux
 
 #### 5.4. Documentation of package TerraLib
 
-A TerraME Documentation of TerraLib base runs after [Build Step](#522-terrame-build) doc generation independent of build status.
+A TerraME Documentation of TerraLib runs after [TerraME Build](#53-terrame-build) independent of build status.
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-doc-terralib-**enviroment**;
@@ -346,7 +346,7 @@ cd $_TERRAME_GIT_DIR/jenkins/linux
 
 #### 5.5 Documentation of package base
 
-A TerraME Documentation of package base runs after TerraLib doc generation independent of build status.
+A TerraME Documentation of TerraLib base runs after [Doc TerraLib](#54-documentation-of-package-terralib) independent of build status.
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-doc-base-**enviroment**;
