@@ -15,8 +15,10 @@ _Raphael Willian, Rodrigo Avancini_
   * **<a href="#TerraLib">TerraLib</a>**
   * **<a href="#Check">Syntax and semantics check</a>**
   * **<a href="#Build">TerraME Build</a>**
-  * **<a href="#TLDoc">Documentation of package TerraLib</a>**
+  * **<a href="#CheckBase">Code Analysis of package base</a>**
+  * **<a href="#CheckTerraLib">Code Analysis of package TerraLib</a>**
   * **<a href="#BaseDoc">Documentation of package base</a>**
+  * **<a href="#TLDoc">Documentation of package TerraLib</a>**
   * **<a href="#BaseTest">Functional test of package base</a>**
   * **<a href="#TLTest">Functional test of package terralib</a>**
   * **<a href="#Execution">Execution test</a>**
@@ -345,6 +347,8 @@ Once you configured Jenkins for building Pull Requests, the option **Build Now**
 
 - Save settings
 
+- Configure upstream job that will trigger current job. Go to **<a href="#TerraLib">TerraLib Build</a>**, and in **Post build actions**, add **terrame-syntaxcheck-cpp-linux-ubuntu-14.04** in **Projects to build** 
+
 <a name='Build'></a>
 ### TerraME Build
 
@@ -413,14 +417,16 @@ _TERRAME_EXECUTION_DIR=$_TERRAME_BUILD_BASE/test
     * In **Projects to build**, type **terrame-code-analysis-*base|terralib*-ENVIROMENT**;
     * In **Trigger when build is**, select **Stable**;
     * Click in **Add parameters** and select **Predefined** using following script:
+  
+- Configure upstream job that will trigger current job. Go to **<a href="#Check">Syntax Check CPP</a>**, and in **Post build actions**, add **terrame-build-linux-ubuntu-14.04** in **Projects to build** 
 
-<a name='TLDoc'></a>
-### Documentation of package TerraLib
+<a name='CheckBase'></a>
+### Code Analysis of Package Base
 
-A TerraME Documentation of TerraLib runs after [TerraME Build](#53-terrame-build) independent of build status.
+A TerraME Code Analysis Base runs after **<a href="#Build">TerraME Build</a>** only if build succeeds.
 
 - Go to dashboard and click in _Create Item_;
-- Type a name _terrame-doc-terralib-**enviroment**;
+- Type a name _terrame-code-analysis-base-**enviroment**;
 - In **Restrict where this project can be run**, select:
   * **ubuntu-14.04-terrame-reader** for GitHub CI;
   * **ubuntu-14.04-terrame** for daily execution.
@@ -440,19 +446,19 @@ _TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
   ```bash
   set +e # Force to shell do not close immediately on error execution. You must end with "exit SOME_INT_CODE"
 
-  GITHUB_CONTEXT="Documentation of package terralib"  # GitHub Status Name
+  GITHUB_CONTEXT="Code analysis of package base"  # GitHub Status Name
 
   # Notify GitHub with job started execution
   /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "pending" "$BUILD_URL" "Running."
 
   cd $_TERRAME_GIT_DIR/jenkins/linux
-  ./terrame-doc-linux-ubuntu-14.04.sh "terralib"
+  ./terrame-code-analysis-linux-ubuntu-14.04.sh
 
   RESULT=$?
   
   if [ $RESULT -eq 0 ]; then
     GITHUB_STATUS="success"
-    GITHUB_DESCRIPTION="Tests executed successfully"
+    GITHUB_DESCRIPTION="Code analysis executed successfully"
   elif [ $RESULT -eq 255 ]; then
     GITHUB_STATUS="failure"
     GITHUB_DESCRIPTION="$RESULT or more errors found"
@@ -469,19 +475,88 @@ _TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
 
   ```bash
   cd $_TERRAME_GIT_DIR/jenkins/linux
-  ./terrame-doc-linux-ubuntu-14.04.sh "terralib"
+  ./terrame-code-analysis-linux-ubuntu-14.04.sh
   ```
 
 - In **Post build actions**:
   - Configure **Trigger parameterized builds on other projects** with following statement.
-    * In **Projects to build**, type **terrame-doc-base*-ENVIROMENT**;
-    * In **Trigger when build is**, select **Stable**;
+    * In **Projects to build**, type **terrame-code-analysis-terralib*-ENVIROMENT**;
+    * In **Trigger when build is**, select **Complete (Always)**;
     * Click in **Add parameters** and select **Predefined**
+
+- Configure upstream job that will trigger current job. Go to **<a href="#Build">TerraME Build</a>**, and in **Post build actions**, add **terrame-code-analysis-base-linux-ubuntu-14.04** in **Projects to build** 
+
+<a name="CheckTerralib"></a>
+### Code Analysis of Package TerraLib
+
+A TerraME Code Analysis Base runs after **<a href="#CheckBase">Code analysis of package base</a>** independent of build status result.
+
+- Go to dashboard and click in _Create Item_;
+- Type a name _terrame-code-analysis-terralib-**enviroment**;
+- In **Restrict where this project can be run**, select:
+  * **ubuntu-14.04-terrame-reader** for GitHub CI;
+  * **ubuntu-14.04-terrame** for daily execution.
+- In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
+```bash
+_ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
+_TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
+_TERRAME_BUILD_BASE=$_ROOT_BUILD_DIR/terrame
+_TERRAME_GIT_DIR=$_TERRAME_BUILD_BASE/git
+_TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
+_TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
+```
+- In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
+
+  * For CI, use following statements:
+  
+  ```bash
+  set +e # Force to shell do not close immediately on error execution. You must end with "exit SOME_INT_CODE"
+
+  GITHUB_CONTEXT="Code analysis of package terralib"  # GitHub Status Name
+
+  # Notify GitHub with job started execution
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "pending" "$BUILD_URL" "Running."
+
+  cd $_TERRAME_GIT_DIR/jenkins/linux
+  ./terrame-code-analysis-linux-ubuntu-14.04.sh "terralib"
+
+  RESULT=$?
+  
+  if [ $RESULT -eq 0 ]; then
+    GITHUB_STATUS="success"
+    GITHUB_DESCRIPTION="Code analysis executed successfully"
+  elif [ $RESULT -eq 255 ]; then
+    GITHUB_STATUS="failure"
+    GITHUB_DESCRIPTION="$RESULT or more errors found"
+  else
+    GITHUB_STATUS="failure"
+    GITHUB_DESCRIPTION="$RESULT tests failed"
+  fi
+
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
+  exit $RESULT
+  ```
+
+  * For daily execution:
+
+  ```bash
+  cd $_TERRAME_GIT_DIR/jenkins/linux
+  ./terrame-code-analysis-linux-ubuntu-14.04.sh "terralib"
+  ```
+
+- In **Post build actions**:
+  - Configure **Trigger parameterized builds on other projects** with following statement.
+    * In **Projects to build**, type **terrame-doc-base-*-ENVIROMENT**;
+    * In **Trigger when build is**, select **Complete (Always)**;
+    * Click in **Add parameters** and select **Predefined**
+
+- Configure upstream job that will trigger current job. Go to **<a href="#CheckBase">Code Analysis of Package Base</a>**, and in **Post build actions**, add **terrame-code-analysis-terralib-linux-ubuntu-14.04** in **Projects to build** 
+
 
 <a name='BaseDoc'></a>
 ### Documentation of package base
 
-A TerraME Documentation of base runs after [Doc TerraLib](#54-documentation-of-package-terralib) independent of build status.
+A TerraME Documentation of base runs after **<a href="#CheckTerralib">Code Analysis of Package TerraLib</a>** independent of build status.
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-doc-base-**enviroment**;
@@ -539,8 +614,78 @@ _TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
 - In **Post build actions**:
   - Configure **Trigger parameterized builds on other projects** with following statement.
     * In **Projects to build**, type **terrame-unittest-base*-ENVIROMENT**;
-    * In **Trigger when build is**, select **Stable**;
+    * In **Trigger when build is**, select **Complete (Always)**;
     * Click in **Add parameters** and select **Predefined**
+
+- Configure upstream job that will trigger current job. Go to **<a href="#CheckTerralib">Code Analysis of Package TerraLib</a>**, and in **Post build actions**, add **terrame-doc-base-linux-ubuntu-14.04** in **Projects to build** 
+
+
+<a name='TLDoc'></a>
+### Documentation of package TerraLib
+
+A TerraME Documentation of TerraLib runs after **<a href="#BaseDoc">Documentation of package base</a>** independent of build status.
+
+- Go to dashboard and click in _Create Item_;
+- Type a name _terrame-doc-terralib-**enviroment**;
+- In **Restrict where this project can be run**, select:
+  * **ubuntu-14.04-terrame-reader** for GitHub CI;
+  * **ubuntu-14.04-terrame** for daily execution.
+- In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
+```bash
+_ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
+_TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
+_TERRAME_BUILD_BASE=$_ROOT_BUILD_DIR/terrame
+_TERRAME_GIT_DIR=$_TERRAME_BUILD_BASE/git
+_TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
+_TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
+```
+- In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
+
+  * For CI, use following statements:
+  
+  ```bash
+  set +e # Force to shell do not close immediately on error execution. You must end with "exit SOME_INT_CODE"
+
+  GITHUB_CONTEXT="Documentation of package terralib"  # GitHub Status Name
+
+  # Notify GitHub with job started execution
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "pending" "$BUILD_URL" "Running."
+
+  cd $_TERRAME_GIT_DIR/jenkins/linux
+  ./terrame-doc-linux-ubuntu-14.04.sh "terralib"
+
+  RESULT=$?
+  
+  if [ $RESULT -eq 0 ]; then
+    GITHUB_STATUS="success"
+    GITHUB_DESCRIPTION="Tests executed successfully"
+  elif [ $RESULT -eq 255 ]; then
+    GITHUB_STATUS="failure"
+    GITHUB_DESCRIPTION="$RESULT or more errors found"
+  else
+    GITHUB_STATUS="failure"
+    GITHUB_DESCRIPTION="$RESULT tests failed"
+  fi
+
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
+  exit $RESULT
+  ```
+
+  * For daily execution:
+
+  ```bash
+  cd $_TERRAME_GIT_DIR/jenkins/linux
+  ./terrame-doc-linux-ubuntu-14.04.sh "terralib"
+  ```
+
+- In **Post build actions**:
+  - Configure **Trigger parameterized builds on other projects** with following statement.
+    * In **Projects to build**, type **terrame-doc-base*-ENVIROMENT**;
+    * In **Trigger when build is**, select **Complete (Always)**;
+    * Click in **Add parameters** and select **Predefined**
+
+- Configure upstream job that will trigger current job. Go to **<a href="#BaseDoc">Documentation of package Base</a>**, and in **Post build actions**, add **terrame-doc-terralib-linux-ubuntu-14.04** in **Projects to build** 
+
 
 <a name='BaseTest'></a>
 ### Functional test of package base
@@ -601,13 +746,16 @@ _TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
 - In **Post build actions**:
   - Configure **Trigger parameterized builds on other projects** with following statement.
     * In **Projects to build**, type **terrame-unittest-terralib*-ENVIROMENT**;
-    * In **Trigger when build is**, select **Stable**;
+    * In **Trigger when build is**, select **Complete (Always)**;
     * Click in **Add parameters** and select **Predefined**
+
+- Configure upstream job that will trigger current job. Go to **<a href="#TLDoc">Documentation of package TerraLib</a>**, and in **Post build actions**, add **terrame-unittest-base-linux-ubuntu-14.04** in **Projects to build** 
+
 
 <a name='TLTest'></a>
 ### Functional test of package terralib
 
-A TerraME Functional Test of package terralib after [Functional Test of Package Base](#541-functional-test-of-package-base), independent of build status.
+A TerraME Functional Test of package terralib after **<a href="#BaseTest">Functional Test of package Base</a>** independent of build status.
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-unittest-terralib-**enviroment**;
@@ -665,6 +813,9 @@ _TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
     * In **Projects to build**, type **terrame-test-execution*-ENVIROMENT**;
     * In **Trigger when build is**, select **Stable**;
     * Click in **Add parameters** and select **Predefined**
+
+- Configure upstream job that will trigger current job. Go to **<a href="#BaseTest">Functional test of package base</a>**, and in **Post build actions**, add **terrame-unittest-terralib-linux-ubuntu-14.04** in **Projects to build** 
+
 
 <a name='Execution'></a>
 ### Execution test
@@ -728,6 +879,8 @@ _TERRAME_EXECUTION_DIR=$_TERRAME_BUILD_BASE/test
     * In **Trigger when build is**, select **Stable**;
     * Click in **Add parameters** and select **Predefined**
 
+- Configure upstream job that will trigger current job. Go to **<a href="#TLTest">Functional test of package TerraLib</a>**, and in **Post build actions**, add **terrame-test-execution-linux-ubuntu-14.04** in **Projects to build** 
+
 <a name='Repository'></a>
 ### Repository test (only daily)
 
@@ -759,6 +912,9 @@ cd $_TERRAME_GIT_DIR/jenkins/linux
     * In **Projects to build**, type **terrame-installer*-ENVIROMENT**;
     * In **Trigger when build is**, select **Stable**;
     * Click in **Add parameters** and select **Predefined**
+
+- Configure upstream job that will trigger current job. Go to **<a href="#Execution">Execution Test</a>**, and in **Post build actions**, add **terrame-repository-test-linux-ubuntu-14.04** in **Projects to build** 
+
 
 <a name='Installer'></a>
 ### Installer (only daily)
@@ -792,6 +948,9 @@ _TERRAME_EXECUTION_DIR=$_TERRAME_BUILD_BASE/test
 cd $_TERRAME_GIT_DIR/jenkins/linux
 ./terrame-installer-linux-ubuntu-14.04.sh
 ```
+
+- Configure upstream job that will trigger current job. Go to **<a href="#Repository">Repository Test</a>**, and in **Post build actions**, add **terrame-repository-test-linux-ubuntu-14.04** in **Projects to build** 
+
 
 <a name='Demonstration'></a>
 ## Demonstration
