@@ -1,6 +1,6 @@
 # Continuous Integration
 
-_Raphael Santos, Rodrigo Avancini_
+_Raphael Willian, Rodrigo Avancini_
 
 ## Summary
 * **<a href="#Overview">Overview</a>**
