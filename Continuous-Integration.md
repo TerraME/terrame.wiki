@@ -206,6 +206,7 @@ Follow below commands to create a new job for TerraME:
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-terralib-build-**enviroment**;
+- Select **Free-style project**;
 - Fill out _GitHub project_ with **https://gitlab.dpi.inpe.br/rodrigo.avancini/terralib.git**;
 - Fill out **GitHub project**.
 - In **Source Code Management**, mark **Git** option and add repository ```https://github.com/TerraME/terrame.git```. *It is not necessary select a credential if you are using https*.
