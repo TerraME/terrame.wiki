@@ -29,7 +29,6 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
   * [[Mac OSX Environment|Building-and-Configuring#Mac-Environment]]
   * [[Ms Windows Environment|Building-and-Configuring#Windows-Environment]]
   * [[Linux (Ubunutu) Environment|Building-and-Configuring#Linux-Environment]]
-* [[Creating installers|Installers]]
 * [[Developing TerraME|developing]]
 * [[Useful Lua functions|functions]]
 * [[Dictionary|dictionary]]
