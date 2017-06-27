@@ -14,24 +14,18 @@ _Raphael Willian, Rodrigo Avancini_
 * **<a href="#Jobs">Jobs</a>**
   * **<a href="#TerraLib">TerraLib</a>**
   * **<a href="#Check">Syntax and semantics check</a>**
-  * **<a href="#"></a>**
-  * **<a href="#"></a>**
-  * **<a href="#"></a>**
-  * **<a href="#"></a>**
-  * **<a href="#"></a>**
-  * **<a href="#"></a>**
-  * **<a href="#"></a>**
-  * **<a href="#"></a>**
-  * **<a href="#"></a>**
-  * **<a href="#"></a>**
-  * **<a href="#"></a>**
-  * **<a href="#"></a>**
-  * **<a href="#"></a>**
-  * **<a href="#"></a>**
-  * **<a href="#"></a>**
-  * **<a href="#"></a>**
-  * **<a href="#"></a>**
-
+  * **<a href="#Build">TerraME Build</a>**
+  * **<a href="#TLDoc">Documentation of package TerraLib</a>**
+  * **<a href="#BaseDoc">Documentation of package base</a>**
+  * **<a href="#BaseTest">Functional test of package base</a>**
+  * **<a href="#TLTest">Functional test of package terralib</a>**
+  * **<a href="#Execution">Execution test</a>**
+  * **<a href="#Repository">Repository test (only daily)</a>**
+  * **<a href="#Installer">Installer (only daily)</a>**
+* **<a href="#Demonstration">Demonstration</a>**
+  * **<a href="#PR">TerraME CI Integration</a>**
+  * **<a href="#Daily">Daily builds</a>**
+  * **<a href="#Packages">TerraME CI Packages</a>**
 * **<a href="#Extra">Extra Tools</a>**
 
 <a name='Overview'></a>
@@ -492,7 +486,7 @@ cd $_TERRAME_GIT_DIR/jenkins/linux
     * Click in **Add parameters** and select **Predefined**
 
 <a name='Execution'></a>
-### Execution Test
+### Execution test
 
 A TerraME Functional Execution Test must run after unittests, independent of build status.
 
@@ -524,7 +518,7 @@ cd $_TERRAME_GIT_DIR/jenkins/linux
     * Click in **Add parameters** and select **Predefined**
 
 <a name='Repository'></a>
-### Repository Test
+### Repository test (only daily)
 
 The TerraME repository test must not be integrated with GitHub.
 
@@ -556,7 +550,7 @@ cd $_TERRAME_GIT_DIR/jenkins/linux
     * Click in **Add parameters** and select **Predefined**
 
 <a name='Installer'></a>
-### Installer (daily)
+### Installer (only daily)
 After TerraME workflow execution (build/doc and test). You must generate a installer of source code and provide to user. Currently, the daily installers are available in [TerraME Installers](http://www.dpi.inpe.br/jenkins-data/terrame/installers)
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-installer-**enviroment**;
