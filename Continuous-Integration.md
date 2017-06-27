@@ -352,7 +352,7 @@ Once you configured Jenkins for building Pull Requests, the option **Build Now**
 <a name='Build'></a>
 ### TerraME Build
 
-A TerraME build must run after [C++ Syntax Check](#52-syntax-and-semantics-check) independent of build status since it is static analyze.
+A TerraME build must run after **<a href="#Check">Syntax Check CPP</a>** independent of build status since it is static analyze.
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-build-**enviroment**;
