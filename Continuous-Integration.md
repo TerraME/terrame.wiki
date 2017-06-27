@@ -6,7 +6,7 @@ _Raphael Willian, Rodrigo Avancini_
 * **<a href="#Overview">Overview</a>**
 * **<a href="#Jenkins">Jenkins</a>**
 * **<a href="#Plugins">Plugins</a>**
-  * **<a href="#Security">Security</a>**
+* **<a href="#Security">Security</a>**
   * **<a href="#Responsibility">How to configure matrix of responsibility</a>**
   * **<a href="#Reset">Reset security</a>**
 * **<a href="#GitHub">GitHub</a>**
