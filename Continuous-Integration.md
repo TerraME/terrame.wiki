@@ -4,6 +4,15 @@ Continuous Integration (CI) is a development practice that requires developers t
 
 Current implementation can be viewed in http://www.dpi.inpe.br/jenkins 
 
+## Links
+* [[Plugins|Continuous-Integration#1-plugins]]
+* [[Security|Continuous-Integration#2-security]]
+  * [[How to configure matrix of responsibility|Continuous-Integration#21-how-to-configure-matrix-of-responsability]]
+  * [[Reset security|Continuous-Integration#22-reset-security]]
+* [[GitHub|Continuous-Integration#3-github]]
+* [[Nodes|Continuous-Integration#4-nodes]]
+* [[Jobs|Continuous-Integration#5-jobs]]
+
 ## Jenkins
 
 Jenkins is a continuous integration and continuous delivery platform that increases productivity, building and running software applications continuously, providing easier project changes. Jenkins has written in Java, providing a multi-platform and a huge community support.
