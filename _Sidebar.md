@@ -2,15 +2,9 @@
 
 **Users**
 
+* [[An Introduction to TerraME|Introduction]]
+* [[Creating and Filling Cellular Spaces in TerraME|Fill]]
+* [[Modeling Paradigms|Paradigms]]
 * [[PostGIS installation|Postgis]]
 * [[Models]]
 * [[Packages]]
-
-**Development**
-
-* [[Building and Configuring]]
-* [[Developing TerraME|developing]]
-* [[Useful Lua functions|functions]]
-* [[Dictionary|dictionary]]
-* [[Pdf versions]]
-* [[Continuous Integration]]
