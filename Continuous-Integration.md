@@ -95,7 +95,7 @@ Plugins aggregate extensibility providing extra features created by third-party 
 * **GitHub Pull Request Builder** - It provides a integration with GitHub pull requests, allowing Jenkins to build pull requests and delivery a build status. The current version installed is 1.32.3;
 * **Embeddable Build Status** - Plugin responsible for show build status icon. The current version installed is 1.9
 * **AnsiColor** - Plugin that adds support ANSI escape sequences, including color to Console Output. The current version installed is 0.4.2.
-* **Xvfb plugin** - It enables emulate a graphical interface. It is necessary in order to run TerraME tests;
+* **Xvfb plugin** - It emulates a graphical interface. It is necessary in order to run TerraME tests;
 * **EnvInject Plugin** - It enables to export variables to using in build context.
 * **Publish over SSH** - It enables to send files through SSH communication. It will be used to deploy TerraME installers in open domain.
 
