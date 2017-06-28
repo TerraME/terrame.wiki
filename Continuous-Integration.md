@@ -430,15 +430,19 @@ A TerraME Code Analysis Base runs after **<a href="#Build">TerraME Build</a>** o
 - In **Restrict where this project can be run**, select:
   * **ubuntu-14.04-terrame-reader** for GitHub CI;
   * **ubuntu-14.04-terrame** for daily execution.
-- In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
-```bash
-_ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
-_TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
-_TERRAME_BUILD_BASE=$_ROOT_BUILD_DIR/terrame
-_TERRAME_GIT_DIR=$_TERRAME_BUILD_BASE/git
-_TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
-_TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
-```
+- In **Build Environment**, 
+  - Check **Start Xvfb before the build, and shut it down after.**:
+    - In **Xvfb installation**, use **Xvfb** for Linux Environment and **MacOSCapitan** for MacOSX El Capitan node;
+
+  - select **Inject environment variables to the build process** and in **Properties Content** type:
+  ```bash
+  _ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
+  _TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
+  _TERRAME_BUILD_BASE=$_ROOT_BUILD_DIR/terrame
+  _TERRAME_GIT_DIR=$_TERRAME_BUILD_BASE/git
+  _TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
+  _TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
+  ```
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
 
   * For CI, use following statements:
@@ -496,15 +500,19 @@ A TerraME Code Analysis Base runs after **<a href="#CheckBase">Code analysis of 
 - In **Restrict where this project can be run**, select:
   * **ubuntu-14.04-terrame-reader** for GitHub CI;
   * **ubuntu-14.04-terrame** for daily execution.
-- In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
-```bash
-_ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
-_TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
-_TERRAME_BUILD_BASE=$_ROOT_BUILD_DIR/terrame
-_TERRAME_GIT_DIR=$_TERRAME_BUILD_BASE/git
-_TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
-_TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
-```
+- In **Build Environment**:
+  - Check **Start Xvfb before the build, and shut it down after.**:
+    - In **Xvfb installation**, use **Xvfb** for Linux Environment and **MacOSCapitan** for MacOSX El Capitan node;
+
+  - Select **Inject environment variables to the build process** and in **Properties Content** type:
+  ```bash
+  _ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
+  _TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
+  _TERRAME_BUILD_BASE=$_ROOT_BUILD_DIR/terrame
+  _TERRAME_GIT_DIR=$_TERRAME_BUILD_BASE/git
+  _TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
+  _TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
+  ```
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
 
   * For CI, use following statements:
@@ -563,15 +571,19 @@ A TerraME Documentation of base runs after **<a href="#CheckTerralib">Code Analy
 - In **Restrict where this project can be run**, select:
   * **ubuntu-14.04-terrame-reader** for GitHub CI;
   * **ubuntu-14.04-terrame** for daily execution.
-- In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
-```bash
-_ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
-_TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
-_TERRAME_BUILD_BASE=$_ROOT_BUILD_DIR/terrame
-_TERRAME_GIT_DIR=$_TERRAME_BUILD_BASE/git
-_TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
-_TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
-```
+- In **Build Environment**:
+  - Check **Start Xvfb before the build, and shut it down after.**:
+    - In **Xvfb installation**, use **Xvfb** for Linux Environment and **MacOSCapitan** for MacOSX El Capitan node;
+
+  - select **Inject environment variables to the build process** and in **Properties Content** type:
+  ```bash
+  _ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
+  _TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
+  _TERRAME_BUILD_BASE=$_ROOT_BUILD_DIR/terrame
+  _TERRAME_GIT_DIR=$_TERRAME_BUILD_BASE/git
+  _TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
+  _TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
+  ```
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
 
   * For CI, use following statements:
@@ -630,15 +642,19 @@ A TerraME Documentation of TerraLib runs after **<a href="#BaseDoc">Documentatio
 - In **Restrict where this project can be run**, select:
   * **ubuntu-14.04-terrame-reader** for GitHub CI;
   * **ubuntu-14.04-terrame** for daily execution.
-- In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
-```bash
-_ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
-_TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
-_TERRAME_BUILD_BASE=$_ROOT_BUILD_DIR/terrame
-_TERRAME_GIT_DIR=$_TERRAME_BUILD_BASE/git
-_TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
-_TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
-```
+- In **Build Environment**:
+  - Check **Start Xvfb before the build, and shut it down after.**:
+    - In **Xvfb installation**, use **Xvfb** for Linux Environment and **MacOSCapitan** for MacOSX El Capitan node;
+
+  - Select **Inject environment variables to the build process** and in **Properties Content** type:
+  ```bash
+  _ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
+  _TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
+  _TERRAME_BUILD_BASE=$_ROOT_BUILD_DIR/terrame
+  _TERRAME_GIT_DIR=$_TERRAME_BUILD_BASE/git
+  _TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
+  _TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
+  ```
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
 
   * For CI, use following statements:
@@ -697,15 +713,19 @@ A TerraME Functional Test of package base must run only if builds succeed. Other
 - In **Restrict where this project can be run**, select:
   * **ubuntu-14.04-terrame-reader** for GitHub CI;
   * **ubuntu-14.04-terrame** for daily execution.
-- In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
-```bash
-_ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
-_TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
-_TERRAME_BUILD_BASE=$_ROOT_BUILD_DIR/terrame
-_TERRAME_GIT_DIR=$_TERRAME_BUILD_BASE/git
-_TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
-_TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
-```
+- In **Build Environment**:
+  - Check **Start Xvfb before the build, and shut it down after.**:
+    - In **Xvfb installation**, use **Xvfb** for Linux Environment and **MacOSCapitan** for MacOSX El Capitan node;
+
+  - select **Inject environment variables to the build process** and in **Properties Content** type:
+  ```bash
+  _ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
+  _TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
+  _TERRAME_BUILD_BASE=$_ROOT_BUILD_DIR/terrame
+  _TERRAME_GIT_DIR=$_TERRAME_BUILD_BASE/git
+  _TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
+  _TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
+  ```
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
   
   * For CI, use following statements:
@@ -762,15 +782,19 @@ A TerraME Functional Test of package terralib after **<a href="#BaseTest">Functi
 - In **Restrict where this project can be run**, select:
   * **ubuntu-14.04-terrame-reader** for GitHub CI;
   * **ubuntu-14.04-terrame** for daily execution.
-- In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
-```bash
-_ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
-_TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
-_TERRAME_BUILD_BASE=$_ROOT_BUILD_DIR/terrame
-_TERRAME_GIT_DIR=$_TERRAME_BUILD_BASE/git
-_TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
-_TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
-```
+- In **Build Environment**:
+  - Check **Start Xvfb before the build, and shut it down after.**:
+    - In **Xvfb installation**, use **Xvfb** for Linux Environment and **MacOSCapitan** for MacOSX El Capitan node;
+
+  - Select **Inject environment variables to the build process** and in **Properties Content** type:
+  ```bash
+  _ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
+  _TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
+  _TERRAME_BUILD_BASE=$_ROOT_BUILD_DIR/terrame
+  _TERRAME_GIT_DIR=$_TERRAME_BUILD_BASE/git
+  _TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
+  _TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
+  ```
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
 
 * For CI, use following statements:
@@ -827,15 +851,19 @@ A TerraME Functional Execution Test must run after unittests, independent of bui
 - In **Restrict where this project can be run**, select:
   * **ubuntu-14.04-terrame-reader** for GitHub CI;
   * **ubuntu-14.04-terrame** for daily execution.
-- In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
-```bash
-_ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
-_TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
-_TERRAME_BUILD_BASE=$_ROOT_BUILD_DIR/terrame
-_TERRAME_GIT_DIR=$_TERRAME_BUILD_BASE/git
-_TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
-_TERRAME_EXECUTION_DIR=$_TERRAME_BUILD_BASE/test
-```
+- In **Build Environment**:
+  - Check **Start Xvfb before the build, and shut it down after.**:
+    - In **Xvfb installation**, use **Xvfb** for Linux Environment and **MacOSCapitan** for MacOSX El Capitan node;
+
+  - Select **Inject environment variables to the build process** and in **Properties Content** type:
+  ```bash
+  _ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
+  _TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
+  _TERRAME_BUILD_BASE=$_ROOT_BUILD_DIR/terrame
+  _TERRAME_GIT_DIR=$_TERRAME_BUILD_BASE/git
+  _TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
+  _TERRAME_EXECUTION_DIR=$_TERRAME_BUILD_BASE/test
+  ```
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
 
 * For CI, use following statements:
@@ -891,15 +919,19 @@ The TerraME repository test must not be integrated with GitHub.
 - In **Restrict where this project can be run**, select:
   * **ubuntu-14.04-terrame-reader** for GitHub CI;
   * **ubuntu-14.04-terrame** for daily execution.
-- In **Build Environment**, select **Inject environment variables to the build process** and in **Properties Content** type:
-```bash
-_ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
-_TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
-_TERRAME_BUILD_BASE=$_ROOT_BUILD_DIR/terrame
-_TERRAME_GIT_DIR=$_TERRAME_BUILD_BASE/git
-_TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
-_TERRAME_REPOSITORY_DIR=$_TERRAME_BUILD_BASE/repository
-```
+- In **Build Environment**:
+  - Check **Start Xvfb before the build, and shut it down after.**:
+    - In **Xvfb installation**, use **Xvfb** for Linux Environment and **MacOSCapitan** for MacOSX El Capitan node;
+
+  - Select **Inject environment variables to the build process** and in **Properties Content** type:
+  ```bash
+  _ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
+  _TERRALIB_BUILD_BASE=$_ROOT_BUILD_DIR/terralib
+  _TERRAME_BUILD_BASE=$_ROOT_BUILD_DIR/terrame
+  _TERRAME_GIT_DIR=$_TERRAME_BUILD_BASE/git
+  _TERRAME_INSTALL_PATH=$_TERRAME_BUILD_BASE/solution/install
+  _TERRAME_REPOSITORY_DIR=$_TERRAME_BUILD_BASE/repository
+  ```
 - In **Build Steps** add **Add step to condition** and select **Execute Shell** and paste below commands in text area:
 
 ```bash
