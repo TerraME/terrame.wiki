@@ -239,8 +239,7 @@ Follow below commands to create a new job for TerraME:
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-terralib-build-**enviroment**;
 - Select **Free-style project**;
-- Fill out _GitHub project_ with **https://gitlab.dpi.inpe.br/rodrigo.avancini/terralib.git**;
-- Fill out **GitHub project**.
+- Fill out **GitHub project** with **https://github.com/TerraME/terrame**.
 - In **Restrict where this project can be run**, select:
   - **ubuntu-14.04-terrame-reader** for GitHub CI. It is important since everybody can open a GitHub PR. In this way, they may inject scripts that turn out security problems. Therefore, we created *read-only* user for GitHub PR named as **reader**
   - **ubuntu-14.04-terrame** for daily execution.
