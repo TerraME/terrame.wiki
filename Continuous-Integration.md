@@ -308,7 +308,7 @@ Once you configured Jenkins for building Pull Requests, the option **Build Now**
   GITHUB_CONTEXT="C++ Syntax"  # GitHub Status Name
 
   # Notify GitHub with job started execution
-  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "" "$BUILD_URL" "Code inspection running."
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "" "$BUILD_URL/consoleFull" "Code inspection running."
   cd jenkins/linux
   ./terrame-syntaxcheck-cpp-linux-ubuntu-14.04.sh
   RESULT=$?  # Retrieving Script Execution Exit Code
@@ -473,7 +473,7 @@ A TerraME Code Analysis Base runs after **<a href="#Build">TerraME Build</a>** o
     GITHUB_DESCRIPTION="$RESULT tests failed"
   fi
 
-  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$BUILD_URL/consoleFull" "$GITHUB_DESCRIPTION"
   exit $RESULT
   ```
 
@@ -545,7 +545,7 @@ A TerraME Code Analysis Base runs after **<a href="#CheckBase">Code analysis of 
     GITHUB_DESCRIPTION="$RESULT tests failed"
   fi
 
-  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$BUILD_URL/consoleFull" "$GITHUB_DESCRIPTION"
   exit $RESULT
   ```
 
@@ -600,7 +600,7 @@ A TerraME Documentation of base runs after **<a href="#CheckTerralib">Code Analy
   GITHUB_CONTEXT="Documentation of package base"  # GitHub Status Name
 
   # Notify GitHub with job started execution
-  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "pending" "$BUILD_URL" "Running."
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "pending" "$BUILD_URL/consoleFull" "Running."
 
   cd $_TERRAME_GIT_DIR/jenkins/linux
   ./terrame-doc-linux-ubuntu-14.04.sh
@@ -618,7 +618,7 @@ A TerraME Documentation of base runs after **<a href="#CheckTerralib">Code Analy
     GITHUB_DESCRIPTION="$RESULT tests failed"
   fi
 
-  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$BUILD_URL/consoleFull" "$GITHUB_DESCRIPTION"
   exit $RESULT
   ```
 
@@ -673,7 +673,7 @@ A TerraME Documentation of TerraLib runs after **<a href="#BaseDoc">Documentatio
   GITHUB_CONTEXT="Documentation of package terralib"  # GitHub Status Name
 
   # Notify GitHub with job started execution
-  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "pending" "$BUILD_URL" "Running."
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "pending" "$BUILD_URL/consoleFull" "Running."
 
   cd $_TERRAME_GIT_DIR/jenkins/linux
   ./terrame-doc-linux-ubuntu-14.04.sh "terralib"
@@ -691,7 +691,7 @@ A TerraME Documentation of TerraLib runs after **<a href="#BaseDoc">Documentatio
     GITHUB_DESCRIPTION="$RESULT tests failed"
   fi
 
-  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$BUILD_URL/consoleFull" "$GITHUB_DESCRIPTION"
   exit $RESULT
   ```
 
@@ -746,7 +746,7 @@ A TerraME Functional Test of package base must run only if builds succeed. Other
   GITHUB_CONTEXT="Functional test of package base"  # GitHub Status Name
 
   # Notify GitHub with job started execution
-  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "pending" "$BUILD_URL" "Running."
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "pending" "$BUILD_URL/consoleFull" "Running."
 
   cd $_TERRAME_GIT_DIR/jenkins
   ./terrame-unittest-linux-ubuntu-14.04.sh
@@ -762,7 +762,7 @@ A TerraME Functional Test of package base must run only if builds succeed. Other
     GITHUB_STATUS="failure"
     GITHUB_DESCRIPTION="$RESULT tests failed"
   fi
-  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$BUILD_URL/consoleFull" "$GITHUB_DESCRIPTION"
   exit $RESULT
   ```
 
@@ -817,7 +817,7 @@ A TerraME Functional Test of package terralib after **<a href="#BaseTest">Functi
   GITHUB_CONTEXT="Functional test of package terralib"  # GitHub Status Name
 
   # Notify GitHub with job started execution
-  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "pending" "$BUILD_URL" "Running."
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "pending" "$BUILD_URL/consoleFull" "Running."
 
   cd $_TERRAME_GIT_DIR/jenkins
   ./terrame-unittest-linux-ubuntu-14.04.sh "terralib"
@@ -833,7 +833,7 @@ A TerraME Functional Test of package terralib after **<a href="#BaseTest">Functi
     GITHUB_STATUS="failure"
     GITHUB_DESCRIPTION="$RESULT tests failed"
   fi
-  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$BUILD_URL/consoleFull" "$GITHUB_DESCRIPTION"
   exit $RESULT
   ```
 
@@ -888,7 +888,7 @@ A TerraME Functional Execution Test must run after unittests, independent of bui
   GITHUB_CONTEXT="Test Execution"  # GitHub Status Name
 
   # Notify GitHub with job started execution
-  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "pending" "$BUILD_URL" "Running."
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "pending" "$BUILD_URL/consoleFull" "Running."
 
   cd $_TERRAME_GIT_DIR/jenkins/linux
   ./terrame-test-execution-linux-ubuntu-14.04.sh
@@ -904,7 +904,7 @@ A TerraME Functional Execution Test must run after unittests, independent of bui
     GITHUB_STATUS="failure"
     GITHUB_DESCRIPTION="$RESULT tests failed"
   fi
-  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$TARGET_URL" "$GITHUB_DESCRIPTION"
+  /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "$GITHUB_STATUS" "$BUILD_URL/consoleFull" "$GITHUB_DESCRIPTION"
   exit $RESULT
   ```
 
