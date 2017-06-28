@@ -766,7 +766,7 @@ A TerraME Functional Test of package base must run only if builds succeed. Other
   # Notify GitHub with job started execution
   /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "pending" "$BUILD_URL/consoleFull" "Running."
 
-  cd $_TERRAME_GIT_DIR/jenkins
+  cd $_TERRAME_GIT_DIR/jenkins/linux
   ./terrame-unittest-linux-ubuntu-14.04.sh
 
   RESULT=$?
@@ -787,7 +787,7 @@ A TerraME Functional Test of package base must run only if builds succeed. Other
   * For daily execution:
 
   ```bash
-  cd $_TERRAME_GIT_DIR/jenkins
+  cd $_TERRAME_GIT_DIR/jenkins/linux
   ./terrame-unittest-linux-ubuntu-14.04.sh
   ```
 
@@ -841,7 +841,7 @@ A TerraME Functional Test of package terralib after **<a href="#BaseTest">Functi
   # Notify GitHub with job started execution
   /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "pending" "$BUILD_URL/consoleFull" "Running."
 
-  cd $_TERRAME_GIT_DIR/jenkins
+  cd $_TERRAME_GIT_DIR/jenkins/linux
   ./terrame-unittest-linux-ubuntu-14.04.sh "terralib"
 
   RESULT=$?
@@ -862,7 +862,7 @@ A TerraME Functional Test of package terralib after **<a href="#BaseTest">Functi
   * For daily execution:
 
   ```bash
-  cd $_TERRAME_GIT_DIR/jenkins
+  cd $_TERRAME_GIT_DIR/jenkins/linux
   ./terrame-unittest-linux-ubuntu-14.04.sh "terralib"
   ```
 
