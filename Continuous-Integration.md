@@ -436,6 +436,8 @@ A TerraME Code Analysis Base runs after **<a href="#Build">TerraME Build</a>** o
       * In **Xvfb specific display name**, type an unique identifier along jobs: **5** for example;
       * In **Xvfb display name offset**, type an offset value. (Prefer max **3** to allow Xvfb switch display numbers);
 
+  - Check the option **Color ANSI Console Output** to enable terminal color output;
+
   - select **Inject environment variables to the build process** and in **Properties Content** type:
   ```bash
   _ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
@@ -507,6 +509,7 @@ A TerraME Code Analysis Base runs after **<a href="#CheckBase">Code analysis of 
     - In **Xvfb installation**, use **Xvfb** for Linux Environment and **MacOSCapitan** for MacOSX El Capitan node;
       * In **Xvfb specific display name**, type an unique identifier along jobs: **6** for example;
       * In **Xvfb display name offset**, type an offset value. (Prefer max **3** to allow Xvfb switch display numbers);
+  - Check the option **Color ANSI Console Output** to enable terminal color output;
 
   - Select **Inject environment variables to the build process** and in **Properties Content** type:
   ```bash
@@ -581,6 +584,8 @@ A TerraME Documentation of base runs after **<a href="#CheckTerralib">Code Analy
       * In **Xvfb specific display name**, type an unique identifier along jobs: **7** for example;
       * In **Xvfb display name offset**, type an offset value. (Prefer max **3** to allow Xvfb switch display numbers);
 
+  - Check the option **Color ANSI Console Output** to enable terminal color output;
+
   - select **Inject environment variables to the build process** and in **Properties Content** type:
   ```bash
   _ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
@@ -653,6 +658,8 @@ A TerraME Documentation of TerraLib runs after **<a href="#BaseDoc">Documentatio
     - In **Xvfb installation**, use **Xvfb** for Linux Environment and **MacOSCapitan** for MacOSX El Capitan node;
       * In **Xvfb specific display name**, type an unique identifier along jobs: **8** for example;
       * In **Xvfb display name offset**, type an offset value. (Prefer max **3** to allow Xvfb switch display numbers);
+
+  - Check the option **Color ANSI Console Output** to enable terminal color output;
 
   - Select **Inject environment variables to the build process** and in **Properties Content** type:
   ```bash
@@ -727,6 +734,8 @@ A TerraME Functional Test of package base must run only if builds succeed. Other
       * In **Xvfb specific display name**, type an unique identifier along jobs: **9** for example;
       * In **Xvfb display name offset**, type an offset value. (Prefer max **3** to allow Xvfb switch display numbers);
 
+  - Check the option **Color ANSI Console Output** to enable terminal color output;
+
   - select **Inject environment variables to the build process** and in **Properties Content** type:
   ```bash
   _ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
@@ -797,6 +806,8 @@ A TerraME Functional Test of package terralib after **<a href="#BaseTest">Functi
     - In **Xvfb installation**, use **Xvfb** for Linux Environment and **MacOSCapitan** for MacOSX El Capitan node;
       * In **Xvfb specific display name**, type an unique identifier along jobs: **10** for example;
       * In **Xvfb display name offset**, type an offset value. (Prefer max **3** to allow Xvfb switch display numbers);
+
+  - Check the option **Color ANSI Console Output** to enable terminal color output;
 
   - Select **Inject environment variables to the build process** and in **Properties Content** type:
   ```bash
@@ -869,6 +880,8 @@ A TerraME Functional Execution Test must run after unittests, independent of bui
       * In **Xvfb specific display name**, type an unique identifier along jobs: **11** for example;
       * In **Xvfb display name offset**, type an offset value. (Prefer max **3** to allow Xvfb switch display numbers);
 
+  - Check the option **Color ANSI Console Output** to enable terminal color output;
+
   - Select **Inject environment variables to the build process** and in **Properties Content** type:
   ```bash
   _ROOT_BUILD_DIR=$HOME/MyDevel/terrame/ci
@@ -938,6 +951,8 @@ The TerraME repository test must not be integrated with GitHub.
     - In **Xvfb installation**, use **Xvfb** for Linux Environment and **MacOSCapitan** for MacOSX El Capitan node;
       * In **Xvfb specific display name**, type an unique identifier along jobs: **12** for example;
       * In **Xvfb display name offset**, type an offset value. (Prefer max **3** to allow Xvfb switch display numbers);
+
+  - Check the option **Color ANSI Console Output** to enable terminal color output;
 
   - Select **Inject environment variables to the build process** and in **Properties Content** type:
   ```bash
