@@ -680,7 +680,7 @@ _TERRAME_TEST_DIR=$_TERRAME_BUILD_BASE/utest
 
 - In **Post build actions**:
   - Configure **Trigger parameterized builds on other projects** with following statement.
-    * In **Projects to build**, type **terrame-doc-base*-ENVIROMENT**;
+    * In **Projects to build**, type **terrame-unittest-base*-ENVIROMENT**;
     * In **Trigger when build is**, select **Complete (Always)**;
     * Click in **Add parameters** and select **Predefined**
 
