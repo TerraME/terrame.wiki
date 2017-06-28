@@ -426,6 +426,7 @@ A TerraME Code Analysis Base runs after **<a href="#Build">TerraME Build</a>** o
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-code-analysis-base-**enviroment**;
+- Select **Free-style project**;
 - In **Restrict where this project can be run**, select:
   * **ubuntu-14.04-terrame-reader** for GitHub CI;
   * **ubuntu-14.04-terrame** for daily execution.
@@ -500,6 +501,7 @@ A TerraME Code Analysis Base runs after **<a href="#CheckBase">Code analysis of 
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-code-analysis-terralib-**enviroment**;
+- Select **Free-style project**;
 - In **Restrict where this project can be run**, select:
   * **ubuntu-14.04-terrame-reader** for GitHub CI;
   * **ubuntu-14.04-terrame** for daily execution.
@@ -574,6 +576,7 @@ A TerraME Documentation of base runs after **<a href="#CheckTerralib">Code Analy
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-doc-base-**enviroment**;
+- Select **Free-style project**;
 - In **Restrict where this project can be run**, select:
   * **ubuntu-14.04-terrame-reader** for GitHub CI;
   * **ubuntu-14.04-terrame** for daily execution.
@@ -649,6 +652,7 @@ A TerraME Documentation of TerraLib runs after **<a href="#BaseDoc">Documentatio
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-doc-terralib-**enviroment**;
+- Select **Free-style project**;
 - In **Restrict where this project can be run**, select:
   * **ubuntu-14.04-terrame-reader** for GitHub CI;
   * **ubuntu-14.04-terrame** for daily execution.
@@ -724,6 +728,7 @@ A TerraME Functional Test of package base must run only if builds succeed. Other
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-unittest-base-**enviroment**;
+- Select **Free-style project**;
 - In **Restrict where this project can be run**, select:
   * **ubuntu-14.04-terrame-reader** for GitHub CI;
   * **ubuntu-14.04-terrame** for daily execution.
@@ -797,6 +802,7 @@ A TerraME Functional Test of package terralib after **<a href="#BaseTest">Functi
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-unittest-terralib-**enviroment**;
+- Select **Free-style project**;
 - In **Restrict where this project can be run**, select:
   * **ubuntu-14.04-terrame-reader** for GitHub CI;
   * **ubuntu-14.04-terrame** for daily execution.
@@ -870,6 +876,7 @@ A TerraME Functional Execution Test must run after unittests, independent of bui
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-test-execution-terralib-**enviroment**;
+- Select **Free-style project**;
 - In **Restrict where this project can be run**, select:
   * **ubuntu-14.04-terrame-reader** for GitHub CI;
   * **ubuntu-14.04-terrame** for daily execution.
@@ -942,6 +949,7 @@ The TerraME repository test must not be integrated with GitHub.
 
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-repository-test-terralib-**enviroment**;
+- Select **Free-style project**;
 - In **Restrict where this project can be run**, select:
   * **ubuntu-14.04-terrame-reader** for GitHub CI;
   * **ubuntu-14.04-terrame** for daily execution.
@@ -983,6 +991,7 @@ cd $_TERRAME_GIT_DIR/jenkins/linux
 After TerraME workflow execution (build/doc and test). You must generate a installer of source code and provide to user. Currently, the daily installers are available in [TerraME Installers](http://www.dpi.inpe.br/jenkins-data/terrame/installers)
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-installer-**enviroment**;
+- Select **Free-style project**;
 - In **Restrict where this project can be run**, select:
   * **ubuntu-14.04-terrame-reader** for GitHub CI;
   * **ubuntu-14.04-terrame** for daily execution.
