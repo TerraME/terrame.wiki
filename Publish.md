@@ -90,39 +90,26 @@ Publish automatically reprojects data to projection **EPSG:4326** (i.e. GCS_WGS_
 <a name='Report'></a>
 ## Report
 
-Each geospatial entity, be it a point, line, or polygon, can have a `Report` associated to it. A `Report` converts a set of information associated to the geometry to a more readable format that can be used to communicate the data to the end user. Every `View` can have a user-defined function called `report` that gets a `Cell` and returns a `Report`. A `Report` has a `title` and an `author`. There are two basic functions to add information to the `Report`: `addImage` and `addText`. See the example below. When TerraME runs a script that contains a `Report`, it creates a report for each geospatial object of the `Layer`.
+Each geospatial entity, be it a point, line, or polygon, can have a `Report` associated to it. A `Report` converts a set of information associated to the geometry to a more readable format that can be used to communicate the data to the end user. Every `View` can have a user-defined function called `report` that gets a `Cell` and returns a `Report`. A `Report` has a `title` and an `author`. There are two basic functions to add information to the `Report`: `addImage` and `addText`. See the example below a `Report` that is implemented within definition of `View` `biomes` above. When TerraME runs a script that contains a `Report`, it creates a report for each geospatial object of the `Layer`.
 
 ```lua
-        report = function(cell)
+        click = function(cell)
             local mreport = Report{
-                title = cell.Nome,
-                author = "Escada et. al (2013)"
+                title = cell.name,
+                author = "IBGE"
             }
 
-            mreport:addImage(packageInfo("publish").data.."arapiuns/"..cell.Nome..".jpg")
-
-            local health, water
-            if cell.PSAU > 0 then health = "has" else health = "hasn't" end
-            if cell.AGUA > 0 then water  = "has" else water  = "hasn't" end
-
-            mreport:addText(string.format("The community %s health center and %s access to water.", health, water))
-
-            local school = {}
-            if cell.ENSINF > 0   then table.insert(school, "Early Childhood Education")     end
-            if cell.ENSFUND2 > 0 then table.insert(school, "Elementary School")             end
-            if cell.EJA > 0      then table.insert(school, "Education of Young and Adults") end
-
-            if #school > 0 then
-                mreport:addText(string.format("The schools offers %s.", table.concat(school, ", ")))
-            end
+            mreport:addImage(filePath("biomes/"..cell.name..".jpg", "publish"))
+            mreport:addText("For more information, please visit "..link(links[cell.name], "here")..".")
 
             return mreport
         end
 ```
 
-The report above produces the application available [here](http://www.goo.gl/97IOIC). Note that now it is possible
-to click in the communities to see reports like the one shown below.
+The report above produces the application available FIXME [here](http://www.goo.gl/97IOIC). Note that now it is possible
+to click in the biomes to see reports like the one shown below.
 
+FIXME
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/Publish/report.png">
 </p>
