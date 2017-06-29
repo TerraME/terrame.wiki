@@ -16,11 +16,11 @@ _Raphael Willian, Rodrigo Avancini_
   * **<a href="#Check">Syntax and semantics check</a>**
   * **<a href="#Build">TerraME Build</a>**
   * **<a href="#CheckBase">Code Analysis of package base</a>**
-  * **<a href="#CheckTerraLib">Code Analysis of package TerraLib</a>**
+  * **<a href="#CheckGis">Code Analysis of package GIS</a>**
   * **<a href="#BaseDoc">Documentation of package base</a>**
-  * **<a href="#TLDoc">Documentation of package TerraLib</a>**
+  * **<a href="#GisDoc">Documentation of package GIS</a>**
   * **<a href="#BaseTest">Functional test of package base</a>**
-  * **<a href="#TLTest">Functional test of package terralib</a>**
+  * **<a href="#GisTest">Functional test of package GIS</a>**
   * **<a href="#Execution">Execution test</a>**
   * **<a href="#Repository">Repository test (only daily)</a>**
   * **<a href="#Installer">Installer (only daily)</a>**
@@ -214,30 +214,37 @@ After that, we must access Windows machine, go to Jenkins Dashboard and Download
 <a name='Jobs'></a>
 ## Jobs
 To make Jenkins working with TerraME for building and running application tests, we should separate them into specific jobs or Pipeline stages: 
-  - Build Dependency (TerraLib);
-  - Code check (cppcheck);
-  - Build TerraME;
-  - Code analysis of packages (Base/TerraLib);
-  - Doc generation (Base/TerraLib);
-  - Unittest (Base/TerraLib);
-  - Test Execution
-  - Repository Tests
-  - Installer
+  - [Build Dependencies](https://github.com/TerraME/terrame/wiki/Building-and-Configuring):
+   - [Third-party libraries (3rdparty-build)](http://www.dpi.inpe.br/terralib5/wiki/doku.php?id=wiki:documentation:devguide:dependencies) 
+   - [TerraLib (terralib-build)](http://www.dpi.inpe.br/terralib5/wiki/doku.php)  	
+  - [C++ code checker (syntaxcheck-cpp)](https://github.com/cpplint/cpplint)
+  - [Build TerraME (build)](https://github.com/TerraME/terrame/wiki/Building-and-Configuring)
+  - [Code analysis of packages (code-analysis)](https://github.com/mpeterv/luacheck)
+  - [Doc generation (doc)](https://github.com/TerraME/terrame/wiki/developing#Doc) 
+  - [Unit tests(unittest)](https://github.com/TerraME/terrame/wiki/developing#Unit)
+  - [Execution tests(test-execution)](https://github.com/TerraME/terrame/wiki/developing#Execution)
+  - [Repository tests(repository)](https://github.com/TerraME/terrame/wiki/developing#Repository)
+  - [Installer (installer)](https://github.com/TerraME/terrame/wiki/Building-and-Configuring)
 
 It will provides to GitHub a easily way for representing jenkins feedback’s.
-Before jobs creation, we adopted a pattern for job name in order to group and to identify easily. The pattern is jobName-**task**-**environment**, where:
+Before jobs creation, we adopted a pattern for job name in order to group and to identify easily. The pattern is terrame-**task**-**environment**, where:
   * **environment** represents which Operational System will execute: `linux-ubuntu-14.04`, `mac-el-captain`, `windows-10`;
   * **task** Represents what will execute: `build`, `unittest`, `test-execution`, `doc` etc.
 
 Each job contains a manual configuration for GitHub Integration defined in bash (except first job - TerraME TerraLib Compilation). It was required since Jenkins GitHub Pull Request Plugin does not support TerraME requirements status handler. In order to customize **GitHub Status Notification Name**, you must change value from `GITHUB_CONTEXT` variable. 
 
-Follow below commands to create a new job for TerraME:
+ - **TODO: about CI, Daily and Packages (Views)**
+  - **Add in job the step for create in correct view**
+  
 
-<a name='TerraLib'></a>
-### TerraLib
+Follow below commands to create the TerraME jobs:
+
+<a name='TerraLib'></a> 
+### TerraLib 
+**TODO(#1895): not reviewed**
 
 - Go to dashboard and click in _Create Item_;
-- Type a name _terrame-terralib-build-**enviroment**;
+- Type a name _terrame-terralib-build-**enviroment**_;
 - Select **Free-style project**;
 - Fill out **GitHub project** with **https://github.com/TerraME/terrame**.
 - In **Restrict where this project can be run**, select:
@@ -290,6 +297,7 @@ Once you configured Jenkins for building Pull Requests, the option **Build Now**
 
 <a name='Check'></a>
 ### Syntax and semantics check
+**TODO(#1895): not reviewed**
 - Go to Dashboard and click in **New Item**:
   - Give a name of job: **terrame-syntaxcheck-cpp-linux-ubuntu-14.04**;
   - Select **Free-style project**;
@@ -350,6 +358,7 @@ Once you configured Jenkins for building Pull Requests, the option **Build Now**
 
 <a name='Build'></a>
 ### TerraME Build
+**TODO(#1895): not reviewed**
 
 A TerraME build must run after **<a href="#Check">Syntax Check CPP</a>** independent of build status since it is static analyze.
 
@@ -421,6 +430,8 @@ _TERRAME_EXECUTION_DIR=$_TERRAME_BUILD_BASE/test
 
 <a name='CheckBase'></a>
 ### Code Analysis of Package Base
+
+**TODO(#1895): not reviewed**
 
 A TerraME Code Analysis Base runs after **<a href="#Build">TerraME Build</a>** only if build succeeds.
 
@@ -495,17 +506,18 @@ A TerraME Code Analysis Base runs after **<a href="#Build">TerraME Build</a>** o
 
 - Configure upstream job that will trigger current job. Go to **<a href="#Build">TerraME Build</a>**, and in **Post build actions**, add **terrame-code-analysis-base-linux-ubuntu-14.04** in **Projects to build** 
 
-<a name="CheckTerralib"></a>
-### Code Analysis of Package TerraLib
+<a name="CheckGis"></a>
+### Code Analysis of Package GIS
 
-A TerraME Code Analysis Base runs after **<a href="#CheckBase">Code analysis of package base</a>** independent of build status result.
-
+A TerraME Code Analysis GIS runs after **<a href="#CheckBase">Code analysis of package base</a>** independent of build status result.
+- Select the View (CI or Daily)
 - Go to dashboard and click in _Create Item_;
-- Type a name _terrame-code-analysis-terralib-**enviroment**;
+- Type a name _terrame-code-analysis-gis-**enviroment**_;
 - Select **Free-style project**;
-- In **Restrict where this project can be run**, select:
-  * **ubuntu-14.04-terrame-reader** for GitHub CI;
-  * **ubuntu-14.04-terrame** for daily execution.
+- In **General**, 
+ - **Restrict where this project can be run**, type:
+   * **ubuntu-14.04-terrame-reader** for GitHub CI;
+   * **ubuntu-14.04-terrame** for daily execution.
 - In **Build Environment**:
   - Check **Start Xvfb before the build, and shut it down after.**:
     - In **Xvfb installation**, use **Xvfb** for Linux Environment and **MacOSCapitan** for MacOSX El Capitan node;
@@ -530,13 +542,13 @@ A TerraME Code Analysis Base runs after **<a href="#CheckBase">Code analysis of 
   ```bash
   set +e # Force to shell do not close immediately on error execution. You must end with "exit SOME_INT_CODE"
 
-  GITHUB_CONTEXT="Code analysis of package terralib"  # GitHub Status Name
+  GITHUB_CONTEXT="Code analysis of package gis"  # GitHub Status Name
 
   # Notify GitHub with job started execution
   /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "pending" "$BUILD_URL" "Running."
 
   cd $_TERRAME_GIT_DIR/jenkins/linux
-  ./terrame-code-analysis-linux-ubuntu-14.04.sh "terralib"
+  ./terrame-code-analysis-linux-ubuntu-14.04.sh "gis"
 
   RESULT=$?
   
@@ -559,7 +571,7 @@ A TerraME Code Analysis Base runs after **<a href="#CheckBase">Code analysis of 
 
   ```bash
   cd $_TERRAME_GIT_DIR/jenkins/linux
-  ./terrame-code-analysis-linux-ubuntu-14.04.sh "terralib"
+  ./terrame-code-analysis-linux-ubuntu-14.04.sh "gis"
   ```
 
 - In **Post build actions**:
@@ -568,7 +580,9 @@ A TerraME Code Analysis Base runs after **<a href="#CheckBase">Code analysis of 
     * In **Trigger when build is**, select **Complete (Always)**;
     * Click in **Add parameters** and select **Predefined**
 
-- Configure upstream job that will trigger current job. Go to **<a href="#CheckBase">Code Analysis of Package Base</a>**, and in **Post build actions**, add **terrame-code-analysis-terralib-linux-ubuntu-14.04** in **Projects to build** 
+- **Save the project** in current View
+
+- Configure upstream job that will trigger current job. Go to **<a href="#CheckBase">Code Analysis of Package Base</a>**, and in **Post build actions**, add **terrame-code-analysis-gis-linux-ubuntu-14.04** in **Projects to build** 
 
 
 <a name='BaseDoc'></a>
@@ -648,17 +662,19 @@ A TerraME Documentation of base runs after **<a href="#CheckTerralib">Code Analy
 - Configure upstream job that will trigger current job. Go to **<a href="#CheckTerralib">Code Analysis of Package TerraLib</a>**, and in **Post build actions**, add **terrame-doc-base-linux-ubuntu-14.04** in **Projects to build** 
 
 
-<a name='TLDoc'></a>
-### Documentation of package TerraLib
+<a name='GisDoc'></a>
+### Documentation of package GIS
 
-A TerraME Documentation of TerraLib runs after **<a href="#BaseDoc">Documentation of package base</a>** independent of build status.
+A TerraME Documentation of GIS runs after **<a href="#BaseDoc">Documentation of package base</a>** independent of build status.
 
+- Select the View (CI or Daily)
 - Go to dashboard and click in _Create Item_;
-- Type a name _terrame-doc-terralib-**enviroment**;
+- Type a name _terrame-doc-gis-**enviroment**_;
 - Select **Free-style project**;
-- In **Restrict where this project can be run**, select:
-  * **ubuntu-14.04-terrame-reader** for GitHub CI;
-  * **ubuntu-14.04-terrame** for daily execution.
+- In **General**
+ - **Restrict where this project can be run**, type:
+   * **ubuntu-14.04-terrame-reader** for GitHub CI;
+   * **ubuntu-14.04-terrame** for daily execution.
 - In **Build Environment**:
   - Check **Start Xvfb before the build, and shut it down after.**:
     - In **Xvfb installation**, use **Xvfb** for Linux Environment and **MacOSCapitan** for MacOSX El Capitan node;
@@ -684,13 +700,13 @@ A TerraME Documentation of TerraLib runs after **<a href="#BaseDoc">Documentatio
   ```bash
   set +e # Force to shell do not close immediately on error execution. You must end with "exit SOME_INT_CODE"
 
-  GITHUB_CONTEXT="Documentation of package terralib"  # GitHub Status Name
+  GITHUB_CONTEXT="Documentation of package gis"  # GitHub Status Name
 
   # Notify GitHub with job started execution
   /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "pending" "$BUILD_URL/consoleFull" "Running."
 
   cd $_TERRAME_GIT_DIR/jenkins/linux
-  ./terrame-doc-linux-ubuntu-14.04.sh "terralib"
+  ./terrame-doc-linux-ubuntu-14.04.sh "gis"
 
   RESULT=$?
   
@@ -713,7 +729,7 @@ A TerraME Documentation of TerraLib runs after **<a href="#BaseDoc">Documentatio
 
   ```bash
   cd $_TERRAME_GIT_DIR/jenkins/linux
-  ./terrame-doc-linux-ubuntu-14.04.sh "terralib"
+  ./terrame-doc-linux-ubuntu-14.04.sh "gis"
   ```
 
 - In **Post build actions**:
@@ -722,7 +738,9 @@ A TerraME Documentation of TerraLib runs after **<a href="#BaseDoc">Documentatio
     * In **Trigger when build is**, select **Complete (Always)**;
     * Click in **Add parameters** and select **Predefined**
 
-- Configure upstream job that will trigger current job. Go to **<a href="#BaseDoc">Documentation of package Base</a>**, and in **Post build actions**, add **terrame-doc-terralib-linux-ubuntu-14.04** in **Projects to build** 
+- **Save the project** in current View
+
+- Configure upstream job that will trigger current job. Go to **<a href="#BaseDoc">Documentation of package Base</a>**, and in **Post build actions**, add **terrame-doc-gis-linux-ubuntu-14.04** in **Projects to build** 
 
 
 <a name='BaseTest'></a>
@@ -800,17 +818,19 @@ A TerraME Functional Test of package base must run only if builds succeed. Other
 - Configure upstream job that will trigger current job. Go to **<a href="#TLDoc">Documentation of package TerraLib</a>**, and in **Post build actions**, add **terrame-unittest-base-linux-ubuntu-14.04** in **Projects to build** 
 
 
-<a name='TLTest'></a>
-### Functional test of package terralib
+<a name='GisTest'></a>
+### Functional test of package GIS
 
-A TerraME Functional Test of package terralib after **<a href="#BaseTest">Functional Test of package Base</a>** independent of build status.
+A TerraME Functional Test of package GIS after **<a href="#BaseTest">Functional Test of package Base</a>** independent of build status.
 
+- Select the View (CI or Daily)
 - Go to dashboard and click in _Create Item_;
-- Type a name _terrame-unittest-terralib-**enviroment**;
+- Type a name _terrame-unittest-terralib-**enviroment**_;
 - Select **Free-style project**;
-- In **Restrict where this project can be run**, select:
-  * **ubuntu-14.04-terrame-reader** for GitHub CI;
-  * **ubuntu-14.04-terrame** for daily execution.
+- In **General**
+ - **Restrict where this project can be run**, select:
+   * **ubuntu-14.04-terrame-reader** for GitHub CI;
+   * **ubuntu-14.04-terrame** for daily execution.
 - In **Build Environment**:
   - Check **Start Xvfb before the build, and shut it down after.**:
     - In **Xvfb installation**, use **Xvfb** for Linux Environment and **MacOSCapitan** for MacOSX El Capitan node;
@@ -836,13 +856,13 @@ A TerraME Functional Test of package terralib after **<a href="#BaseTest">Functi
   ```bash
   set +e # Force to shell do not close immediately on error execution. You must end with "exit SOME_INT_CODE"
 
-  GITHUB_CONTEXT="Functional test of package terralib"  # GitHub Status Name
+  GITHUB_CONTEXT="Functional test of package gis"  # GitHub Status Name
 
   # Notify GitHub with job started execution
   /home/jenkins/Configs/terrame/status/send.sh $ghprbActualCommit "$GITHUB_CONTEXT" "pending" "$BUILD_URL/consoleFull" "Running."
 
   cd $_TERRAME_GIT_DIR/jenkins/linux
-  ./terrame-unittest-linux-ubuntu-14.04.sh "terralib"
+  ./terrame-unittest-linux-ubuntu-14.04.sh "gis"
 
   RESULT=$?
   if [ $RESULT -eq 0 ]; then
@@ -863,16 +883,18 @@ A TerraME Functional Test of package terralib after **<a href="#BaseTest">Functi
 
   ```bash
   cd $_TERRAME_GIT_DIR/jenkins/linux
-  ./terrame-unittest-linux-ubuntu-14.04.sh "terralib"
+  ./terrame-unittest-linux-ubuntu-14.04.sh "gis"
   ```
 
 - In **Post build actions**:
   - Configure **Trigger parameterized builds on other projects** with following statement.
     * In **Projects to build**, type **terrame-test-execution*-ENVIROMENT**;
-    * In **Trigger when build is**, select **Stable**;
+    * In **Trigger when build is**, select **Complete (Always)**;
     * Click in **Add parameters** and select **Predefined**
 
-- Configure upstream job that will trigger current job. Go to **<a href="#BaseTest">Functional test of package base</a>**, and in **Post build actions**, add **terrame-unittest-terralib-linux-ubuntu-14.04** in **Projects to build** 
+- **Save the project** in current View
+
+- Configure upstream job that will trigger current job. Go to **<a href="#BaseTest">Functional test of package base</a>**, and in **Post build actions**, add **terrame-unittest-gis-linux-ubuntu-14.04** in **Projects to build** 
 
 
 <a name='Execution'></a>
