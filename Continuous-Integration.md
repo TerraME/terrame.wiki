@@ -896,8 +896,8 @@ A TerraME Functional Test of package GIS after **<a href="#BaseTest">Functional 
 - In **Build Steps** add **Send files or execute commands over SSH**
    - In **Name** select Jenkins Slave Linux (Public) [No Exec]
    - In **Tranfers** 
-    - In **Sources files** type build*.tar.gz
-    - In **Remote directory** type Public/terrame/logs/gis
+     - In **Sources files** type build*.tar.gz
+     - In **Remote directory** type Public/terrame/logs/gis
 
 - In **Post build actions**:
   - Configure **Trigger parameterized builds on other projects** with following statement.
