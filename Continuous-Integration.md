@@ -893,7 +893,7 @@ A TerraME Functional Test of package GIS after **<a href="#BaseTest">Functional 
   ./terrame-unittest-linux-ubuntu-14.04.sh "gis"
   ```
   
-  - In **Build Steps** add **Send files or execute commands over SSH**
+- In **Build Steps** add **Send files or execute commands over SSH**
    - In **Name** select Jenkins Slave Linux (Public) [No Exec]
    - In **Tranfers** 
     - In **Sources files** type build*.tar.gz
