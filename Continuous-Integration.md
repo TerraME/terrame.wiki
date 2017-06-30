@@ -514,7 +514,8 @@ A TerraME Code Analysis GIS runs after **<a href="#CheckBase">Code analysis of p
 - Go to dashboard and click in _Create Item_;
 - Type a name _terrame-code-analysis-gis-**enviroment**_;
 - Select **Free-style project**;
-- In **General**, 
+- In **General**,
+ - Check **GitHub project** and type **https://github.com/TerraME/terrame.git/** 
  - **Restrict where this project can be run**, type:
    * **ubuntu-14.04-terrame-reader** for GitHub CI;
    * **ubuntu-14.04-terrame** for daily execution.
@@ -578,7 +579,10 @@ A TerraME Code Analysis GIS runs after **<a href="#CheckBase">Code analysis of p
   - Configure **Trigger parameterized builds on other projects** with following statement.
     * In **Projects to build**, type **terrame-doc-base-*-ENVIROMENT**;
     * In **Trigger when build is**, select **Complete (Always)**;
-    * Click in **Add parameters** and select **Predefined**
+    * Click in **Add parameters**, select **Predefined** and type:
+```bash
+  ghprbActualCommit=$ghprbActualCommit
+```
 
 - **Save the project** in current View
 
@@ -736,7 +740,10 @@ A TerraME Documentation of GIS runs after **<a href="#BaseDoc">Documentation of 
   - Configure **Trigger parameterized builds on other projects** with following statement.
     * In **Projects to build**, type **terrame-unittest-base*-ENVIROMENT**;
     * In **Trigger when build is**, select **Complete (Always)**;
-    * Click in **Add parameters** and select **Predefined**
+    * Click in **Add parameters**, select **Predefined** and type:
+```bash
+  ghprbActualCommit=$ghprbActualCommit
+```
 
 - **Save the project** in current View
 
@@ -885,12 +892,21 @@ A TerraME Functional Test of package GIS after **<a href="#BaseTest">Functional 
   cd $_TERRAME_GIT_DIR/jenkins/linux
   ./terrame-unittest-linux-ubuntu-14.04.sh "gis"
   ```
+  
+  - In **Build Steps** add **Send files or execute commands over SSH**
+   - In **Name** select Jenkins Slave Linux (Public) [No Exec]
+   - In **Tranfers** 
+    - In **Sources files** type build*.tar.gz
+    - In **Remote directory** type Public/terrame/logs/gis
 
 - In **Post build actions**:
   - Configure **Trigger parameterized builds on other projects** with following statement.
     * In **Projects to build**, type **terrame-test-execution*-ENVIROMENT**;
     * In **Trigger when build is**, select **Complete (Always)**;
-    * Click in **Add parameters** and select **Predefined**
+    * Click in **Add parameters**, select **Predefined** and type:
+```bash
+  ghprbActualCommit=$ghprbActualCommit
+```
 
 - **Save the project** in current View
 
