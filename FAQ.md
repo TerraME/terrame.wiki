@@ -1,21 +1,46 @@
 **This document is under development.**
 
 # Advanced Functionalities
+
 _Pedro R. Andrade_
 
 This tutorial describes advanced features for the basic TerraME types.
 
 ## Summary
 
+* **CellularSpace**
+  * How to set (x, y) locations of cells read from external sources?
+  * Memory issues related to instance
+* Map
+  * My Map is upside down. How to fix it?
+  * How does transparency work?
+* **<a href="#Random">Random</a>**
+  * Random and instance
 * **<a href="#SocialNetwork">SocialNetwork</a>**
-* **<a href="#Timer">Timer</a>**
+  * **<a href="#SNscratch">Creating a SocialNetwork from scratch</a>**
+  * **<a href="#SNadding">Adding and removing connections along the simulation</a>**
+  * **<a href="#SNmultiple">Multiple SocialNetworks</a>**
+  * **<a href="#SNrecomputing">Recomputing connections</a>**
+* **<a href="#Timer">Timer and Event</a>**
+  * **<a href="#TMRadditional">Additional arguments of Event</a>**
+  * **<a href="#TMRwork">How does a Timer work?</a>**
+  * **<a href="#TMRstop">How to stop a simulation?</a>**
+  * **<a href="#TMRremove">How to remove an Event from a Timer?</a>**
+  * **<a href="#TMRdelay">How to create an Event to represent a delayed behavior?</a>**
+
+<a name='Random'></a>
+## Random and instance
 
 <a name='SocialNetwork'></a>
 ## SocialNetwork
+
+<a name='SNscratch'></a>
+### Creating a SocialNetowork from scratch
+
 It is possible to create a `SocialNetwork` from scratch in TerraME.
-Code below creates a `SocialNetwork` with two agents, john and mary.
-When the social network is added to myself through `Agent:addSocialNetwork()`, it connects myself to john and mary.
-Note that this code does not establish any connection between john and mary.
+Code below creates a `SocialNetwork` with two agents, `john` and `mary`.
+When the `SocialNetwork` is added to `myself` through `Agent:addSocialNetwork()`, it connects `myself` to `john` and `mary`.
+Note that this code does not establish any connection between `john` and `mary`.
 
 ```lua
 soc = Society{...}
@@ -32,6 +57,19 @@ myself:addSocialNetwork(friends) -- adding two connections to myself
 
 print(#myself:getSocialNetwork()) -- amount of agents in the social network
 ```
+
+<a name='SNadding'></a>
+### Adding and removing connections along the simulation
+
+It is possible to `add` and `remove` agents from a `SocialNetwork` after creating it.
+
+```lua
+agent:getSocialNetwork():add(friend)
+agent:getSocialNetwork():remove(nomorefriend)
+```
+
+<a name='SNmultiple'></a>
+### Multiple SocialNetworks
 
 Each `Agent` can have one or more social networks attached to it.
 They are indexed as strings, having an implicit value of `"1"` if not specified when calling `Agent:addSocialNetwork()`.
@@ -63,14 +101,23 @@ forEachConnection(myself, "friends", function(friend)
 end)
 ```
 
+<a name='SNrecomputing'></a>
+### Recomputing connections
+
 <a name='Timer'></a>
-## Timer
+## Timer and Event
+
+<a name='TMRadditional'></a>
+### Additional arguments of Event
 
 As default, `Events` are executed in the same order they have been defined within the `Timer`.
 Some optional arguments can change this order:
-* `start`: a number that defines the first time the `Event` will execute. The default start is one.
-* `period`: a positive number that defines the periodicity the `Event` will occur. The default period is one.
-* `priority`: a number that establishes priorities when two `Events` are scheduled at the same time. Lower values indicate higher priority. It can be string values such as `"high"` or `"verylow"`. The default priority value is zero.
+* `start`: a number that defines the first time the `Event` will execute. The default `start` is one.
+* `period`: a positive number that defines the periodicity the `Event` will occur. The default `period` is one.
+* `priority`: a number that establishes priorities when two `Events` are scheduled at the same time. Lower values indicate higher priority. It can be string values such as `"high"` or `"verylow"`. The default `priority` value is zero.
+
+<a name='TMRwork'></a>
+### How does a Timer work?
 
 At each simulation step, a `Timer` gets the next `Event`, updates its internal clock to the instant time registered in the `Event`, and then executes its `action`.
 After that, the `Event` will be scheduled to occur again in the current time plus its `period`.
@@ -111,5 +158,34 @@ timer = Timer{
 
 timer:run(10)
 ```
+
+<a name='TMRstop'></a>
+### How to stop a simulation?
+
+Just call [`Timer:clear()`](http://www.terrame.org/packages/doc/base/doc/files/Timer.html#clear). As it is usually called from
+an `action` of an `Event`, to have access to the `Timer` itself use the second argument of `action` (usually ignored). Note that, if it is called within an `action` of an `Event`, it must `return false`,
+otherwise it will be inserted again to the `Timer`. For example:
+
+```lua
+mytimer = Timer{
+    Event{action = function(_, timer)
+        if #society == 0 then
+            -- mytimer might not be available here as it was not created yet
+            timer:clear()
+			return false
+        end
+    end}
+}
+```
+
+<a name='TMRremove'></a>
+### How to remove an Event from a Timer?
+
+If the the model knows when the `Event` will stop, it can simply `return false` along its
+`action`.
+
+<a name='TMRdelay'></a>
+### How to create an Event to represent a delayed behavior?
+
 
 

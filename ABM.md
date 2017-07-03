@@ -391,14 +391,13 @@ males:execute()
 <a name='Network'></a>
 ## SocialNetwork
 
-Agents can be connected directly to each other to represent relations such as a friendship, a marriage, or just a contact. 
-TerraME provides a typoe called `SocialNetwork` to work with such connections. 
-A `SocialNetwork` is a set of agents that preferably belong to the same society.
-It can be used to represent the connections of a given agent.
+Agents can be connected directly to each other to represent relations such as a friendship, family, commercial relations, or just a contact. 
+TerraME provides a type called `SocialNetwork` to work with such connections. 
+A `SocialNetwork` is simply a set of agents.
 It is possible to create a `SocialNetwork` from scratch, but TerraME
 contains a set of options to create them using strategies available in the literature.
-Function `Society:createSocialNetwork()` creates a `SocialNetwork` for each agent within a given society.
-Code below presents a code to create a `SocialNetwork` where each agent has connections to five other random agents.
+Function `Society:createSocialNetwork()` creates a `SocialNetwork` for each `Agent` within a given `Society`.
+Code below creates a `SocialNetwork` where each `Agent` is connected to five other random `Agents`.
 Note that, after creating the `SocialNetwork`, the connections will not change unless explicitly defined by the modeller.
 The second-order function `forEachConnection()` allows one to traverse the `SocialNetwork`.
 
@@ -414,7 +413,7 @@ end)
 
 When it is required to build a `SocialNetwork` between agents of two `Societies`, it possible to use argument `target`.
 Code below connects five students to each professor.
-Using `symmetric=true` indicates that, if a student is connected to a given professor, the professor will also be connected to the student, and vice-versa.
+Using `symmetric = true` indicates that, if a student is connected to a given professor, the professor will also be connected to the student, and vice-versa.
 
 ```lua
 professors:createSocialNetwork{
@@ -424,7 +423,7 @@ professors:createSocialNetwork{
 }
 ```
 
-More available strategies to create `SocialNetworks` can be found [here](http://www.terrame.org/packages/doc/base/doc/files/Society.html#createSocialNetwork). Advanced functionalities are available [here](https://github.com/TerraME/terrame/wiki/Advanced#SocialNetwork).
+More available strategies to create `SocialNetworks` can be found [here](http://www.terrame.org/packages/doc/base/doc/files/Society.html#createSocialNetwork). Additional functionalities are available [here](https://github.com/TerraME/terrame/wiki/FAQ#SocialNetwork).
 
 <a name='Messaging'></a>
 ## Messaging
