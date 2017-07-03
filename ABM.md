@@ -391,72 +391,16 @@ males:execute()
 <a name='Network'></a>
 ## SocialNetwork
 
-In addition to the connection to cells, agents can also be connected directly to other agents to represent relations such as a friendship, a marriage, or just a contact. 
-TerraME provides a class called social network to work with such connections. 
+Agents can be connected directly to each other to represent relations such as a friendship, a marriage, or just a contact. 
+TerraME provides a typoe called `SocialNetwork` to work with such connections. 
 A `SocialNetwork` is a set of agents that preferably belong to the same society.
 It can be used to represent the connections of a given agent.
-Code below creates a `SocialNetwork` with two agents, john and mary.
-When the social network is added to myself through `Agent:addSocialNetwork()`, it connects myself to john and mary.
-Note that this code does not establish any connection between john and mary.
-The second-order function `forEachConnection()` allows one to traverse the `SocialNetwork`.
-
-```lua
-soc = Society{...}
-
-john   = soc:sample() -- get a random agent from the society
-mary   = soc:sample()
-myself = soc:sample()
-
-friends = SocialNetwork()
-friends:add(john)
-friends:add(mary)
-
-myself:addSocialNetwork(friends) -- adding two connections to myself
-
-print(myself:getSocialNetwork():size())
-
-forEachConnection(myself, function(friend)
-    print(friend.name)
-end)
-```
-
-Each `Agent` can have one or more social networks attached to it.
-They are indexed as strings, having an implicit value of `"1"` if not specified when calling `Agent:addSocialNetwork()`.
-Therefore, whenever the modeler wants to have more than one social network per agent, it is necessary to use explicit indexes.
-Every function of TerraME that uses social networks has an optional argument to describe which index will be used, such as the second parameter of `Agent:addSocialNetwork()`, as shown in code below.
-Note that `forEachConnection()` has a construction that takes three arguments instead of two, shifting the function to third argument in order to add the index before it.
-Using this strategy one can choose from a set of SocialNetworks, representing, for instance, family, friends, and colleagues.
-
-```lua
-family = SocialNetwork()
-family:add(Jonh)   -- Jonh is an Agent
-family:add(Mary)   -- Mary too
-family:add(Anekee) -- Anekee too
-
-myself:addSocialNetwork(family, "family") -- myself is also an Agent
-
-friends = SocialNetwork()
-friends:add(Mark)
-friends:add(Richard)
-
-myself:addSocialNetwork(friends, "friends")
-
-forEachConnection(myself, "family", function(familyMember)
-    -- ...
-end)
-
-forEachConnection(myself, "friends", function(friend)
-    -- ...
-end)
-```
-
-The concept of social network has two interpretations in TerraME.
-The first one was presented in the last examples and is related individuals: the social network of an agent represents its connections.
-The second interpretation is related to societies.
-A social network for a society represents the overall individual social networks of its agents.
-With this in mind, TerraME provides function `Society:createSocialNetwork()` to create networks for each agent within a given society.
-Code below presents a code to create a social network where each agent has connections to five other random agents.
+It is possible to create a `SocialNetwork` from scratch, but TerraME
+contains a set of options to create them using strategies available in the literature.
+Function `Society:createSocialNetwork()` creates a `SocialNetwork` for each agent within a given society.
+Code below presents a code to create a `SocialNetwork` where each agent has connections to five other random agents.
 Note that, after creating the `SocialNetwork`, the connections will not change unless explicitly defined by the modeller.
+The second-order function `forEachConnection()` allows one to traverse the `SocialNetwork`.
 
 ```lua
 soc:createSocialNetwork{quantity = 5, name = "veryfriendones"}
@@ -468,9 +412,9 @@ forEachConnection(ag, "veryfriendones", function(friend)
 end)
 ```
 
-When it is required to build a social network between agents of different societies, it possible to use the argument target.
-Code below creates relations between two societies, connecting five students to each professor.
-Using symmetric true indicates that if a student is connected to a given professor than the professor will also be connected to the student, and vice-versa.
+When it is required to build a `SocialNetwork` between agents of two `Societies`, it possible to use argument `target`.
+Code below connects five students to each professor.
+Using `symmetric=true` indicates that, if a student is connected to a given professor, the professor will also be connected to the student, and vice-versa.
 
 ```lua
 professors:createSocialNetwork{
@@ -480,13 +424,16 @@ professors:createSocialNetwork{
 }
 ```
 
+More available strategies to create `SocialNetworks` can be found [here](http://www.terrame.org/packages/doc/base/doc/files/Society.html#createSocialNetwork). Advanced functionalities are available [here](https://github.com/TerraME/terrame/wiki/Advanced#SocialNetwork).
+
 <a name='Messaging'></a>
 ## Messaging
 
 TerraME has a very simple environment for exchanging messages between agents.
 It uses Lua facilities to describe the content of a message, storing them as tables.
-Function `Agent:message()` is the way an agent can exchange information with other agents.
-The only compulsory argument of the table is the receiver; the other ones depend on the model and can be used freely by the modeler.
+Function `Agent:message{}` is the way an agent can exchange information with other agents.
+The only compulsory argument of the table is the `receiver`.
+The other ones depend on the model and can be used freely by the modeler.
 Code below describes a simple message, where an agent sends a message for its fellow with 100 units of money.
 
 ```lua
