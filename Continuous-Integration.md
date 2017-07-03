@@ -1159,7 +1159,7 @@ sys.exit(_cpplint_state.error_count if _cpplint_state.error_count < 255 else 255
 ### Bash scripts
 #### GitHub Statuses Notification
 
-It notifies GitHub interface with Build Job information. Remember to put _ACCESS_TOKEN_ in this file. In order to generate a new one, follow steps in Section 3.
+It notifies GitHub interface with Build Job information. (*Jenkins will generate this mock with respective token configured in GUI credential*). For security reasons, we skip **ACCESS_TOKEN** code.
 
 Usage: ./send.sh COMMIT_HASH STATUS_CONTEXT STATUS JOB_URL STATUS_DESCRIPTION
 
