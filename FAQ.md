@@ -29,9 +29,9 @@ _Pedro R. Andrade_
   * **<a href="#TMRdelay">How to create an Event to represent a delayed behavior?</a>**
 
 
-##Cell, CellularSpace, and Map
+## Cell, CellularSpace, and Map
 
-###Why it is not possible to remove an attribute of a Cell when I use an instance?
+### Why it is not possible to remove an attribute of a Cell when I use an instance?
 
 ```lua
 cell = Cell{value = 2}
