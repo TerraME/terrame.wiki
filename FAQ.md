@@ -9,6 +9,7 @@ _Pedro R. Andrade_
 * **General**
   * Why can I choose different names for the arguments of second-order functions?
   * What does underscore (_) mean in the argument of second-order functions?
+  * Why doesn't forEachElement execute in the same order when using named tables?
 * **Cell, CellularSpace, and Map**
   * How to set (x, y) locations of cells read from external sources?
   * Why it is not possible to remove an attribute of a Cell when I use an instance?
