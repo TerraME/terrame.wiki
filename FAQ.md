@@ -8,21 +8,24 @@ This tutorial describes advanced features for the basic TerraME types.
 
 ## Summary
 
+* **General**
+  * Why can I choose different names for the arguments of second-order functions?
+
 * **CellularSpace**
   * How to set (x, y) locations of cells read from external sources?
-  * Memory issues related to instance
+  * Why it is not possible to remove an attribute of a Cell when I use an instance?
 * Map
   * My Map is upside down. How to fix it?
   * How does transparency work?
 * **<a href="#Random">Random</a>**
-  * Random and instance
+  * Why Random works differently without an instance?
 * **<a href="#SocialNetwork">SocialNetwork</a>**
-  * **<a href="#SNscratch">Creating a SocialNetwork from scratch</a>**
-  * **<a href="#SNadding">Adding and removing connections along the simulation</a>**
-  * **<a href="#SNmultiple">Multiple SocialNetworks</a>**
-  * **<a href="#SNrecomputing">Recomputing connections</a>**
+  * **<a href="#SNscratch">How to create a SocialNetwork from scratch?</a>**
+  * **<a href="#SNadding">How to add and remove connections along the simulation?</a>**
+  * **<a href="#SNmultiple">Can an Agent have multiple SocialNetworks?</a>**
+  * **<a href="#SNrecomputing">How to recompute connections?</a>**
 * **<a href="#Timer">Timer and Event</a>**
-  * **<a href="#TMRadditional">Additional arguments of Event</a>**
+  * **<a href="#TMRadditional">Which dditional arguments might an Event take?</a>**
   * **<a href="#TMRwork">How does a Timer work?</a>**
   * **<a href="#TMRstop">How to stop a simulation?</a>**
   * **<a href="#TMRremove">How to remove an Event from a Timer?</a>**
