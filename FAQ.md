@@ -8,6 +8,7 @@ _Pedro R. Andrade_
 
 * **General**
   * Why can I choose different names for the arguments of second-order functions?
+  * What does _ mean in the argument of second-order functions?
 
 * **CellularSpace**
   * How to set (x, y) locations of cells read from external sources?
