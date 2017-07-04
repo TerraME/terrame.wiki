@@ -10,15 +10,14 @@ _Pedro R. Andrade_
   * Why can I choose different names for the arguments of second-order functions?
   * What does underscore (_) mean in the argument of second-order functions?
 
-* **CellularSpace**
+* **Cell, CellularSpace, and Map**
   * How to set (x, y) locations of cells read from external sources?
   * Why it is not possible to remove an attribute of a Cell when I use an instance?
-* Map
   * My Map is upside down. How to fix it?
   * How does transparency work?
 * **<a href="#Random">Random</a>**
   * Why Random works differently without an instance?
-* **<a href="#SocialNetwork">SocialNetwork</a>**
+* **<a href="#SocialNetwork">Agent, Society and SocialNetwork</a>**
   * **<a href="#SNscratch">How to create a SocialNetwork from scratch?</a>**
   * **<a href="#SNadding">How to add and remove connections along the simulation?</a>**
   * **<a href="#SNmultiple">Can an Agent have multiple SocialNetworks?</a>**
