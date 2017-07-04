@@ -1,10 +1,8 @@
 **This document is under development.**
 
-# Advanced Functionalities
+# Frequently Asked Questions
 
 _Pedro R. Andrade_
-
-This tutorial describes advanced features for the basic TerraME types.
 
 ## Summary
 
