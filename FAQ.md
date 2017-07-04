@@ -9,7 +9,6 @@ _Pedro R. Andrade_
 * **General**
   * Why can I choose different names for the arguments of second-order functions?
   * What does underscore (_) mean in the argument of second-order functions?
-
 * **Cell, CellularSpace, and Map**
   * How to set (x, y) locations of cells read from external sources?
   * Why it is not possible to remove an attribute of a Cell when I use an instance?
@@ -28,6 +27,25 @@ _Pedro R. Andrade_
   * **<a href="#TMRstop">How to stop a simulation?</a>**
   * **<a href="#TMRremove">How to remove an Event from a Timer?</a>**
   * **<a href="#TMRdelay">How to create an Event to represent a delayed behavior?</a>**
+
+
+##Cell, CellularSpace, and Map
+
+###Why it is not possible to remove an attribute of a Cell when I use an instance?
+
+```lua
+cell = Cell{value = 2}
+
+cs = CellularSpace{
+    xdim = 2,
+    instance = cell
+}
+
+sample = cs:sample()
+print(sample.value)
+sample.value = nil
+print(sample.value)
+```
 
 <a name='Random'></a>
 ## Random and instance
