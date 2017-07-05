@@ -15,6 +15,8 @@ _Pedro R. Andrade_
   * Why it is not possible to remove an attribute of a Cell when I use an instance?
   * My Map is upside down. How to fix it?
   * How does transparency work?
+  * Can I create other types of Neighborhoods?
+  * Is it possible to have more than one Neighborhood per CellularSpace?
 * **<a href="#Random">Random</a>**
   * Why Random works differently without an instance?
 * **<a href="#SocialNetwork">Agent, Society and SocialNetwork</a>**
