@@ -18,7 +18,7 @@ _Pedro R. Andrade_
   * **<a href="#CSneigh1">Can I create other types of Neighborhoods?</a>**
   * **<a href="#CSneigh2">Is it possible to have more than one Neighborhood per CellularSpace?</a>**
 * **<a href="#Random">Random</a>**
-  * Why Random works differently without an instance?
+  * **<a href="#RANDinstance">Why Random works differently without an instance?</a>**
 * **<a href="#SocialNetwork">Agent, Society and SocialNetwork</a>**
   * **<a href="#SNscratch">How to create a SocialNetwork from scratch?</a>**
   * **<a href="#SNadding">How to add and remove connections along the simulation?</a>**
@@ -88,10 +88,13 @@ print(sample.value)
 ### Is it possible to have more than one Neighborhood per CellularSpace?
 
 <a name='Random'></a>
-## Random and instance
+## Random
+
+<a name='RANDinstance'></a>
+### Why Random works differently without an instance?
 
 <a name='SocialNetwork'></a>
-## SocialNetwork
+## Agent, Society and SocialNetwork
 
 <a name='SNscratch'></a>
 ### Creating a SocialNetowork from scratch
