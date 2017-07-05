@@ -6,17 +6,17 @@ _Pedro R. Andrade_
 
 ## Summary
 
-* **General**
-  * Why can I choose different names for the arguments of second-order functions?
-  * What does underscore (_) mean in the argument of second-order functions?
-  * Why doesn't forEachElement execute in the same order when using named tables?
-* **Cell, CellularSpace, and Map**
-  * How to set (x, y) locations of cells read from external sources?
-  * Why it is not possible to remove an attribute of a Cell when I use an instance?
-  * My Map is upside down. How to fix it?
-  * How does transparency work?
-  * Can I create other types of Neighborhoods?
-  * Is it possible to have more than one Neighborhood per CellularSpace?
+* **<a href="#General">General</a>**
+  * **<a href="#GENsecond">Why can I choose different names for the arguments of second-order functions?</a>**
+  * **<a href="#GENunderscore">What does underscore (_) mean in the argument of second-order functions?</a>**
+  * **<a href="#GENorder">Why doesn't forEachElement execute in the same order when using named tables?</a>**
+* **<a href="#CS">Cell, CellularSpace, and Map</a>**
+  * **<a href="#CSxy">How to set (x, y) locations of cells read from external sources?</a>**
+  * **<a href="#CSremove">Why it is not possible to remove an attribute of a Cell when I use an instance?</a>**
+  * **<a href="#CSupside">My Map is upside down. How to fix it?</a>**
+  * **<a href="#CStransparency">How does transparency work?</a>**
+  * **<a href="#CSneigh1">Can I create other types of Neighborhoods?</a>**
+  * **<a href="#CSneigh2">Is it possible to have more than one Neighborhood per CellularSpace?</a>**
 * **<a href="#Random">Random</a>**
   * Why Random works differently without an instance?
 * **<a href="#SocialNetwork">Agent, Society and SocialNetwork</a>**
@@ -31,10 +31,34 @@ _Pedro R. Andrade_
   * **<a href="#TMRremove">How to remove an Event from a Timer?</a>**
   * **<a href="#TMRdelay">How to create an Event to represent a delayed behavior?</a>**
 
+<a name='General'></a>
+## General
 
+<a name='GENsecond'></a>
+### Why can I choose different names for the arguments of second-order functions?
+
+<a name='GENunderscore'></a>
+### What does underscore (_) mean in the argument of second-order functions?
+
+<a name='GENorder'></a>
+### Why doesn't forEachElement execute in the same order when using named tables?
+
+<a name='CS'></a>
 ## Cell, CellularSpace, and Map
 
+<a name='CSxy'></a>
+### How to set (x, y) locations of cells read from external sources?
+
+<a name='CSremove'></a>
 ### Why it is not possible to remove an attribute of a Cell when I use an instance?
+
+When one uses an `instance` to create a `CellularSpace`, every `Cell` will have the
+attributes of the `instance` as default. It means that those attributes do not need
+to be declared in the `Cells` explicitly. When a given `Cell` does not have a given
+attribute value or function, Lua automatically searches for the specific attribute
+or function in the `instance`. This way, when one sets a given attribute of a `Cell`
+to `nil`, it restarts the value to the one defined in the `instance`. For example, in
+the code below, the last line will show `2`.
 
 ```lua
 cell = Cell{value = 2}
@@ -49,6 +73,19 @@ print(sample.value)
 sample.value = nil
 print(sample.value)
 ```
+
+<a name='CSupside'></a>
+### My Map is upside down. How to fix it?
+
+<a name='CStransparency'></a>
+### How does transparency work?
+
+<a name='CSneigh1'></a>
+### Can I create other types of Neighborhoods?
+
+
+<a name='CSneigh2'></a>
+### Is it possible to have more than one Neighborhood per CellularSpace?
 
 <a name='Random'></a>
 ## Random and instance
