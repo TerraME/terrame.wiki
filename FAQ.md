@@ -25,7 +25,7 @@ _Pedro R. Andrade_
   * **<a href="#SNmultiple">Can an Agent have multiple SocialNetworks?</a>**
   * **<a href="#SNrecomputing">How to recompute connections?</a>**
 * **<a href="#Timer">Timer and Event</a>**
-  * **<a href="#TMRadditional">Which dditional arguments might an Event take?</a>**
+  * **<a href="#TMRadditional">Which additional arguments might an Event take?</a>**
   * **<a href="#TMRwork">How does a Timer work?</a>**
   * **<a href="#TMRstop">How to stop a simulation?</a>**
   * **<a href="#TMRremove">How to remove an Event from a Timer?</a>**
@@ -131,7 +131,7 @@ agent:getSocialNetwork():remove(nomorefriend)
 ```
 
 <a name='SNmultiple'></a>
-### Multiple SocialNetworks
+### Can an Agent have multiple SocialNetworks?
 
 Each `Agent` can have one or more social networks attached to it.
 They are indexed as strings, having an implicit value of `"1"` if not specified when calling `Agent:addSocialNetwork()`.
@@ -164,13 +164,13 @@ end)
 ```
 
 <a name='SNrecomputing'></a>
-### Recomputing connections
+### How to recompute connections?
 
 <a name='Timer'></a>
 ## Timer and Event
 
 <a name='TMRadditional'></a>
-### Additional arguments of Event
+### Which additional arguments might an Event take?
 
 As default, `Events` are executed in the same order they have been defined within the `Timer`.
 Some optional arguments can change this order:
