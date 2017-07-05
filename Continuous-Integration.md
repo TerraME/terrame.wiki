@@ -1085,9 +1085,9 @@ The currently implementation is running only on Linux Environments due hardware 
 | base-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-code-analysis-base-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-code-analysis-base-linux-ubuntu-14.04/lastBuild/consoleFull) |
 | base-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-unittest-base-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-unittest-base-linux-ubuntu-14.04/lastBuild/consoleFull) |
 | base-doc   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-doc-base-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-doc-base-linux-ubuntu-14.04/lastBuild/consoleFull) |
-| terralib-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-code-analysis-terralib-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-code-analysis-terralib-linux-ubuntu-14.04/lastBuild/consoleFull) |
-| terralib-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-unittest-terralib-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-unittest-terralib-linux-ubuntu-14.04/lastBuild/consoleFull) |
-| terralib-doc   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-doc-terralib-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-doc-terralib-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| gis-check   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-code-analysis-terralib-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-code-analysis-gis-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| gis-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-unittest-gis-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-unittest-terralib-linux-ubuntu-14.04/lastBuild/consoleFull) |
+| gis-doc   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-doc-gis-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-doc-terralib-linux-ubuntu-14.04/lastBuild/consoleFull) |
 | execution-test   | [<img src="http://www.dpi.inpe.br/jenkins/buildStatus/icon?job=terrame-ci-test-execution-linux-ubuntu-14.04">](http://www.dpi.inpe.br/jenkins/job/terrame-ci-test-execution-linux-ubuntu-14.04/lastBuild/consoleFull) |
 
 <a name='Daily'></a>
