@@ -43,9 +43,11 @@ the way to apply a piece of code over each object of a given set. For example,
 It is up to TerraME to call such functions internally and set its arguments. 
 Such functions are always called with some arguments in the same order.
 As the applied function is user defined, the user is responsible
-to define the name of the arguments. For example, [`forEachElement`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachElement) calls
+to define the name of the arguments. For example, [`forEachOrderedElement`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachOrderedElement) calls
 a second-order function passing the arguments (1) name of the attribute,
-(2) value of the attribute, and (3) type of the attribute.
+(2) value of the attribute, and (3) type of the attribute. In the code below,
+`a` will get the name of the attribute, `b` will get the value, and `c` will get
+the attribute's type.
 
 ```lua
 mytable = {
@@ -54,7 +56,7 @@ mytable = {
     value5 = 7
 }
 
-forEachElement(mytable, function(a, b, c)
+forEachOrderedElement(mytable, function(a, b, c)
     print(a, b, c)
 end)
 ```
@@ -62,14 +64,29 @@ end)
 It will produce the following output:
 
 ```
-value2	5	number
 value1	2	number
+value2	5	number
 value5	7	number
 ```
 
-Of cource, it is better to use names that better represent the values of the arguments.
+If the code exchange the names of the first and second arguments, `b` will get
+the name of the attribute and `a` will get its value.
 
+```lua
+forEachOrderedElement(mytable, function(b, a, c)
+    print(a, b, c)
+end)
+```
 
+We will have a slightly different output:
+
+```
+2	value1	number
+5	value2	number
+7	value5	number
+```
+
+Of course, it is better to use names that better represent the values of the arguments instead of `a`, `b`, and `c`.
 
 <a name='GENunderscore'></a>
 ### What does underscore (_) mean in the argument of second-order functions?
