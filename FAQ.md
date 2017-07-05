@@ -94,6 +94,40 @@ Of course, it is recommended to use names that better represent the values of th
 <a name='GENorder'></a>
 ### Why doesn't forEachElement execute in the same order when using named tables?
 
+Lua does not guarantee that a named-table will be trasversed in the same way when executed twice. For example,
+the code below prints the names and values of a given table:
+
+```
+mytable = {
+    value1 = 2,
+    value2 = 5,
+    value5 = 7
+}
+
+forEachElement(mytable, function(name, value)
+    print(name, value)
+end)
+```
+
+It might produce an output like:
+
+```
+value2	5
+value5	7
+value1	2
+```
+
+or:
+
+```
+value5	7
+value2	5
+value1	2
+```
+
+If you need to guarantee that the table will be traversed always in the same order, use
+[`forEachOrderedElement`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachOrderedElement) instead.
+
 <a name='CS'></a>
 ## Cell, CellularSpace, and Map
 
