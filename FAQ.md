@@ -37,7 +37,7 @@ _Pedro R. Andrade_
 <a name='GENsecond'></a>
 ### Why can I choose different names for the arguments of second-order functions?
 
-Second order functions, such as `forEachElement` or `forEachNeighborhood` documented in [Utils](http://www.terrame.org/packages/doc/base/doc/files/Utils.html), are
+Second order functions, such as [`forEachElement`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachElement) or [`forEachNeighborhood`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachNeighborhood), are
 the way to apply a piece of code over each object of a given set. For example, 
 `forEachNeighborhood` is applied over each neighborhood of a given `Cell`.
 It is up to TerraME to call such functions internally and set its arguments. 
@@ -86,7 +86,7 @@ We will have a slightly different output:
 7	value5	number
 ```
 
-Of course, it is better to use names that better represent the values of the arguments instead of `a`, `b`, and `c`.
+Of course, it is recommended to use names that better represent the values of the arguments instead of `a`, `b`, and `c`.
 
 <a name='GENunderscore'></a>
 ### What does underscore (_) mean in the argument of second-order functions?
