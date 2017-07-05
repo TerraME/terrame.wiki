@@ -37,15 +37,39 @@ _Pedro R. Andrade_
 <a name='GENsecond'></a>
 ### Why can I choose different names for the arguments of second-order functions?
 
-Second order functions, such as `forEachElement` or `forEachNeighborhood`, are
+Second order functions, such as `forEachElement` or `forEachNeighborhood` documented in [Utils](http://www.terrame.org/packages/doc/base/doc/files/Utils.html), are
 the way to apply a piece of code over each object of a given set. For example, 
 `forEachNeighborhood` is applied over each neighborhood of a given `Cell`.
 It is up to TerraME to call such functions internally and set its arguments. 
 Such functions are always called with some arguments in the same order.
 As the applied function is user defined, the user is responsible
-to define the name of the arguments. For example, `forEachElement` calls
+to define the name of the arguments. For example, [`forEachElement`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachElement) calls
 a second-order function passing the arguments (1) name of the attribute,
 (2) value of the attribute, and (3) type of the attribute.
+
+```lua
+mytable = {
+    value1 = 2,
+    value2 = 5,
+    value5 = 7
+}
+
+forEachElement(mytable, function(a, b, c)
+    print(a, b, c)
+end)
+```
+
+It will produce the following output:
+
+```
+value2	5	number
+value1	2	number
+value5	7	number
+```
+
+Of cource, it is better to use names that better represent the values of the arguments.
+
+
 
 <a name='GENunderscore'></a>
 ### What does underscore (_) mean in the argument of second-order functions?
