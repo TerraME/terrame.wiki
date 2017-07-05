@@ -10,6 +10,8 @@ _Pedro R. Andrade_
   * **<a href="#GENsecond">Why can I choose different names for the arguments of second-order functions?</a>**
   * **<a href="#GENunderscore">What does underscore (_) mean in the argument of second-order functions?</a>**
   * **<a href="#GENorder">Why doesn't forEachElement execute in the same order when using named tables?</a>**
+  * When to use `.` and when to use `:`?
+  * Why some functions are called with `()` and others with `{}`?
 * **<a href="#CS">Cell, CellularSpace, and Map</a>**
   * **<a href="#CSxy">How to set (x, y) locations of cells read from external sources?</a>**
   * **<a href="#CSremove">Why it is not possible to remove an attribute of a Cell when I use an instance?</a>**
@@ -20,6 +22,7 @@ _Pedro R. Andrade_
 * **<a href="#Random">Random</a>**
   * **<a href="#RANDinstance">Why Random works differently without an instance?</a>**
 * **<a href="#SocialNetwork">Agent, Society and SocialNetwork</a>**
+  * How to define a maximum number of Agents in each Cell?
   * **<a href="#SNscratch">How to create a SocialNetwork from scratch?</a>**
   * **<a href="#SNadding">How to add and remove connections along the simulation?</a>**
   * **<a href="#SNmultiple">Can an Agent have multiple SocialNetworks?</a>**
@@ -91,6 +94,31 @@ Of course, it is recommended to use names that better represent the values of th
 <a name='GENunderscore'></a>
 ### What does underscore (_) mean in the argument of second-order functions?
 
+As TerraME always calls second order functions with the same arguments, sometimes some of the
+arguments are not necessary. If the unnecessary arguments are the last ones, it is possible to
+ignore them as arguments. For example, a call to `forEachElement` that uses the three available
+arguments is like:
+
+```lua
+forEachElement(mytable, function(name, value, type) ... end)
+```
+
+If one only needs only `name` and `value`, it is possible to declare the second order function
+with only two arguments:
+
+```lua
+forEachElement(mytable, function(name, value) ... end)
+```
+
+However, if the user needs only `value`, but not `name`, it is necessary to declare
+a name for the argument `name` beause the value is the second argument.
+To indicate that we do not need the first argument, we
+usually use `_` as name for a given argument.
+
+```lua
+forEachElement(mytable, function(_, value) ... end)
+```
+
 <a name='GENorder'></a>
 ### Why doesn't forEachElement execute in the same order when using named tables?
 
@@ -134,6 +162,17 @@ If you need to guarantee that the table will be traversed always in the same ord
 <a name='CSxy'></a>
 ### How to set (x, y) locations of cells read from external sources?
 
+When TerraME reads a `CellularSpace`, if it finds attributes `col` and `row` it uses them to represent
+the spacial location of the objects. Supposing that the data has attributes `mycol` and `mylin` with this
+information, it is possible to set argument `xy` to use them.
+
+```lua
+mycs = CellularSpace{
+    file = "myfile.shp",
+	xy = {"mylin", "mycol"}
+}
+```
+
 <a name='CSremove'></a>
 ### Why it is not possible to remove an attribute of a Cell when I use an instance?
 
@@ -162,15 +201,69 @@ print(sample.value)
 <a name='CSupside'></a>
 ### My Map is upside down. How to fix it?
 
+In TerraME, as default the (0, 0) point of a `CellularSpace` is located on the bottom left. If the `Map` is
+upside down, the (0, 0) point should be the top left. To invert a `Map`, it is necessary to indicate this
+when one reads the `CellularSpace`, using argument `zero`. The example below reads a map inverting the y
+axis.
+
+```lua
+amazonia = CellularSpace{
+    file = filePath("amazonia.shp"),
+	zero = "top"
+}
+```
+
+See the documentation of [`CellularSpace`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html) for more information,
+specially when one uses argument `xy`.
+
 <a name='CStransparency'></a>
 ### How does transparency work?
+
+Every value that does not belong to the interval [`min`, `max`] of a `Map`, or is not
+described in the `values`, is drawn as transparent. This will be changed in a future
+version of TerraME to give more flexibility to the modeler.
 
 <a name='CSneigh1'></a>
 ### Can I create other types of Neighborhoods?
 
+Neighborhoods are created using [`createNeighborhood`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#createNeighborhood).
+As default, when this function is called without any argument, TerraME creates a Moore (3x3) neighborhood. For other available options, 
+see the documentation in the link above.
+
 
 <a name='CSneigh2'></a>
 ### Is it possible to have more than one Neighborhood per CellularSpace?
+
+Yes, one `Cell` can have more than one `Neighborhod`. 
+[`CellularSpace:createNeighborhoodi()`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#createNeighborhood) has an argument
+`name`, whose default value is `"1"`. If you call `CellularSpace:createNeighborhood()` twice, with different names, both neighborhoods are stored
+in the `Cell`. For example:
+
+
+```lua
+cs = CellularSpace{
+    xdim = 10
+}
+
+cs:createNeighborhood{
+    name = "moore"
+}
+
+cs:createNeighborhood{
+    strategy = "vonneumann",
+    name = "vonneumann",
+    self = true
+}
+```
+
+To trasverse such neighborhoods, it is necessary to set their name in the second argument of `forEachNeighborhood()`.
+In this case, the second order function will be the third argument instead of second.
+
+```lua
+forEachNeighbor(cs:sample(), "moore", function(neigh)
+    neigh.state = "alive"
+)
+```
 
 <a name='Random'></a>
 ## Random
