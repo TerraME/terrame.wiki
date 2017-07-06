@@ -9,30 +9,29 @@ _Pedro R. Andrade_
 * **<a href="#General">General</a>**
   * **<a href="#GENsecond">Why can I choose different names for the arguments of second-order functions?</a>**
   * **<a href="#GENunderscore">What does underscore (`_`) mean in the argument of second-order functions?</a>**
-  * **<a href="#GENorder">Why doesn't forEachElement execute in the same order when using named tables?</a>**
+  * **<a href="#GENorder">Why doesn't `forEachElement` execute in the same order when using named tables?</a>**
   * **<a href="#GENpoint">When to use `.` and when to use `:`?</a>**
   * **<a href="#GENparenthesis">Why some functions are called with `()` while others use `{}`?</a>**
 * **<a href="#CS">Cell, CellularSpace, and Map</a>**
-  * **<a href="#CSxy">How to set (x, y) locations of cells read from external sources?</a>**
-  * **<a href="#CSremove">Why it is not possible to remove an attribute of a Cell when I use an instance?</a>**
-  * **<a href="#CSupside">My Map is upside down. How to fix it?</a>**
+  * **<a href="#CSxy">How to set (x, y) locations of `Cells` read from external sources?</a>**
+  * **<a href="#CSremove">Why it is not possible to remove an attribute of a `Cell` when I use an instance?</a>**
+  * **<a href="#CSupside">My `Map` is upside down. How to fix it?</a>**
   * **<a href="#CStransparency">How does transparency work?</a>**
-  * **<a href="#CSneigh1">Can I create other types of Neighborhoods?</a>**
-  * **<a href="#CSneigh2">Is it possible to have more than one Neighborhood per CellularSpace?</a>**
+  * **<a href="#CSneigh1">Can I create other types of `Neighborhoods`?</a>**
+  * **<a href="#CSneigh2">Is it possible to have more than one `Neighborhood` per `CellularSpace`?</a>**
 * **<a href="#Random">Random</a>**
-  * **<a href="#RANDinstance">Why Random works differently without an instance?</a>**
+  * **<a href="#RANDinstance">Why does `Random` work differently without an instance?</a>**
 * **<a href="#SocialNetwork">Agent, Society and SocialNetwork</a>**
-  * **<a href="#GENorder">How to define a maximum number of Agents in each Cell?</a>**
-  * **<a href="#SNscratch">How to create a SocialNetwork from scratch?</a>**
+  * **<a href="#GENorder">How to define a maximum number of `Agents` in each `Cell`?</a>**
+  * **<a href="#SNscratch">How to create a `SocialNetwork` from scratch?</a>**
   * **<a href="#SNadding">How to add and remove connections along the simulation?</a>**
-  * **<a href="#SNmultiple">Can an Agent have multiple SocialNetworks?</a>**
+  * **<a href="#SNmultiple">Can an `Agent` have multiple `SocialNetworks`?</a>**
   * **<a href="#SNrecomputing">How to recompute connections?</a>**
 * **<a href="#Timer">Timer and Event</a>**
-  * **<a href="#TMRadditional">Which additional arguments might an Event take?</a>**
-  * **<a href="#TMRwork">How does a Timer work?</a>**
+  * **<a href="#TMRwork">How does a `Timer` work?</a>**
   * **<a href="#TMRstop">How to stop a simulation?</a>**
-  * **<a href="#TMRremove">How to remove an Event from a Timer?</a>**
-  * **<a href="#TMRdelay">How to create an Event to represent a delayed behavior?</a>**
+  * **<a href="#TMRremove">How to remove an `Event` from a `Timer`?</a>**
+  * **<a href="#TMRdelay">How to create an `Event` to represent a delayed behavior?</a>**
 
 <a name='General'></a>
 ## General
@@ -92,7 +91,7 @@ We will have a slightly different output:
 Of course, it is recommended to use names that better represent the values of the arguments instead of `a`, `b`, and `c`.
 
 <a name='GENunderscore'></a>
-### What does underscore (_) mean in the argument of second-order functions?
+### What does underscore (`_`) mean in the argument of second-order functions?
 
 As TerraME always calls second order functions with the same arguments, sometimes some of the
 arguments are not necessary. If the unnecessary arguments are the last ones, it is possible to
@@ -120,12 +119,12 @@ forEachElement(mytable, function(_, value) ... end)
 ```
 
 <a name='GENorder'></a>
-### Why doesn't forEachElement execute in the same order when using named tables?
+### Why doesn't `forEachElement()` execute in the same order when using named tables?
 
 Lua does not guarantee that a named-table will be trasversed in the same way when executed twice. For example,
 the code below prints the names and values of a given table:
 
-```
+```lua
 mytable = {
     value1 = 2,
     value2 = 5,
@@ -234,7 +233,7 @@ Those with more (or a user-defined number of) arguments without a straight order
 ## Cell, CellularSpace, and Map
 
 <a name='CSxy'></a>
-### How to set (x, y) locations of cells read from external sources?
+### How to set (x, y) locations of `Cells` read from external sources?
 
 When TerraME reads a `CellularSpace`, if it finds attributes `col` and `row` it uses them to represent
 the spacial location of the objects. Supposing that the data has attributes `mycol` and `mylin` with this
@@ -248,7 +247,7 @@ mycs = CellularSpace{
 ```
 
 <a name='CSremove'></a>
-### Why it is not possible to remove an attribute of a Cell when I use an instance?
+### Why it is not possible to remove an attribute of a `Cell` when I use an `instance`?
 
 When one uses an `instance` to create a `CellularSpace`, every `Cell` will have the
 attributes of the `instance` as default. It means that those attributes do not need
@@ -269,11 +268,11 @@ cs = CellularSpace{
 sample = cs:sample()
 print(sample.value)
 sample.value = nil
-print(sample.value)
+print(sample.value) -- still 2
 ```
 
 <a name='CSupside'></a>
-### My Map is upside down. How to fix it?
+### My `Map` is upside down. How to fix it?
 
 In TerraME, as default the (0, 0) point of a `CellularSpace` is located on the bottom left. If the `Map` is
 upside down, the (0, 0) point should be the top left. To invert a `Map`, it is necessary to indicate this
@@ -306,7 +305,7 @@ see the documentation in the link above.
 
 
 <a name='CSneigh2'></a>
-### Is it possible to have more than one Neighborhood per CellularSpace?
+### Is it possible to have more than one `Neighborhood` per `CellularSpace`?
 
 Yes, one `Cell` can have more than one `Neighborhod`. 
 [`CellularSpace:createNeighborhoodi()`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#createNeighborhood) has an argument
@@ -336,20 +335,27 @@ In this case, the second order function will be the third argument instead of se
 ```lua
 forEachNeighbor(cs:sample(), "moore", function(neigh)
     neigh.state = "alive"
-)
+end)
 ```
 
 <a name='Random'></a>
 ## Random
 
 <a name='RANDinstance'></a>
-### Why Random works differently without an instance?
+### Why does `Random` work differently without an instance?
+
+Objects of type `Random` can generate random numbers by calling
+[`sample()`](http://www.terrame.org/packages/doc/base/doc/files/Random.html#sample).
+When a `Random` object belongs to a `Cell` (`Agent`) that is used as `instance`
+to a `CellularSpace` (`Society`), it is not necessary to call `sample()`
+explicitly. TerraME calls it internally to initialize the attribute values of
+the `Cells` (`Agents`) of the `CellularSpace` (`Society`).
 
 <a name='SocialNetwork'></a>
 ## Agent, Society and SocialNetwork
 
 <a name='SNscratch'></a>
-### Creating a SocialNetowork from scratch
+### How to create a `SocialNetwork` from scratch?
 
 It is possible to create a `SocialNetwork` from scratch in TerraME.
 Code below creates a `SocialNetwork` with two agents, `john` and `mary`.
@@ -375,7 +381,10 @@ print(#myself:getSocialNetwork()) -- amount of agents in the social network
 <a name='SNadding'></a>
 ### Adding and removing connections along the simulation
 
-It is possible to `add` and `remove` agents from a `SocialNetwork` after creating it.
+It is possible to [`add()`](http://www.terrame.org/packages/doc/base/doc/files/SocialNetwork.html#add)
+and [`remove()`](http://www.terrame.org/packages/doc/base/doc/files/SocialNetwork.html#remove)
+agents from a `SocialNetwork` after creating it. For example, given an `agent`, it can add a
+`friend` to its network and remove a `nomorefriend` one:
 
 ```lua
 agent:getSocialNetwork():add(friend)
@@ -383,7 +392,7 @@ agent:getSocialNetwork():remove(nomorefriend)
 ```
 
 <a name='SNmultiple'></a>
-### Can an Agent have multiple SocialNetworks?
+### Can an `Agent` have multiple `SocialNetworks?`
 
 Each `Agent` can have one or more social networks attached to it.
 They are indexed as strings, having an implicit value of `"1"` if not specified when calling `Agent:addSocialNetwork()`.
@@ -418,27 +427,22 @@ end)
 <a name='SNrecomputing'></a>
 ### How to recompute connections?
 
+Connections can be recomputed by calling
+[`Society:createSocialNetwork()`](http://www.terrame.org/packages/doc/base/doc/files/Society.html#createSocialNetwork)
+again, or by setting argument `inmemory = false` when calling such function for the first time. When this
+argument is used, every time the `SocialNetwork` is required, TerraME recomputes it.
+
 <a name='Timer'></a>
 ## Timer and Event
 
-<a name='TMRadditional'></a>
-### Which additional arguments might an Event take?
-
-As default, `Events` are executed in the same order they have been defined within the `Timer`.
-Some optional arguments can change this order:
-* `start`: a number that defines the first time the `Event` will execute. The default `start` is one.
-* `period`: a positive number that defines the periodicity the `Event` will occur. The default `period` is one.
-* `priority`: a number that establishes priorities when two `Events` are scheduled at the same time. Lower values indicate higher priority. It can be string values such as `"high"` or `"verylow"`. The default `priority` value is zero.
-
 <a name='TMRwork'></a>
-### How does a Timer work?
+### How does a `Timer` work?
 
 `Timer` is a queue of `Events` ordered by the time each of them will be executed.
 At each simulation step, a `Timer` gets the next `Event`, updates its internal clock to the registered time for the `Event`, and then executes its `action`.
 After that, the `Event` will be scheduled to occur again in the current time plus its `period`.
 When there are two `Events` with the same time and priority, the one added first to such time will be executed first. When a `Timer` is created,
 `Events` are added to the `Timer` in the same order they are declared. See the script below:
-
 
 ```lua
 timer = Timer{
@@ -513,14 +517,14 @@ mytimer = Timer{
 ```
 
 <a name='TMRremove'></a>
-### How to remove an Event from a Timer?
+### How to remove an `Event` from a `Timer`?
 
 When an `Event` is executed, it is removed from the `Timer` and then its `action` is called. In the end of the `action`, 
 the `Event` is usually added to the `Timer` to be executed in the future. If the the action should not be executed again, it
 can simply `return false`.
 
 <a name='TMRdelay'></a>
-### How to create an Event to represent a delayed behavior?
+### How to create an `Event` to represent a delayed behavior?
 
 It is possible to create an `Event` within the action of another `Event` to add a delayed behavior.
 For example, the following code simulates the behavior of a person while using a gas shower.
@@ -528,7 +532,7 @@ Each time step the person verifies whether it `isCold()`. If true, it will open 
 a little bit more in order to `getWarm()`. However, the gas shower takes some time to
 `getWarm()`, which we represent by a delayed `Event`.
 
-```
+```lua
 Timer{
     Event{action = function(event, timer)
         if isCold() then
