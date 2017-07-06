@@ -8,10 +8,10 @@ _Pedro R. Andrade_
 
 * **<a href="#General">General</a>**
   * **<a href="#GENsecond">Why can I choose different names for the arguments of second-order functions?</a>**
-  * **<a href="#GENunderscore">What does underscore (_) mean in the argument of second-order functions?</a>**
+  * **<a href="#GENunderscore">What does underscore (`_`) mean in the argument of second-order functions?</a>**
   * **<a href="#GENorder">Why doesn't forEachElement execute in the same order when using named tables?</a>**
-  * When to use `.` and when to use `:`?
-  * Why some functions are called with `()` and others with `{}`?
+  * **<a href="#GENpoint">When to use `.` and when to use `:`?</a>**
+  * **<a href="#GENparenthesis">Why some functions are called with `()` while others use `{}`?</a>**
 * **<a href="#CS">Cell, CellularSpace, and Map</a>**
   * **<a href="#CSxy">How to set (x, y) locations of cells read from external sources?</a>**
   * **<a href="#CSremove">Why it is not possible to remove an attribute of a Cell when I use an instance?</a>**
@@ -22,7 +22,7 @@ _Pedro R. Andrade_
 * **<a href="#Random">Random</a>**
   * **<a href="#RANDinstance">Why Random works differently without an instance?</a>**
 * **<a href="#SocialNetwork">Agent, Society and SocialNetwork</a>**
-  * How to define a maximum number of Agents in each Cell?
+  * **<a href="#GENorder">How to define a maximum number of Agents in each Cell?</a>**
   * **<a href="#SNscratch">How to create a SocialNetwork from scratch?</a>**
   * **<a href="#SNadding">How to add and remove connections along the simulation?</a>**
   * **<a href="#SNmultiple">Can an Agent have multiple SocialNetworks?</a>**
@@ -156,6 +156,80 @@ value1	2
 If you need to guarantee that the table will be traversed always in the same order, use
 [`forEachOrderedElement`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachOrderedElement) instead.
 
+<a name='GENpoint'></a>
+### When to use `.` and when to use `:`?
+
+Basically, operator `.` is used to access attributes from a table or from an object of a type defined by TerraME (`Cell`, `CellularSpace`,
+`Agent`, etc.). Operator `:` is used to call a function from such object.
+
+```lua
+agent = Agent{
+    age = 10,
+    execute = function(self)
+        self.age = self.age + 1
+    end
+}
+
+print(agent.age)
+print(agent.execute) -- it does not execute the function
+print(agent.age) -- still 10
+```
+
+It is possible to call `execute` using `.`. In this case, it would be necessary to set the agent itself as argument of the function
+
+```lua
+agent.execute(agent)
+print(agent.age) -- 11
+```
+
+The code above can easily create errors in the code, for example when one forgets to set the argument (`agent.execute()`),
+or when the argument is not the agent itself (e.g. `agent.execute(agnt)`).
+Operator `:` is a syntax sugar to avoid such problems, because it adds the agent itself to the first argument of the
+function:
+
+```lua
+agent:execute()
+print(agent.age) -- 12
+```
+
+When the function to be called has more than one argument, as the first is hidden, the second argument
+in the declaration of the function becomes the first one in the function call, and so on. For example:
+
+```lua
+agent = Agent{
+    age = 10,
+    getOld = function(self, years)
+        self.age = self.age + years
+    end
+}
+
+print(agent.age)
+agent:getOld(5) -- 5 years
+print(agent.age) --  15
+```
+
+<a name='GENparenthesis'></a>
+### Why some functions are called with `()` while others use `{}`?
+
+Functions called with `()` get a set of arguments in a given order. Each argument has a specific meaning and
+they are passed as simple values. For example:
+
+```lua
+agent:move(cell)
+```
+
+On the other hand, functions called with `{}` get a single argument: a table with named attributes.
+The arguments can be described in any order and the names have a specific meaning to the function.
+For example:
+
+```lua
+agent:message{receiver = otheragent, content = "hello"}
+```
+
+Usually functions with a small number of arguments (up to three) that can be ordered from the most common
+(first argument) to the least common (last one) are called with `()`.
+Those with more (or a user-defined number of) arguments without a straight order usually use `{}`.
+
 <a name='CS'></a>
 ## Cell, CellularSpace, and Map
 
@@ -169,7 +243,7 @@ information, it is possible to set argument `xy` to use them.
 ```lua
 mycs = CellularSpace{
     file = "myfile.shp",
-	xy = {"mylin", "mycol"}
+    xy = {"mylin", "mycol"}
 }
 ```
 
@@ -209,7 +283,7 @@ axis.
 ```lua
 amazonia = CellularSpace{
     file = filePath("amazonia.shp"),
-	zero = "top"
+    zero = "top"
 }
 ```
 
@@ -359,9 +433,12 @@ Some optional arguments can change this order:
 <a name='TMRwork'></a>
 ### How does a Timer work?
 
-At each simulation step, a `Timer` gets the next `Event`, updates its internal clock to the instant time registered in the `Event`, and then executes its `action`.
+`Timer` is a queue of `Events` ordered by the time each of them will be executed.
+At each simulation step, a `Timer` gets the next `Event`, updates its internal clock to the registered time for the `Event`, and then executes its `action`.
 After that, the `Event` will be scheduled to occur again in the current time plus its `period`.
-For example, the script below will have the following outupt: `second` (time 1), `first`, `second`, `third` (time 2), `second` (time 3), `first`, `second` (time 4).
+When there are two `Events` with the same time and priority, the one added first to such time will be executed first. When a `Timer` is created,
+`Events` are added to the `Timer` in the same order they are declared. See the script below:
+
 
 ```lua
 timer = Timer{
@@ -373,10 +450,27 @@ timer = Timer{
     end},
     Event{start = 2, period = 3, priority = "low", action = function()
         print("third")
+    end},
+    Event{period = 2, action = function()
+        print("fourth")
     end}
 }
 
 timer:run(4)
+```
+
+It will produce the following output:
+
+```
+second (end of time 1)
+first
+fourth
+second
+third (end of time 2)
+second (end of time 3)
+first
+fourth
+second (end of time 4).
 ```
 
 Usually a `Timer` stops in the time passed as argument to `run()`.
@@ -412,7 +506,7 @@ mytimer = Timer{
         if #society == 0 then
             -- mytimer might not be available here as it was not created yet
             timer:clear()
-			return false
+            return false
         end
     end}
 }
@@ -421,11 +515,34 @@ mytimer = Timer{
 <a name='TMRremove'></a>
 ### How to remove an Event from a Timer?
 
-If the the model knows when the `Event` will stop, it can simply `return false` along its
-`action`.
+When an `Event` is executed, it is removed from the `Timer` and then its `action` is called. In the end of the `action`, 
+the `Event` is usually added to the `Timer` to be executed in the future. If the the action should not be executed again, it
+can simply `return false`.
 
 <a name='TMRdelay'></a>
 ### How to create an Event to represent a delayed behavior?
 
+It is possible to create an `Event` within the action of another `Event` to add a delayed behavior.
+For example, the following code simulates the behavior of a person while using a gas shower.
+Each time step the person verifies whether it `isCold()`. If true, it will open the faucet
+a little bit more in order to `getWarm()`. However, the gas shower takes some time to
+`getWarm()`, which we represent by a delayed `Event`.
 
+```
+Timer{
+    Event{action = function(event, timer)
+        if isCold() then
+            -- open the gas shower a little bit more, which
+            -- increases the temperature of the shower in the future
+            timer:add{start = event:getTime() + 5, action = function()
+                getWarm()
+                return false
+            end}
+        end
+    end}
+}
+```
+
+The person in the code above will open the faucet a couple of times before the water gets warm,
+which in turn will get warmer than the person desired after he stops opening the faucet.
 
