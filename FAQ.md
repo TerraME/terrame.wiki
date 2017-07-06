@@ -20,7 +20,7 @@ _Pedro R. Andrade_
 * **<a href="#Random">`Random`</a>**
   * **<a href="#RANDinstance">Why does `Random` work differently without an instance?</a>**
 * **<a href="#SocialNetwork">`Agent`, `Society`, and `SocialNetwork`</a>**
-  * **<a href="#GENorder">How to define a maximum number of `Agents` in each `Cell`?</a>**
+  * **<a href="#SNmax">How to define a maximum number of `Agents` in each `Cell`?</a>**
   * **<a href="#SNscratch">How to create a `SocialNetwork` from scratch?</a>**
   * **<a href="#SNadding">How to add and remove connections along the simulation?</a>**
   * **<a href="#SNmultiple">Can an `Agent` have multiple `SocialNetworks`?</a>**
@@ -352,6 +352,20 @@ the `Cells` (`Agents`) of the `CellularSpace` (`Society`).
 <a name='SocialNetwork'></a>
 ## `Agent`, `Society`, and `SocialNetwork`
 
+<a name='SNmax'></a>
+### How to define a maximum number of `Agents` in each `Cell`?
+
+When creating a placement using
+[`Environment:createPlacement()`](http://www.terrame.org/packages/doc/base/doc/files/Environment.html#createPlacement),
+it is possible to define a maximum number of `Agents` per `Cell` using argument `max`, whose
+default is one.
+After that, TerraME allows a `Cell` to have any amount of `Agents`. However, as the common strategy in
+the literature is to have at most one `Agent` per `Cell`, functions `walkToEmpty()`, `walkIfEmpty()`,
+and `emptyNeighbor()` will
+implement relocation considering a `Cell` full if there is a single `Agent` within it.
+These functions will be available in version 2.0.0-RC4.
+If the maximum is greater than one, it is up to the modeller to control whether a `Cell` is full or not.
+
 <a name='SNscratch'></a>
 ### How to create a `SocialNetwork` from scratch?
 
@@ -375,9 +389,8 @@ myself:addSocialNetwork(friends) -- adding two connections to myself
 
 print(#myself:getSocialNetwork()) -- amount of agents in the social network
 ```
-
 <a name='SNadding'></a>
-### Adding and removing connections along the simulation
+### How to add and remove connections along the simulation?
 
 It is possible to [`add()`](http://www.terrame.org/packages/doc/base/doc/files/SocialNetwork.html#add)
 and [`remove()`](http://www.terrame.org/packages/doc/base/doc/files/SocialNetwork.html#remove)
