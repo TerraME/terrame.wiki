@@ -12,7 +12,7 @@ _Pedro R. Andrade_
   * **<a href="#GENorder">Why doesn't `forEachElement` execute in the same order when using named tables?</a>**
   * **<a href="#GENpoint">When to use `.` and when to use `:`?</a>**
   * **<a href="#GENparenthesis">Why some functions are called with `()` while others use `{}`?</a>**
-* **<a href="#CS">Cell, CellularSpace, and Map</a>**
+* **<a href="#CS">`Cell`, `CellularSpace`, and `Map`</a>**
   * **<a href="#CSxy">How to set (x, y) locations of `Cells` read from external sources?</a>**
   * **<a href="#CSremove">Why it is not possible to remove an attribute of a `Cell` when I use an instance?</a>**
   * **<a href="#CSupside">My `Map` is upside down. How to fix it?</a>**
@@ -230,7 +230,7 @@ Usually functions with a small number of arguments (up to three) that can be ord
 Those with more (or a user-defined number of) arguments without a straight order usually use `{}`.
 
 <a name='CS'></a>
-## Cell, CellularSpace, and Map
+## `Cell`, `CellularSpace`, and `Map`
 
 <a name='CSxy'></a>
 ### How to set (x, y) locations of `Cells` read from external sources?
