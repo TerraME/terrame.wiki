@@ -12,22 +12,22 @@ _Pedro R. Andrade_
   * **<a href="#GENorder">Why doesn't `forEachElement` execute in the same order when using named tables?</a>**
   * **<a href="#GENpoint">When to use `.` and when to use `:`?</a>**
   * **<a href="#GENparenthesis">Why some functions are called with `()` while others use `{}`?</a>**
-* **<a href="#CS">`Cell`, `CellularSpace`, and `Map`</a>**
+* **<a href="#CS">`Cell`, `CellularSpace`, `Neighborhood`, and `Map`</a>**
   * **<a href="#CSxy">How to set (x, y) locations of `Cells` read from external sources?</a>**
   * **<a href="#CSremove">Why it is not possible to remove an attribute of a `Cell` when I use an instance?</a>**
   * **<a href="#CSupside">My `Map` is upside down. How to fix it?</a>**
   * **<a href="#CStransparency">How does transparency work?</a>**
   * **<a href="#CSneigh1">Can I create other types of `Neighborhoods`?</a>**
   * **<a href="#CSneigh2">Is it possible to have more than one `Neighborhood` per `CellularSpace`?</a>**
-* **<a href="#Random">Random</a>**
+* **<a href="#Random">`Random`</a>**
   * **<a href="#RANDinstance">Why does `Random` work differently without an instance?</a>**
-* **<a href="#SocialNetwork">Agent, Society and SocialNetwork</a>**
+* **<a href="#SocialNetwork">`Agent`, `Society`, and `SocialNetwork`</a>**
   * **<a href="#GENorder">How to define a maximum number of `Agents` in each `Cell`?</a>**
   * **<a href="#SNscratch">How to create a `SocialNetwork` from scratch?</a>**
   * **<a href="#SNadding">How to add and remove connections along the simulation?</a>**
   * **<a href="#SNmultiple">Can an `Agent` have multiple `SocialNetworks`?</a>**
   * **<a href="#SNrecomputing">How to recompute connections?</a>**
-* **<a href="#Timer">Timer and Event</a>**
+* **<a href="#Timer">`Timer` and `Event`</a>**
   * **<a href="#TMRwork">How does a `Timer` work?</a>**
   * **<a href="#TMRstop">How to stop a simulation?</a>**
   * **<a href="#TMRremove">How to remove an `Event` from a `Timer`?</a>**
@@ -230,7 +230,7 @@ Usually functions with a small number of arguments (up to three) that can be ord
 Those with more (or a user-defined number of) arguments without a straight order usually use `{}`.
 
 <a name='CS'></a>
-## `Cell`, `CellularSpace`, and `Map`
+## `Cell`, `CellularSpace`, `Neighborhood`, and `Map`
 
 <a name='CSxy'></a>
 ### How to set (x, y) locations of `Cells` read from external sources?
@@ -297,7 +297,7 @@ described in the `values`, is drawn as transparent. This will be changed in a fu
 version of TerraME to give more flexibility to the modeler.
 
 <a name='CSneigh1'></a>
-### Can I create other types of Neighborhoods?
+### Can I create other types of `Neighborhoods`?
 
 Neighborhoods are created using [`createNeighborhood`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#createNeighborhood).
 As default, when this function is called without any argument, TerraME creates a Moore (3x3) neighborhood. For other available options, 
@@ -339,7 +339,7 @@ end)
 ```
 
 <a name='Random'></a>
-## Random
+## `Random`
 
 <a name='RANDinstance'></a>
 ### Why does `Random` work differently without an instance?
@@ -352,7 +352,7 @@ explicitly. TerraME calls it internally to initialize the attribute values of
 the `Cells` (`Agents`) of the `CellularSpace` (`Society`).
 
 <a name='SocialNetwork'></a>
-## Agent, Society and SocialNetwork
+## `Agent`, `Society`, and `SocialNetwork`
 
 <a name='SNscratch'></a>
 ### How to create a `SocialNetwork` from scratch?
@@ -433,7 +433,7 @@ again, or by setting argument `inmemory = false` when calling such function for 
 argument is used, every time the `SocialNetwork` is required, TerraME recomputes it.
 
 <a name='Timer'></a>
-## Timer and Event
+## `Timer` and `Event`
 
 <a name='TMRwork'></a>
 ### How does a `Timer` work?
