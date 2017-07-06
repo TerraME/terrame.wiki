@@ -1,5 +1,3 @@
-**This document is under development.**
-
 # Frequently Asked Questions
 
 _Pedro R. Andrade_
