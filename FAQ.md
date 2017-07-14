@@ -10,6 +10,7 @@ _Pedro R. Andrade_
   * **<a href="#GENorder">Why doesn't `forEachElement` execute in the same order when using named tables?</a>**
   * **<a href="#GENpoint">When to use `.` and when to use `:`?</a>**
   * **<a href="#GENparenthesis">Why some functions are called with `()` while others use `{}`?</a>**
+  * **<a href="#GENdiff">Why doesn't `!=` work in Lua?</a>**
 * **<a href="#CS">`Cell`, `CellularSpace`, `Neighborhood`, and `Map`</a>**
   * **<a href="#CSxy">How to set (x, y) locations of `Cells` read from external sources?</a>**
   * **<a href="#CSremove">Why it is not possible to remove an attribute of a `Cell` when I use an instance?</a>**
@@ -226,6 +227,13 @@ agent:message{receiver = otheragent, content = "hello"}
 Usually functions with a small number of arguments (up to three) that can be ordered from the most common
 (first argument) to the least common (last one) are called with `()`.
 Those with more (or a user-defined number of) arguments without a straight order usually use `{}`.
+
+
+<a name='GENdiff'></a>
+### Why doesn't `!=` work in Lua?
+
+Unlike other languages, Lua does not have a `!=` operator. The operator that verifies if two values
+are different is named `~=`.
 
 <a name='CS'></a>
 ## `Cell`, `CellularSpace`, `Neighborhood`, and `Map`
