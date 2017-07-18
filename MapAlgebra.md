@@ -20,7 +20,7 @@ To implement a script that uses map algebra operations, it is necessary to under
 
 | Type or function            | Local | Focal | Global | Zonal |
 |---|---|---|---|---|
-|[`Project`](http://www.terrame.org/packages/doc/terralib/doc/files/Project.html)         |  X  |  X  |  X  |  X  |
+|[`Project`](http://www.terrame.org/packages/doc/gis/doc/files/Project.html)         |  X  |  X  |  X  |  X  |
 |[`CellularSpace`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html) |  X  |  X  |  X  |  X  | 
 |[`forEachCell()`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachCell) |  X  |  X  |  X  |  X  |
 |[`forEachCellPair()`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachCellPair) |  X  |  X  |  X  |  X  |
@@ -39,7 +39,7 @@ To work with Map Algebra in TerraME, the data needs to belong to a `Project`. If
 to a `Project`, this step can be skipped.
 
 ```lua
-import("terralib")
+import("gis")
 
 proj = Project{
     file = "amazonia.tview",
@@ -107,7 +107,7 @@ and now needs to be updated to the current version (5). First we need to create 
 with a `Layer` containing the file. See the code below.
 
 ```lua
-import("terralib")
+import("gis")
 
 proj = Project{
     file = "amazonia.tview",

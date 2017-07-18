@@ -1,6 +1,8 @@
 # Creating and Filling Cellular Spaces in TerraME
 _Pedro R. Andrade, Rodrigo Avancini_
 
+**This tutorial works with TerraME version 2.0.0-RC4 or greater.**
+
 ## Summary
 
 * **<a href="#Intro">Introduction</a>**
@@ -42,7 +44,7 @@ script are available.
 It is only necessary to update the script with the new resolution, run the script again, and
  for the computer to rebuild the cellular space.
 
-Package terralib has a set of functions to describe how to create and fill cellular spaces.
+Package gis has a set of functions to describe how to create and fill cellular spaces.
 Two types from this package are necessary to create cellular spaces in TerraME: `Project` and
 `Layer`.
 
@@ -56,11 +58,11 @@ A project encapsulates how to access such data and organises them, storing all t
 
 TerraME allows the modeler to create a `Project` from scratch or to load one already created in another software of TerraLib family.
 The simplest way to create a `Project` is shown below. The code creates a variable named `proj` to access a project stored in
-file `"myproject.tview"`, stored in the current directory. Note that it is necessary to import terralib package in order to use
+file `"myproject.tview"`, stored in the current directory. Note that it is necessary to import gis package in order to use
 `Project`. 
 
 ```lua
-import("terralib")
+import("gis")
 
 proj = Project{
     file = "myproject.tview"
@@ -73,7 +75,7 @@ To allow the script to run again even if the file was already created by a previ
 add `clean = true` as argument to `Project`, such as in the code below.
 
 ```lua
-import("terralib")
+import("gis")
 
 proj = Project{
     file = "myproject.tview",
@@ -94,6 +96,8 @@ The `Project` only stores where the shapefile is stored in the computer.
 Every time it needs to access layer `"cities"`, it will open file `"cities.shp"`. 
 
 ```lua
+-- [the code below cannot run]
+
 places = Layer{
 	project = proj, -- the project created in the previous code
 	file = "cities.shp",
@@ -103,20 +107,19 @@ places = Layer{
 
 When the data used by the `Project` is stored in files, such as the one above,
 it is possible to declare `Layers` directly while creating a `Project`.
-In the code below, a `Project` is created with five layers, `altimetria`, `localidades`, `deforestation`, `roads`, and `setores`. 
-Two layers are stored as tif files, while the other three come from shapefiles.
-In this case, all the data belongs terralib package.
+In the code below, a `Project` is created with three layers: `localities`, `roads`, and `census`. 
+Each layer represents a shapefile that belongs `gis` package.
 To access such data it is necessary to use function `filePath()`.
 
 ```lua
-import("terralib")
+import("gis")
 
 itaituba = Project{
     file = "itaituba.tview",
     clean = true,
-    localities = filePath("itaituba-localities.shp", "terralib"),
-    roads = filePath("itaituba-roads.shp", "terralib"),
-    census = filePath("itaituba-census.shp", "terralib")
+    localities = filePath("itaituba-localities.shp", "gis"),
+    roads = filePath("itaituba-roads.shp", "gis"),
+    census = filePath("itaituba-census.shp", "gis")
 }
 ```
 
@@ -129,7 +132,7 @@ If data is available in a Web Feature Service (WFS), it is necessary to select
 a PostGIS table and from a WFS, respectively.
 
 ```lua
--- [the code below cannot not run]
+-- [the code below cannot run]
 
 Layer{
     project = itaituba,
@@ -158,43 +161,32 @@ in the latest TerraME version is available [here](http://www.terrame.org/project
 Layer{
     project = itaituba,
     name = "deforestation",
-    file = filePath("itaituba-deforestation.tif", "terralib"),
+    file = filePath("itaituba-deforestation.tif", "gis"),
     epsg = 29191
 }
 
 Layer{
     project = itaituba,
     name = "elevation",
-    file = filePath("itaituba-elevation.tif", "terralib"),
+    file = filePath("itaituba-elevation.tif", "gis"),
     epsg = 29191
 }
 ```
 
 A common procedure when one wants to create a `Project` is to store all files in the same
 directory. The best way to create a `Project` with all the shapefiles of a given
-directory is by adding `Layers` separately, as shown in the
-code below. The name of each `Layer` will be the file name without extension.
+directory is by using argument `directory`. In this case, it searches for all
+`shp` and `tif` files within the given directory and adds them to the project.
+The name of the layer will be the file name without extension.
 
 ```lua
-import("terralib")
+import("gis")
 
 proj = Project{
 	file = "myproject.tview",
+	directory = "." -- all files of the directory where this file is saved
 	clean = true
 }
-
-forEachFile(".", function(file) -- all files of the current directory
-	local _, name = file:split()
-
-	if file:extension() == "shp" then -- only shapefiles
-		print("Processing "..file)
-		Layer{
-			project = proj,
-			name = name,
-			file = file
-		}
-	end
-end)
 ```
 
 <a name='Cellular'></a>
@@ -374,7 +366,7 @@ Map{
 ```
 
 The outputs are shown below. It is also possible to reproduce these maps running `itaituba` project
-in package terralib. The four figures clockwise from the top-left show the results of the
+in package gis. The four figures clockwise from the top-left show the results of the
 `Maps` above, from top to bottom.
 
 ![maps](https://github.com/TerraME/docs-terrame/raw/master/CreatingAndFillingCellularSpaces/result-fill.png)
@@ -397,7 +389,7 @@ To create a data package it is necessary to execute the following steps:
 4. Create [`data.lua`](https://github.com/TerraME/terrame/wiki/Packages#DataFiles) with the description of the package's data. Projects as well as cellular spaces created from scripts do not need to be manually documented. They are automatically documented by TerraME.
 3. Create `data` directory and put data as well as fill scripts.
 
-For example, it is possible to copy all the files related to Itaituba from terralib to create a package `itaituba`.
+For example, it is possible to copy all the files related to Itaituba from gis to create a package `itaituba`.
 The files are stored in `data` directory, together with `itaituba.lua` script.
 Package `itaituba` does not need to be installed in order to build documentation. If it is in the
 current directory then it is enough for TerraME. 
@@ -445,9 +437,9 @@ The output is shown below:
 <a name='Final'></a>
 ## Final remarks
 
-In the documentation of [terralib package](http://www.terrame.org/packages/doc/terralib/doc/index.html),
+In the documentation of [gis package](http://www.terrame.org/packages/doc/gis/doc/index.html),
 it is possible to find the complete documentation of
-[`Project`](http://www.terrame.org/packages/doc/terralib/doc/files/Project.html), [`Layer`](http://www.terrame.org/packages/doc/terralib/doc/files/Layer.html), and [`fill`](http://www.terrame.org/packages/doc/terralib/doc/files/Layer.html#fill).
+[`Project`](http://www.terrame.org/packages/doc/gis/doc/files/Project.html), [`Layer`](http://www.terrame.org/packages/doc/gis/doc/files/Layer.html), and [`fill`](http://www.terrame.org/packages/doc/gis/doc/files/Layer.html#fill).
 This package also has some examples that create and fill cellular spaces. 
 It is possible to run them directly from TerraME's main graphical interface through the `Project` button.
 There are also links from the documentation of the package to the scripts to create cellular spaces.

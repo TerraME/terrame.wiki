@@ -371,7 +371,6 @@ After that, TerraME allows a `Cell` to have any amount of `Agents`. However, as 
 the literature is to have at most one `Agent` per `Cell`, functions `walkToEmpty()`, `walkIfEmpty()`,
 and `emptyNeighbor()` will
 implement relocation considering a `Cell` full if there is a single `Agent` within it.
-These functions will be available in version 2.0.0-RC4.
 If the maximum is greater than one, it is up to the modeller to control whether a `Cell` is full or not.
 
 <a name='SNscratch'></a>

@@ -21,7 +21,7 @@ while `states` is stored in directory `c:/mydata`. It is usually recommended to
 store the data in the same directory of the script to facilitate describing the layers.
 
 ```lua
-import("terralib")
+import("gis")
 
 project = Project{
 	file = "brazil.tview",
@@ -36,7 +36,7 @@ It is possible to use `filePath()` to refer to this data instead of describing i
 the code below.
 
 ```lua
-import("terralib")
+import("gis")
 
 project = Project{
 	file = "brazil.tview",

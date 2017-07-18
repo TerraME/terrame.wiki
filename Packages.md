@@ -1,6 +1,8 @@
 # Building TerraME Packages
 _Pedro R. Andrade, Raian V. Maretto_
 
+**This tutorial works with TerraME version 2.0.0-RC4 or greater.**
+
 ## Summary
 
 * **<a href="#Intro">Introduction</a>**
@@ -46,6 +48,7 @@ A package is stored as a directory. It might contain the following internal dire
 * **load.lua:** Optional file that describes the order that the files in lua directory will be loaded. If this file does not exist, the files will be loaded in alphabetical order. If lua directory contains internal directories with Lua files, they will not be loaded unless explicitly described in load.lua.
 *  **tests:** Folder with unit tests for the package. See section _Tests_ for more details.
 *  **examples:** Folder with examples of the package. See section _Tests_ and _Documentation_ for more details.
+*  **config.lua:** A configuration file for testing the package. When running tests, if no configuration file is set, TerraME uses this file if it exists.
 *  **data:** Folder with files storing data that can be used by tests or examples of the package. These files are typically used to build CellularSpaces, Societies, Neighborhoods, SocialNetworks, or placements, but can have any other usage. It can also have Lua scripts to create TerraView projects.
 *  **data.lua:** A lua file that documents all data files. See section _Documentation_ for more details.
 *  **font:** Folder with files storing fonts that can be used to draw Agents in Maps.
@@ -117,7 +120,7 @@ return{
 Each test function takes as argument an instance of `UnitTest`. This argument can be used to execute asserts, verifying results of the functions from the package. See the available asserts in the documentation of `UnitTest`.
 
 <a name='Errors'></a>
-### Errors
+### Errors and Warnings
 
 Functions usually require specific types or values in their arguments. If such requirements are not followed, they must stop the simulation with an error. In the documentation of `Package`, there are some useful functions to verify arguments of functions and to produce errors and warnings, such as `customError()`, `verify()`, and `invalidFileExtensionError()`.
 
@@ -142,7 +145,10 @@ return{
     end
 }
 ```
-Unit tests are run in the debug mode. It means that all warnings will be considered errors, being captured by `assertError`.
+
+In the case of warnings, we can use `UnitTest:assertWarning()` to capture them. The code executed along an `assertWarning()`
+must execute without any error. Only a single warning must be produced.
+If a warning is found along tests outside an `assertWarning()`, it will be considered an error.
 
 <a name='Random'></a>
 ### Random numbers
@@ -215,8 +221,14 @@ Examples describe the main functionalities of a package. They are scripts that m
 Examples can contain calls to `print()`.
 During the tests, some print call in an example, it redirects its output to a file with the same name of the example plus an extension `.log`.
 After that, it tries to find a file with the same name in the log directory.
-If it exists, it checks if both have the same content.
+If it exists, it checks if both have the same content (the argument `tolerance` in the configuration file allows lines to be different).
 Otherwise, it will copy the file to log directory and show an error in the report pointing out that the tests must be run again to check if the same output will be produced again.
+
+When the example creates `Charts` or `Maps`, TerraME automatically uses `UnitTest:assertSnapshot()`. In the case of `Chart`, it calls assert
+in the end of the simulation. For a `Map`, it creates an assert when the `Map` is created and another in the end of the simulation.
+It is also possible to have some difference between the log created when the assert is executed for the first time and
+the test by using `tolerance` in the configuration file.
+
 
 <a name='Config'></a>
 ### Configuration file
@@ -229,6 +241,7 @@ It is possible to run only part of the tests, or configure parts of its executio
 *  `examples`: A boolean value, indicating whether the examples should be executed. As default, examples are executed only when all tests are executed.
 * `lines`: A boolean indicating whether TerraME should check if all the source code lines are executed along the tests. As default, it will not execute this check because it adds too many verifications to the tests. In any case, if there is a test function that the modeler wants to avoid such verification, it is possible to write `debug.sethook()` to avoid source code  verification along the execution of such function. TerraME verifies the lines of code only when executing the test functions. Everything declared as global in the test scripts will not be taken into account.
 * `time`: A boolean value indicating whether TerraME should show the time each test takes. When `true`, it adds one more output line for each test. Each test that takes more than five seconds is printed with a yellow background, and with red background when it takes more than 20 seconds. The default value is `false`.
+* `tolerance`: A number between zero and one that indicates the error tolerance in the examples. It is valid for both the printed lines and the saved images. In the case of lines, each line has the given tolerance, which means that the number of characters that can be diffferent depends on the size of the line.
 
 The code below shows an example of a config file:
 

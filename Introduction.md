@@ -1,6 +1,8 @@
 # An Introduction to TerraME
 _Pedro R. Andrade, Tiago G. S. Carneiro, Gilberto Camara_
 
+**This tutorial works with TerraME version 2.0.0-RC4 or greater.**
+
 ## Summary
 
 * **<a href="#Intro">Introduction</a>**

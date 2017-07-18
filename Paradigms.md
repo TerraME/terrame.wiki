@@ -1,6 +1,7 @@
 # Modeling Paradigms in TerraME
 
 _This tutorial is an updated version of the original tutorial described in Andrade et al. (2015)._
+**It works with TerraME version 2.0.0-RC4 or greater.**
 
 ## Summary
 
@@ -258,20 +259,20 @@ GrowingSociety = Model{
     finalTime = 120,
 ```
 
-The central concept in TerraME to work with ABM is the idea of `Agent`. It is an autonomous individual that can have a set of attributes, relations with other agents as well as with spatial partitions, and autonomy to take decisions. The `Agent` in the population growth model has a single function execute that describes its behavior, as shown in the code below. First, it selects a random `Cell` from the neighborhood of its current `Cell` using `sample` over the `Neighborhood` of its current `Cell` (`getCell():getNeighborhood()`). If such `Cell` is empty, then with 30% of probability it reproduces and puts its child there. To implement this we use a `sample()` over a `Random` using a probability `p` of 0.3. After that, the `Agent` gets another random neighbor `Cell` and moves to there if it is empty, leaving the previous `Cell` empty. Note that if the `Agent` is surrounded by other agents it cannot take any action.
+The central concept in TerraME to work with ABM is the idea of `Agent`. It is an autonomous individual that can have a set of attributes, relations with other agents as well as with spatial partitions, and autonomy to take decisions. The `Agent` in the population growth model has a single function execute that describes its behavior, as shown in the code below. First, it selects a random empty `Cell` from the neighborhood using `emptyNeighbor()`. This function returns `nil` if there is no empty neighbor. If there is an empty neighbor, then with 30% of probability it reproduces and puts its child there. To implement this we use a `sample()` over a `Random` using a probability `p` of 0.3. After that, the `Agent` tries to get a random neighbor `Cell` to move, leaving the previous `Cell` empty. Note that if the `Agent` is fully surrounded by other agents it cannot take any action.
 
 ```lua
     init = function(model)
         model.agent = Agent{
             execute = function(self)
-                local cell = self:getCell():getNeighborhood():sample()
-                if cell:isEmpty() and Random{p = 0.3}:sample() then
+				local cell = self:emptyNeighbor()
+                if cell and Random{p = 0.3}:sample() then
                     local child = self:reproduce()
                     child:move(cell)
                 end
 
-                cell = self:getCell():getNeighborhood():sample()
-                if cell:isEmpty() then
+                cell = self:emptyNeighbor()
+                if cell then
                     self:move(cell)
                 end
             end

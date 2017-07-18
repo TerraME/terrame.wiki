@@ -30,7 +30,7 @@ Assuming that installation of TerraME is already done (step 1), delete the follo
 
 * C:\TerraME\bin\lua
 * C:\TerraME\bin\packages\base
-* C:\TerraME\bin\packages\terralib
+* C:\TerraME\bin\packages\gis
 * C:\TerraME\bin\packages\luadoc
 
 The following examples create a link between installed TerraME and GitHub repository:
@@ -38,7 +38,7 @@ The following examples create a link between installed TerraME and GitHub reposi
 ```sh
 MKLINK /J "C:\TerraME\bin\lua" "C:\Users\Heitor\Documents\terrame\src\lua"
 MKLINK /J "C:\TerraME\bin\packages\base" "C:\Users\Heitor\Documents\terrame\packages\base"
-MKLINK /J "C:\TerraME\bin\packages\terralib" "C:\Users\Heitor\Documents\terrame\packages\terralib"
+MKLINK /J "C:\TerraME\bin\packages\gis" "C:\Users\Heitor\Documents\terrame\packages\gis"
 MKLINK /J "C:\TerraME\bin\packages\luadoc" "C:\Users\Heitor\Documents\terrame\packages\luadoc"
 ```
 
@@ -84,11 +84,11 @@ It is also possible to add -color in order to have a coloured output if Ansicon 
 terrame -color -package pkg -test
 ```
 
-Under Mac and Linux, such colors are shown automatically in the terminal. Under Windows, you must run `ansicon -i` before using `-color`. The following examples execute tests for `base` `terralib` packages:
+Under Mac and Linux, such colors are shown automatically in the terminal. Under Windows, you must run `ansicon -i` before using `-color`. The following examples execute tests for `base` and `gis` packages:
 
 ```sh
 terrame -color -package base -test test.lua
-terrame -color -package terralib -test test.lua
+terrame -color -package gis -test test.lua
 ```
 
 ## 5) Creating documentation
@@ -99,9 +99,9 @@ The documentation of TerraME is written using a slightly changed version of LuaD
 terrame -color -package pkg -doc
 ```
 
-The documentation of `base` and `terralib` packages can be created, in the following way:
+The documentation of `base` and `gis` packages can be created, in the following way:
 
 ```sh
 terrame -color -doc
-terrame -color -package terralib -doc
+terrame -color -package gis -doc
 ```
