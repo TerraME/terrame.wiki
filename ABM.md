@@ -722,13 +722,12 @@ end
 
 The common way to store relations in TerraME is by using a direct connection between objects.
 This strategy was used in all the previous examples.
-Although simple, this way of working with relations has two limitations related to computational efficiency: There may exist relations that depend upon other relations, also called indirect (Torrens and Benenson, 2005).
+Although simple, this way of working with relations has two limitations. First, storing relations explicitly requires memory, which can be unfeasible when working with many agents. Second, there may exist relations that depend upon other relations, also called _indirect_ (Torrens and Benenson, 2005).
 Indirect relations stored as direct connections must be recomputed every time step, even if they are not used by any entity of the model.
-Storing all relations explicitly is usually the part of the simulation that consumes most of the allocated memory.
 Sometimes it is preferable to spend more processing time to save memory, being acceptable to need more time to return the relations of a given entity as long as the adopted strategy saves memory.
-To overcome this hurdle, TerraME allows the modeler to create relations which are computed dynamically and do not require memory to be stored explicitly along the simulation.
-Take for instance a social network where a given agent is connected to each other agent that belong to the neighbor cells of the agent’s current cell.
-It is never efficient to store this relation explicitly as long as the agents relocate frequently.
+To overcome this hurdle, TerraME allows the modeler to create relations that are computed dynamically and do not require memory to be stored explicitly along the simulation.
+Take for instance a `SocialNetwork` where a given `Agent` is connected to each other that belongs to the neighbor `Cells` of the `Agent`'s current `Cell`.
+It is never efficient to store this relation explicitly as long as the `Agents` relocate frequently.
 Code below describes how to create an indirect relation to compute such relation.
 Function `Agent:addSocialNetwork()` can get social networks or functions that return social networks as argument.
 Although they are quite different from static relations, once the criteria that creates them is established, they can be used transparently by the modeler, as if they were static relations, for instance to execute `forEachConnection()`.
