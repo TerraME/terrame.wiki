@@ -1,6 +1,8 @@
 # Models and Instances of Models in TerraME
 _Pedro R. Andrade, Raian V. Maretto_
 
+**This tutorial works with TerraME version 2.0.0-RC1 or greater.**
+
 ## Summary
 
 * **<a href="#Intro">Introduction</a>**
