@@ -7,6 +7,7 @@ _Pedro R. Andrade, Heitor Carneiro_
 * **<a href="#Intro">Introduction</a>**
 * **<a href="#Application">Application and View</a>**
 * **<a href="#Report">Report</a>**
+* **<a href="#Other">Other examples</a>**
 * **<a href="#Git">Making Application Available</a>**
 * **<a href="#Editing">Editing the Final Application</a>**
 
@@ -77,7 +78,7 @@ Application{
 ```
 
 When this script is executed in TerraME, it creates directory `BrazilWebMap` in the same directory where the script is stored.
-By opening `index.html` within this directory, the browser will display an application as below after pressing `Ok` (you can run the application by clicking [here](https://rawgit.com/TerraME/publish/master/examples/BrazilWebMap/index.html)):
+By opening `index.html` within this directory, the browser will display an application as below after pressing `Ok`. You can also run the application by clicking [here](https://rawgit.com/TerraME/docs-terrame/master/Publish/brazil-initial/index.html).
 This application has all features of a Google Maps, such as pane, zoom, and select a base map. Additionally, it is possible to 
 configure which data of the application will be visualized using the left panel.
 
@@ -93,7 +94,7 @@ Publish automatically reprojects data to projection **EPSG:4326** (i.e. GCS_WGS_
 Each geospatial entity, be it a point, line, or polygon, can have a `Report` associated to it. A `Report` converts a set of information associated to the geometry to a more readable format that can be used to communicate the data to the end user. Every `View` can have a user-defined function called `report` that gets a `Cell` and returns a `Report`. A `Report` has a `title` and an `author`. There are two basic functions to add information to the `Report`: `addImage` and `addText`. See the example below a `Report` that is implemented within definition of `View` `biomes` above. When TerraME runs a script that contains a `Report`, it creates a report for each geospatial object of the `Layer`.
 
 ```lua
-        click = function(cell)
+        report = function(cell)
             local mreport = Report{
                 title = cell.name,
                 author = "IBGE"
@@ -106,13 +107,37 @@ Each geospatial entity, be it a point, line, or polygon, can have a `Report` ass
         end
 ```
 
-The report above produces the application available FIXME [here](http://www.goo.gl/97IOIC). Note that now it is possible
+Note that this code uses a variable named `links`, with the web addresses of each biome. It must
+be declared before the application and, in this case, it has the content shown below. Note that
+`"Mata Atlantica"` is declared using brackets as it has a space in its name.
+
+```lua
+links = {
+	Amazonia           = "en.wikipedia.org/wiki/Amazon_biome",
+	Caatinga           = "en.wikipedia.org/wiki/Caatinga",
+	Cerrado            = "en.wikipedia.org/wiki/Cerrado",
+	Pampa              = "en.wikipedia.org/wiki/Pampas",
+	Pantanal           = "en.wikipedia.org/wiki/Pantanal",
+	["Mata Atlantica"] = "en.wikipedia.org/wiki/Atlantic_Forest"
+}
+```
+
+The report above produces the application available 
+[here](https://rawgit.com/TerraME/docs-terrame/master/Publish/brazil-final/index.html).
+Note that now it is possible
 to click in the biomes to see reports like the one shown below.
 
-FIXME
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/Publish/report.png">
 </p>
+
+<a name='Other'></a>
+## Other examples
+
+Additional examples can be found at [publish GitHub page](https://github.com/TerraME/publish). Other online applications are (in portuguese):
+* [Sanitary landfills of Sao Paulo state](goo.gl/juzfwx)
+* [Communities of BR-230, in Para state](goo.gl/97IOIC)
+* [Social classes scenarios for Caragua municipality, in Sao Paulo state](goo.gl/ah42ja)
 
 <a name='Git'></a>
 ## Making Application Available
@@ -135,11 +160,18 @@ Your repository will look like as follows:
 <a name='Editing'></a>
 ## Editing the Final Application
 
-The applications created by `publish` can be edited afterwards. This session contains information about the internal content of the created files.
+The applications created by `publish` do not depend on TerraME and can be edited afterwards.
+This session contains information about the internal content of the created files.
+All the files with `.min.js` are minified versions. It is possible to find their original versions within `publish` package.
 
-The created directory of a Google Maps application has the following content:
-* `index.html`: The file that executes the Application. You can double click it to execute the Application in your web browser. The next files are important if the user wants to change the layout afterwards. 
-* `data`: A directory with all the `geojson` files that represent each `View`. These files will be downloaded to the computer of the final user when the application is initialized. 
-* `assets`: A directory with configuration variables for the application.
-* `config.js`: A Javascript with a set of configuration variables for the application.
+The created directory has the following content:
+* `index.html`: The file that executes the Application. You can double click it to execute the Application in your web browser.
+* `default.gif`: A gif file shown when the application is being loaded. It is possible to use another gif by setting the argument `loading` while defining the `Application`.
+* `config.js`: A Javascript with a set of configuration variables for the application, describing each `View`. It describes properties such as the names of
+each view, their description, if they are visible in the beginning of the application, and colors of legends.
+* `jquery-3.1.1.min.js`: [JQuery](https://jquery.com) library.
+* `publish.min.js`: Javascript file that defines the main functionalities of the application.
+* `publish.min.css`: File that describes the application's layout, with positions, margins, alignments, etc.
+* `*.geojson`: Files with geospatial data exported in a way that the web browser can understand (`json` file format). Each `View` is exported as a single `geojson` file. These files will be downloaded to the computer of the final user when the application is initialized. 
+* Other files: Image files shown in the report are copied to the application directory to make it self contained.
 
