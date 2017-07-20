@@ -1,4 +1,4 @@
-**This tutorial is under development. It uses code that will work properly only in the next release of TerraME.**
+**This tutorial works with package publish version 0.4 or greater.**
 
 # Publishing Geospatial Data
 _Pedro R. Andrade, Heitor Carneiro_
