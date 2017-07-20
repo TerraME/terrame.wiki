@@ -1,7 +1,7 @@
-**This tutorial works with package publish version 0.4 or greater.**
-
 # Publishing Geospatial Data
 _Pedro R. Andrade, Heitor Carneiro_
+
+**This tutorial works with package publish version 0.4 or greater.**
 
 ## Summary
 * **<a href="#Intro">Introduction</a>**
