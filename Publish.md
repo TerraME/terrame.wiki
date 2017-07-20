@@ -134,10 +134,10 @@ to click in the biomes to see reports like the one shown below.
 <a name='Other'></a>
 ## Other examples
 
-Additional examples can be found at [publish GitHub page](https://github.com/TerraME/publish). Other online applications are (in portuguese):
-* [Sanitary landfills of Sao Paulo state](http://goo.gl/juzfwx)
+Additional examples can be found at [publish GitHub page](https://github.com/TerraME/publish). Other online applications are:
 * [Communities of BR-230, in Para state](http://goo.gl/97IOIC)
 * [Social classes scenarios for Caragua municipality, in Sao Paulo state](http://goo.gl/ah42ja)
+* [Sanitary landfills of Sao Paulo state](http://goo.gl/juzfwx) (in portuguese)
 
 <a name='Git'></a>
 ## Making Application Available
