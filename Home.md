@@ -12,6 +12,7 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
   * [[Map Algebra Operations|MapAlgebra]] (_under development_)
   * [[Integration with R|Rstats]] (_under development_)
   * Modeling Cycle
+  * Simulations using geospatial data
   * Creating HTML documentation of geospatial data files
 
 * [[Frequently Asked Questions|FAQ]]
