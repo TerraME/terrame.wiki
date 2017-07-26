@@ -328,7 +328,7 @@ interface to handle packages. Execute the following tests:
 |Install TerraME.|TerraME should be successfully installed.|
 |Open terminal or prompt. Set TerraME on Path: In Windows: `#> set PATH=%PATH%;%TME_PATH%`, in Mac: `#> export PATH=$PATH:/Application/terrame.app/Contents/bin`, in Linux: `#> export TME_PATH=...place/to/terrame/bin & export PATH=$PATH:$TME_PATH & export LD_LIBRARY_PATH=$TME_PATH`. Enter in TerraME directory: In Windows: `#> cd %TME_PATH%`, in Linux: `#> cd $TME_PATH`. Execute the command `#> terrame -version`. |In Windows and Linux only, the system will show the message: `It is not possible to execute TerraME within its directory. Please, run it from another place.`|
 |Go to another directory and run the same previous command (`terrame -version`).|The system will show the information about its version.|
-|Run TerraME to show the graphical interface. Select TerraME Desktop icon in Windows. Run `#> terrame` command from an empty directory in Mac and Linux.| A graphical interface should be shown with eight buttons (two disabled) and four comboboxes (two disabled).|
+|Run TerraME to show the graphical interface. Select TerraME Desktop icon in Windows. Run `#> terrame` command from an empty directory in Mac and Linux.| A graphical interface should be shown with nine buttons (three disabled) and four comboboxes (two disabled).|
 |Click in `About`.|A message should be shown with the description of base package.|`
 |Click in `Documentation`.|A web browser should be open with the main documentation of TerraME. The `Release` field must be today or yesterday.|
 |Select example `sir-basic` and then click `Run`.|A chart should be shown with three lines.|
@@ -351,13 +351,16 @@ interface to handle packages. Execute the following tests:
 |Close the map. Click again in `Create`. Set the `Resolution` to `abc`. Click in `Run`. | An error message will be shown: `Error: Resolution must be a number.`|
 |Click in `OK`. Set the `Resolution` to `200`. Click in `Run`.|Creates a new database with a different resolution and it will be shown as a Map.|
 |Close the map.|The focus will come back to the graphical interface.|
-|Select package `sysdyn`.| The list of projects will be clean.|
+|Select package `publish`. Select example `caragua`. Click `Run`. Click `OK`.| Wait some time and then a message will be shown saying that the project was created.|
+|Click `OK`.| Wait some time and then the buttons will be enabled again to indicate that the example has finished.|
+|Click in `Create All`. Press `OK`.| Five projects will be created within data directory of package publish.|
+|Click `OK`. Select package `sysdyn`.| The list of projects will be clean.|
 | Select Model `PredatorPrey`. Click in `Configure`. Change `Final Time` to 200. Click in `Run`.|Two charts will be shown side by side, one with a circular red shape and the other with two lines for rabbits (red) and wolves (green).|
 | Close the two charts. Change `Final Time` to 100. Click in `Run`.|Two charts will be shown in the same location of the previous simulation.|
 | Close the two charts. Click in `Quit` to close the configuration of `PredatorPrey`. Select Model `SIR`. Click in `Configure`. Click in `Run`.| A chart will be shown with three lines (susceptible, infected, and recovered).|
 | Close the chart and click `Quit` to close the configuration of `SIR`. Close the wireless connection (if any) and remove the network cable (if connected). Press `Install package`.|An error message will be shown: `Could not download the package list. [...]`.|
 |Connect the Internet again and click in `Install package` one more time.|All packages `(already installed)` will be shown normally.| 
-|`Close` `Install package` and press `Quit` button. | TerraME will ask if you want to delete seven files that were created during the execution of the graphical interface (four Lua files, one tview, and two shapefiles).| 
+|`Close` `Install package` and press `Quit` button. | TerraME will ask if you want to delete seven files and one directory that were created during the execution of the graphical interface (four Lua files, one tview, and two shapefiles).| 
 |Unselect `SIR-instance.lua` and `cabecadeboi.shp` and then click `Delete Selected`.| TerraME should exit without any error. The current directory should contain `SIR-instance.lua`, `cabecadeboi.shp`, and other four files related to `cabecadeboi.shp` (with extensions `shx`, `dbf`, `qix`, and `prj`).|
 
 <a name='Code'></a>
