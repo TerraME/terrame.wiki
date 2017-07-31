@@ -101,7 +101,9 @@ Read amazonia shape and do some statistical analysis printing the output. Show t
 amazonia = CellularSpace{
     file = filePath("amazonia.shp"),
 }
+```
 
+Using `amazonia`, let us execute a linear regression using attribute `prodes_10` as response and `distroads`,  `protected`, and `distports` as terms.
 
 ```lua
 result = R:lm{
@@ -110,18 +112,17 @@ result = R:lm{
     terms = {"distroads", "protected", "distports"}
 }
 
-
 print(result)
 ```
 
 The following result will be shown:
 
-```
+```lua
 {
-    22.433773199025,
-    -8.7823791788271e-05,
-    -11.950298484846,
-    -4.7008135934568e-06
+    22.433773199025,      -- intercept
+    -8.7823791788271e-05, -- distroads
+    -11.950298484846,     -- protected
+    -4.7008135934568e-06  -- distports
 }
 ```
 
@@ -137,4 +138,3 @@ Stack traceback:
 ## Executing R commands
 
 It is possible to execute `R` commands directly by calling `RStats:evaluate()`.
-
