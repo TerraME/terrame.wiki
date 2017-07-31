@@ -1,6 +1,6 @@
 # Integration with R
 
-_Pedro R. Andrade_
+_Pedro R. Andrade, Pedro O. Costa_
 
 **This tutorial works with TerraME version >= 2.0.0-RC5 and R version >= 3.4.0.**
 
