@@ -12,22 +12,20 @@ _Pedro R. Andrade_
 * **<a href="#Installing">Installing R and RServe</a>**
 * **<a href="#Running">Running RServe</a>**
 * **<a href="#Statistics">Basic statistics</a>**
+* **<a href="#Advanced">Executing R commands</a>**
 
 <a name='Intro'></a>
 ## Introduction
 
-This tutorial describes how to use R within TerraME.
+It is possible to execute [R](http://www.r-project.org) functionalities within TerraME. Basic functionalities can be accessed using TerraME functions, but it is possible to execute R commands directly. This tutorial describes how to use R within TerraME.
 
 <a name='Installing'></a>
 ## Installing R and RServe
 
 The steps described in this session need to be execute only to create the environment. If you have already
 executed it (or when you will connect to a server in another machine), it is not necessary
-to execute its steps.
-
-First step: [download R](https://cloud.r-project.org/)
-
-Second step: run R and install "RServe"
+to execute its steps. First [download R](https://cran.r-project.org/mirrors.html) and install it. Then, run R and install `RServe`
+by executing the following command:
 
 ```R
 install.packages("Rserve")
@@ -82,4 +80,61 @@ Now R is working as a server. Let it open and switch to TerraME.
 <a name='Statistics'></a>
 ## Basic statistics
 
+To execute a statistical analysis, first it is necessary to install package `rstats` from the graphical interface.
+Then it is necessary to load the package.
+
+```lua
+import("rstats")
+```
+
+To start a connection with R, just create an instance of `RServe`. This object is usually called `R`, but you can choose another name.
+
+```lua
+R = RServe{}
+```
+
+Let us now read some data from a shapefile to execute a statistical analysis. The code below declares `amazonia`, a `CellularSpace` from `amazonia.shp` within base package.
+
 Read amazonia shape and do some statistical analysis printing the output. Show the error in TerraME when Serve is not running.
+
+```lua
+amazonia = CellularSpace{
+    file = filePath("amazonia.shp"),
+}
+
+
+```lua
+result = R:lm{
+    data = amazonia,
+    response = "prodes_10",
+    terms = {"distroads", "protected", "distports"}
+}
+
+
+print(result)
+```
+
+The following result will be shown:
+
+```
+{
+    22.433773199025,
+    -8.7823791788271e-05,
+    -11.950298484846,
+    -4.7008135934568e-06
+}
+```
+
+If it cannot connect to `RServe`, an error such as the one below will be shown:
+
+```
+Error: attempt to read past end of buffer
+Stack traceback:
+    File 'lm.lua', line 15, in call to function 'lm'
+```
+
+<a name='Advanced'></a>
+## Executing R commands
+
+It is possible to execute `R` commands directly by calling `RStats:evaluate()`.
+
