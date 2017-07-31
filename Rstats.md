@@ -31,7 +31,15 @@ Second step: run R and install "RServe"
 install.packages("Rserve")
 ```
 
-it might ask for a CRAN mirror. Choose one close to your country.
+**TODO: add figure here with the command. Use R graphical interface for windows for all the figures in this tutorial.**
+
+it might ask for a CRAN mirror, as shown below. Choose one close to your country.
+
+**TODO: add figure here with CRAN mirrors**
+
+After selecting the mirror, `Rserve` will be installed and the output will be similar to the figure below:
+
+**TODO: add figure here with the final output showing that Rserve was installed.**
 
 <a name='Running'></a>
 ## Running RServe
@@ -43,7 +51,14 @@ require(Rserve)
 Rserve()
 ```
 
+The output will be similar to the figure below:
+
+**TODO: add figure here showing Rserve running.**
+
 Now R is working as a server. Let it open and switch to TerraME.
 
 <a name='Statistics'></a>
 ## Basic statistics
+
+Read amazonia shape and do some statistical analysis printing the output. Show the error in TerraME when Serve is not running.
+
