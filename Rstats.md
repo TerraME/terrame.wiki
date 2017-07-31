@@ -33,15 +33,33 @@ Second step: run R and install "RServe"
 install.packages("Rserve")
 ```
 
-**TODO: add figure here with the command. Use R graphical interface for windows for all the figures in this tutorial.**
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/Rstats/rstats-install-rserve-command.png">
+</p>
 
-it might ask for a CRAN mirror, as shown below. Choose one close to your country.
+If you do not have permission to install a package on R installation directory, it will ask if you want to use a personal library:
 
-**TODO: add figure here with CRAN mirrors**
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/Rstats/rstats-install-rserve-personal.png">
+</p>
+
+Answer Yes. It will then suggest a location for it:
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/Rstats/rstats-install-rserve-personal-location.png">
+</p>
+
+Answer Yes as well. After that, R might ask for a CRAN mirror, as shown below. Choose your country (or a closer one) or `0-Cloud` and then press OK.
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/Rstats/rstats-install-rserve-mirror.png">
+</p>
 
 After selecting the mirror, `Rserve` will be installed and the output will be similar to the figure below:
 
-**TODO: add figure here with the final output showing that Rserve was installed.**
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/Rstats/rstats-install-rserve-installed.png">
+</p>
 
 <a name='Running'></a>
 ## Running RServe
@@ -55,7 +73,9 @@ Rserve()
 
 The output will be similar to the figure below:
 
-**TODO: add figure here showing Rserve running.**
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/Rstats/rstats-install-rserve-running.png">
+</p>
 
 Now R is working as a server. Let it open and switch to TerraME.
 
@@ -63,4 +83,3 @@ Now R is working as a server. Let it open and switch to TerraME.
 ## Basic statistics
 
 Read amazonia shape and do some statistical analysis printing the output. Show the error in TerraME when Serve is not running.
-
