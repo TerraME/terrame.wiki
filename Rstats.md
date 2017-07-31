@@ -2,7 +2,7 @@
 
 _Pedro R. Andrade, Pedro O. Costa_
 
-**This tutorial works with TerraME version >= 2.0.0-RC5 and R version >= 3.4.0.**
+**This tutorial was tested with TerraME 2.0.0-RC5 and R 3.4.0.**
 
 **This tutorial is under development. It uses code that will work properly only in the next release of TerraME.**
 
