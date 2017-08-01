@@ -22,6 +22,7 @@ _Pedro R. Andrade_
   * **<a href="#RANDinstance">Why does `Random` work differently without an instance?</a>**
 * **<a href="#SocialNetwork">`Agent`, `Society`, and `SocialNetwork`</a>**
   * **<a href="#SNmax">How to define a maximum number of `Agents` in each `Cell`?</a>**
+  * **<a href="#SNkill">How to kill agents within the same `Society`??</a>**
   * **<a href="#SNscratch">How to create a `SocialNetwork` from scratch?</a>**
   * **<a href="#SNadding">How to add and remove connections along the simulation?</a>**
   * **<a href="#SNmultiple">Can an `Agent` have multiple `SocialNetworks`?</a>**
@@ -373,6 +374,56 @@ the literature is to have at most one `Agent` per `Cell`, functions `walkToEmpty
 and `emptyNeighbor()` will
 implement relocation considering a `Cell` full if there is a single `Agent` within it.
 If the maximum is greater than one, it is up to the modeller to control whether a `Cell` is full or not.
+
+<a name='SNkill'></a>
+### How to kill agents within the same `Society`??
+
+There is no problem on calling `Agent:die()` to agents belonging to another `Society`.
+However, it is not recommended to kill another `Agent` that share the same `Sociegy`, because it is usually scheduled to execute in the same `Event` of the killer.
+In this case, it is better to have a third entity to work as a mediator.
+Code below shows one example where a mediator called `master` manages the `Agents` that need to be removed from the simulation.
+It gets messages with the target agents and stores them into a `Group`.
+After the `Society` executes in a given time step, `master` removes the agents from its list, ensuring that each `Agent` will have the opportunity to be executed in each time step.
+
+```lua
+master = Agent{
+    to_kill = Group{build = false},
+    on_message = function(self, message)
+        self.to_kill:add(message.kill)
+    end,
+    execute = function(self)
+        forEachAgent(self.to_kill, function(agent)
+            agent:die()
+        end)
+
+        self.to_kill:clean()
+    end
+}
+
+predator = Agent{
+    energy = 40,
+    execute = function(self)
+        forEachAgent(self:getCell(), function(other)
+            if other ~= self and math.random() < 0.1 then
+                self.energy = self.energy + other.energy / 2
+                self:message{target = master, kill = other}
+            end
+        end)
+
+        -- ...
+    end
+}
+
+predators = Society{
+    instance = predator,
+    quantity = 50
+}
+
+t = Timer{
+    Event{action = predators},
+    Event{action = master}
+}
+```
 
 <a name='SNscratch'></a>
 ### How to create a `SocialNetwork` from scratch?

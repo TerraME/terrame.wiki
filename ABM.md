@@ -595,13 +595,6 @@ Whenever one of these agents reaches 50 of energy, it reproduces.
 On the other side, if someone’s energy ends up, it dies.
 In this code, both have a common set of actions that are implemented within a single function.
 
-There is no problem on calling `Agent:die()` to agents in other societies, as in the predator-prey example.
-However, it is not recommended to kill another agent that is scheduled to execute in the same `Event` of the current execution of an agent (e.g. when they share the same society).
-In this case it is better to have a third entity to work as a mediator.
-Code below shows one example where a mediator called master manages the agents that need to be removed from the simulation.
-It gets messages with the target agents and stores them in a group.
-After the society executes, the master removes the agents in the list, ensuring that each predator that is alive will have the opportunity to be executed in each time step.
-
 <a name='Database'></a>
 ## Database Access
 
