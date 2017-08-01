@@ -44,7 +44,7 @@ It enables the agent to perform basic actions that will be described along this 
 The only restriction is that it must own at least a user-defined function named `execute()`, which gets the agent itself as argument and describes its behavior.
 Take as example the code below.
 In this simple script, a `singleFooAgent` has no attributes and performs a random walk each time step.
-The type `Agent` provides basic functions such as `Agent:walk()`, used in this example.
+The type `Agent` provides basic functions such as [`Agent:walk()`](http://www.terrame.org/packages/doc/base/doc/files/Agent.html#walk), used in this example.
 
 ```lua
 singleFooAgent = Agent{
@@ -55,7 +55,7 @@ singleFooAgent = Agent{
 ```
 
 Before performing any action, `singleFooAgent` needs to belong to a `Cell`, as it will use `walk()` to change its spatial location.
-Let us put it in a random `Cell` of a 10x10 `CellularSpace` with Moore neighborhood.
+Let us put it in a random `Cell` of a 10x10 [`CellularSpace`](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html) with Moore neighborhood.
 
 ```lua
 cs = CellularSpace{
@@ -65,8 +65,8 @@ cs = CellularSpace{
 cs:createNeighborhood{} -- Moore neighborhood as default
 ```
 
-To connect `singleFooAgent` and `cs`, it is necessary to create an `Environment`.
-Then, `Environment:createPlacement()` puts every `Agent` within the `Environment` in random cells, as shown in the code below.
+To connect `singleFooAgent` and `cs`, it is necessary to create an [`Environment`](http://www.terrame.org/packages/doc/base/doc/files/Environment.html).
+Then, [`Environment:createPlacement()`](http://www.terrame.org/packages/doc/base/doc/files/Environment.html#createPlacement) puts every `Agent` within the `Environment` in random cells, as shown in the code below.
 
 ```lua
 e = Environment{
@@ -77,7 +77,7 @@ e = Environment{
 e:createPlacement{} -- randomly as default
 ```
 
-To visualize where `singleFooAgent` is located, we can create a `Map` using `cs` as `target`. The location of `singleFooAgent` (the `Cell` where
+To visualize where `singleFooAgent` is located, we can create a [`Map`](http://www.terrame.org/packages/doc/base/doc/files/Map.html) using `cs` as `target`. The location of `singleFooAgent` (the `Cell` where
 there is one agent) is painted as blue and the other cells are painted as gray.
 
 ```lua
@@ -89,7 +89,7 @@ map = Map{
 }
 ```
 
-In the end, we create a `Timer` with two `Events`, one to activate `singleFooAgent` and the other to update the `map`.
+In the end, we create a [`Timer`](http://www.terrame.org/packages/doc/base/doc/files/Timer.html) with two [`Events`](http://www.terrame.org/packages/doc/base/doc/files/Event.html), one to activate `singleFooAgent` and the other to update the `map`.
 The simulation then executes for a hundred times.
 
 ```lua
