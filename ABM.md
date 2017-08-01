@@ -39,13 +39,12 @@ The code presented in this tutorial does not use the concept of `Model`. For ver
 ## Agent
 
 The basic entity of any agent-based model is the agent.
-In TerraME, one agent can be built simply by using a table with attributes and functions, instantiated using the constructor `Agent`.
+In TerraME, one agent can be built simply by using a table with attributes and functions, instantiated using the type [`Agent`](http://www.terrame.org/packages/doc/base/doc/files/Agent.html).
 It enables the agent to perform basic actions that will be described along this chapter.
 The only restriction is that it must own at least a user-defined function named `execute()`, which gets the agent itself as argument and describes its behavior.
 Take as example the code below.
 In this simple script, a `singleFooAgent` has no attributes and performs a random walk each time step.
-The constructor `Agent` provides basic functions such as `Agent:walk()`, used in this example.
-More available functions can be found [here](http://www.terrame.org/packages/doc/base/doc/files/Agent.html).
+The type `Agent` provides basic functions such as `Agent:walk()`, used in this example.
 
 ```lua
 singleFooAgent = Agent{
@@ -180,7 +179,7 @@ The final output is shown below.
 ## Society
 
 Creating agents as presented above is simple, but it may be contraproductive when one needs to have even a small set of agents acting and interacting with each other.
-The type that represents a collection of agents with the same set of properties and temporal resolution is called `Society`.
+The type that represents a collection of agents with the same set of properties and temporal resolution is called [`Society`](http://www.terrame.org/packages/doc/base/doc/files/Society.html).
 The constructor of a `Society` always requires a `quantity` and an `instance` that contains the basic properties and function `execute()`.
 Code below describes a non-foo society with 50 agents that look for an `Agent` named `"foo"` in their neighborhood. In this example, every agent will start with name `"nonfoo"`. In the `execute()`, the agent selects a random neighbor and moves to it if empty (`walkIfEmpty()`). Then it looks in the neighborhood of its current cell (`getCell`) using `forEachNeighbor`. Each time an `Agent` finds an agent named `"foo"` in the neighborhood of the `Cell` it belongs , it prints `"Found a foo agent in the neighborhood"` in the screen.
 
@@ -336,7 +335,7 @@ such as values that depend on other attributes of the `Agent` itself.
 <a name='Group'></a>
 ## Group
 
-Another basic type for agent-based models is `Group`, which is an ordered subset of a society.
+Another basic type for agent-based models is [`Group`](http://www.terrame.org/packages/doc/base/doc/files/Group.html), which is an ordered subset of a `Society`.
 Groups are created in the same way of trajectories, except by the fact that they use societies as target instead of cellular spaces.
 A filter function returns whether an agent will belong to the group, while a sort defines the group’s traversing order.
 Groups are created independently from each other, which means that an agent may enter, leave, or belong to different groups.
@@ -392,13 +391,13 @@ males:execute()
 ## SocialNetwork
 
 Agents can be connected directly to each other to represent relations such as a friendship, family, commercial relations, or just a contact. 
-TerraME provides a type called `SocialNetwork` to work with such connections. 
+TerraME provides a type called [`SocialNetwork`](http://www.terrame.org/packages/doc/base/doc/files/SocialNetwork.html) to work with such connections. 
 A `SocialNetwork` is simply a set of agents.
 It is possible to create a `SocialNetwork` from scratch, but TerraME
 contains a set of options to create them using strategies available in the literature.
-Function `Society:createSocialNetwork()` creates a `SocialNetwork` for each `Agent` within a given `Society`.
+Function [`Society:createSocialNetwork{}`](http://www.terrame.org/packages/doc/base/doc/files/Society.html#createSocialNetwork) creates a `SocialNetwork` for each `Agent` within a given `Society`.
 Code below creates a `SocialNetwork` where each `Agent` is connected to five other random `Agents`.
-The second-order function `forEachConnection()` allows one to traverse the `SocialNetwork`.
+The second-order function [`forEachConnection()`](http://www.terrame.org/packages/doc/base/doc/files/Utils.html#forEachConnection) allows one to traverse the `SocialNetwork`.
 
 ```lua
 soc:createSocialNetwork{quantity = 5}
@@ -406,16 +405,16 @@ soc:createSocialNetwork{quantity = 5}
 ag = soc:sample()
 
 if ag:isSick() then
-	forEachConnection(ag, function(friend)
-	    friend:getSick() -- spreading a disease
-	end)
+    forEachConnection(ag, function(friend)
+        friend:getSick() -- spreading a disease
+    end)
 end
 ```
 
 When agents need to have more than one `SocialNetwork`, it is possible to give names to them.
 For example, the same code above can be rewritten to use a name to the connections (in this
-case, `veryfriendones`) as shown below. The `name` must be used within `createSocialNetwork`
-as well as second argument of `forEachConnection`.
+case, `veryfriendones`) as shown below. The `name` must be used within `createSocialNetwork{}`
+as well as second argument of `forEachConnection()`.
 
 ```lua
 soc:createSocialNetwork{quantity = 5, name = "veryfriendones"}
@@ -423,9 +422,9 @@ soc:createSocialNetwork{quantity = 5, name = "veryfriendones"}
 ag = soc:sample()
 
 if ag:isSick() then
-	forEachConnection(ag, "veryfriendones", function(friend)
-	    friend:getSick()
-	end)
+    forEachConnection(ag, "veryfriendones", function(friend)
+        friend:getSick()
+    end)
 end
 ```
 
@@ -445,13 +444,13 @@ soc:createSocialNetwork{quantity = 5, inmemory = false}
 ag = soc:sample()
 
 if ag:isSick() then
-	forEachConnection(ag, function(friend)
-	    friend:getSick() -- five random agents will get sick
-	end)
+    forEachConnection(ag, function(friend)
+        friend:getSick() -- five random agents will get sick
+    end)
 
-	forEachConnection(ag, function(friend)
-	    friend:getSick() -- other five random agents
-	end)
+    forEachConnection(ag, function(friend)
+        friend:getSick() -- other five random agents
+    end)
 end
 ```
 
@@ -467,7 +466,7 @@ professors:createSocialNetwork{
 }
 ```
 
-More available strategies to create `SocialNetworks` can be found [here](http://www.terrame.org/packages/doc/base/doc/files/Society.html#createSocialNetwork).
+More available strategies to create `SocialNetworks` can be found in the documentation of [`Society:createSocialNetwork{}`](http://www.terrame.org/packages/doc/base/doc/files/Society.html#createSocialNetwork).
 
 <a name='Messaging'></a>
 ## Messaging
