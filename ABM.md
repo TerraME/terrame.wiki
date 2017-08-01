@@ -431,8 +431,7 @@ end
 
 In the two `SocialNetworks` build so far, 
 after creating them, the connections will not change unless explicitly defined by the modeller
-(for example, by using methods [add](http://www.terrame.org/packages/doc/base/doc/files/SocialNetwork.html#add)
-and [remove](http://www.terrame.org/packages/doc/base/doc/files/SocialNetwork.html#remove)).
+(for example, by using [add and remove](https://github.com/TerraME/terrame/wiki/FAQ#SNadding)).
 However, it is also possible to define the `SocialNetwork` without explicitly storing the connections
 by using argument `inmemory = false`.
 When one does this, every time the `SocialNetwork` is manipulated, it computes the
@@ -468,7 +467,7 @@ professors:createSocialNetwork{
 }
 ```
 
-More available strategies to create `SocialNetworks` can be found [here](http://www.terrame.org/packages/doc/base/doc/files/Society.html#createSocialNetwork). Additional functionalities are available [here](https://github.com/TerraME/terrame/wiki/FAQ#SocialNetwork).
+More available strategies to create `SocialNetworks` can be found [here](http://www.terrame.org/packages/doc/base/doc/files/Society.html#createSocialNetwork).
 
 <a name='Messaging'></a>
 ## Messaging

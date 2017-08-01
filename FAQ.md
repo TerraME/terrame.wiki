@@ -409,6 +409,14 @@ agent:getSocialNetwork():add(friend)
 agent:getSocialNetwork():remove(nomorefriend)
 ```
 
+If the `Agents` have more than one `SocialNetwork`, it is possible to indicate which one will be used:
+
+```lua
+agent:getSocialNetwork("friends"):add(friend)
+agent:getSocialNetwork("friends"):remove(nomorefriend)
+agent:getSocialNetwork("nomorefriends"):add(nomorefriend)
+```
+
 <a name='SNmultiple'></a>
 ### Can an `Agent` have multiple `SocialNetworks?`
 
