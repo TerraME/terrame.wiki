@@ -324,13 +324,13 @@ t:run(30)
 
 The output of a simulation is shown in the figure below.
 
-In TerraME, agents can also have an optional user-defined function `Agent:init()`,
-called when the `Agent` is created. It is useful when one wants to create more complex properties,
-such as values that depend on other attributes of the `Agent` itself.
-
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/AgentBasedModelingWithTerraME/population.png">
 </p>
+
+In TerraME, agents can also have an optional user-defined function [`Agent:init()`](http://www.terrame.org/packages/doc/base/doc/files/Agent.html#init),
+called when the `Agent` is created. It is useful when one wants to create more complex properties,
+such as values that depend on other attributes of the `Agent` itself.
 
 <a name='Group'></a>
 ## Group
@@ -713,7 +713,7 @@ env:createPlacement{strategy = "random", name = "workplace"}
 env:createPlacement{strategy = "void", name = "renting"}
 ```
 
-Code below describes how to change relations in these placements. In this sense, calling `Agent:enter()`, `Agent:move()`, or `Agent:leave()` changes the relation of a given placement, keeping the other placements unchanged.
+Code below describes how to change relations in these placements. In this sense, calling [`Agent:enter()`](http://www.terrame.org/packages/doc/base/doc/files/Agent.html#enter), [`Agent:move()`](http://www.terrame.org/packages/doc/base/doc/files/Agent.html#move), or [`Agent:leave()`](http://www.terrame.org/packages/doc/base/doc/files/Agent.html#leave) changes the relation of a given placement, keeping the other placements unchanged.
 
 ```lua
 agent:enter(onecell, "renting")      -- choose a house to live
@@ -767,7 +767,7 @@ To overcome this hurdle, TerraME allows the modeler to create relations that are
 Take for instance a `SocialNetwork` where a given `Agent` is connected to each other that belongs to the neighbor `Cells` of the `Agent`'s current `Cell`.
 It is never efficient to store this relation explicitly as long as the `Agents` relocate frequently.
 Code below describes how to create an indirect relation to compute such relation.
-Function `Agent:addSocialNetwork()` can get social networks or functions that return social networks as argument.
+Function [`Agent:addSocialNetwork()`](http://www.terrame.org/packages/doc/base/doc/files/Agent.html#addSocialNetwork) can get social networks or functions that return social networks as argument.
 Although they are quite different from static relations, once the criteria that creates them is established, they can be used transparently by the modeler, as if they were static relations, for instance to execute `forEachConnection()`.
 
 ```lua
