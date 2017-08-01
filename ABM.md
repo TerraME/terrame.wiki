@@ -398,20 +398,65 @@ It is possible to create a `SocialNetwork` from scratch, but TerraME
 contains a set of options to create them using strategies available in the literature.
 Function `Society:createSocialNetwork()` creates a `SocialNetwork` for each `Agent` within a given `Society`.
 Code below creates a `SocialNetwork` where each `Agent` is connected to five other random `Agents`.
-Note that, after creating the `SocialNetwork`, the connections will not change unless explicitly defined by the modeller.
 The second-order function `forEachConnection()` allows one to traverse the `SocialNetwork`.
+
+```lua
+soc:createSocialNetwork{quantity = 5}
+
+ag = soc:sample()
+
+if ag:isSick() then
+	forEachConnection(ag, function(friend)
+	    friend:getSick() -- spreading a disease
+	end)
+end
+```
+
+When agents need to have more than one `SocialNetwork`, it is possible to give names to them.
+For example, the same code above can be rewritten to use a name to the connections (in this
+case, `veryfriendones`) as shown below. The `name` must be used within `createSocialNetwork`
+as well as second argument of `forEachConnection`.
 
 ```lua
 soc:createSocialNetwork{quantity = 5, name = "veryfriendones"}
 
 ag = soc:sample()
 
-forEachConnection(ag, "veryfriendones", function(friend)
-    friend.veryfriendones = friend.veryfriendones + 1
-end)
+if ag:isSick() then
+	forEachConnection(ag, "veryfriendones", function(friend)
+	    friend:getSick()
+	end)
+end
 ```
 
-When it is required to build a `SocialNetwork` between agents of two `Societies`, it possible to use argument `target`.
+In the two `SocialNetworks` build so far, 
+after creating them, the connections will not change unless explicitly defined by the modeller
+(for example, by using methods [add](http://www.terrame.org/packages/doc/base/doc/files/SocialNetwork.html#add)
+and [remove](http://www.terrame.org/packages/doc/base/doc/files/SocialNetwork.html#remove)).
+However, it is also possible to define the `SocialNetwork` without explicitly storing the connections
+by using argument `inmemory = false`.
+When one does this, every time the `SocialNetwork` is manipulated, it computes the
+connections from scratch according to the defined strategy. The code below shows an example
+of using `forEachConnection` twice. Each of them select five random `Agents` randomly from
+the `Society`.
+
+```lua
+soc:createSocialNetwork{quantity = 5, inmemory = false}
+
+ag = soc:sample()
+
+if ag:isSick() then
+	forEachConnection(ag, function(friend)
+	    friend:getSick() -- five random agents will get sick
+	end)
+
+	forEachConnection(ag, function(friend)
+	    friend:getSick() -- other five random agents
+	end)
+end
+```
+
+When it is required to build a `SocialNetwork` between `Agents` of two `Societies`, it possible to use argument `target`.
 Code below connects five students to each professor.
 Using `symmetric = true` indicates that, if a student is connected to a given professor, the professor will also be connected to the student, and vice-versa.
 
