@@ -512,7 +512,7 @@ again, or by setting argument `inmemory = false` when calling such function for 
 argument is used, every time the `SocialNetwork` is required, TerraME recomputes it.
 
 <a name='SNsubject'></a>
-###Is it possible to have other functions to receive messages besides `on_message()`?
+### Is it possible to have other functions to receive messages besides `on_message()`?
 
 Messages can have an argument called `subject`.
 It is a string that indicates which function of the receiver will be called whenever the message arrives.

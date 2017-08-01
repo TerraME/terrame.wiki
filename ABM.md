@@ -523,12 +523,12 @@ Another option is to send a message through the returning value of `Agent:on_mes
 In this case, the sender will receive the answer as a result of its `Agent:message()` call, avoiding large stacks of messages when the communication involves exchanging lots of messages.
 
 ```lua
-function agent.on_message(self, message)
-    if message.content == "money" then
-        self.money = self.money + message.value
-        return {content = "thanks"}
+    on_message = function(self, message)
+        if message.content == "money" then
+            self.money = self.money + message.value
+            return {content = "thanks"}
+        end
     end
-end
 ```
 
 The messages presented so far require an immediate response of the receiver for the agent to continue its behavior.
