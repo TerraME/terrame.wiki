@@ -26,6 +26,7 @@ _Pedro R. Andrade_
   * **<a href="#SNadding">How to add and remove connections along the simulation?</a>**
   * **<a href="#SNmultiple">Can an `Agent` have multiple `SocialNetworks`?</a>**
   * **<a href="#SNrecomputing">How to recompute connections?</a>**
+  * **<a href="#SNsynchronize">Is it possible to have different synchronization times for `Societies`?</a>**
 * **<a href="#Timer">`Timer` and `Event`</a>**
   * **<a href="#TMRwork">How does a `Timer` work?</a>**
   * **<a href="#TMRstop">How to stop a simulation?</a>**
@@ -457,6 +458,25 @@ Connections can be recomputed by calling
 [`Society:createSocialNetwork()`](http://www.terrame.org/packages/doc/base/doc/files/Society.html#createSocialNetwork)
 again, or by setting argument `inmemory = false` when calling such function for the first time. When this
 argument is used, every time the `SocialNetwork` is required, TerraME recomputes it.
+
+<a name='SNsynchronize'></a>
+### Is it possible to have different synchronization times for `Societies`?
+
+`Society:synchronize()` has one optional argument to depict the temporal interval between the last synchronization and the current one.
+The default value is the last synchronization time plus one.
+Code below uses different synchronization points.
+
+```lua
+paul:message{receiver = anne, delay = 1, content = "greetings"}
+paul:message{receiver = anne, delay = 2, content = "takethis", x = 3}
+paul:message{receiver = anne, delay = 2.5, content = "farewell"}
+paul:message{receiver = anne, delay = 5, content = "whereareyou"}
+
+society:synchronize()    -- greetings (until time 1)
+society:synchronize(1.6) -- takethis, farewell (until time 2.6)
+society:synchronize()    -- nothing happens (until time 3.6)
+society:synchronize(4)   -- whereareyou (until time 7.6)
+```
 
 <a name='Timer'></a>
 ## `Timer` and `Event`

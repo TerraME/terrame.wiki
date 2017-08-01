@@ -567,22 +567,6 @@ society:synchronize()
 society:synchronize() -- farewell
 ```
 
-`Society:synchronize()` has one optional argument to depict the temporal interval between the last synchronization and the current one.
-The default value is the last synchronization plus one.
-See for example Code below, where different synchronize points are used.
-
-```lua
-paul:message{receiver = anne, delay = 1, content = "greetings"}
-paul:message{receiver = anne, delay = 2, content = "takethis", x = 3}
-paul:message{receiver = anne, delay = 2.5, content = "farewell"}
-paul:message{receiver = anne, delay = 5, content = "whereareyou"}
-
-society:synchronize()    -- greetings (until time 1)
-society:synchronize(1.6) -- takethis, farewell (until time 2.6)
-society:synchronize()    -- nothing happens (until time 3.6)
-society:synchronize(4)   -- whereareyou (until time 7.6)
-```
-
 Messages sent asynchronously are not directly connected to the simulation time by default.
 To link them, it is possible to put a society as the action of an event, as described in code below.
 Every time this event is activated, the society synchronizes its messages after executing its agents, connecting the synchronization interval to the period of the event.
