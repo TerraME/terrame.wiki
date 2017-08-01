@@ -27,6 +27,7 @@ _Pedro R. Andrade_
   * **<a href="#SNadding">How to add and remove connections along the simulation?</a>**
   * **<a href="#SNmultiple">Can an `Agent` have multiple `SocialNetworks`?</a>**
   * **<a href="#SNrecomputing">How to recompute connections?</a>**
+  * **<a href="#SNsubject">Is it possible to have other functions to receive messages besides `on_message()`?</a>**
   * **<a href="#SNsynchronize">Is it possible to have different synchronization times for `Societies`?</a>**
 * **<a href="#Timer">`Timer` and `Event`</a>**
   * **<a href="#TMRwork">How does a `Timer` work?</a>**
@@ -509,6 +510,32 @@ Connections can be recomputed by calling
 [`Society:createSocialNetwork()`](http://www.terrame.org/packages/doc/base/doc/files/Society.html#createSocialNetwork)
 again, or by setting argument `inmemory = false` when calling such function for the first time. When this
 argument is used, every time the `SocialNetwork` is required, TerraME recomputes it.
+
+<a name='SNsubject'></a>
+###Is it possible to have other functions to receive messages besides `on_message()`?
+
+Messages can have an argument called `subject`.
+It is a string that indicates which function of the receiver will be called whenever the message arrives.
+It facilitates implementing a model where there are different behaviors for different subjects of messages.
+In TerraME, a message with subject `"x"` will be received by a function called `on_x()`.
+As the default way of receiving messages is through `"on_message"`, the default subject of a message is `"message"`.
+Code below presents one example of two subjects, `"hello"` and `"goodbye"`, each one with a different behavior associated.
+
+```lua
+citizen = Agent{
+    -- ...
+    on_hello = function(self, message)
+        self:addConnection(message.sender)
+    end,
+    on_goodbye = function(self, message)
+        self:removeConnection(message.sender)
+    end
+}
+
+-- jonh, mary, and joane are citizens
+john:message{subject = "hello", receiver = mary}
+john:message{subject = "goodbye", receiver = joann}
+```
 
 <a name='SNsynchronize'></a>
 ### Is it possible to have different synchronization times for `Societies`?

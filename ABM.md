@@ -526,29 +526,6 @@ function agent.on_message(self, message)
 end
 ```
 
-Messages can also have a parameter subject.
-It is a string that indicates which function of the receiver will be called whenever the message arrives.
-It facilitates implementing a model where there are different behaviors for different subjects of messages.
-In TerraME, a message with subject `"x"` will be received by a function called `on_x()`.
-As the default way of receiving messages is through `"on_message"`, the default subject of a message is `"message"`.
-Code below presents one example of two subjects, `"hello"` and `"goodbye"`, each one with a different behavior associated.
-
-```lua
-citizen = Agent{
-    -- ...
-    on_hello = function(self, message)
-        self:addConnection(message.sender)
-    end,
-    on_goodbye = function(self, message)
-        self:removeConnection(message.sender)
-    end
-}
-
--- jonh, mary, and joane are citizens
-john:message{subject = "hello", receiver = mary}
-john:message{subject = "goodbye", receiver = joann}
-```
-
 The messages presented so far require an immediate response of the receiver for the agent to continue its behavior.
 This type of message is called synchronous.
 Another option to exchange messages in TerraME is by using asynchronous messages.
