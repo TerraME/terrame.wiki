@@ -138,3 +138,16 @@ Stack traceback:
 ## Executing R commands
 
 It is possible to execute `R` commands directly by calling `Rstats:evaluate()`.
+
+```lua
+R = Rserve{}
+
+amazonia = CellularSpace{
+    file = filePath("amazonia.shp"),
+}
+
+R:declare("amazonia", amazonia)
+print(R:evaluate("sum(amazonia[, 'protected'])"))
+```
+
+
