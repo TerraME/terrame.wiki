@@ -9,8 +9,8 @@ _Pedro R. Andrade, Pedro O. Costa_
 ## Summary
 
 * **<a href="#Intro">Introduction</a>**
-* **<a href="#Installing">Installing R and RServe</a>**
-* **<a href="#Running">Running RServe</a>**
+* **<a href="#Installing">Installing R and Rserve</a>**
+* **<a href="#Running">Running Rserve</a>**
 * **<a href="#Statistics">Basic statistics</a>**
 * **<a href="#Advanced">Executing R commands</a>**
 
@@ -126,7 +126,7 @@ The following result will be shown:
 }
 ```
 
-If it cannot connect to `RServe`, an error such as the one below will be shown:
+If it cannot connect to `Rserve`, an error such as the one below will be shown:
 
 ```
 Error: attempt to read past end of buffer
