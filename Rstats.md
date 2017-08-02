@@ -137,7 +137,9 @@ Stack traceback:
 <a name='Advanced'></a>
 ## Executing R commands
 
-It is possible to execute `R` commands directly by calling `Rstats:evaluate()`.
+If needed, it is possible to execute `R` commands directly. To execute a statistical
+analysis over some data, it is necessary to first send the data to R. The code below
+declares a variable `amaz` in R that has the content of `amazonia` variable in TerraME.
 
 ```lua
 R = Rserve{}
@@ -146,8 +148,20 @@ amazonia = CellularSpace{
     file = filePath("amazonia.shp"),
 }
 
-R.amazonia = amazonia
-print(R:sum("amazonia[, 'protected']"))
+R.amaz = amazonia
+```
+
+After that, it is possible to call R functions using `Rserve` connection. The function can
+be called directly from `R` object. For example, the following code computes the sum of column `protected`.
+
+```lua
+print(R:sum("amaz[, 'protected']"))
+```
+
+The code above is just a syntax sugar for the following command:
+
+```lua
+print(R:evaluate("sum(amaz[, 'protected'])"))
 ```
 
 
