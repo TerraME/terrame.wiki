@@ -146,8 +146,8 @@ amazonia = CellularSpace{
     file = filePath("amazonia.shp"),
 }
 
-R:declare("amazonia", amazonia)
-print(R:evaluate("sum(amazonia[, 'protected'])"))
+R.amazonia = amazonia
+print(R:sum("amazonia[, 'protected']"))
 ```
 
 
