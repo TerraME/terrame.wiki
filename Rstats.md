@@ -137,4 +137,4 @@ Stack traceback:
 <a name='Advanced'></a>
 ## Executing R commands
 
-It is possible to execute `R` commands directly by calling `RStats:evaluate()`.
+It is possible to execute `R` commands directly by calling `Rstats:evaluate()`.
