@@ -19,7 +19,7 @@ _Pedro R. Andrade_
   * **<a href="#CSneigh1">Can I create other types of `Neighborhoods`?</a>**
   * **<a href="#CSneigh2">Is it possible to have more than one `Neighborhood` per `CellularSpace`?</a>**
 * **<a href="#Random">`Random`</a>**
-  * **<a href="#RANDinstance">Why does `Random` work differently without an instance?</a>**
+  * **<a href="#RANDinstance">Why does `Random` work differently outside an instance?</a>**
 * **<a href="#SocialNetwork">`Agent`, `Society`, and `SocialNetwork`</a>**
   * **<a href="#SNmax">How to define a maximum number of `Agents` in each `Cell`?</a>**
   * **<a href="#SNkill">How to kill agents within the same `Society`??</a>**
@@ -351,7 +351,7 @@ end)
 ## `Random`
 
 <a name='RANDinstance'></a>
-### Why does `Random` work differently without an instance?
+### Why does `Random` work differently outside an instance?
 
 Objects of type `Random` can generate random numbers by calling
 [`sample()`](http://www.terrame.org/packages/doc/base/doc/files/Random.html#sample).
