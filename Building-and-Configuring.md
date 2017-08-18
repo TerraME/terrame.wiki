@@ -54,7 +54,7 @@ Clone TerraLib from git. If you are using Sourcetree, go to `Sourcetree`, `Prefe
 Clone TerraLib from the following Git repository:
 
 ```
-https://gitlab.dpi.inpe.br/terralib/terralib.git
+https://gitlab.dpi.inpe.br/rodrigo.avancini/terralib.git
 ```
 
 It is recommended to create a structure of directories like:
@@ -68,6 +68,7 @@ It is recommended to create a structure of directories like:
            -- terralib (clone here)
 ```
 
+#### TerraLib third parties
 Compile the dependencies of TerraLib folowing the instructions available at [Mac OS X found here](http://www.dpi.inpe.br/terralib5/wiki/doku.php?id=wiki:documentation:devguide:dependencies). 
 
 It is recommended to use the structure of directories as follows:
@@ -90,12 +91,16 @@ password = newterralib5
 ```
 Or use this command:
 
-```
+```bash
 wget --user=terralib5 --password=newterralib5 http://www.dpi.inpe.br/terralib5-devel/3rdparty-src/terralib-3rdparty-macosx-el-capitan.tar.gz
 ```
 
-Run `install-3rdparty-macosx-el-capitan.sh` to compile and install all TerraLib dependencies.
+Run `install-3rdparty-macosx-el-capitan.sh` to compile and install all TerraLib dependencies with this command:
+```bash
+TERRALIB_DEPENDENCIES_DIR="/.../terralib/3rdparty/libs" ./install-3rdparty-macosx-el-capitan.sh
+```
 
+#### TerraLib building
 Copy the scripts `terralib-conf.cmake` and `terralib-conf.sh` from `.../terrame/git/terrame/build/scripts` to `.../terralib/build-cmake`
 
 ```
@@ -286,7 +291,7 @@ Clone TerraLib from git. If you are using Sourcetree, go to `Sourcetree`, `Prefe
 Clone it from the following Git repository:
 
 ```
-https://gitlab.dpi.inpe.br/terralib/terralib.git
+https://gitlab.dpi.inpe.br/rodrigo.avancini/terralib.git
 ```
 
 It is recommended to create a structure of directories like the one below:
@@ -300,6 +305,7 @@ It is recommended to create a structure of directories like the one below:
            -- terralib (clone here)
 ```
 
+#### TerraLib third parties
 Compile the dependencies of TerraLib folowing the instructions available at [Ms Windows found here](http://www.dpi.inpe.br/terralib5/wiki/doku.php?id=wiki:documentation:devguide:dependencies). 
 
 It is recommended to use the structure of directories like the one below:
@@ -329,6 +335,7 @@ set QMAKE_FILEPATH=C:\Qt\{VERSION}\msvc2013_64\bin
 ```
 Run `build_all_x64.bat` to compile and install all TerraLib dependencies.
 
+#### TerraLib building
 Copy the scripts `terralib-conf.cmake` and `terralib-conf.bat` from `.../terrame/git/terrame/build/scripts` to `.../terralib/build-cmake`
 
 ```
@@ -533,7 +540,12 @@ It is recommended to create a structure of directories like:
 Clone TerraLib from the following Git repository:
 
 ```
-https://gitlab.dpi.inpe.br/terralib/terralib.git
+https://gitlab.dpi.inpe.br/rodrigo.avancini/terralib.git
+```
+
+If you get a certificate verification error, open terminal and put this command:
+```bash
+git config --global http.sslVerify false
 ```
 
 It is recommended to create a structure of directories like:
@@ -547,6 +559,7 @@ It is recommended to create a structure of directories like:
            -- terralib (clone here)
 ```
 
+#### TerraLib third parties
 Compile the dependencies of TerraLib folowing the instructions available at [Linux Ubuntu 14.04 found here](http://www.dpi.inpe.br/terralib5/wiki/doku.php?id=wiki:documentation:devguide:dependencies)*. 
 
 It is recommended to use the structure of directories as follows:
@@ -569,12 +582,16 @@ password = newterralib5
 ```
 Or use this command:
 
-```
+```bash
 wget --user=terralib5 --password=newterralib5 http://www.dpi.inpe.br/terralib5-devel/3rdparty-src/terralib-3rdparty-linux-ubuntu-14.04.tar.gz
 ```
 
-Run `TERRALIB_DEPENDENCIES_DIR="/home/developer/terralib/3rdparty/libs" ./install-3rdparty-linux-ubuntu-14.04.sh` to compile and install all TerraLib dependencies.
+Run `install-3rdparty-linux-ubuntu-14.04.sh` to compile and install all TerraLib dependencies with this command:
+```bash
+TERRALIB_DEPENDENCIES_DIR="/.../terralib/3rdparty/libs" ./install-3rdparty-linux-ubuntu-14.04.sh
+```
 
+#### TerraLib building
 Copy the scripts `terralib-conf.cmake` and `terralib-conf.sh` from `.../terrame/git/terrame/build/scripts` to `.../terralib/build-cmake`
 
 ```
