@@ -57,6 +57,8 @@ Clone TerraLib from the following Git repository:
 https://gitlab.dpi.inpe.br/rodrigo.avancini/terralib.git
 ```
 
+**Checkout the branch release-5.2, mandatorily.**
+
 It is recommended to create a structure of directories like:
 ```
 -- terralib
@@ -293,6 +295,8 @@ Clone it from the following Git repository:
 ```
 https://gitlab.dpi.inpe.br/rodrigo.avancini/terralib.git
 ```
+
+**Checkout the branch release-5.2, mandatorily.**
 
 It is recommended to create a structure of directories like the one below:
 ```
@@ -542,6 +546,8 @@ Clone TerraLib from the following Git repository:
 ```
 https://gitlab.dpi.inpe.br/rodrigo.avancini/terralib.git
 ```
+
+**Checkout the branch release-5.2, mandatorily.**
 
 If you get a certificate verification error, open terminal and put this command:
 ```bash
