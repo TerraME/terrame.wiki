@@ -50,7 +50,7 @@ project = Project{
 <a name='Application'></a>
 ## Application and View
 
-The main concept of publish package is `Application`. An `Application` represents a Google Maps instance with a set of additional information defined by the script. The code below shows a very simple `Application` using file `brazil.tview` as defined above. Ituses the following arguments:
+The main concept of publish package is `Application`. An `Application` represents a Google Maps instance with a set of additional information defined by the script. The code below shows a very simple `Application` using file `brazil.tview` as defined above. It uses the following arguments:
 * A `title` to be displayed in the top of the application.
 * A `description` to be shown when the application is initialized (the user has to press `Ok` after the description to start using the application).
 * An `output` where the final application will be stored;
@@ -113,12 +113,12 @@ be declared before the application and, in this case, it has the content shown b
 
 ```lua
 links = {
-	Amazonia           = "en.wikipedia.org/wiki/Amazon_biome",
-	Caatinga           = "en.wikipedia.org/wiki/Caatinga",
-	Cerrado            = "en.wikipedia.org/wiki/Cerrado",
-	Pampa              = "en.wikipedia.org/wiki/Pampas",
-	Pantanal           = "en.wikipedia.org/wiki/Pantanal",
-	["Mata Atlantica"] = "en.wikipedia.org/wiki/Atlantic_Forest"
+    Amazonia           = "en.wikipedia.org/wiki/Amazon_biome",
+    Caatinga           = "en.wikipedia.org/wiki/Caatinga",
+    Cerrado            = "en.wikipedia.org/wiki/Cerrado",
+    Pampa              = "en.wikipedia.org/wiki/Pampas",
+    Pantanal           = "en.wikipedia.org/wiki/Pantanal",
+    ["Mata Atlantica"] = "en.wikipedia.org/wiki/Atlantic_Forest"
 }
 ```
 
