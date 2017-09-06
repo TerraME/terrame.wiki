@@ -426,14 +426,7 @@ It is recommended to use the created structure of directories:
       -- git 
 ```
 
-Protobuf already contains Visual Studio Solution located in `protobuf/vsprojects`. Open the solution `protobuf.sln`. If the configuration is Win32, change it to x64.
-
-Build **libprotobuf**, **libprotobuf-lite**, **libprotoc** and **protoc**. 
-
-Run `extract_includes.bat` from `vsprojects` to generate `include` directory.
-Copy libs `libprotobuf.lib`, `libprotobuf-lite.lib`, `libprotoc.lib` to `.../terrame/3rdparty/install/lib`.
-Copy `google` directory located in `include` to `.../terrame/3rdparty/install/include`.
-Copy `protoc.exe` to `.../terrame/3rdparty/install/bin`.
+Run `terrame-deps-conf.bat`. After that, the `/install` directory that contains the necessary libraries to compile TerraME will be created.
 
 ### MinGW 
 Download [mingw-get-setup.exe](http://www.mingw.org/wiki/getting_started). Install MinGW, open **MinGW installation Manager** and install `msys-base` and `msys-unzip`.
