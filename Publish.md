@@ -78,7 +78,7 @@ Application{
 ```
 
 When this script is executed in TerraME, it creates directory `BrazilWebMap` in the same directory where the script is stored.
-By opening `index.html` within this directory, the browser will display an application as below after pressing `Ok`. You can also run the application by clicking [here](https://rawgit.com/TerraME/docs-terrame/master/Publish/brazil-initial/index.html).
+By opening `index.html` within this directory, the browser will display an application as below after pressing `Ok`. You can also run the application by clicking [here](goo.gl/PQjEPA).
 This application has all features of a Google Maps, such as pane, zoom, and select a base map. Additionally, it is possible to 
 configure which data of the application will be visualized using the left panel.
 
@@ -123,7 +123,7 @@ links = {
 ```
 
 The report above produces the application available 
-[here](https://rawgit.com/TerraME/docs-terrame/master/Publish/brazil-final/index.html).
+[here](goo.gl/6E1TDg).
 Note that now it is possible
 to click in the biomes to see reports like the one shown below.
 
@@ -174,4 +174,3 @@ each view, their description, if they are visible in the beginning of the applic
 * `publish.min.css`: File that describes the application's layout, with positions, margins, alignments, etc.
 * `*.geojson`: Files with geospatial data exported in a way that the web browser can understand (`json` file format). Each `View` is exported as a single `geojson` file. These files will be downloaded to the computer of the final user when the application is initialized. 
 * Other files: Image files shown in the report are copied to the application directory to make it self contained.
-
