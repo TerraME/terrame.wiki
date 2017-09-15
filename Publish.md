@@ -78,7 +78,7 @@ Application{
 ```
 
 When this script is executed in TerraME, it creates directory `BrazilWebMap` in the same directory where the script is stored.
-By opening `index.html` within this directory, the browser will display an application as below after pressing `Ok`. You can also run the application by clicking [here](goo.gl/PQjEPA).
+By opening `index.html` within this directory, the browser will display an application as below after pressing `Ok`. You can also run the application by clicking [here](https://goo.gl/PQjEPA).
 This application has all features of a Google Maps, such as pane, zoom, and select a base map. Additionally, it is possible to 
 configure which data of the application will be visualized using the left panel.
 
@@ -123,7 +123,7 @@ links = {
 ```
 
 The report above produces the application available 
-[here](goo.gl/6E1TDg).
+[here](https://goo.gl/6E1TDg).
 Note that now it is possible
 to click in the biomes to see reports like the one shown below.
 
