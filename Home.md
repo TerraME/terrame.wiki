@@ -11,6 +11,7 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
   * [[Publishing Geospatial Data|Publish]] (_to be released in the next TerraME version_)
   * [[Map Algebra Operations|MapAlgebra]] (_under development_)
   * [[Integration with R|Rstats]] (_to be released in the next TerraME version_)
+  * Multiple simulations
   * Modeling Cycle
   * Simulations using geospatial data
   * Creating HTML documentation of geospatial data files
