@@ -6,7 +6,8 @@ This small tutorial describes how to configure Windows environment in order to d
 2. **<a href="#PostGIS">Install PostgreSQL/PostGIS</a>** (only if working with databases) 
 3. **<a href="#Ansicon">Install ANSICON</a>** (optional)
 4. **<a href="#Links">Add links to packages</a>**
-5. **<a href="#Test">Tests</a>**
+5. **<a href="#Projects">Creating projects</a>**
+5. **<a href="#Test">Testing</a>**
 6. **<a href="#Check">Checking source code</a>**
 7. **<a href="#Doc">Creating documentation</a>**
 
@@ -42,10 +43,13 @@ Note that the 'output directory' must not exist on disk.
 
 If you are going to develop TerraME, delete the following directories and create a link between installed TerraME and GitHub repository:
 
-* C:\TerraME\bin\lua
-* C:\TerraME\bin\packages\base
-* C:\TerraME\bin\packages\gis
-* C:\TerraME\bin\packages\luadoc
+```sql
+SET TERRAME_INSTALLATION=C:\TerraME
+rmdir /s %TERRAME_INSTALLATION%\bin\lua
+rmdir /s %TERRAME_INSTALLATION%\bin\packages\base
+rmdir /s %TERRAME_INSTALLATION%\bin\packages\gis
+rmdir /s %TERRAME_INSTALLATION%\bin\packages\luadoc
+```
 
 The following examples create a link between installed TerraME and GitHub repository:
 
@@ -60,7 +64,11 @@ MKLINK /J %TERRAME_INSTALLATION%\packages\luadoc %MY_TERRAME%\packages\luadoc
 
 If you are going to develop add on packages, delete the package directory within TerraME (if it exists):
 
-* C:\TerraME\bin\packages\<your-package>
+```sql
+SET TERRAME_INSTALLATION=C:\TerraME
+SET MY_PACKAGE=mypackagename
+rmdir /s %TERRAME_INSTALLATION%\bin\packages\%MY_PACKAGE%
+```
 
 Then add a link from the package directory to TerraME:
 
@@ -69,6 +77,15 @@ SET TERRAME_INSTALLATION=C:\TerraME
 SET MY_PACKAGE=mypackagename
 SET GITHUB_PATH=C:\Users\MyUser\github
 MKLINK /J %TERRAME_INSTALLATION%\bin\packages\%MY_PACKAGE% %GITHUB_PATH\%MY_PACKAGE%
+```
+
+<a name='Projects'></a>
+## Creating projects
+
+If the package works with geospatial data and manipulates `tview` or `qgs` files, it is important to create the projects before running tests or documentation.
+
+```
+terrame -color -package pkg -projects
 ```
 
 <a name='Test'></a>
@@ -102,7 +119,13 @@ The command to test a package is:
 terrame -package pkg -test
 ```
 
-If package `pkg` is installed then TerraME runs its tests. If not, then TerraME checks if there is a local directory with this name storing the package. If directory `tests` does not exist when this command is run then TerraME will automatically create the directory and files according to the source code of the package. It fills each file with test functions, indicating where the modeler should define the tests. The code below shows an example of the command to test TerraME `base` package using a config file named `test.lua`, note that if you do not specify the package to be tested, as default the `base` package will be tested.
+If package `pkg` is installed then TerraME runs its tests. If not, then TerraME checks if there is a local directory with this name storing the package. If directory `tests` does not exist, it is possible to create a sketch of the tests by running
+
+```sh
+terrame -package pkg -sketch
+```
+
+It fills each file with test functions, indicating where the tests must be implemented. The code below shows an example of the command to test TerraME `base` package using a config file named `test.lua`, note that if you do not specify the package to be tested, `base` package will be tested as default.
 
 ```sh
 terrame -test test.lua
@@ -145,3 +168,5 @@ The documentation of `base` and `gis` packages can be created, in the following 
 terrame -color -doc
 terrame -color -package gis -doc
 ```
+
+See [TerraME documentation](https://github.com/TerraME/terrame/wiki/Packages#Documentation) for more details.
