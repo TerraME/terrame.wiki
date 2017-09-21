@@ -116,19 +116,19 @@ See [TerraME tests](https://github.com/TerraME/terrame/wiki/Packages#Tests) for 
 The command to test a package is:
 
 ```sh
-terrame -package pkg -test
+terrame -color -package pkg -test
 ```
 
 If package `pkg` is installed then TerraME runs its tests. If not, then TerraME checks if there is a local directory with this name storing the package. If directory `tests` does not exist, it is possible to create a sketch of the tests by running
 
 ```sh
-terrame -package pkg -sketch
+terrame -color -package pkg -sketch
 ```
 
 It fills each file with test functions, indicating where the tests must be implemented. The code below shows an example of the command to test TerraME `base` package using a config file named `test.lua`, note that if you do not specify the package to be tested, `base` package will be tested as default.
 
 ```sh
-terrame -test test.lua
+terrame -color -test test.lua
 ```
 
 It is also possible to add -color in order to have a coloured output if Ansicon is running, which helps to find errors:
