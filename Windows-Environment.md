@@ -1,14 +1,27 @@
 # Setting up Windows Environment
 
-## 1) Install TerraME
+This small tutorial describes how to configure Windows environment in order to develop TerraME packages. Execute the following steps:
+
+1. **<a href="#TerraME">Install TerraME</a>**
+2. **<a href="#PostGIS">Install PostgreSQL/PostGIS</a>** (only if working with databases) 
+3. **<a href="#Ansicon">Install ANSICON</a>** (optional)
+4. **<a href="#Links">Add links to packages</a>**
+5. **<a href="#Test">Tests</a>**
+6. **<a href="#Check">Checking source code</a>**
+7. **<a href="#Doc">Creating documentation</a>**
+
+<a name='TerraME'></a>
+## Install TerraME
 
 Download and install the latest version of TerraME [here](https://github.com/TerraME/terrame/releases). After installing TerraME, add `C:\TerraME\bin` to your PATH environment.
 
-## 2) Install PostgreSQL/PostGIS
+<a name='PostGIS'></a>
+## Install PostgreSQL/PostGIS
 
 PostGIS is a spatial database extension for PostgreSQL, a Database Management System (DBMS). TerraME allows working with PostGIS databases easily. This page describes how to install the [PostGIS](https://github.com/TerraME/terrame/wiki/Postgis) that is currently used for the automatic tests.
 
-## 3) Install ANSICON
+<a name='Ansicon'></a>
+## Install ANSICON
 
 ANSICON provides ANSI escape sequences for Windows console programs. It provides much the same functionality as ANSI.SYS does for MS-DOS. [Download ANSICON](https://github.com/adoxa/ansicon/releases)
 
@@ -16,9 +29,10 @@ Add x86 (if your OS is 32-bit) or x64 (if 64-bit) to your PATH, or copy the rele
 
 Alternatively, use option -i (or -I, if permitted) to install it permanently, by adding an entry to CMD.EXE's AutoRun registry value (current user or local machine, respectively).
 
-## 4) Add links to TerraME repository
+<a name='Links'></a>
+## Add links to packages
 
-A junction (soft link) can link directories located on different local volumes on the same computer. Any changes to that directory are instantly visible to applications that access it through the soft links that reference it. The code below is used to create a junction:
+A junction (soft link) links directories located on the same computer. Any changes to that directory are instantly visible to applications that access it through the soft links that reference it. The code below is used to create a junction:
 
 ```sh
 MKLINK /J "output directory" "input directory" 
@@ -26,7 +40,7 @@ MKLINK /J "output directory" "input directory"
 
 Note that the 'output directory' must not exist on disk.
 
-Assuming that installation of TerraME is already done (step 1), delete the following directories and create a link between installed TerraME and GitHub repository:
+If you are going to develop TerraME, delete the following directories and create a link between installed TerraME and GitHub repository:
 
 * C:\TerraME\bin\lua
 * C:\TerraME\bin\packages\base
@@ -35,14 +49,30 @@ Assuming that installation of TerraME is already done (step 1), delete the follo
 
 The following examples create a link between installed TerraME and GitHub repository:
 
-```sh
-MKLINK /J "C:\TerraME\bin\lua" "C:\Users\Heitor\Documents\terrame\src\lua"
-MKLINK /J "C:\TerraME\bin\packages\base" "C:\Users\Heitor\Documents\terrame\packages\base"
-MKLINK /J "C:\TerraME\bin\packages\gis" "C:\Users\Heitor\Documents\terrame\packages\gis"
-MKLINK /J "C:\TerraME\bin\packages\luadoc" "C:\Users\Heitor\Documents\terrame\packages\luadoc"
+```sql
+SET MY_TERRAME=C:\Users\MyUser\terrame
+SET TERRAME_INSTALLATION=C:\TerraME
+MKLINK /J %TERRAME_INSTALLATION%\bin\lua %MY_TERRAME%\src\lua
+MKLINK /J %TERRAME_INSTALLATION%\bin\packages\base %MY_TERRAME%\packages\base
+MKLINK /J %TERRAME_INSTALLATION%\bin\packages\gis %MY_TERRAME%\packages\gis
+MKLINK /J %TERRAME_INSTALLATION%\packages\luadoc %MY_TERRAME%\packages\luadoc
 ```
 
-## 3) Tests 
+If you are going to develop add on packages, delete the package directory within TerraME (if it exists):
+
+* C:\TerraME\bin\packages\<your-package>
+
+Then add a link from the package directory to TerraME:
+
+```sql
+SET TERRAME_INSTALLATION=C:\TerraME
+SET MY_PACKAGE=mypackagename
+SET GITHUB_PATH=C:\Users\MyUser\github
+MKLINK /J %TERRAME_INSTALLATION%\bin\packages\%MY_PACKAGE% %GITHUB_PATH\%MY_PACKAGE%
+```
+
+<a name='Test'></a>
+## Tests 
 
 ### Config file
 
@@ -64,7 +94,7 @@ drop = true
 
 See [TerraME tests](https://github.com/TerraME/terrame/wiki/Packages#Tests) for more details.
 
-## 4) Executing tests
+### Executing tests
 
 The command to test a package is:
 
@@ -91,7 +121,17 @@ terrame -color -package base -test test.lua
 terrame -color -package gis -test test.lua
 ```
 
-## 5) Creating documentation
+<a name='Check'></a>
+## Checking source code
+
+Luacheck executes several verifications to make the code clean. For example, it verifies if a variable is declared twice as local in the same scope, or if some arguments of declared functions are not used.
+
+```sh
+terrame -color -package pkg -doc
+```
+
+<a name='Doc'></a>
+## Creating documentation
 
 The documentation of TerraME is written using a slightly changed version of LuaDoc. Every non-local function of the package must be documented. The code below shows an example of the command to create a package documentation:
 
