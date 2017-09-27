@@ -210,9 +210,9 @@ which makes a model that uses such data simpler as it is not necessary to take i
 between areas. Because of that, it is usually recommended to use a projection that uses cartesian
 coordinates instead of geographic coordinates (latitude and longitude). 
 
-It is possible to create a cellular space using the same `Layer` constructor as shown in the code below.
-The cellular space has 50km of resolution, as the unit of measurement of the input `Layer` is meters.
-Each cell will have three attributes: `"col"`, `"row"`, and `"id"`. Note the option `clean = true` to
+It is possible to create a cellular space using `Layer` constructor as shown in the code below.
+The cellular space has 5000m of resolution, as the unit of measurement of the input `Layer` is meters.
+Each created cell will have three attributes: `"col"`, `"row"`, and `"id"`. Note the option `clean = true` to
 delete the shapefile if it already exists.
 
 ```lua
