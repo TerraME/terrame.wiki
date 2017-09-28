@@ -1,6 +1,8 @@
 # Multiple Simulations
 _Pedro R. Andrade, Antonio O. Gomes Jr, Claus Aranha_
 
+**This tutorial is under development. It uses code that will work properly only in the next release of TerraME.**
+
 **This tutorial works with TerraME version 2.0.0-RC5 or greater.**
 
 ## Summary
@@ -59,4 +61,3 @@ chart = Chart{
 ## Automatic calibration
 
 Sometimes it is interesting to use an automatic approach to try to get insights related to the parameters of the model.
-
