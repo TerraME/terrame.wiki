@@ -24,14 +24,13 @@ simulations. It allows the modeler to investigate verify if the model always con
 The type `MultipleRuns` can simulate a given `Model` several times. It has strategies to help de user
 to execute multiple simulations according to common modeling necessities. For example, the basic
 simulation procedure to analyse one parameter is to explore different values for the given parameter fixing all other parameters. The code below uses the Model [Daisyworld](http://www.terrame.org/packages/doc/sysdyn/doc/files/models.html#Daisyworld) to investigate how `sunLuminosity` affects
-the final outcomes of the model. It simulates the model 121 times, using `sunLuminosity` from `0.4` to `1.6`, with `0.01` of step (`0.4`,  `0.41`, `0.42`, ... `1.6`).
-
+the final outcomes of the model. It simulates the model 121 times, using `sunLuminosity` from `0.4` to `1.6`, with `0.01` of step (`0.4`,  `0.41`, `0.42`, ... `1.6`). Note that lower `step` values implies in more simulations and therefore more simulation time. The argument `output` describes the values that need to be collected from the end of each simulation. In the end, an object `mr` is created with all the outputs.
 
 ```lua
 import("sysdyn")
 import("calibration")
 
-local m = MultipleRuns{
+mr = MultipleRuns{
     model = Daisyworld,
     parameters = {
         sunLuminosity = Choice{min = 0.4, max = 1.6, step = 0.01},
@@ -40,11 +39,17 @@ local m = MultipleRuns{
 }
 ```
 
-After that, it is possible to plot the output of the simulations in a `Chart` using `sunLuminosity` as `xAxis`. Note that each point in this `Chart` is the final output of one simulation.
+After that, it is possible to save the output, as shown below. An object of type `MultipleRuns` has an object `output` with all the results. The saved file will have 122 lines because it adds a header.
+
+```lua
+mr.output:save("result.csv")
+```
+
+It is also possible to plot the output of the simulations in a `Chart` using `sunLuminosity` as `xAxis`. The same `output` object can be used as `target` Note that each point in this `Chart` is the final output of one simulation.
 
 ```lua
 chart = Chart{
-    target = m.output,
+    target = mr.output,
     select = {"blackArea", "whiteArea", "emptyArea"},
     xAxis = "sunLuminosity"
 }
