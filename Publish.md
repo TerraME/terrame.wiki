@@ -90,12 +90,13 @@ Publish automatically reprojects all the input data to projection **EPSG:4326** 
 <a name='Report'></a>
 ## Report
 
-Each geospatial entity, be it a point, line, or polygon, can have a `Report` associated to it. A `Report` converts a set of information associated to the geometry to a more readable format that can be used to communicate the data to the end user. Every `View` can have a user-defined function called `report` that gets a `Cell` and returns a `Report`. A `Report` has a `title` and an `author`. There are two basic functions to add information to the `Report`: `addImage` and `addText`. See the example below a `Report` that is implemented within definition of `View` `biomes` above. When TerraME runs a script that contains a `Report`, it creates a report for each geospatial object of the `Layer`.
+In the final application, each geospatial entity, be it a point, line, or polygon, can have a `Report` associated to it. Reports are more interesting than showing data in a table format, as usually displayed in a desktop GIS. They can link metadata with attribute values by merging both into a single and more readable format that can be used to communicate geospatial data to the end user. For example, it is possible to use the description of attributes instead of only their names, convert numeric categorical values to their real meanings, as well as add units of measurements and temporal aspects to the description of attribute values. Package `publish` supposes all the relevant attributes for the application were already created. In this sense, the script only uses such attributes to feed the final application, without executing any geospatial operation.
+Every `View` can be associated to a `Report` through a user-defined function called `report` that gets a geospatial object and returns a `Report`. There are two basic functions to add information to the `Report`: `addImage` and `addText`. See the example below a `Report` that is implemented within definition of `View` `biomes`. When TerraME creates an application from a script that contains a `Report`, it creates a report for each geospatial object of the `Layer` by calling calling this function with each of them as argument.
 
 ```lua
         report = function(cell)
             local mreport = Report{
-                title = cell.name,
+                title = cell.name,  -- "name" is an attribute of object
                 author = "IBGE"
             }
 
@@ -106,9 +107,7 @@ Each geospatial entity, be it a point, line, or polygon, can have a `Report` ass
         end
 ```
 
-Note that this code uses a variable named `links`, with the web addresses of each biome. It must
-be declared before the application and, in this case, it has the content shown below. Note that
-`"Mata Atlantica"` is declared using brackets as it has a space in its name.
+Note that this code uses a variable named `links`, with the web addresses of each biome. It must be declared before the application and, in this case, it has the content shown below. The attribute `"Mata Atlantica"` is declared using brackets as it has a space in its name. This way, each report will have a link to a Wikipedia page of its biome. These values could be stored in the shapefile as attributes of the biomes, but the intention here is to keep the original data from IBGE as is.
 
 ```lua
 links = {
@@ -123,8 +122,7 @@ links = {
 
 The report above produces the application available 
 [here](https://goo.gl/6E1TDg).
-Note that now it is possible
-to click in the biomes to see reports like the one shown below.
+Now it is possible to click in each biome to see a report like the one shown below.
 
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/Publish/report.png">
@@ -163,25 +161,12 @@ The applications created by `publish` do not depend on TerraME and can be edited
 This session contains information about the internal content of the created files.
 All the files with `.min.js` are minified versions. It is possible to find their original versions within `publish` package.
 
-----------------------------
-The output directory contains the following files:
-biomes.geojson and states.geojson: Data related to the biomes and states, respectively, in JSON format.
-config.js: Javascript code with a set of configuration variables for the application, describing each View. It has properties such as the names of each view, their description, if they are visible in the beginning of the application, and colors for their legends.
-default.gif: A gif shown while the application is being loaded.
-index.html: File that executes the application in a web browser. It comes with Bootstrap library.
-jquery-3.1.1.min.js: Minified version of jQuery library.
-publish.min.css: File that describes the application’s layout, such as positions, margins, and alignments.
-publish.min.js: Minified JavaScript file that defines the main functionalities of the application. It controls all events of an application, such as loading the data to be added to Google Maps API, changing displayed layers, mouse events, besides updating the menu.
---------------------------------------
-
-
 The created directory has the following content:
-* `index.html`: The file that executes the Application. You can double click it to execute the Application in your web browser.
+* `index.html`: The file that executes the Application in a web browser. It comes with Bootstrap library. Opening this file in a web browser executes the application.
 * `default.gif`: A gif file shown when the application is being loaded. It is possible to use another gif by setting the argument `loading` while defining the `Application`.
-* `config.js`: A Javascript with a set of configuration variables for the application, describing each `View`. It describes properties such as the names of
-each view, their description, if they are visible in the beginning of the application, and colors of legends.
-* `jquery-3.1.1.min.js`: [JQuery](https://jquery.com) library.
-* `publish.min.js`: Javascript file that defines the main functionalities of the application.
+* `config.js`: Javascript code with a set of configuration variables for the application, describing each `View`. It has properties such as the names of each view, their description, if they are visible in the beginning of the application, and colors for their legends.
+* `jquery-3.1.1.min.js`: Minified version of [JQuery](https://jquery.com) library.
+* `publish.min.js`: Minified JavaScript file that defines the main functionalities of the application. It controls all events of an application, such as loading the data to be added to Google Maps API, changing displayed layers, mouse events, besides updating the menu.
 * `publish.min.css`: File that describes the application's layout, with positions, margins, alignments, etc.
 * `*.geojson`: Files with geospatial data exported in a way that the web browser can understand (`json` file format). Each `View` is exported as a single `geojson` file. These files will be downloaded to the computer of the final user when the application is initialized. 
 * Other files: Image files shown in the report are copied to the application directory to make it self contained.
