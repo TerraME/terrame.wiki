@@ -8,6 +8,7 @@ _Pedro R. Andrade, Antonio O. Gomes Jr, Claus Aranha_
 * **<a href="#Intro">Introduction</a>**
 * **<a href="#Parameter">Exploring a given parameter</a>**
 * **<a href="#Repetition">Repeating simulations</a>**
+* **<a href="#Samde">Automatic calibration</a>**
 
 <a name='Intro'></a>
 ## Introduction
@@ -17,6 +18,11 @@ simulations. It allows the modeler to investigate verify if the model always con
 
 <a name='Parameter'></a>
 ## Exploring a given parameter
+
+The type `MultipleRuns` can simulate a given `Model` several times. It has strategies to help de user
+to execute multiple simulations according to common modeling necessities. For example, the basic
+simulation procedure to analyse one parameter is to explore different values for the given parameter fixing all other parameters. The code below uses the Model [Daisyworld](http://www.terrame.org/packages/doc/sysdyn/doc/files/models.html#Daisyworld) to investigate how `sunLuminosity` affects
+the final outcomes of the model. It simulates the model 121 times, using `sunLuminosity` from `0.4` to `1.6`, with `0.01` of step (`0.4`,  `0.41`, `0.42`, ... `1.6`).
 
 
 ```lua
@@ -32,7 +38,7 @@ local m = MultipleRuns{
 }
 ```
 
-After that, it is possible to plot the output of the simulations in a `Chart`. Note that each point in this `Chart` is the final output of one simulation.
+After that, it is possible to plot the output of the simulations in a `Chart` using `sunLuminosity` as `xAxis`. Note that each point in this `Chart` is the final output of one simulation.
 
 ```lua
 chart = Chart{
@@ -42,5 +48,15 @@ chart = Chart{
 }
 ```
 
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/MultipleSimulations/daisy.png">
+</p>
+
 <a name='Repetition'></a>
 ## Repeating simulations
+
+<a name='Samde'></a>
+## Automatic calibration
+
+Sometimes it is interesting to use an automatic approach to try to get insights related to the parameters of the model.
+
