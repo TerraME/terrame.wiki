@@ -11,7 +11,7 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
   * [[Neighborhoods from Geospatial Data|GPM]] (_under development_)
   * [[Map Algebra Operations|MapAlgebra]] (_under development_)
   * [[Integration with R|Rstats]] (_to be released in the next TerraME version_)
-  * [[Multiple simulations|Calibration]]
+  * [[Multiple simulations|Calibration]] (_to be released in the next TerraME version_)
   * Modeling Cycle
   * Simulations using geospatial data
   * Creating HTML documentation of geospatial data files
