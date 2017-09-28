@@ -77,16 +77,15 @@ Application{
 }
 ```
 
-When this script is executed in TerraME, it creates directory `BrazilWebMap` in the same directory where the script is stored.
-By opening `index.html` within this directory, the browser will display an application as below after pressing `Ok`. You can also run the application by clicking [here](https://goo.gl/PQjEPA).
-This application has all features of a Google Maps, such as pane, zoom, and select a base map. Additionally, it is possible to 
+When this script is executed in TerraME, it creates a directory named `BrazilWebMap` in the same directory where the script is stored. The files created within this directory have no Lua code and do not depend on TerraME to be executed. Is it even possible to update the code of the created application manually, taking care not to run the script again to avoid overwriting it. See the last section of this tutorial for a description of the created files. By opening `index.html` within this directory, the browser will display an application as below after pressing `Ok`. You can also run the application by clicking [here](https://goo.gl/PQjEPA).
+This webpage has all features of a Google Maps application, such as pane, zoom, and select a base map. Additionally, it is possible to 
 configure which data of the application will be visualized using the left panel.
 
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/Publish/brazil-initial.png">
 </p>
 
-Publish automatically reprojects data to projection **EPSG:4326** (i.e. GCS_WGS_1984). If the final visualization does not work properly, please reproject the input data to this projection before creating the application. This is usually the main problem in the data. 
+Publish automatically reprojects all the input data to projection **EPSG:4326** (i.e. GCS_WGS_1984). If the final visualization does not work properly, please reproject the input data to this projection before creating the application. This is usually the main problem in the data. 
 
 <a name='Report'></a>
 ## Report
@@ -163,6 +162,18 @@ Your repository will look like as follows:
 The applications created by `publish` do not depend on TerraME and can be edited afterwards.
 This session contains information about the internal content of the created files.
 All the files with `.min.js` are minified versions. It is possible to find their original versions within `publish` package.
+
+----------------------------
+The output directory contains the following files:
+biomes.geojson and states.geojson: Data related to the biomes and states, respectively, in JSON format.
+config.js: Javascript code with a set of configuration variables for the application, describing each View. It has properties such as the names of each view, their description, if they are visible in the beginning of the application, and colors for their legends.
+default.gif: A gif shown while the application is being loaded.
+index.html: File that executes the application in a web browser. It comes with Bootstrap library.
+jquery-3.1.1.min.js: Minified version of jQuery library.
+publish.min.css: File that describes the application’s layout, such as positions, margins, and alignments.
+publish.min.js: Minified JavaScript file that defines the main functionalities of the application. It controls all events of an application, such as loading the data to be added to Google Maps API, changing displayed layers, mouse events, besides updating the menu.
+--------------------------------------
+
 
 The created directory has the following content:
 * `index.html`: The file that executes the Application. You can double click it to execute the Application in your web browser.
