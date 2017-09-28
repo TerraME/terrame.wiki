@@ -353,14 +353,14 @@ interface to handle packages. Execute the following tests:
 |Close the map.|The focus will come back to the graphical interface.|
 |Select package `publish`. Select example `caragua`. Click `Run`. Click `OK`.| Wait some time and then a message will be shown saying that the project was created.|
 |Click `OK`.| Wait some time and then the buttons will be enabled again to indicate that the example has finished.|
-|Click in `Create All`. Press `OK`.| Five projects will be created within data directory of package publish.|
+|Click in `Create All`. Press `OK`.| Four projects will be created within data directory of package publish.|
 |Click `OK`. Select package `sysdyn`.| The list of projects will be clean.|
 | Select Model `PredatorPrey`. Click in `Configure`. Change `Final Time` to 200. Click in `Run`.|Two charts will be shown side by side, one with a circular red shape and the other with two lines for rabbits (red) and wolves (green).|
 | Close the two charts. Change `Final Time` to 100. Click in `Run`.|Two charts will be shown in the same location of the previous simulation.|
 | Close the two charts. Click in `Quit` to close the configuration of `PredatorPrey`. Select Model `SIR`. Click in `Configure`. Click in `Run`.| A chart will be shown with three lines (susceptible, infected, and recovered).|
 | Close the chart and click `Quit` to close the configuration of `SIR`. Close the wireless connection (if any) and remove the network cable (if connected). Press `Install package`.|An error message will be shown: `Could not download the package list. [...]`.|
 |Connect the Internet again and click in `Install package` one more time.|All packages `(already installed)` will be shown normally.| 
-|`Close` `Install package` and press `Quit` button. | TerraME will ask if you want to delete seven files and one directory that were created during the execution of the graphical interface (four Lua files, one tview, and two shapefiles).| 
+|`Close` `Install package` and press `Quit` button. | TerraME will ask if you want to delete eight files and one directory that were created during the execution of the graphical interface (four Lua files, two tview, and two shapefiles).| 
 |Unselect `SIR-instance.lua` and `cabecadeboi.shp` and then click `Delete Selected`.| TerraME should exit without any error. The current directory should contain `SIR-instance.lua`, `cabecadeboi.shp`, and other four files related to `cabecadeboi.shp` (with extensions `shx`, `dbf`, `qix`, and `prj`).|
 
 <a name='Code'></a>
