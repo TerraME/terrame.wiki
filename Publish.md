@@ -50,11 +50,11 @@ project = Project{
 <a name='Application'></a>
 ## Application and View
 
-The main concept of publish package is `Application`. An `Application` represents a Google Maps instance with a set of additional information defined by the script. The code below shows a very simple `Application` using file `brazil.tview` as defined above. It uses the following arguments:
+The main concept of publish package is `Application`. An `Application` represents a Google Maps instance with additional data provided by the selected project. The code below shows a very simple `Application` using project `brazil.tview` defined above. It uses the following arguments:
 * A `title` to be displayed in the top of the application.
 * A `description` to be shown when the application is initialized (the user has to press `Ok` after the description to start using the application).
-* An `output` where the final application will be stored;
-* Two `Views` describing how the data will be displayed. The name of each `View` must match the name of a `Layer` in the `Project`. `View` `biomes` will be painted according to the values of attribute `name`, using colors described by `Set2`. All `states` will be all drawn with `yellow`. Each of them also has a `description` to be shown in the left panel.
+* An `output` indicates where the final application will be stored in the computer.
+* Two `Views` describe which data will be used and how the data will be displayed. The name of each `View` must match the name of a `Layer` in the `Project`. `View` `biomes` will be painted according to the values of attribute `name`, using colors described by `Set2`. All `states` will be all drawn with `yellow`. Each of them also has a `description` to be shown in the left panel.
 
 ```lua
 import("publish")
@@ -72,7 +72,7 @@ Application{
     },
     states = View{
         color = "yellow",
-        description = "Brazilian states."
+        description = "Brazilian states, from IBGE"
     }
 }
 ```
