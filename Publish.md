@@ -1,7 +1,7 @@
 # Publishing Geospatial Data
 _Pedro R. Andrade, Heitor Carneiro_
 
-**This tutorial works with package publish version 0.4 or greater.**
+**This tutorial works with TerraME 2.0-RC-5 or grater and publish version 0.4.1 or greater.**
 
 ## Summary
 * **<a href="#Intro">Introduction</a>**
