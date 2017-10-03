@@ -9,6 +9,7 @@ _Pedro R. Andrade, Antonio O. Gomes Jr, Claus Aranha_
 
 * **<a href="#Intro">Introduction</a>**
 * **<a href="#Parameter">Exploring a given parameter</a>**
+* **<a href="#Output">Output directory</a>**
 * **<a href="#Repetition">Repeating simulations</a>**
 * **<a href="#Samde">Automatic calibration</a>**
 
@@ -58,6 +59,9 @@ chart = Chart{
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/MultipleSimulations/daisy.png">
 </p>
+
+<a name='Output'></a>
+## Output directory
 
 <a name='Repetition'></a>
 ## Repeating simulations
