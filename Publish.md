@@ -1,7 +1,7 @@
 # Publishing Geospatial Data
 _Pedro R. Andrade, Heitor Carneiro_
 
-**This tutorial works with package publish version 0.4 or greater.**
+**This tutorial works with TerraME 2.0-RC-5 or grater and publish version 0.4.1 or greater.**
 
 ## Summary
 * **<a href="#Intro">Introduction</a>**
@@ -50,11 +50,11 @@ project = Project{
 <a name='Application'></a>
 ## Application and View
 
-The main concept of publish package is `Application`. An `Application` represents a Google Maps instance with a set of additional information defined by the script. The code below shows a very simple `Application` using file `brazil.tview` as defined above. Ituses the following arguments:
+The main concept of publish package is `Application`. An `Application` represents a Google Maps instance with additional data provided by the selected project. The code below shows a very simple `Application` using project `brazil.tview` defined above. It uses the following arguments:
 * A `title` to be displayed in the top of the application.
 * A `description` to be shown when the application is initialized (the user has to press `Ok` after the description to start using the application).
-* An `output` where the final application will be stored;
-* Two `Views` describing how the data will be displayed. The name of each `View` must match the name of a `Layer` in the `Project`. `View` `biomes` will be painted according to the values of attribute `name`, using colors described by `Set2`. All `states` will be all drawn with `yellow`. Each of them also has a `description` to be shown in the left panel.
+* An `output` indicates where the final application will be stored in the computer.
+* Two `Views` describe which data will be used and how the data will be displayed. The name of each `View` must match the name of a `Layer` in the `Project`. `View` `biomes` will be painted according to the values of attribute `name`, using colors described by `Set2`. All `states` will be all drawn with `yellow`. Each of them also has a `description` to be shown in the left panel.
 
 ```lua
 import("publish")
@@ -72,31 +72,31 @@ Application{
     },
     states = View{
         color = "yellow",
-        description = "Brazilian states."
+        description = "Brazilian states, from IBGE"
     }
 }
 ```
 
-When this script is executed in TerraME, it creates directory `BrazilWebMap` in the same directory where the script is stored.
-By opening `index.html` within this directory, the browser will display an application as below after pressing `Ok`. You can also run the application by clicking [here](https://rawgit.com/TerraME/docs-terrame/master/Publish/brazil-initial/index.html).
-This application has all features of a Google Maps, such as pane, zoom, and select a base map. Additionally, it is possible to 
+When this script is executed in TerraME, it creates a directory named `BrazilWebMap` in the same directory where the script is stored. The files created within this directory have no Lua code and do not depend on TerraME to be executed. Is it even possible to update the code of the created application manually, taking care not to run the script again to avoid overwriting it. See the last section of this tutorial for a description of the created files. By opening `index.html` within this directory, the browser will display an application as below after pressing `Ok`. You can also run the application by clicking [here](https://goo.gl/PQjEPA).
+This webpage has all features of a Google Maps application, such as pane, zoom, and select a base map. Additionally, it is possible to 
 configure which data of the application will be visualized using the left panel.
 
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/Publish/brazil-initial.png">
 </p>
 
-Publish automatically reprojects data to projection **EPSG:4326** (i.e. GCS_WGS_1984). If the final visualization does not work properly, please reproject the input data to this projection before creating the application. This is usually the main problem in the data. 
+Publish automatically reprojects all the input data to projection **EPSG:4326** (i.e. GCS_WGS_1984). If the final visualization does not work properly, please reproject the input data to this projection before creating the application. This is usually the main problem in the data. 
 
 <a name='Report'></a>
 ## Report
 
-Each geospatial entity, be it a point, line, or polygon, can have a `Report` associated to it. A `Report` converts a set of information associated to the geometry to a more readable format that can be used to communicate the data to the end user. Every `View` can have a user-defined function called `report` that gets a `Cell` and returns a `Report`. A `Report` has a `title` and an `author`. There are two basic functions to add information to the `Report`: `addImage` and `addText`. See the example below a `Report` that is implemented within definition of `View` `biomes` above. When TerraME runs a script that contains a `Report`, it creates a report for each geospatial object of the `Layer`.
+In the final application, each geospatial entity, be it a point, line, or polygon, can have a `Report` associated to it. Reports are more interesting than showing data in a table format, as usually displayed in a desktop GIS. They can link metadata with attribute values by merging both into a single and more readable format that can be used to communicate geospatial data to the end user. For example, it is possible to use the description of attributes instead of only their names, convert numeric categorical values to their real meanings, as well as add units of measurements and temporal aspects to the description of attribute values. Package `publish` supposes all the relevant attributes for the application were already created. In this sense, the script only uses such attributes to feed the final application, without executing any geospatial operation.
+Every `View` can be associated to a `Report` through a user-defined function called `report` that gets a geospatial object and returns a `Report`. There are two basic functions to add information to the `Report`: `addImage` and `addText`. See the example below a `Report` that is implemented within definition of `View` `biomes`. When TerraME creates an application from a script that contains a `Report`, it creates a report for each geospatial object of the `Layer` by calling calling this function with each of them as argument.
 
 ```lua
         report = function(cell)
             local mreport = Report{
-                title = cell.name,
+                title = cell.name,  -- "name" is an attribute of object
                 author = "IBGE"
             }
 
@@ -107,25 +107,22 @@ Each geospatial entity, be it a point, line, or polygon, can have a `Report` ass
         end
 ```
 
-Note that this code uses a variable named `links`, with the web addresses of each biome. It must
-be declared before the application and, in this case, it has the content shown below. Note that
-`"Mata Atlantica"` is declared using brackets as it has a space in its name.
+Note that this code uses a variable named `links`, with the web addresses of each biome. It must be declared before the application and, in this case, it has the content shown below. The attribute `"Mata Atlantica"` is declared using brackets as it has a space in its name. This way, each report will have a link to a Wikipedia page of its biome. These values could be stored in the shapefile as attributes of the biomes, but the intention here is to keep the original data from IBGE as is.
 
 ```lua
 links = {
-	Amazonia           = "en.wikipedia.org/wiki/Amazon_biome",
-	Caatinga           = "en.wikipedia.org/wiki/Caatinga",
-	Cerrado            = "en.wikipedia.org/wiki/Cerrado",
-	Pampa              = "en.wikipedia.org/wiki/Pampas",
-	Pantanal           = "en.wikipedia.org/wiki/Pantanal",
-	["Mata Atlantica"] = "en.wikipedia.org/wiki/Atlantic_Forest"
+    Amazonia           = "en.wikipedia.org/wiki/Amazon_biome",
+    Caatinga           = "en.wikipedia.org/wiki/Caatinga",
+    Cerrado            = "en.wikipedia.org/wiki/Cerrado",
+    Pampa              = "en.wikipedia.org/wiki/Pampas",
+    Pantanal           = "en.wikipedia.org/wiki/Pantanal",
+    ["Mata Atlantica"] = "en.wikipedia.org/wiki/Atlantic_Forest"
 }
 ```
 
 The report above produces the application available 
-[here](https://rawgit.com/TerraME/docs-terrame/master/Publish/brazil-final/index.html).
-Note that now it is possible
-to click in the biomes to see reports like the one shown below.
+[here](https://goo.gl/6E1TDg).
+Now it is possible to click in each biome to see a report like the one shown below.
 
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/Publish/report.png">
@@ -165,13 +162,11 @@ This session contains information about the internal content of the created file
 All the files with `.min.js` are minified versions. It is possible to find their original versions within `publish` package.
 
 The created directory has the following content:
-* `index.html`: The file that executes the Application. You can double click it to execute the Application in your web browser.
+* `index.html`: The file that executes the Application in a web browser. It comes with Bootstrap library. Opening this file in a web browser executes the application.
 * `default.gif`: A gif file shown when the application is being loaded. It is possible to use another gif by setting the argument `loading` while defining the `Application`.
-* `config.js`: A Javascript with a set of configuration variables for the application, describing each `View`. It describes properties such as the names of
-each view, their description, if they are visible in the beginning of the application, and colors of legends.
-* `jquery-3.1.1.min.js`: [JQuery](https://jquery.com) library.
-* `publish.min.js`: Javascript file that defines the main functionalities of the application.
+* `config.js`: Javascript code with a set of configuration variables for the application, describing each `View`. It has properties such as the names of each view, their description, if they are visible in the beginning of the application, and colors for their legends.
+* `jquery-3.1.1.min.js`: Minified version of [JQuery](https://jquery.com) library.
+* `publish.min.js`: Minified JavaScript file that defines the main functionalities of the application. It controls all events of an application, such as loading the data to be added to Google Maps API, changing displayed layers, mouse events, besides updating the menu.
 * `publish.min.css`: File that describes the application's layout, with positions, margins, alignments, etc.
 * `*.geojson`: Files with geospatial data exported in a way that the web browser can understand (`json` file format). Each `View` is exported as a single `geojson` file. These files will be downloaded to the computer of the final user when the application is initialized. 
 * Other files: Image files shown in the report are copied to the application directory to make it self contained.
-

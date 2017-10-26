@@ -9,8 +9,8 @@ _Pedro R. Andrade, Pedro O. Costa_
 ## Summary
 
 * **<a href="#Intro">Introduction</a>**
-* **<a href="#Installing">Installing R and RServe</a>**
-* **<a href="#Running">Running RServe</a>**
+* **<a href="#Installing">Installing R and Rserve</a>**
+* **<a href="#Running">Running Rserve</a>**
 * **<a href="#Statistics">Basic statistics</a>**
 * **<a href="#Advanced">Executing R commands</a>**
 
@@ -20,11 +20,11 @@ _Pedro R. Andrade, Pedro O. Costa_
 It is possible to execute [R](http://www.r-project.org) functionalities within TerraME. Basic functionalities can be accessed using TerraME functions, but it is possible to execute R commands directly. This tutorial describes how to use R within TerraME.
 
 <a name='Installing'></a>
-## Installing R and RServe
+## Installing R and Rserve
 
 The steps described in this session need to be execute only to create the environment. If you have already
 executed it (or when you will connect to a server in another machine), it is not necessary
-to execute its steps. First [download R](https://cran.r-project.org/mirrors.html) and install it. Then, run R and install `RServe`
+to execute its steps. First [download R](https://cran.r-project.org/mirrors.html) and install it. Then, run R and install `Rserve`
 by executing the following command:
 
 ```R
@@ -60,9 +60,9 @@ After selecting the mirror, `Rserve` will be installed and the output will be si
 </p>
 
 <a name='Running'></a>
-## Running RServe
+## Running Rserve
 
-To Run `RServe`, first open `R`. Then execute in the following commands:
+To Run `Rserve`, first open `R`. Then execute in the following commands:
 
 ```R
 require(Rserve)
@@ -87,10 +87,10 @@ Then it is necessary to load the package.
 import("rstats")
 ```
 
-To start a connection with R, just create an instance of `RServe`. This object is usually called `R`, but you can choose another name.
+To start a connection with R, just create an instance of `Rserve`. This object is usually called `R`, but you can choose another name.
 
 ```lua
-R = RServe{}
+R = Rserve{}
 ```
 
 Let us now read some data from a shapefile to execute a statistical analysis. The code below declares `amazonia`, a `CellularSpace` from `amazonia.shp` within base package.
@@ -126,7 +126,7 @@ The following result will be shown:
 }
 ```
 
-If it cannot connect to `RServe`, an error such as the one below will be shown:
+If it cannot connect to `Rserve`, an error such as the one below will be shown:
 
 ```
 Error: attempt to read past end of buffer
@@ -137,4 +137,31 @@ Stack traceback:
 <a name='Advanced'></a>
 ## Executing R commands
 
-It is possible to execute `R` commands directly by calling `RStats:evaluate()`.
+If needed, it is possible to execute `R` commands directly. To execute a statistical
+analysis over some data, it is necessary to first send the data to R. The code below
+declares a variable `amaz` in R that has the content of `amazonia` variable in TerraME.
+
+```lua
+R = Rserve{}
+
+amazonia = CellularSpace{
+    file = filePath("amazonia.shp"),
+}
+
+R.amaz = amazonia
+```
+
+After that, it is possible to call R functions using `Rserve` connection. The function can
+be called directly from `R` object. For example, the following code computes the sum of column `protected`.
+
+```lua
+print(R:sum("amaz[, 'protected']"))
+```
+
+The code above is just a syntax sugar for the following command:
+
+```lua
+print(R:evaluate("sum(amaz[, 'protected'])"))
+```
+
+

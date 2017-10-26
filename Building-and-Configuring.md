@@ -3,21 +3,24 @@
 This small tutorial describes the steps to build and configure TerraME from its source code. In all the platforms, TerraME depends on the external packages and libraries listed bellow. They must be installed separately.
 
 ## Mandatory
-* [CMake 3.X](http://www.cmake.org)
-* [TerraLib 5.X](http://www.dpi.inpe.br/terralib5)
-* [Qt 5.X](http://qt-project.org/qt5)
-* [Protocol Buffers Library 3.1.0](https://developers.google.com/protocol-buffers)
-* [Luacheck](https://github.com/mpeterv/luacheck/releases)
+* **[CMake 3.X](http://www.cmake.org)**
+* **[TerraLib 5.X](http://www.dpi.inpe.br/terralib5)**
+* **[Qt 5.X](http://qt-project.org/qt5)**
+* **[Protocol Buffers Library 3.1.0](https://developers.google.com/protocol-buffers)**
+* **[Luacheck](https://github.com/mpeterv/luacheck/releases)**
 
 ## Optional
-* [Postgres 9.X with Postgis extensions](http://www.postgresql.org)
-* [SourceTree Git & Mercurial client for Windows or Mac](https://www.sourcetreeapp.com)
-* [SmartGit for Linux](http://www.syntevo.com/smartgit/download)
+* **[Postgres 9.X with Postgis extensions](http://www.postgresql.org)**
+* **[SourceTree Git & Mercurial client for Windows or Mac](https://www.sourcetreeapp.com)**
+* **[SmartGit for Linux](http://www.syntevo.com/smartgit/download)**
 
-***
+## Instructions
+* **<a href="#Mac-Environment">Mac OSX (ref. OS X El Capitan)</a>**
+* **<a href="#Windows-Environment">Ms Windows (ref. 8.1 x64)</a>**
+* **<a href="#Linux-Environment">Linux environment (ref. Ubuntu 14.04 LTS)</a>**
 
 <a name='Mac-Environment'></a>
-## Mac OSX environment (ref. OS X El Capitan)
+## Mac OSX (ref. OS X El Capitan)
 
 ### CMake 3.X (ref. 3.5.1)
 Download CMake and put cmake command in the PATH environment variable:
@@ -51,8 +54,10 @@ Clone TerraLib from git. If you are using Sourcetree, go to `Sourcetree`, `Prefe
 Clone TerraLib from the following Git repository:
 
 ```
-https://gitlab.dpi.inpe.br/terralib/terralib.git
+https://gitlab.dpi.inpe.br/rodrigo.avancini/terralib.git
 ```
+
+**Checkout the branch release-5.2, mandatorily.**
 
 It is recommended to create a structure of directories like:
 ```
@@ -65,6 +70,7 @@ It is recommended to create a structure of directories like:
            -- terralib (clone here)
 ```
 
+#### TerraLib third parties
 Compile the dependencies of TerraLib folowing the instructions available at [Mac OS X found here](http://www.dpi.inpe.br/terralib5/wiki/doku.php?id=wiki:documentation:devguide:dependencies). 
 
 It is recommended to use the structure of directories as follows:
@@ -87,12 +93,16 @@ password = newterralib5
 ```
 Or use this command:
 
-```
+```bash
 wget --user=terralib5 --password=newterralib5 http://www.dpi.inpe.br/terralib5-devel/3rdparty-src/terralib-3rdparty-macosx-el-capitan.tar.gz
 ```
 
-Run `install-3rdparty-macosx-el-capitan.sh` to compile and install all TerraLib dependencies.
+Run `install-3rdparty-macosx-el-capitan.sh` to compile and install all TerraLib dependencies with this command:
+```bash
+TERRALIB_DEPENDENCIES_DIR="/.../terralib/3rdparty/libs" ./install-3rdparty-macosx-el-capitan.sh
+```
 
+#### TerraLib building
 Copy the scripts `terralib-conf.cmake` and `terralib-conf.sh` from `.../terrame/git/terrame/build/scripts` to `.../terralib/build-cmake`
 
 ```
@@ -283,8 +293,10 @@ Clone TerraLib from git. If you are using Sourcetree, go to `Sourcetree`, `Prefe
 Clone it from the following Git repository:
 
 ```
-https://gitlab.dpi.inpe.br/terralib/terralib.git
+https://gitlab.dpi.inpe.br/rodrigo.avancini/terralib.git
 ```
+
+**Checkout the branch release-5.2, mandatorily.**
 
 It is recommended to create a structure of directories like the one below:
 ```
@@ -297,6 +309,7 @@ It is recommended to create a structure of directories like the one below:
            -- terralib (clone here)
 ```
 
+#### TerraLib third parties
 Compile the dependencies of TerraLib folowing the instructions available at [Ms Windows found here](http://www.dpi.inpe.br/terralib5/wiki/doku.php?id=wiki:documentation:devguide:dependencies). 
 
 It is recommended to use the structure of directories like the one below:
@@ -326,6 +339,7 @@ set QMAKE_FILEPATH=C:\Qt\{VERSION}\msvc2013_64\bin
 ```
 Run `build_all_x64.bat` to compile and install all TerraLib dependencies.
 
+#### TerraLib building
 Copy the scripts `terralib-conf.cmake` and `terralib-conf.bat` from `.../terrame/git/terrame/build/scripts` to `.../terralib/build-cmake`
 
 ```
@@ -412,14 +426,7 @@ It is recommended to use the created structure of directories:
       -- git 
 ```
 
-Protobuf already contains Visual Studio Solution located in `protobuf/vsprojects`. Open the solution `protobuf.sln`. If the configuration is Win32, change it to x64.
-
-Build **libprotobuf**, **libprotobuf-lite**, **libprotoc** and **protoc**. 
-
-Run `extract_includes.bat` from `vsprojects` to generate `include` directory.
-Copy libs `libprotobuf.lib`, `libprotobuf-lite.lib`, `libprotoc.lib` to `.../terrame/3rdparty/install/lib`.
-Copy `google` directory located in `include` to `.../terrame/3rdparty/install/include`.
-Copy `protoc.exe` to `.../terrame/3rdparty/install/bin`.
+Run `terrame-deps-conf.bat`. After that, the `/install` directory that contains the necessary libraries to compile TerraME will be created.
 
 ### MinGW 
 Download [mingw-get-setup.exe](http://www.mingw.org/wiki/getting_started). Install MinGW, open **MinGW installation Manager** and install `msys-base` and `msys-unzip`.
@@ -530,7 +537,14 @@ It is recommended to create a structure of directories like:
 Clone TerraLib from the following Git repository:
 
 ```
-https://gitlab.dpi.inpe.br/terralib/terralib.git
+https://gitlab.dpi.inpe.br/rodrigo.avancini/terralib.git
+```
+
+**Checkout the branch release-5.2, mandatorily.**
+
+If you get a certificate verification error, open terminal and put this command:
+```bash
+git config --global http.sslVerify false
 ```
 
 It is recommended to create a structure of directories like:
@@ -544,6 +558,7 @@ It is recommended to create a structure of directories like:
            -- terralib (clone here)
 ```
 
+#### TerraLib third parties
 Compile the dependencies of TerraLib folowing the instructions available at [Linux Ubuntu 14.04 found here](http://www.dpi.inpe.br/terralib5/wiki/doku.php?id=wiki:documentation:devguide:dependencies)*. 
 
 It is recommended to use the structure of directories as follows:
@@ -566,12 +581,16 @@ password = newterralib5
 ```
 Or use this command:
 
-```
+```bash
 wget --user=terralib5 --password=newterralib5 http://www.dpi.inpe.br/terralib5-devel/3rdparty-src/terralib-3rdparty-linux-ubuntu-14.04.tar.gz
 ```
 
-Run `TERRALIB_DEPENDENCIES_DIR="/home/developer/terralib/3rdparty/libs" ./install-3rdparty-linux-ubuntu-14.04.sh` to compile and install all TerraLib dependencies.
+Run `install-3rdparty-linux-ubuntu-14.04.sh` to compile and install all TerraLib dependencies with this command:
+```bash
+TERRALIB_DEPENDENCIES_DIR="/.../terralib/3rdparty/libs" ./install-3rdparty-linux-ubuntu-14.04.sh
+```
 
+#### TerraLib building
 Copy the scripts `terralib-conf.cmake` and `terralib-conf.sh` from `.../terrame/git/terrame/build/scripts` to `.../terralib/build-cmake`
 
 ```
@@ -711,5 +730,4 @@ With everything built, it is only necessary to run the command in `build` direct
 ```bash
 cd /.../terrame/build-cmake/build && cpack -G TGZ -C Release --config ./CPackConfig.cmake
 ```
-
 
