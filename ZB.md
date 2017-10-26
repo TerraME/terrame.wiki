@@ -3,6 +3,8 @@ _Pedro R. Andrade, R. Avancini_
 
 **This tutorial works with TerraME version 2.0.0-RC6 or greater.**
 
+This tutorial describes how to configure ZeroBrane to run TerraME.
+
 ## Choose your Operational System
 
 * **<a href="#Windows">Windows</a>**
@@ -12,6 +14,34 @@ _Pedro R. Andrade, R. Avancini_
 <a name='Windows'></a>
 ## Windows
 
+0. Install ZeroBrane in `C:/zerobrane`, according to the image below:
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/win-zb-installation.png">
+</p>
+
+1. Run ZeroBrane. Create a new file and write
+
+```
+os.execute("terrame -zb")
+```
+Save the file giving it a name. Click in `Run`, as shown below:
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/win-zb-command.png">
+</p>
+
+5. The following message will be shown. Click `<OK>`.
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/win-install.png">
+</p>
+
+6. If everything works properly, you will get the message below. Otherwise, please follow the instructions shown in the error messages.
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/win-successfully-configured.png">
+</p>
 
 <a name='Linux'></a>
 ## Linux
