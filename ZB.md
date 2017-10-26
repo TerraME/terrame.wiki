@@ -16,14 +16,49 @@ _Pedro R. Andrade, R. Avancini_
 <a name='Linux'></a>
 ## Linux
 
+Just run
+
+```
+terrame -zb
+```
+
+from a terminal and proceed the configuration.
 
 <a name='Mac'></a>
 ## Mac
 
-1. Open a terminal by running `Lunchpad` then click `Other` and then click `Terminal`.
+1. Open a terminal. To do so, first run `Lunchpad`:
 
-2. Type `terrame -zb` and then click `<Enter>`.
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/mac-run-lunchpad.png">
+</p>
 
-3. The following message will be shown. Click `<Ok>`.
+then click in `Other`:
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/mac-lunchpad.png">
+</p>
+
+and finally click in `Terminal`:
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/mac-terminal.png">
+</p>
+
+2. Type `terrame -zb` in the terminal and then click `<Enter>`.
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/mac-terminal-command.png">
+</p>
+
+3. The following message will be shown. Click `<OK>`.
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/mac-install.png">
+</p>
 
 4. If everything works properly, you will get the message below. Otherwise, please follow the instructions shown in the error messages.
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/mac-installed.png">
+</p>
