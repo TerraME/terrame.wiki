@@ -363,6 +363,23 @@ interface to handle packages. Execute the following tests:
 |`Close` `Install package` and press `Quit` button. | TerraME will ask if you want to delete seven files and one directory that were created during the execution of the graphical interface (four Lua files, one tview, and two shapefiles).| 
 |Unselect `SIR-instance.lua` and `cabecadeboi.shp` and then click `Delete Selected`.| TerraME should exit without any error. The current directory should contain `SIR-instance.lua`, `cabecadeboi.shp`, and other four files related to `cabecadeboi.shp` (with extensions `shx`, `dbf`, `qix`, and `prj`).|
 
+After executing these visual tests, execute visual tests related to ZeroBrane.
+
+| Test procedure | Expected results |
+| --------|---------|
+|Install the latest version of ZeroBrane.|ZeroBrane should be successfully installed.|
+|Follow the steps in the tutorial to configure ZeroBrane.| Everything should work properly.|
+|Execute ```Project->Package Manager```.|TerraME main screen must be shown.|
+|Press `Quit`. | TerraME should quit without any error.|
+|Open the file `description.lua` within package `sci` in the TerraME packages.| File displayed in the main screen.|
+|Execute ```Project->Documentation sketch``.|TerraME runs `-sketch` with the package. The final report has no errors and it starts with `Sketch report ...`|
+|Execute ```Project->Build documentation```.|TerraME runs `-doc` with the package. The final report has no errors and it starts with `Code analyzer report ...`|
+
+|Execute ```Project->View documentation```.|The documentation of package sci will be shown in a webpage.|
+|Execute ```Project->Run tests```.|TerraME runs `-test` with the package. The final report has no errors and it starts with `Code analyzer report ...`|
+
+|Execute ```Project->Check package```.|TerraME runs `-check` with the package. The final report has no errors and it starts with `Code analyzer report ...`|
+
 <a name='Code'></a>
 ## Source Code Style
 

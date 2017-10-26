@@ -22,7 +22,7 @@ _Pedro R. Andrade_
   * **<a href="#RANDinstance">Why does `Random` work differently without an instance?</a>**
 * **<a href="#SocialNetwork">`Agent`, `Society`, and `SocialNetwork`</a>**
   * **<a href="#SNmax">How to define a maximum number of `Agents` in each `Cell`?</a>**
-  * **<a href="#SNkill">How to kill agents within the same `Society`??</a>**
+  * **<a href="#SNkill">How to kill agents within the same `Society`?</a>**
   * **<a href="#SNscratch">How to create a `SocialNetwork` from scratch?</a>**
   * **<a href="#SNadding">How to add and remove connections along the simulation?</a>**
   * **<a href="#SNmultiple">Can an `Agent` have multiple `SocialNetworks`?</a>**
@@ -377,7 +377,7 @@ implement relocation considering a `Cell` full if there is a single `Agent` with
 If the maximum is greater than one, it is up to the modeller to control whether a `Cell` is full or not.
 
 <a name='SNkill'></a>
-### How to kill agents within the same `Society`??
+### How to kill agents within the same `Society`?
 
 There is no problem on calling `Agent:die()` to agents belonging to another `Society`.
 However, it is not recommended to kill another `Agent` that share the same `Sociegy`, because it is usually scheduled to execute in the same `Event` of the killer.
