@@ -3,7 +3,7 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
 ## Useful links for users
 
 * Tutorials
-  * [[Configuring ZeroBrane|ZB]] (to be released in the next TerraME version)
+  * [[Configuring ZeroBrane|ZB]] (_to be released in the next TerraME version_)
   * [[An Introduction to TerraME|Introduction]]
   * [[Creating and Filling Cellular Spaces in TerraME|Fill]]
   * [[Modeling Paradigms|Paradigms]]
