@@ -333,8 +333,8 @@ interface to handle packages. Execute the following tests:
 |Click in `Documentation`.|A web browser should be open with the main documentation of TerraME. The `Release` field must be today or yesterday.|
 |Select example `sir-basic` and then click `Run`.|A chart should be shown with three lines.|
 |Close the chart.|The focus will come back to the graphical interface.|
-|Select example `deforestation` and click in `Run`.| Amazonia will be shown as a Map simulating deforestation.|
-|Close the map.|The focus will come back to the graphical interface.|
+|Select example `deforestation` and click in `Run`.| Amazonia will be shown as three Maps simulating deforestation.|
+|Close the maps.|The focus will come back to the graphical interface.|
 |Click in `Install package`. Select package `sysdyn` and press `Install`.|`Install`,`Install All` and `Close` button will be disabled. A message will be shown: `Package 'sysdyn' successfully installed. One additional dependency package was installed: - 'sci'.`|
 |Click in `OK`.|The package `sysdyn and sci (already installed)` will be shown in package's list.|
 |Click in `Close`|The main screen will be enabled again. Package `sysdyn` will be selected.| 
