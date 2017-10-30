@@ -53,7 +53,7 @@ Just run
 terrame -zb
 ```
 
-from a terminal and proceed the configuration.
+from a terminal using the same user you installed ZeroBrane, and proceed the configuration.
 
 <a name='Mac'></a>
 ## Mac
