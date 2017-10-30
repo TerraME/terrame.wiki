@@ -23,9 +23,10 @@ This tutorial describes how to configure ZeroBrane to run TerraME.
 1. Run ZeroBrane. Create a new file and write
 
 ```
-os.execute("terrame -zb")
+os.execute("c:/terrame/bin/terrame -zb")
 ```
-Save the file giving it a name. Click in `Run`, as shown below:
+
+If TerraME was installed in another directory, use the correct path. Save the file giving it a name. Click in `Run`, as shown below:
 
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/win-zb-command.png">
