@@ -54,6 +54,10 @@ terrame -zb
 ```
 
 from a terminal using the same user you installed ZeroBrane, and proceed the configuration.
+After configuring ZeroBrane, if the user you are going to use to run ZeroBrane is different
+from the one that installed ZeroBrane, open ZeroBrane and then select TerraME as
+interpreter by selecting `Project` then `interpreter` then `TerraME` from the main menu
+of ZeroBrane.
 
 <a name='Mac'></a>
 ## Mac
