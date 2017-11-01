@@ -22,7 +22,7 @@ This tutorial describes how to configure ZeroBrane to run TerraME.
 
 1. Run ZeroBrane. Create a new file and write
 
-```
+```lua
 os.execute("c:/terrame/bin/terrame -zb")
 ```
 
