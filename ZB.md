@@ -1,7 +1,7 @@
 # Configuring ZeroBrane
 _Pedro R. Andrade, R. Avancini_
 
-**This tutorial works with TerraME version 2.0.0-RC6 or greater.**
+**This tutorial is under development and works with TerraME version 2.0.0-RC6-dev or greater.**
 
 This tutorial describes how to configure ZeroBrane to run TerraME.
 
@@ -13,12 +13,6 @@ This tutorial describes how to configure ZeroBrane to run TerraME.
 
 <a name='Windows'></a>
 ## Windows
-
-0. Install ZeroBrane in `C:/zerobrane`, according to the image below:
-
-<p align="center">
-<img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/win-zb-installation.png">
-</p>
 
 1. Run ZeroBrane. Create a new file and write
 
@@ -32,13 +26,7 @@ If TerraME was installed in another directory, use the correct path. Save the fi
 <img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/win-zb-command.png">
 </p>
 
-5. The following message will be shown. Click `<OK>`.
-
-<p align="center">
-<img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/win-install.png">
-</p>
-
-6. If everything works properly, you will get the message below. Otherwise, please follow the instructions shown in the error messages.
+2. If everything works properly, you will get the message below. Otherwise, please follow the instructions shown in the error messages.
 
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/win-successfully-configured.png">
@@ -53,11 +41,7 @@ Just run
 terrame -zb
 ```
 
-from a terminal using the same user you installed ZeroBrane, and proceed the configuration.
-After configuring ZeroBrane, if the user you are going to use to run ZeroBrane is different
-from the one that installed ZeroBrane, open ZeroBrane and then select TerraME as
-interpreter by selecting `Project` then `interpreter` then `TerraME` from the main menu
-of ZeroBrane.
+from a terminal using the same user you will run ZeroBrane.
 
 <a name='Mac'></a>
 ## Mac
@@ -86,13 +70,8 @@ and finally click in `Terminal`:
 <img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/mac-terminal-command.png">
 </p>
 
-3. The following message will be shown. Click `<OK>`.
 
-<p align="center">
-<img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/mac-install.png">
-</p>
-
-4. If everything works properly, you will get the message below. Otherwise, please follow the instructions shown in the error messages.
+3. If everything works properly, you will get the message below. Otherwise, please follow the instructions shown in the error messages.
 
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/mac-installed.png">
