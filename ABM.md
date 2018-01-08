@@ -566,7 +566,7 @@ t = Timer{
 Mainly in models that do not use real world data, agents may have a life span.
 TerraME provides functions [`Agent:die()`](http://www.terrame.org/packages/doc/base/doc/files/Agent.html#die) and [`Agent:reproduce()`](http://www.terrame.org/packages/doc/base/doc/files/Agent.html#reproduce) to deal with this.
 `Agent:die()` removes the agent from the `Society` it belongs as well as its placement relations.
-It is recommended that an agent should die at the end of its execution because calling `die()` does not stop the agent immediately.
+It is recommended that an agent should die at the end of its execution because calling `Agent:die()` does not stop the agent immediately.
 The other function, `Agent:reproduce()`, creates a new `Agent` similar to the parent, with the same placement relations, and puts it into the same `Society`.
 
 Code below shows part of a [predator-prey](http://www.terrame.org/packages/doc/logo/lua/PredatorPrey.lua) model.
@@ -699,12 +699,12 @@ end)
 
 Placement is usually related to the physical location of an agent.
 However, it is possible that an agent needs to be connected to cells by multiple reasons.
-One can own one or more cells and have others as target for something.
-Therefore it might be necessary for an agent to be connected to multiple cells at the same time, but differentiate some of its connections.
-For example, one agent can be physically in a cell, live in a house located in a second cell, and work in a building within a third cell.
+One can own one or more cells and have others as target for something, or have a house and a workplace, for instance.
+Therefore it might be necessary for an `Agent` to be connected to multiple `Cells` at the same time, with each connection having an independent semantics.
+For example, one `Agent` can be physically in a `Cell`, live in a house located in a second `Cell`, and work in a building within a third `Cell`.
 The basic way of using placement functions in TerraME allows the modeler to work with one type of placement, but each function that deals with placement has an optional argument that names the relation to be used.
-For example, function createPlacement has another argument with its name.
-Code below creates two placements: a renting relation is instantiated without any agent (void) and a workplace filled with one random cell for each element.
+For example, function [`Environment:createPlacement{}`](http://www.terrame.org/packages/doc/base/doc/files/Environment.html#createPlacement) has another argument with its name.
+Code below creates two placements: a renting relation is instantiated without any agent (`"void"`) and a workplace filled with one `"random"` `Cell` for each `Agent`.
 
 ```lua
 env = Environment{cellspace, society}
@@ -727,7 +727,7 @@ For example, it might be necessary to have a set of cells that one agent wants t
 This kind of situation can always be implemented with bidirected relations, but one can save memory by creating the placement directly from the Society or from the CellularSpace, instead of from the Environment.
 Internally, TerraME uses groups and trajectories to store these relations.
 Each placement has an index, which must be a name different from any other attribute of the agents and cells it is going to be related.
-As default, placement relations are stored in a variable called `"placement"`, with object `agent.cells` (`cell.agents`) being a pointer to `agent.placement.cells` (`cell.placement.agents`) to allow using forEach functions directly.
+As default, placement relations are stored in a variable called `"placement"`, with object `agent.cells` (`cell.agents`) storing the same value of `agent.placement.cells` (`cell.placement.agents`) to allow using `forEachCell()` (`forEachAgent()`) directly.
 Other placement relations do not have this facility, requiring to be traversed manually, as presented in code below.
 
 ```lua
@@ -740,11 +740,11 @@ forEachCell(agent.placement, myPlacementFunction) -- same as previous
 forEachCell(agent.renting, myPlacementFunction)
 ```
 
-As placement relations are stored as groups and trajectories, the modeler can manipulate them directly as well as use the three basic placement functions (enter, leave, and move).
-Code 27 shows examples of both strategies, which have a small but important difference.
-Strategy (a) adds a new cell to the agent, while (b) does the same and, furthermore, adds the agent to the new cell.
+Placement relations are stored as `Groups` and `Trajectories`. The modeler can manipulate them directly as well as use the three basic placement functions (`enter`, `leave`, and `move`).
+Code below shows examples of both strategies, which have a small but important difference.
+Strategy (a) adds a new `Cell` to the `Agent`, while (b) does the same and adds the `Agent` to the new `Cell`.
 Because of that, (a) is recommended for one-sided relations, while (b) can only be used to handle symmetric relations.
-In this sense, Code 25 cannot be used to create the relations manipulated by Code 24 because renting is a one-sided relation.
+In this sense, code below cannot be used to create the relations manipulated by code above because renting is a one-sided relation.
 
 ```lua
 forEachAgent(society, function(agent)
