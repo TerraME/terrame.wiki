@@ -89,7 +89,7 @@ When filling data, use the layer name prefix, and TerraME will create
 attributes for all the available times. For example, the code below
 creates the attributes `"dist_2000"` and `"dist_2010"` and then
 `"il_2000"`, `"il_2005"`, and `"il_2010"`. These five
-attributes which will be stored in file `amazonia.shp`.
+attributes will be stored in file `amazonia.shp`.
 
 ```lua
 amazonia:fill{
@@ -101,7 +101,7 @@ amazonia:fill{
 amazonia:fill{
     operation = "area",
     layer = "indigenous",
-    attribute = "il"
+    attribute = "il" -- indigenous lands
 }
 ```
 
@@ -198,7 +198,7 @@ the `CellularSpace` as `action`. One additional `Event` needs to
 be created for each `Map`. All the `Events` have to belong to
 a `Timer`.
 
-```
+```lua
 timer = Timer{
     Event{start = 2000, action = cs},
     Event{start = 2000, action = map1},
@@ -208,7 +208,7 @@ timer = Timer{
 
 Finally, just `run` the `Timer` until the final available time.
 
-```
+```lua
 timer:run(2010) -- final time
 ```
 
