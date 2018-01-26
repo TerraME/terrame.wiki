@@ -184,11 +184,14 @@ Now, we must configure a URL for Jenkins receive GitHub requests. Whenever a cha
 
 ### Creating new node for Linux and Mac OSX environments
 
-As Linux and Mac OSX are Unix-based, they provides a native SSH connection, turning out a easily integration with Jenkins.
+**Requirement** SSH Server and Java JRE (8 or higher)
+
+As Linux and Mac OSX are Unix-based, they handled by a SSH connection, turning out a easily integration with Jenkins.
 
 - Go to Jenkins Dashboard and click in **Manage Jenkins**;
 - Click in **Manage Nodes** and click **New Node**;
 - Type a name as **slave-ubuntu-14.04** and select **Dumb Slave**.
+- In **Label** type **ubuntu-16.04-terrame**;
 - Insert a number of executors - Number of jobs jenkins can perform;
 - Set remote repository folders (folder where sources code can be found): 
   * **/home/jenkins/build-projects** for Linux environment;
@@ -197,7 +200,7 @@ As Linux and Mac OSX are Unix-based, they provides a native SSH connection, turn
 
 ### Creating new node for Windows environment
 
-As Windows does not provide a native SSH connection, we must use another way to communicate. The Jenkins developers recommend to use Java Communication since it works properly than third parties SSH software. Make sure you have **java >= 7** installed. In order to configure, follow the below steps:
+As Windows does not provide a native SSH connection. The Jenkins developers recommend to use Java Communication since it works properly than third parties SSH software. Make sure you have **java >= 7** installed. In order to configure, follow the below steps:
 
 - Go to Jenkins Dashboard and click in **Manage Jenkins**;
 - Click in **Manage Nodes** and click **New Node**;
