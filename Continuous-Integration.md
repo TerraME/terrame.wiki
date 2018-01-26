@@ -184,7 +184,7 @@ Now, we must configure a URL for Jenkins receive GitHub requests. Whenever a cha
 
 ### Creating new node for Linux and Mac OSX environments
 
-**Requirement** SSH Server and Java JRE (8 or higher)
+**Requirement** SSH Server and Java JRE (7 or higher)
 
 As Linux and Mac OSX are Unix-based, they handled by a SSH connection, turning out a easily integration with Jenkins.
 
