@@ -3,7 +3,7 @@ _Pedro R. Andrade, R. Avancini_
 
 **This tutorial is under development and works with TerraME version 2.0.0-RC6-dev or greater.**
 
-This tutorial describes how to configure ZeroBrane to run TerraME.
+This tutorial describes how to configure ZeroBrane to run TerraME. Before starting, _**make sure that ZeroBrane is closed**_.
 
 ## Choose your Operational System
 
