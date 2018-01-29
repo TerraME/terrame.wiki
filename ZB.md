@@ -14,17 +14,7 @@ This tutorial describes how to configure ZeroBrane to run TerraME. Before starti
 <a name='Windows'></a>
 ## Windows
 
-1. Run ZeroBrane. Create a new file and write
-
-```lua
-os.execute("c:/terrame/bin/terrame -zb")
-```
-
-If TerraME was installed in another directory, use the correct path. Save the file giving it a name. Click in `Run`, as shown below:
-
-<p align="center">
-<img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/win-zb-command.png">
-</p>
+1. Open Windows Explorer. Go to the installation directory of TerraME (tipically `C:\terrame`). Double click in `configure-zerobrane.bat`.
 
 2. If everything works properly, you will get the message below. Otherwise, please follow the instructions shown in the error messages.
 
