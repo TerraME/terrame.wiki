@@ -367,7 +367,7 @@ After executing these visual tests, execute visual tests related to ZeroBrane.
 
 | Test procedure | Expected results |
 | --------|---------|
-|Install the latest version of ZeroBrane.|ZeroBrane should be successfully installed.|
+|Install the [latest version of ZeroBrane](http://studio.zerobrane.com/).|ZeroBrane should be successfully installed.|
 |Follow the steps in the [tutorial to configure ZeroBrane](https://github.com/TerraME/terrame/wiki/ZB).| Everything should work properly.|
 |Execute ```Project->Package Manager``` from the main menu.|TerraME main screen must be shown.|
 |Press `Quit`. | TerraME should quit without any error.|
