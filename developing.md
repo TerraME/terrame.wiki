@@ -373,7 +373,7 @@ After executing these visual tests, execute visual tests related to ZeroBrane.
 |Press `Quit`. | TerraME should quit without any error.|
 |Open the file `description.lua` within package `sci` in the TerraME packages.| File displayed in the main screen.|
 |Execute ```Project->Documentation sketch``` from the main menu.|TerraME runs `-sketch` with the package. The final report has no errors and it starts with `Sketch report ...`|
-|Execute ```Project->Build documentation``` from the main menu.|TerraME runs `-doc` with the package. The final report has no errors and it starts with `Code analyzer report ...`|
+|Execute ```Project->Build documentation``` from the main menu.|TerraME runs `-doc` with the package. The final report has no errors and it starts with `Documentation report ...`|
 |Execute ```Project->View documentation``` from the main menu.|The documentation of package sci will be shown in a webpage.|
 |Execute ```Project->Run tests``` from the main menu.|TerraME runs `-test` with the package. The final report has no errors and it starts with `Code analyzer report ...`|
 |Execute ```Project->Check package``` from the main menu.|TerraME runs `-check` with the package. The final report has no errors and it starts with `Code analyzer report ...`|
