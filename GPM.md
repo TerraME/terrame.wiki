@@ -38,13 +38,22 @@ In this tutorial, we use some spatial data available within `gpm` package (docum
 * a set of polygons, representing `farms`.
 * a set of `cells` (created from `farms` using script `cells.lua` within the package itself).
 
-Note that all them are declared using `geometry = true` to load their geometries.
-
 ```lua
-roads       = CellularSpace{file = filePath("roads.shp", "gpm"),       geometry = true}
-communities = CellularSpace{file = filePath("communities.shp", "gpm"), geometry = true}
-farms       = CellularSpace{file = filePath("farms.shp", "gpm"),       geometry = true}
-cells       = CellularSpace{file = filePath("cells.shp", "gpm"),       geometry = true}
+import("gis")
+
+proj = Project{
+	file = "gpm-test.tview",
+	clean = true,
+	roads = filePath("roads.shp", "gpm"),
+	communities = filePath("communities.shp", "gpm"),
+	farms = filePath("farms.shp", "gpm"),
+	cells = filePath("cells.shp", "gpm")
+}
+
+roads       = CellularSpace{project = proj, layer = "roads"}
+communities = CellularSpace{project = proj, layer = "communities"}
+farms       = CellularSpace{project = proj, layer = "farms"}
+cells       = CellularSpace{project = proj, layer = "cells"}
 ```
 
 Figure below shows them.
@@ -99,7 +108,7 @@ gpm:fill{
 }
 ```
 
-This function creates an attribute named `quantity`in the `origin` of the `gpm` (i.e., `cells`).
+This function creates an attribute named `quantity` in the `origin` of the `gpm` (i.e., `cells`).
 We can then create a `Map` to visualize the output.
 
 ```lua
@@ -114,7 +123,11 @@ Map{
 ```
 
 The output is shown below. Note that this attibute was not yet saved into a file. To do so, it is necessary to call
-[CellularSpace:save()](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#save) explicitly.
+[CellularSpace:save()](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#save) explicitly. For example:
+
+```lua
+cells:save("gpm", "quantity") -- creates a layer called gpm in a file named gpm.shp
+```
 
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/area-quantity.png">
