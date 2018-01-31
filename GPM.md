@@ -126,7 +126,7 @@ The output is shown below. Note that this attibute was not yet saved into a file
 [CellularSpace:save()](http://www.terrame.org/packages/doc/base/doc/files/CellularSpace.html#save) explicitly. For example:
 
 ```lua
-cells:save("gpm", "quantity") -- creates a layer called gpm in a file named gpm.shp
+cells:save("gpm", "quantity") -- create layer "gpm" pointing to file "gpm.shp"
 ```
 
 <p align="center">
