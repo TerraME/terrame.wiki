@@ -19,19 +19,35 @@ This tutorial describes how to configure ZeroBrane to run TerraME. Before starti
 2. If everything works properly, you will get the message below. Otherwise, please follow the instructions shown in the error messages.
 
 <p align="center">
-<img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/win-successfully-configured.png">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/win-installed.png">
+</p>
+
+3. Open ZeroBrane. It will be shown as below, with some tutorials available and a gray output area in the bottom. You can navigate through the tutorials and execute pieces of source code by clicking in the green button with two triangles pointing to the right or by clicking F6.
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/win-zb.png">
 </p>
 
 <a name='Linux'></a>
 ## Linux
 
-Just run
+1. Just run the command below from a terminal using the same user you will run ZeroBrane.
 
 ```
 terrame -zb
 ```
 
-from a terminal using the same user you will run ZeroBrane.
+2. If everything works properly, you will get the message below. Otherwise, please follow the instructions shown in the error messages.
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/linux-installed.png">
+</p>
+
+3. Open ZeroBrane. It will be shown as below, with some tutorials available and a gray output area in the bottom. You can navigate through the tutorials and execute pieces of source code by clicking in the green button with two triangles pointing to the right or by clicking F6.
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/linux-zb.png">
+</p>
 
 <a name='Mac'></a>
 ## Mac
@@ -66,3 +82,10 @@ and finally click in `Terminal`:
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/mac-installed.png">
 </p>
+
+4. Open ZeroBrane. It will be shown as below, with some tutorials available and a gray output area in the bottom. You can navigate through the tutorials and execute pieces of source code by clicking in the green button with two triangles pointing to the right or by clicking F6.
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/mac-zb.png">
+</p>
+
