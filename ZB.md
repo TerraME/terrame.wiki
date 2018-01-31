@@ -25,7 +25,7 @@ This tutorial describes how to configure ZeroBrane to run TerraME. Before starti
 3. Open ZeroBrane. It will be shown as below, with some tutorials available and a gray output area in the bottom. You can navigate through the tutorials and execute pieces of source code by clicking in the green button with two triangles pointing to the right or by clicking F6.
 
 <p align="center">
-<img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/win-zb.png">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/mac-zb.png">
 </p>
 
 <a name='Linux'></a>
