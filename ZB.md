@@ -19,7 +19,7 @@ This tutorial describes how to configure ZeroBrane to run TerraME. Before starti
 2. If everything works properly, you will get the message below. Otherwise, please follow the instructions shown in the error messages.
 
 <p align="center">
-<img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/win-installed.png">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/win-installed2.png">
 </p>
 
 3. Open ZeroBrane. It will be shown as below, with some tutorials available and a gray output area in the bottom. You can navigate through the tutorials and execute pieces of source code by clicking in the green button with two triangles pointing to the right or by clicking F6.
