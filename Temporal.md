@@ -44,8 +44,8 @@ import("gis")
 proj = Project{
     file = "amazonia.tview",
     clean = true,
-    indigenous = "indigenous.shp",
-    roads = "roads.shp",
+    indigenous = "indigenous*.shp",
+    roads = "roads*.shp",
     limit = "limit.shp"
 }
 ```
@@ -57,12 +57,12 @@ the layers `indigenous_2005`, `indigenous_2010`, `indigenous_2010`, `roads_2000`
 TerraME automatically recognizes the available times when working with files. If the layer
 comes from a database or a web service, it is necessary to explicitly define
 the selected `times`.
-In this case, it is necessary to define the `Layer` explicitly, as shown in the code below. The other available times will be ignored in this case.
+In this case, it is necessary to define the `Layer` explicitly, as shown in the code below. The other available times will be ignored in this case. For example, the code below creates only two layers for indigenous lands, with years 2000 and 2010.
 
 ```lua
 Layer{
     project = proj,
-    file = "indigenous.shp"
+    file = "indigenous*.shp"
     times = {2000, 2010}
 }
 ```
@@ -94,13 +94,13 @@ attributes will be stored in file `amazonia.shp`.
 ```lua
 amazonia:fill{
     operation = "distance",
-    layer = "roads",
+    layer = "roads*",
     attribute = "dist"
 }
 
 amazonia:fill{
     operation = "area",
-    layer = "indigenous",
+    layer = "indigenous*",
     attribute = "il" -- indigenous lands
 }
 ```
@@ -124,7 +124,7 @@ already defined in the layer's name.
 ```lua
 amazonia:fill{
     operation = "distance",
-    layer = "roads",
+    layer = "roads*",
     attribute = "dist",
     split = true
 }
@@ -139,7 +139,7 @@ indigenous lands and only two years for roads.
 ```lua
 amazonia:fill{
     operation = "area",
-    layer = "indigenous",
+    layer = "indigenous*",
     attribute = "il", -- indigenous lands
     split = true
 }
@@ -166,7 +166,7 @@ non-temporal layer will be overwritten by the first temporal layer.
 ```lua
 cs = CellularSpace{
     project = proj,
-    layer = "amazonia"
+    layer = "amazonia*" -- TODO: aqui e o problema, se for a representacao 1 nao tem o *
 }
 ```
 
