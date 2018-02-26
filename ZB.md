@@ -16,7 +16,7 @@ This tutorial describes how to configure ZeroBrane to run TerraME. Before starti
 
 1. Open Windows Explorer. Go to the installation directory of TerraME (tipically `C:\terrame`). Double click in `configure-zerobrane.bat`.
 
-2. If everything works properly, you will get the message below. Otherwise, please follow the instructions shown in the error messages.
+2. If everything works properly, you will get the message below. Otherwise, please follow the instructions shown in the error messages. If you have an Antivirus software, it might prevent TerraME from writing in ZeroBrane directory and therefore this command might not work. Please allow TerraME to do so in order to properly configure ZeroBrane.
 
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/ZeroBrane/win-installed2.png">
