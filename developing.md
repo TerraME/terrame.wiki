@@ -369,9 +369,9 @@ After executing these visual tests, execute visual tests related to ZeroBrane.
 | --------|---------|
 |Install the [latest version of ZeroBrane](http://studio.zerobrane.com/).|ZeroBrane should be successfully installed.|
 |Follow the steps in the [tutorial to configure ZeroBrane](https://github.com/TerraME/terrame/wiki/ZB).| Everything should work properly.|
-|Execute ```Project->Package Manager``` from the main menu.|TerraME main screen must be shown.|
+|Execute `Project->Package Manager` from the main menu.|TerraME main screen must be shown.|
 |Press `Quit`. | TerraME should quit without any error.|
-|Open the file `description.lua` within package `sci` in the TerraME packages.| File displayed in the main screen.|
+|Download the latest version of `sci` package [here](http://www.terrame.org/packages/) and unzip it into a local directory. Open the file `description.lua` within package `sci` in ZeroBrane.| File displayed in the main screen.|
 |Execute ```Project->Documentation sketch``` from the main menu.|TerraME runs `-sketch` with the package. The final report has no errors and it starts with `Sketch report ...`|
 |Execute ```Project->Build documentation``` from the main menu.|TerraME runs `-doc` with the package. The final report has no errors and it starts with `Documentation report ...`|
 |Execute ```Project->View documentation``` from the main menu.|The documentation of package sci will be shown in a webpage.|
