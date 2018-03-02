@@ -78,6 +78,13 @@ Application{
 ```
 
 When this script is executed in TerraME, it creates a directory named `BrazilWebMap` in the same directory where the script is stored. The files created within this directory have no Lua code and do not depend on TerraME to be executed. Is it even possible to update the code of the created application manually, taking care not to run the script again to avoid overwriting it. See the last section of this tutorial for a description of the created files. By opening `index.html` within this directory, the browser will display an application as below after pressing `Ok`. You can also run the application by clicking [here](https://goo.gl/PQjEPA).
+
+When the application is on the Web, it can be opened with different web browsers. However, opening `index.html`
+directly might not work depending on the default browser. If you use Firefox, it is
+possible to open `index.html` directly. If you use Chrome, it is necessary to install
+[200 OK! Web Server for Chrome](https://chrome.google.com/webstore/detail/web-server-for-chrome/ofhbbkphhbklhfoeikjpcbhemlocgigb) and also set you [Google Developer Key](https://developers.google.com/maps/documentation/javascript/get-api-key) using the argument `Application:key` in
+the source code before creating the application. Other browsers were not tested for local applications.
+
 This webpage has all features of a Google Maps application, such as pane, zoom, and select a base map. Additionally, it is possible to 
 configure which data of the application will be visualized using the left panel.
 
