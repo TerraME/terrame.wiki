@@ -16,16 +16,17 @@ _Pedro R. Andrade, Antonio O. Gomes Jr, Claus Aranha_
 <a name='Intro'></a>
 ## Introduction
 
-After implementing a Model and verifying that it works properly, it is usually necessary to execute several
-simulations. It allows the modeler to investigate verify if the model always converge to a stable state, the effects of specific parameters of the model, and the calibration process. Package `calibration` provides functionalities to facilitate such experiments.
+After implementing a `Model` and verifying that it works properly, it is usually necessary to execute experiments through several
+simulations. This process allows the modeler to investigate if the model always converge to a stable state, the possible effects of specific parameters of the model, as well as calibrating the model to better fit real data. Package `calibration` provides functionalities to facilitate achieving such objectives.
 
 <a name='Parameter'></a>
 ## Exploring a given parameter
 
-The type `MultipleRuns` can simulate a given `Model` several times. It has strategies to help de user
-to execute multiple simulations according to common modeling necessities. For example, the basic
-simulation procedure to analyse one parameter is to explore different values for the given parameter fixing all other parameters. The code below uses the Model [Daisyworld](http://www.terrame.org/packages/doc/sysdyn/doc/files/models.html#Daisyworld) to investigate how `sunLuminosity` affects
-the final outcomes of the model. It simulates the model 121 times, using `sunLuminosity` from `0.4` to `1.6`, with `0.01` of step (`0.4`,  `0.41`, `0.42`, ... `1.6`). Note that lower `step` values implies in more simulations and therefore more simulation time. The argument `output` describes the values that need to be collected from the end of each simulation. In the end, an object `mr` is created with all the outputs.
+Type `MultipleRuns` can simulate a given `Model` several times. It has strategies to help de user
+to execute multiple simulations according to ordinary modeling necessities. For example, one of the basic
+simulation procedures is to explore different values for the given parameter leaving all other unchanged.
+The code below uses the Model [Daisyworld](http://www.terrame.org/packages/doc/sysdyn/doc/files/models.html#Daisyworld) to investigate how `sunLuminosity` affects
+the final outcomes of the model. It simulates the model 121 times, using `sunLuminosity` from `0.4` to `1.6`, with `0.01` of step (`0.4`,  `0.41`, `0.42`, ..., `1.6`). Note that lower `step` values implies in more simulations and therefore more execution time. In the end, an object `mr` is created with all the outputs of all simulations.
 
 ```lua
 import("sysdyn")
@@ -35,8 +36,7 @@ mr = MultipleRuns{
     model = Daisyworld,
     parameters = {
         sunLuminosity = Choice{min = 0.4, max = 1.6, step = 0.01},
-    },
-    output = {"blackArea", "whiteArea", "emptyArea"}
+    }
 }
 ```
 
@@ -66,7 +66,59 @@ chart = Chart{
 <a name='Repetition'></a>
 ## Repeating simulations
 
+When working with models that use random numbers, it is necessary to repeat the simulations in order to investigate whether
+they always converge to a stable state. `MultipleRuns` has an argument `repetition` to indicate the amout of times
+a given simulation must be repeated. As default, it only executes once. The source code below executes model
+[`Fire`](http://www.terrame.org/packages/doc/ca/doc/files/models.html#Fire)
+from package `ca`, simulating different values for `empty` argument, and repeating each of them five times. The function
+`summary` executes in the end of the repetitions of a given simulation. In this case, it computes the average
+value of `forest` in the end of the simulation.
+
+```lua
+import("ca")
+import("calibration")
+
+mr = MultipleRuns{
+    model = Fire,
+    repetition = 5,
+    parameters = {
+        empty = Choice{min = 0.2, max = 1, step = 0.05},
+        dim = 30
+    },
+    forest = function(model)
+        return model.cs:state().forest or 0
+    end,
+    summary = function(result)
+        local sum = 0
+
+		-- each value of result.forest is obtained from the function above
+        forEachElement(result.forest, function(_, value) 
+            sum = sum + value
+        end)
+
+        return {average = sum / #result.forest}
+    end
+}
+```
+
+Finally, it is possible to plot the result of the averages, as shown below:
+
+```
+chart = Chart{
+    target = mr.summary,
+    select = "average",
+    label = "average in the end",
+    xAxis = "empty",
+    color = "red"
+}
+```
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/MultipleSimulations/fire.png">
+</p>
+
 <a name='Samde'></a>
 ## Automatic calibration
 
 Sometimes it is interesting to use an automatic approach to try to get insights related to the parameters of the model.
+
