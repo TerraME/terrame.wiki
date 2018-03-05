@@ -91,7 +91,7 @@ mr = MultipleRuns{
     summary = function(result)
         local sum = 0
 
-		-- each value of result.forest is obtained from the function above
+        -- each value of result.forest is obtained from the function above
         forEachElement(result.forest, function(_, value) 
             sum = sum + value
         end)
@@ -103,7 +103,7 @@ mr = MultipleRuns{
 
 Finally, it is possible to plot the result of the averages, as shown below:
 
-```
+```lua
 chart = Chart{
     target = mr.summary,
     select = "average",
