@@ -3,14 +3,14 @@ _Pedro R. Andrade, Antonio O. Gomes Jr, Claus Aranha_
 
 **This tutorial is under development. It uses code that will work properly only in the next release of TerraME.**
 
-**This tutorial works with TerraME version 2.0.0-RC5 or greater.**
+**This tutorial works with TerraME version 2.0.0-RC7 or greater.**
 
 ## Summary
 
 * **<a href="#Intro">Introduction</a>**
 * **<a href="#Parameter">Exploring a given parameter</a>**
-* **<a href="#Output">Output directory</a>**
 * **<a href="#Repetition">Repeating simulations</a>**
+* **<a href="#Output">Output directory</a>**
 * **<a href="#Samde">Automatic calibration</a>**
 
 <a name='Intro'></a>
@@ -59,17 +59,6 @@ chart = Chart{
 <p align="center">
 <img src="https://github.com/TerraME/docs-terrame/raw/master/MultipleSimulations/daisy.png">
 </p>
-
-<a name='Output'></a>
-## Output directory
-
-When running a simulation, all the output files are created in the current directory as default. If one wants
-to run several simulations following this procedure, the output of consecultive simulations will be overwritten.
-`MultipleRuns` has an argument `output` that describes a directory where the output data will be saved.
-For each simulation, it creates a given directory with the parameters of the simulation and stores the output
-there. This way, no file is overwritten by a following simulation during the experiment.
-
-The code below saves the map created by
 
 <a name='Repetition'></a>
 ## Repeating simulations
@@ -125,6 +114,46 @@ chart = Chart{
 <img src="https://github.com/TerraME/docs-terrame/raw/master/MultipleSimulations/fire.png">
 </p>
 
+<a name='Output'></a>
+## Output directory
+
+When running a simulation, all the output files are created in the current directory as default. If one wants
+to run several simulations following this procedure, the output of consecultive simulations will be overwritten.
+`MultipleRuns` has an argument `output` that describes a directory where the output data will be saved.
+For each simulation, it creates a given directory with the parameters of the simulation and stores the output
+there. This way, no file is overwritten by a following simulation during the experiment.
+
+The code below saves the map created by each simulation. The code to save is implemented in function `save`,
+but it could be implemented in any other function within `MultipleRuns` as well as within the model itself.
+
+```lua
+import("ca")
+import("calibration")
+
+local m = MultipleRuns{
+    model = Fire,
+    hideGraphics = false,
+    repetition = 2,
+    folderName = "output",
+    parameters = {
+        empty = Choice{min = 0.2, max = 0.4, step = 0.1},
+        finalTime = 5,
+        dim = 20
+    },
+    save = function(model)
+        model.map:save("map.png")
+    end
+}
+```
+
+Figure below shows the six created directories. Each of them has a file `map.png` with the output of the
+given simulation. Note that, as the simulations stop in the end of time five (see the code below), the
+burning process is still taking place.
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/MultipleSimulations/sir-samde.png">
+</p>
+
 <a name='Samde'></a>
 ## Automatic calibration
 
@@ -135,7 +164,7 @@ to allow comparing the results between different simulations. The `parameters` i
 the search space (`Choice` values) as well as static values (other parameters). It also needs a `fit` function
 that returns a value with the difference between reality and simulation. As default, `SAMDE` will try
 to find a set of parameters that produces an approximated minimum `fit` in a computationally reasonable time.
-The example below uses a Susceptible-Infected-Recovered ([`SIR`](http://www.terrame.org/packages/doc/ca/doc/files/models.html#Fire))
+The example below uses a Susceptible-Infected-Recovered ([`SIR`](http://www.terrame.org/packages/doc/sysdyn/doc/files/models.html#SIR))
 model from `sysdyn` package. It uses real `fluData` to compute the `fit` using the sum of the squares of the differences.
 
 ```lua
@@ -170,7 +199,7 @@ fluSimulation = SAMDE{
 The results of the final fit as well as the parameters of the best simulation are stored in the output
 of `SAMDE` within `instance` attribute, as shown below:
 
-```
+```lua
 print("Difference between data and best simulation: "..fluSimulation.fit)
 local modelF = fluSimulation.instance
 
