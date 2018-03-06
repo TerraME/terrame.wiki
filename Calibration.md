@@ -1,5 +1,5 @@
 # Multiple Simulations
-_Pedro R. Andrade, Antonio O. Gomes Jr, Claus Aranha_
+_Pedro R. Andrade, Antonio O. Gomes Jr, Claus Aranha, Washington S. França_
 
 **This tutorial is under development. It uses code that will work properly only in the next release of TerraME.**
 
