@@ -125,6 +125,7 @@ there. This way, no file is overwritten by a following simulation during the exp
 
 The code below saves the map created by each simulation. The code to save is implemented in function `save`,
 but it could be implemented in any other function within `MultipleRuns` as well as within the model itself.
+Note that, to allow saving the maps, it is necessary to use `hideGraphics = false` as argument to `MultipleRuns`.
 
 ```lua
 import("ca")
