@@ -151,7 +151,7 @@ given simulation. Note that, as the simulations stop in the end of time five (se
 burning process is still taking place.
 
 <p align="center">
-<img src="https://github.com/TerraME/docs-terrame/raw/master/MultipleSimulations/sir-samde.png">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/MultipleSimulations/output.png">
 </p>
 
 <a name='Samde'></a>
