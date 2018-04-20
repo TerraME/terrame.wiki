@@ -1,8 +1,6 @@
 # Multiple Simulations
 _Pedro R. Andrade, Antonio O. Gomes Jr, Claus Aranha, Washington S. França_
 
-**This tutorial is under development. It uses code that will work properly only in the next release of TerraME.**
-
 **This tutorial works with TerraME version 2.0.0-RC7 or greater.**
 
 ## Summary
