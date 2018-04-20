@@ -8,11 +8,11 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
   * [[Creating and Filling Cellular Spaces in TerraME|Fill]]
   * [[Modeling Paradigms|Paradigms]]
   * [[Publishing Geospatial Data|Publish]]
+  * [[Multiple simulations|Calibration]]
   * [[Agent-based Modeling in TerraME|ABM]] (_to be released in the next TerraME version_)
   * [[Neighborhoods from Geospatial Data|GPM]] (_under development_)
   * [[Map Algebra Operations|MapAlgebra]] (_under development_)
   * [[Integration with R|Rstats]] (_to be released in the next TerraME version_)
-  * [[Multiple simulations|Calibration]] (_to be released in the next TerraME version_)
   * Modeling Cycle
   * Simulations using geospatial data
   * Creating HTML documentation of geospatial data files
