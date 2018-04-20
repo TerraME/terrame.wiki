@@ -353,7 +353,7 @@ interface to handle packages. Execute the following tests:
 |Close the map.|The focus will come back to the graphical interface.|
 |Select package `publish`. Select example `caragua`. Click `Run`. Click `OK`.| Wait some time and then a message will be shown saying that the project was created. A web page will be shown with the created application.|
 |Close the browser and then click `OK`.| Wait some time and then the buttons will be enabled again to indicate that the example has finished.|
-|Click in `Create All`. Press `OK`.| Four projects will be created within data directory of package publish.|
+|Click in `Create All`. Press `OK`.| Five projects will be created within data directory of package publish.|
 |Click `OK`. Select package `sysdyn`.| The list of projects will be clean.|
 | Select Model `PredatorPrey`. Click in `Configure`. Change `Final Time` to 200. Click in `Run`.|Two charts will be shown side by side, one with a circular red shape and the other with two lines for rabbits (red) and wolves (green).|
 | Close the two charts. Change `Final Time` to 100. Click in `Run`.|Two charts will be shown in the same location of the previous simulation.|
