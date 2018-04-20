@@ -9,10 +9,10 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
   * [[Modeling Paradigms|Paradigms]]
   * [[Publishing Geospatial Data|Publish]]
   * [[Multiple simulations|Calibration]]
-  * [[Agent-based Modeling in TerraME|ABM]] (_to be released in the next TerraME version_)
+  * [[Agent-based Modeling in TerraME|ABM]] (_under development_)
   * [[Neighborhoods from Geospatial Data|GPM]] (_under development_)
   * [[Map Algebra Operations|MapAlgebra]] (_under development_)
-  * [[Integration with R|Rstats]] (_to be released in the next TerraME version_)
+  * [[Integration with R|Rstats]] (_under development_)
   * Modeling Cycle
   * Simulations using geospatial data
   * Creating HTML documentation of geospatial data files
