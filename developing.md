@@ -346,7 +346,7 @@ interface to handle packages. Execute the following tests:
 |Click in `Close`.|The main screen will be enabled again. Package `ca` will still be selected.|
 |Click in `About`.|A message should be shown with the description of `ca` package.|
 |Click in `Documentation`.|A web browser should be open with the main documentation of `ca` package.|
-|Select package `gis` and repeat the two previous commands.|The same results for such package.|
+|Select package `gis` and repeat the two previous commands.|The same results for such package. The Release field must be today or yesterday.|
 |Select project `cabecadeboi`. Click in `Create`. Click in `Run`. |Creates a database. Itambe do Mato Dentro (Minas Gerais) will be shown as a Map.|
 |Close the map. Click again in `Create`. Set the `Resolution` to `abc`. Click in `Run`. | An error message will be shown: `Error: Resolution must be a number.`|
 |Click in `OK`. Set the `Resolution` to `200`. Click in `Run`.|Creates a new database with a different resolution and it will be shown as a Map.|
