@@ -52,7 +52,7 @@ project = Project{
 
 The main concept of publish package is `Application`. An `Application` represents a Google Maps instance with additional data provided by the selected project. The code below shows a very simple `Application` using project `brazil.tview` defined above. It uses the following arguments:
 * A `title` to be displayed in the top of the application.
-* A `description` to be shown when the application is initialized (the user has to press `Ok` after the description to start using the application).
+* A `description` to be shown when the application is initialised (the user has to press `Ok` after the description to start using the application).
 * An `output` indicates where the final application will be stored in the computer.
 * Two `Views` describe which data will be used and how the data will be displayed. The name of each `View` must match the name of a `Layer` in the `Project`. `View` `biomes` will be painted according to the values of attribute `name`, using colors described by `Set2`. All `states` will be all drawn with `yellow`. Each of them also has a `description` to be shown in the left panel.
 
@@ -159,7 +159,7 @@ Your repository will look like as follows:
 
 4. Click in `Upload files`. Drag and drop all the files within the directory of the created application to GitHub and then click in the green button `Commit changes`.
 6. You can visualize your application in the following address: `https://rawgit.com/YOUR-USER-NAME/YOUR-REPOSITORY-NAME/master/index.html`
-7. It is also possible to create a short url using [Google URL Shortener](https://goo.gl/), such as the one with the following link: [goo.gl/juzfwx](http://www.goo.gl/juzfwx).
+7. It is also possible to create a short url using services like [bit.ly](https://bitly.com/).
 
 <a name='Editing'></a>
 ## Editing the Final Application
