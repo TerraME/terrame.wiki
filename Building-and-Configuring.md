@@ -22,7 +22,7 @@ This small tutorial describes the steps to build and configure TerraME from its 
 <a name='Mac-Environment'></a>
 ## Mac OSX (ref. OS X El Capitan)
 
-### CMake 3.X (ref. 3.5.1)
+### CMake 3.X (ref. 3.12.2)
 Download CMake and put cmake command in the PATH environment variable:
 ```
 export PATH=$PATH:/path/to/cmake/bin  
@@ -47,7 +47,7 @@ It is recommended to create a structure of directories like:
            -- terrame (clone here)
 ```
 
-### TerraLib 5.X (ref. release-5.2)
+### TerraLib 5.X (ref. release-5.4)
 
 Clone TerraLib from git. If you are using Sourcetree, go to `Sourcetree`, `Preferences`, `Git`, and then check _Disable SSL certificate validation (note: potentially insecure)_ to allow downloading TerraLib.
 
@@ -57,7 +57,7 @@ Clone TerraLib from the following Git repository:
 https://gitlab.dpi.inpe.br/rodrigo.avancini/terralib.git
 ```
 
-**Checkout the branch release-5.2, mandatorily.**
+**Checkout the branch release-5.4, mandatorily.**
 
 It is recommended to create a structure of directories like:
 ```
@@ -80,7 +80,7 @@ It is recommended to use the structure of directories as follows:
       -- 3rdparty
           |
            -- terralib-3rdparty-macosx-el-capitan.tar.gz (put here)
-           -- install-3rdparty-macosx-el-capitan.sh (put here)
+           -- install-3rdparty-macosx-el-capitan.sh (put here) (from /terralib/install)
            -- libs (here is TERRALIB_DEPENDENCIES_DIR)
       -- build-cmake
       -- git 
@@ -94,7 +94,7 @@ password = newterralib5
 Or use this command:
 
 ```bash
-wget --user=terralib5 --password=newterralib5 http://www.dpi.inpe.br/terralib5-devel/3rdparty-src/terralib-3rdparty-macosx-el-capitan.tar.gz
+wget --user=terralib5 --password=newterralib5 http://www.dpi.inpe.br/terralib5-devel/3rdparty/src/5.4/terralib-3rdparty-macosx-el-capitan.tar.gz
 ```
 
 Run `install-3rdparty-macosx-el-capitan.sh` to compile and install all TerraLib dependencies with this command:
@@ -262,14 +262,14 @@ cd /.../terrame/build-cmake/build && /Applications/CMake.app/Contents/bin/cpack 
 <a name='Windows-Environment'></a>
 ## Ms Windows (ref. 8.1 x64)
 
-### CMake 3.X (ref. 3.3.2)
+### CMake 3.X (ref. 3.12.2)
 Download CMake and put `cmake` command in the `PATH` environment variable:
 ```
 set PATH=%PATH%;path\to\cmake\bin  
 ```
 
-### Ms Visual Studio (ref. 2013)
-To build TerraME and TerraLib components in Windows you need to install Ms Visual Studio 2013.
+### Ms Visual Studio (ref. 2017)
+To build TerraME and TerraLib components in Windows you need to install Ms Visual Studio 2017.
 
 ### TerraME 2.X 
 Clone TerraME from git:
@@ -287,7 +287,7 @@ It is recommended to create a structure of directories like the one below:
            -- terrame (clone here)
 ```
 
-### TerraLib 5.X (ref. release-5.2)
+### TerraLib 5.X (ref. release-5.4)
 
 Clone TerraLib from git. If you are using Sourcetree, go to `Sourcetree`, `Preferences`, `Git`, and then check _Disable SSL certificate validation (note: potentially insecure)_ to allow downloading TerraLib.
 Clone it from the following Git repository:
@@ -296,7 +296,7 @@ Clone it from the following Git repository:
 https://gitlab.dpi.inpe.br/rodrigo.avancini/terralib.git
 ```
 
-**Checkout the branch release-5.2, mandatorily.**
+**Checkout the branch release-5.4, mandatorily.**
 
 It is recommended to create a structure of directories like the one below:
 ```
@@ -318,7 +318,7 @@ It is recommended to use the structure of directories like the one below:
      |
       -- 3rdparty
           |
-           -- terralib-3rdparty-msvc12 (extract here)
+           -- terralib-3rdparty-msvc17 (extract here)
            -- build_all.bat
            -- build_all_x64.bat
       -- build-cmake
@@ -334,7 +334,7 @@ Set the variables in `build_all.bat`:
 ```bat
 IF DEFINED TERRALIB_X64 (
 set TERRALIB_DEPENDENCIES_DIR=\...\terralib\3rdparty\libs
-set QMAKE_FILEPATH=C:\Qt\{VERSION}\msvc2013_64\bin
+set QMAKE_FILEPATH=C:\Qt\{VERSION}\msvc2017_64\bin
 )
 ```
 Run `build_all_x64.bat` to compile and install all TerraLib dependencies.
@@ -449,7 +449,7 @@ In `terrame-conf.bat`, set the variables:
 set _TERRALIB_3RDPARTY_DIR=...\terralib\3rdparty\libs
 set _TERRAME_DEPENDS_DIR=...\terrame\3rdparty\install
 set _TERRALIB_MODULES_DIR=...\terralib\build-cmake\install
-set _QT5_DIR=path\to\qt5\version\msvc2013_64
+set _QT5_DIR=path\to\qt5\version\msvc2017_64
 set _MSYS_DIR=MinGW\msys\1.0\bin
 ```
 
@@ -506,12 +506,12 @@ The installer is generated in `.../terrame/build-cmake/build` directory.
 <a name='Linux-Environment'></a>
 ## Linux environment (ref. Ubuntu 14.04 LTS) 
 
-### CMake 3.X (ref. 3.5.2)
+### CMake 3.X (ref. 3.12.2)
 ```
 sudo apt-get install build-essential
-wget http://www.cmake.org/files/v3.2/cmake-3.5.2.tar.gz
-tar xf cmake-3.5.2.tar.gz
-cd cmake-3.5.2
+wget http://www.cmake.org/files/v3.2/cmake-3.12.2.tar.gz
+tar xf cmake-3.12.2.tar.gz
+cd cmake-3.12.2
 ./configure
 make -j4
 sudo make install
@@ -533,14 +533,14 @@ It is recommended to create a structure of directories like:
            -- terrame (clone here)
 ```
 
-### TerraLib 5.X (ref. release-5.2)
+### TerraLib 5.X (ref. release-5.4)
 Clone TerraLib from the following Git repository:
 
 ```
 https://gitlab.dpi.inpe.br/rodrigo.avancini/terralib.git
 ```
 
-**Checkout the branch release-5.2, mandatorily.**
+**Checkout the branch release-5.4, mandatorily.**
 
 If you get a certificate verification error, open terminal and put this command:
 ```bash
@@ -568,7 +568,7 @@ It is recommended to use the structure of directories as follows:
       -- 3rdparty
           |
            -- terralib-3rdparty-linux-ubuntu-14.04.tar.gz (put here)
-           -- install-3rdparty-linux-ubuntu-14.04.sh (put here)
+           -- install-3rdparty-linux-ubuntu-14.04.sh (put here) (from /terralib/install)
            -- libs (here is TERRALIB_DEPENDENCIES_DIR)
       -- build-cmake
       -- git 
@@ -582,7 +582,7 @@ password = newterralib5
 Or use this command:
 
 ```bash
-wget --user=terralib5 --password=newterralib5 http://www.dpi.inpe.br/terralib5-devel/3rdparty-src/terralib-3rdparty-linux-ubuntu-14.04.tar.gz
+wget --user=terralib5 --password=newterralib5 http://www.dpi.inpe.br/terralib5-devel/3rdparty/src/5.4/terralib-3rdparty-linux-ubuntu-14.04.tar.gz
 ```
 
 Run `install-3rdparty-linux-ubuntu-14.04.sh` to compile and install all TerraLib dependencies with this command:
