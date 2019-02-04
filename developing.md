@@ -362,6 +362,7 @@ interface to handle packages. Execute the following tests:
 |Connect the Internet again and click in `Install package` one more time.|All packages `(already installed)` will be shown normally.| 
 |`Close` `Install package` and press `Quit` button. | TerraME will ask if you want to delete eight files and one directory that were created during the execution of the graphical interface (four Lua files, two tview, and two shapefiles).| 
 |Unselect `SIR-instance.lua` and `cabecadeboi.shp` and then click `Delete Selected`.| TerraME should exit without any error. The current directory should contain `SIR-instance.lua`, `cabecadeboi.shp`, and other four files related to `cabecadeboi.shp` (with extensions `shx`, `dbf`, `qix`, and `prj`).|
+|If Windows, uninstall TerraME by `Uninstall` icon.|The directory where TerraME was installed must be removed.| 
 
 After executing these visual tests, execute visual tests related to ZeroBrane.
 
