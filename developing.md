@@ -360,7 +360,7 @@ interface to handle packages. Execute the following tests:
 | Close the two charts. Click in `Quit` to close the configuration of `PredatorPrey`. Select Model `SIR`. Click in `Configure`. Click in `Run`.| A chart will be shown with three lines (susceptible, infected, and recovered).|
 | Close the chart and click `Quit` to close the configuration of `SIR`. Close the wireless connection (if any) and remove the network cable (if connected). Press `Install package`.|An error message will be shown: `Could not download the package list. [...]`.|
 |Connect the Internet again and click in `Install package` one more time.|All packages `(already installed)` will be shown normally.| 
-|`Close` `Install package` and press `Quit` button. | TerraME will ask if you want to delete eight files and one directory that were created during the execution of the graphical interface (four Lua files, two tview, and two shapefiles).| 
+|`Close` `Install package` and press `Quit` button. | TerraME will ask if you want to delete nine files and one directory that were created during the execution of the graphical interface (four Lua files, one qgs, two tview, and two shapefiles).| 
 |Unselect `SIR-instance.lua` and `cabecadeboi.shp` and then click `Delete Selected`.| TerraME should exit without any error. The current directory should contain `SIR-instance.lua`, `cabecadeboi.shp`, and other four files related to `cabecadeboi.shp` (with extensions `shx`, `dbf`, `qix`, and `prj`).|
 |If Windows, uninstall TerraME by `Uninstall` icon.|The directory where TerraME was installed must be removed.| 
 
