@@ -428,8 +428,12 @@ It is recommended to use the created structure of directories:
 
 Run `terrame-deps-conf.bat`. After that, the `/install` directory that contains the necessary libraries to compile TerraME will be created.
 
-### MinGW 
-Download [mingw-get-setup.exe](http://www.mingw.org/wiki/getting_started). Install MinGW, open **MinGW installation Manager** and install `msys-base` and `msys-unzip`.
+### MSYS2 
+Download [msys2-x86_64-XXX.exe](http://repo.msys2.org/distrib/x86_64/msys2-x86_64-20180531.exe). Install MSYS2, open **msys.exe terminal** update `msys` and install `zip` and `unzip` commands:
+```
+pacman -Syu (note: run this command 2 times)
+pacman -S zip unzip
+```
 
 ### TerraME 2.X (ref. 2.0)
 Copy the scripts `terrame-conf.cmake` and `terrame-conf.bat` located in `.../terrame/git/terrame/build/scripts` to `.../terrame/build-cmake`
@@ -450,7 +454,7 @@ set _TERRALIB_3RDPARTY_DIR=...\terralib\3rdparty\libs
 set _TERRAME_DEPENDS_DIR=...\terrame\3rdparty\install
 set _TERRALIB_MODULES_DIR=...\terralib\build-cmake\install
 set _QT5_DIR=path\to\qt5\version\msvc2017_64
-set _MSYS_DIR=MinGW\msys\1.0\bin
+set _MSYS_DIR=C:\msys64\usr\bin
 ```
 
 Go to `.../terrame/build-cmake` and run `terrame-conf.bat`.
