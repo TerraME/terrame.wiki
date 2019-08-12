@@ -13,6 +13,8 @@ _Pedro R. Andrade_
   * **<a href="#PWP">Contains</a>**
   * **<a href="#Border">Border</a>**
 * **<a href="#Network">Network</a>**
+  * **<a href="#Fix">Fixing Networks</a>**
+  * **<a href="#GPMN">GPM from Networks</a>**
 * **<a href="#save">Neighborhood Files</a>**
   * **<a href="#gal">gal</a>**
   * **<a href="#gwt">gwt</a>**
@@ -476,7 +478,6 @@ In human-environment models, usually Euclidean spaces are not enough to describe
 that take place in the geographic space. 
 Networks can then be used to better compute such relations.
 
-
 1. The original data has to be very well represented, with the starting and ending
 points of two lines being connected to one another only when they share the same position in space.
 2. A given path from an origin to a destination enters in the `Network` only once. Because of this,
@@ -508,6 +509,44 @@ network = Network{
     outside = function(distance) return distance * 4 end
 }
 ```
+
+<a name='Fix'></a>
+## Fixing Networks
+
+The algorithm to create a `Network` verifies if the data is valid. Whenever there is some problem, TerraME stops and
+prompts the lines with problem. It is possible to fix the `Network` using software like QGIS. Some functionalities of
+this QGIS are interesting to solve geometric problems. First, it is possble to visualize the features with problems.
+Click in the icon Select features using an expression (Ctrl + F3), as shown below.
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/select-by-expression.png">
+</p>
+
+Then write the number of the feature using the expression `$id = <number>`. The figure below selects the
+feature with id 1. It is then possible to Zoom to the selected feature to investigate the problem.
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/choose-id.png">
+</p>
+
+It is possible to simply remove the lines with problems, as long
+as they do not affect the connectivity of the `Network`. To do so, use the following icons:
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/other-interesting-icons.png">
+</p>
+
+If the lines must be edited, sometimes it is interesting to visualize all the points of the lines, which can be computed
+using Extract vertices, shown below.
+
+<p align="center">
+<img src="https://github.com/TerraME/docs-terrame/raw/master/GPM/extract-vertices.png">
+</p>
+
+After editing the data, just save it and run the script again in TerraME to check if everything is now working properly.
+
+<a name='GPMN'></a>
+## GPM from Network
 
 A `GPM` can then be created using the `Network` as `destination`.
 
