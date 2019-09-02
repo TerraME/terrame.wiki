@@ -1,8 +1,6 @@
 # Neighborhoods from Geospatial Data
 _Pedro R. Andrade_, _Rodrigo Avancini_
 
-**This tutorial is under development. It uses code that will work properly only in the next release of TerraME.**
-
 ## Summary
 
 * **<a href="#Intro">Introduction</a>**
