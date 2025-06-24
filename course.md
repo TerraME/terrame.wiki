@@ -11,7 +11,7 @@ The course covers three main areas of expertise: (a) System Dynamics; (b) Enviro
 
 Considering the broad nature of the field, the course does not require a background on Natural Sciences. It tries to present the basics of modelling through examples taken from the literature. 
 
-=== Motivation ===
+## Motivation
 
 //"The biggest problem with models is the fact that they are made by
 humans who tend to shape or use their models in ways that mirror their
