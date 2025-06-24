@@ -24,7 +24,7 @@ Conclusion: to understand what models are, a scientist needs to be able to devel
 
 ## References
   * [Thinking in Systems](http://www.chelseagreen.com/thinking-in-systems). Donella Meadows, Chelsea Green Publishing, 2008.
-  * [Modeling the Environment (2nd edition)](http://public.wsu.edu/~forda/AA2nd.html). Andrew Ford, Island Press, 2010.
+  * Modeling the Environment (2nd edition). Andrew Ford, Island Press, 2010.
 
 ## Software
 
