@@ -23,8 +23,8 @@ _“A model is clear, decisive, and positive, but it is believed by no one but t
 Conclusion: to understand what models are, a scientist needs to be able to develop models himself. He needs to master computer programs that allow him to grasp the basics of modelling activity.  He needs to be understand the different techniques used in modelling and their limitations.
 
 ## References
-  * [[http://www.chelseagreen.com/thinking-in-systems|Thinking in Systems]]. Donella Meadows, Chelsea Green Publishing, 2008.
-  * {{http://public.wsu.edu/~forda/AA2nd.html|Modeling the Environment (2nd edition)}}. Andrew Ford, Island Press, 2010.
+  * [Thinking in Systems](http://www.chelseagreen.com/thinking-in-systems). Donella Meadows, Chelsea Green Publishing, 2008.
+  * [Modeling the Environment (2nd edition)](http://public.wsu.edu/~forda/AA2nd.html). Andrew Ford, Island Press, 2010.
 
 ## Software
 
