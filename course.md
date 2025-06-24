@@ -1,5 +1,4 @@
-# CST-323: Introduction to Earth System Modelling
-# CAP-465: Modelling and Simulation of Earth Systems 
+# CST-323: Introduction to Earth System Modelling/CAP-465: Modelling and Simulation of Earth Systems 
 
 **Professors:** Pedro R. Andrade, Gilberto Câmara
 
