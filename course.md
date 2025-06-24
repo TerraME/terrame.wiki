@@ -34,8 +34,8 @@ Conclusion: to understand what models are, a scientist needs to be able to devel
 
 ## Classes
 
-1. Computational Abstractions
-2. Lua for TerraME: A Short Introduction
+1. [Introduction to Computing](https://www.dropbox.com/scl/fi/pulbweilz27rqotxrq2zm/1-introducao-computacao.pptx?rlkey=d2huunfew1lm8lixktdp72h8h&dl=0)
+2. [Lua for TerraME: A Short Introduction](https://www.dropbox.com/scl/fi/l4kxo8vb1r3dkmq1lsshx/2-lua-for-terrame.ppt?rlkey=rx53cpzj21kfgzwdhpd78o5en&dl=0)
 
 
 ## Final Project
