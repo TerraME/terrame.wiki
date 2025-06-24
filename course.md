@@ -34,6 +34,8 @@ Conclusion: to understand what models are, a scientist needs to be able to devel
 
 ## Classes
 
+1. Computational Abstractions
+2. Lua for TerraME: A Short Introduction
 
 
 ## Final Project
