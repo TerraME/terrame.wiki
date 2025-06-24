@@ -10,3 +10,30 @@ Earth System Science is an interdisciplinary area that deals with the different 
 The course covers three main areas of expertise: (a) System Dynamics; (b) Environmental spatially-explicit models; (c) Social simulation. In the first part, we cover the basis of systems dynamics, following the Donella Meadows book, which is a good introduction to the field. In the second, we draw on some examples from the book of Andrew Ford ("Modelling the Environment"). In the third part, we focus on agent-based modelling, taking some examples from the literature (such as the Sugarscape model). 
 
 Considering the broad nature of the field, the course does not require a background on Natural Sciences. It tries to present the basics of modelling through examples taken from the literature. 
+
+=== Motivation ===
+
+//"The biggest problem with models is the fact that they are made by
+humans who tend to shape or use their models in ways that mirror their
+own notion of what a desirable outcome would be."// (John Firor, formed director of NCAR, cited in Myanna Lahsen's paper "Seductive Simulations".  
+
+//There are certain similarities between a work of fiction and a model: Just as we may wonder how much the characters in a novel are drawn
+from real life and how much is artiﬁce, we might ask the same of a model; How much is based on observation and measurement of accessible
+phenomena, how much is based on informed judgment, and how much is convenience? // (Naomi Oreskes, professor of History of Science, also cited by Myanna Lahsen).
+
+//“A model is clear, decisive, and positive, but it is believed by no one but the man who created it. Observations, on the other hand, are messy, inexact things, which are believed by everyone except the man who did that work”.// Harlow Shapley, American astronomer
+
+Conclusion: to understand what models are, a scientist needs to be able to develop models himself. He needs to master computer programs that allow him to grasp the basics of modelling activity.  He needs to be understand the different techniques used in modelling and their limitations.
+
+## References
+  * [[http://www.chelseagreen.com/thinking-in-systems|Thinking in Systems]]. Donella Meadows, Chelsea Green Publishing, 2008.
+  * {{http://public.wsu.edu/~forda/AA2nd.html|Modeling the Environment (2nd edition)}}. Andrew Ford, Island Press, 2010.
+
+## Software
+
+  * [[http://www.terrame.org|TerraME]]
+  * [[https://studio.zerobrane.com|ZeroBrane]]
+  * [[https://github.com/TerraME/terrame/wiki/ZB|Configuring ZeroBrane to run TerraME]]
+
+## Classes
+
