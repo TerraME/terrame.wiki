@@ -1,9 +1,9 @@
-===== CST-323: Introduction to Earth System Modelling/CAP-465: Modelling and Simulation of Earth Systems (INPE Course 2024) =====
+# CST-323: Introduction to Earth System Modelling/CAP-465: Modelling and Simulation of Earth Systems 
 
   * Professors: Pedro R. Andrade, Gilberto Câmara
   * Lectures: Wednesdays and Thursdays, 14h00-17h00
 
-=== Outline ===
+##  Outline
 
 Earth System Science is an interdisciplinary area that deals with the different aspects of interaction between society and nature. At the broadest level, Earth System Science models deal with natural systems (Climate, Ecosystems, Biogeochemical cycles, Hydrology) and its interaction with society  (Economics, Sociology, Energy, Agriculture, Urbanisation, Demographics). Since Earth System Science covers a broad area of expertise, this course covers the basic fundamentals of nature-society interactions, by describing some of the foundational models in the area. 
 
