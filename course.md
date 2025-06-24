@@ -28,9 +28,9 @@ Conclusion: to understand what models are, a scientist needs to be able to devel
 
 ## Software
 
-  * [[http://www.terrame.org|TerraME]]
-  * [[https://studio.zerobrane.com|ZeroBrane]]
-  * [[https://github.com/TerraME/terrame/wiki/ZB|Configuring ZeroBrane to run TerraME]]
+  * [TerraME](http://www.terrame.org)
+  * [ZeroBrane](https://studio.zerobrane.com)
+  * [Configuring ZeroBrane to run TerraME](https://github.com/TerraME/terrame/wiki/ZB)
 
 ## Classes
 
