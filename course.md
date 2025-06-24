@@ -1,7 +1,7 @@
 # CST-323: Introduction to Earth System Modelling/CAP-465: Modelling and Simulation of Earth Systems 
 
-  * Professors: Pedro R. Andrade, Gilberto Câmara
-  * Lectures: Wednesdays and Thursdays, 14h00-17h00
+**Professors:** Pedro R. Andrade, Gilberto Câmara
+**Lectures:** Mondays and Wednesdays, 13h30-16h30
 
 ##  Outline
 
@@ -32,4 +32,10 @@ Conclusion: to understand what models are, a scientist needs to be able to devel
   * [[https://github.com/TerraME/terrame/wiki/ZB|Configuring ZeroBrane to run TerraME]]
 
 ## Classes
+
+## Final Project
+
+**Deadline: TBD**
+
+The final project consists of an implementation and discussion of a model described in a scientific paper that uses one of the paradigms presented during the course.
 
