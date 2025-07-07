@@ -37,6 +37,7 @@ Conclusion: to understand what models are, a scientist needs to be able to devel
 1. [Introduction to Computing](https://www.dropbox.com/scl/fi/pulbweilz27rqotxrq2zm/1-introducao-computacao.pptx?rlkey=d2huunfew1lm8lixktdp72h8h&dl=0)
 2. [Lua for TerraME: A Short Introduction](https://www.dropbox.com/scl/fi/l4kxo8vb1r3dkmq1lsshx/2-lua-for-terrame.ppt?rlkey=rx53cpzj21kfgzwdhpd78o5en&dl=0)
 3. [System Dynamics](https://www.dropbox.com/scl/fi/paaefw1d3s4p5qdkj438d/3-system-dynamics.ppt?rlkey=qb75639lutze848gjxe25v3v3&dl=0)
+4. [Feedbacks](https://www.dropbox.com/scl/fi/pyjfrhkwuy52qos9vu5aq/4-feedbacks.ppt?rlkey=8gr29r5maboji225wdjaxl3jz&dl=0)
 
 
 ## Final Project
