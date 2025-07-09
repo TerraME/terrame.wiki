@@ -38,7 +38,7 @@ Conclusion: to understand what models are, a scientist needs to be able to devel
 2. [Lua for TerraME: A Short Introduction](https://www.dropbox.com/scl/fi/l4kxo8vb1r3dkmq1lsshx/2-lua-for-terrame.ppt?rlkey=rx53cpzj21kfgzwdhpd78o5en&dl=0)
 3. [System Dynamics](https://www.dropbox.com/scl/fi/paaefw1d3s4p5qdkj438d/3-system-dynamics.ppt?rlkey=qb75639lutze848gjxe25v3v3&dl=0)
 4. [Feedbacks](https://www.dropbox.com/scl/fi/pyjfrhkwuy52qos9vu5aq/4-feedbacks.ppt?rlkey=8gr29r5maboji225wdjaxl3jz&dl=0)
-
+5. [Epidemics](https://www.dropbox.com/scl/fi/0kun53o9d1tfpedqr9kyz/5-epidemics.ppt?rlkey=7r3dtdhg9ywbd0jj533lu00wg&dl=0)
 
 ## Final Project
 
