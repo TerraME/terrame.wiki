@@ -43,7 +43,7 @@ Conclusion: to understand what models are, a scientist needs to be able to devel
 
 ## Assignments
 
-1.  Water in the Dam (deadline 29 July, 23h59 BRT)
+1.  [Water in the Dam](https://www.dropbox.com/scl/fi/dup3fz02v6tw87oo5t66i/Exercise1.pdf?rlkey=arajrlxq0cnpr57zz90wo8hld&dl=0) (deadline 29 July, 23h59 BRT)
 
 ## Final Project
 
