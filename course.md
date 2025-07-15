@@ -39,6 +39,11 @@ Conclusion: to understand what models are, a scientist needs to be able to devel
 3. [System Dynamics](https://www.dropbox.com/scl/fi/paaefw1d3s4p5qdkj438d/3-system-dynamics.ppt?rlkey=qb75639lutze848gjxe25v3v3&dl=0)
 4. [Feedbacks](https://www.dropbox.com/scl/fi/pyjfrhkwuy52qos9vu5aq/4-feedbacks.ppt?rlkey=8gr29r5maboji225wdjaxl3jz&dl=0)
 5. [Epidemics](https://www.dropbox.com/scl/fi/0kun53o9d1tfpedqr9kyz/5-epidemics.ppt?rlkey=7r3dtdhg9ywbd0jj533lu00wg&dl=0)
+6. [Chaos](https://www.dropbox.com/scl/fi/u7tzxgauoxdwka3ia89az/6-chaos.ppt?rlkey=6c8lgm11r1ospcegay033dr5p&dl=0)
+
+## Assignments
+
+1.  Water in the Dam (deadline 29 July, 23h59 BRT)
 
 ## Final Project
 
