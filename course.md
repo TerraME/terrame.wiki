@@ -40,6 +40,7 @@ Conclusion: to understand what models are, a scientist needs to be able to devel
 4. [Feedbacks](https://www.dropbox.com/scl/fi/pyjfrhkwuy52qos9vu5aq/4-feedbacks.ppt?rlkey=8gr29r5maboji225wdjaxl3jz&dl=0)
 5. [Epidemics](https://www.dropbox.com/scl/fi/0kun53o9d1tfpedqr9kyz/5-epidemics.ppt?rlkey=7r3dtdhg9ywbd0jj533lu00wg&dl=0)
 6. [Chaos](https://www.dropbox.com/scl/fi/u7tzxgauoxdwka3ia89az/6-chaos.ppt?rlkey=6c8lgm11r1ospcegay033dr5p&dl=0)
+7. [Predator-Prey](https://www.dropbox.com/scl/fi/vtq3paj4rvglj125plew1/7-predator-prey.ppt?rlkey=73kj0q07asuo0g9o1bqgpzc24&dl=0)
 
 ## Assignments
 
