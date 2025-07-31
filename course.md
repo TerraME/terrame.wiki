@@ -43,10 +43,12 @@ Conclusion: to understand what models are, a scientist needs to be able to devel
 7. [Predator-Prey](https://www.dropbox.com/scl/fi/vtq3paj4rvglj125plew1/7-predator-prey.ppt?rlkey=73kj0q07asuo0g9o1bqgpzc24&dl=0)
 8. [Daisyworld](https://www.dropbox.com/scl/fi/gpkhmjhclomve8qgr6b67/8-daisyworld.ppt?rlkey=sd4o4au7o3or166213319uj0z&dl=0)
 9. [Cellular Automaton](https://www.dropbox.com/scl/fi/au4ucnpjwsi5ic3y77fn0/9-cellular-automaton.ppt?rlkey=y7wjyjbmdcyln7lrtrqkthryk&dl=0)
+10. [Fire in the forest](https://www.dropbox.com/scl/fi/2hohx5qutfi9qpjfufqg8/10-fire-in-the-forest.ppt?rlkey=3m9x7zs6o9c9ngor1sj0ixl6c&dl=0)
 
 ## Assignments
 
 1.  [Water in the Dam](https://www.dropbox.com/scl/fi/dup3fz02v6tw87oo5t66i/Exercise1.pdf?rlkey=arajrlxq0cnpr57zz90wo8hld&dl=0) (deadline 29 July, 23h59 BRT)
+2. Fire in the forest (deadline 13 August, 23h59 BRT)
 
 ## Final Project
 
