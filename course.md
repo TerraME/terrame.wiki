@@ -47,8 +47,8 @@ Conclusion: to understand what models are, a scientist needs to be able to devel
 
 ## Assignments
 
-1.  [Water in the Dam](https://www.dropbox.com/scl/fi/dup3fz02v6tw87oo5t66i/Exercise1.pdf?rlkey=arajrlxq0cnpr57zz90wo8hld&dl=0) (deadline 29 July, 23h59 BRT)
-2. Fire in the forest (deadline 13 August, 23h59 BRT)
+1.  [Water in the dam](https://www.dropbox.com/scl/fi/dup3fz02v6tw87oo5t66i/Exercise1.pdf?rlkey=arajrlxq0cnpr57zz90wo8hld&dl=0) (deadline 29 July, 23h59 BRT)
+2. [Fire in the forest](https://www.dropbox.com/scl/fi/jry2b1jadaj2gvlytqdcp/Exercise2.pdf?rlkey=o5pbqj3c0wt8hmf9i7q6ke5ka&dl=0) (deadline 13 August, 23h59 BRT)
 
 ## Final Project
 
