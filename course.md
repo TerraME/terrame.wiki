@@ -58,7 +58,7 @@ Conclusion: to understand what models are, a scientist needs to be able to devel
 The final project consists of an implementation and discussion of a model described in a scientific paper that uses one of the paradigms presented during the course. There are some suggestions below. In case of replicating a paper, it is possible to submit the results to [ReScience C](http://rescience.github.io/).
 
 ### System Dynamics
-- Any model from Andrew Ford's [Modeling the Environment](http://modeling-the-environment.com/)
+- Any model from Andrew Ford's Modeling the Environment
 - [Simple climate models](http://www.easterbrook.ca/steve/2013/01/simple-climate-models-to-play-with-in-the-classroom/) (some are not available anymore, check with the teacher)
 - [Scherer A. & McLean A., (2002) Mathematical models of vaccination, British Medical Bulletin 2002;62 187-199.](http://citeseerx.ist.psu.edu/viewdoc/download;jsessionid=CB3EA777DE19841D563DC6241FA916B6?doi=10.1.1.497.9850&rep=rep1&type=pdf)
 - [Energy scenarios for Brazil](http://calculadora2050brasil.epe.gov.br/calculadora.html) (in portuguese)
