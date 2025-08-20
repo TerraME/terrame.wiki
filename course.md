@@ -45,6 +45,7 @@ Conclusion: to understand what models are, a scientist needs to be able to devel
 9. [Cellular Automaton](https://www.dropbox.com/scl/fi/au4ucnpjwsi5ic3y77fn0/9-cellular-automaton.ppt?rlkey=y7wjyjbmdcyln7lrtrqkthryk&dl=0)
 10. [Fire in the forest](https://www.dropbox.com/scl/fi/2hohx5qutfi9qpjfufqg8/10-fire-in-the-forest.ppt?rlkey=3m9x7zs6o9c9ngor1sj0ixl6c&dl=0)
 11. [Runoff](https://www.dropbox.com/scl/fi/kpnwe2qxg1l3pgn8n0604/11-runoff.ppt?rlkey=3zro30inl7ns0ifq429o7bt90&dl=0)
+12. [Cellular Data](https://www.dropbox.com/scl/fi/ijx7ay0bx6m1vvbkkcpqz/12-cellular-data.ppt?rlkey=i9dxhr2fu2z88fymk5ejdonhu&dl=0)
 
 ## Assignments
 
