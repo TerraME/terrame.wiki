@@ -47,6 +47,7 @@ Conclusion: to understand what models are, a scientist needs to be able to devel
 11. [Runoff](https://www.dropbox.com/scl/fi/kpnwe2qxg1l3pgn8n0604/11-runoff.ppt?rlkey=3zro30inl7ns0ifq429o7bt90&dl=0)
 12. [Cellular Data](https://www.dropbox.com/scl/fi/ijx7ay0bx6m1vvbkkcpqz/12-cellular-data.ppt?rlkey=i9dxhr2fu2z88fymk5ejdonhu&dl=0)
 13. [Deforestation](https://www.dropbox.com/scl/fi/4hpafsiy6cbztuzfqgfxk/13-deforestation.ppt?rlkey=0j5lhn70em9m2cnvptsk7qcdt&dl=0)
+14. [Agent-based modeling](https://www.dropbox.com/scl/fi/tc5jzw2g8c9q60w98s0n5/14-agent-based-modeling.ppt?rlkey=9st4h47rtiecb5xr1potylo3s&dl=0)
 
 ## Assignments
 
@@ -58,6 +59,12 @@ Conclusion: to understand what models are, a scientist needs to be able to devel
 **Deadline: 10 September, 23h59**
 
 The final project consists of an implementation and discussion of a model described in a scientific paper that uses one of the paradigms presented during the course. There are some suggestions below. In case of replicating a paper, it is possible to submit the results to [ReScience C](http://rescience.github.io/).
+
+### Final projects
+
+- Diego and Celso: Colasanti 2007
+- Mariana and Sara: Chapter 21: Climate control on Daisyworld
+
 
 ### System Dynamics
 - Any model from Andrew Ford's Modeling the Environment
