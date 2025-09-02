@@ -65,6 +65,7 @@ The final project consists of an implementation and discussion of a model descri
 - Diego and Celso: Colasanti, R. L., R. Hunt, and L. Watrud. "A simple cellular automaton model for high-level vegetation dynamics." Ecological Modelling 203.3 (2007): 363-374.
 - Mariana and Sara: Andrew Ford's Modeling the Environment, Chapter 21: Climate control on Daisyworld
 - Ana and Bruna: Andrew Ford's Modeling the Environment, Chapter 20: Air Pollution, Cleaner Vehicles, and Feebates
+- Yumi and Hanna: Brandon and Snow Simple Climate Models: Daisyworld and Potential For Classroom Instruction
 
 ### System Dynamics
 - Any model from Andrew Ford's Modeling the Environment
