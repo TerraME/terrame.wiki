@@ -48,6 +48,8 @@ Conclusion: to understand what models are, a scientist needs to be able to devel
 12. [Cellular Data](https://www.dropbox.com/scl/fi/ijx7ay0bx6m1vvbkkcpqz/12-cellular-data.ppt?rlkey=i9dxhr2fu2z88fymk5ejdonhu&dl=0)
 13. [Deforestation](https://www.dropbox.com/scl/fi/4hpafsiy6cbztuzfqgfxk/13-deforestation.ppt?rlkey=0j5lhn70em9m2cnvptsk7qcdt&dl=0)
 14. [Agent-based modeling](https://www.dropbox.com/scl/fi/tc5jzw2g8c9q60w98s0n5/14-agent-based-modeling.ppt?rlkey=9st4h47rtiecb5xr1potylo3s&dl=0)
+15. [Predator-Prey](https://www.dropbox.com/scl/fi/px8qdlv3jnnzxmvhfg1t5/15-predator-prey.ppt?rlkey=u1peft5k6qt6kjeh5m7d16ugt&dl=0)
+16. Summary
 
 ## Assignments
 
