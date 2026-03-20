@@ -2,6 +2,8 @@ Welcome to TerraME wiki! Here you will find technical documentation about how to
 
 ## Useful links for users
 
+* [[Indroduction to Modelling Course|course]]
+
 * Tutorials
   * [[Configuring ZeroBrane|ZB]]
   * [[An Introduction to TerraME|Introduction]]
