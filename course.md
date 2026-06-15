@@ -1,6 +1,6 @@
 # CST-323: Introduction to Earth System Modelling/CAP-465: Modelling and Simulation of Earth Systems 
 
-**Professors:** Pedro R. Andrade, Gilberto Câmara
+**Professors:** Pedro R. Andrade, Gilberto Câmara, Francisco Gilney Bezerra
 
 **Lectures:** Mondays and Wednesdays, 13h30-16h30
 
@@ -53,12 +53,12 @@ Conclusion: to understand what models are, a scientist needs to be able to devel
 
 ## Assignments
 
-1.  [Water in the dam](https://www.dropbox.com/scl/fi/dup3fz02v6tw87oo5t66i/Exercise1.pdf?rlkey=arajrlxq0cnpr57zz90wo8hld&dl=0) (deadline 29 July, 23h59 BRT)
-2. [Fire in the forest](https://www.dropbox.com/scl/fi/jry2b1jadaj2gvlytqdcp/Exercise2.pdf?rlkey=o5pbqj3c0wt8hmf9i7q6ke5ka&dl=0), [Fire.lua](https://www.dropbox.com/scl/fi/2or3mzl2zutap6rdo8lz7/Fire.lua?rlkey=9kq4b30v9sl070ch6p2z83alc&dl=0), [fire-average.lua](https://www.dropbox.com/scl/fi/tccn8w1qkjt1dgokad923/fire-average.lua?rlkey=z8esbcc3a9ej2f9k3t9tcurka&dl=0) (deadline 13 August, 23h59 BRT)
+1.  [Water in the dam](https://www.dropbox.com/scl/fi/dup3fz02v6tw87oo5t66i/Exercise1.pdf?rlkey=arajrlxq0cnpr57zz90wo8hld&dl=0) (deadline TBD, 23h59 BRT)
+2. [Fire in the forest](https://www.dropbox.com/scl/fi/jry2b1jadaj2gvlytqdcp/Exercise2.pdf?rlkey=o5pbqj3c0wt8hmf9i7q6ke5ka&dl=0), [Fire.lua](https://www.dropbox.com/scl/fi/2or3mzl2zutap6rdo8lz7/Fire.lua?rlkey=9kq4b30v9sl070ch6p2z83alc&dl=0), [fire-average.lua](https://www.dropbox.com/scl/fi/tccn8w1qkjt1dgokad923/fire-average.lua?rlkey=z8esbcc3a9ej2f9k3t9tcurka&dl=0) (deadline TBD, 23h59 BRT)
 
 ## Final Project
 
-**Deadline: 10 September, 23h59**
+**Deadline: TBD, 23h59**
 
 The final project consists of an implementation and discussion of a model described in a scientific paper that uses one of the paradigms presented during the course. There are some suggestions below. In case of replicating a paper, it is possible to submit the results to [ReScience C](http://rescience.github.io/).
 
