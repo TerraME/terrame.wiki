@@ -53,8 +53,8 @@ Conclusion: to understand what models are, a scientist needs to be able to devel
 
 ## Assignments
 
-1.  [Water in the dam](https://www.dropbox.com/scl/fi/dup3fz02v6tw87oo5t66i/Exercise1.pdf?rlkey=arajrlxq0cnpr57zz90wo8hld&dl=0) (deadline TBD, 23h59 BRT)
-2. [Fire in the forest](https://www.dropbox.com/scl/fi/jry2b1jadaj2gvlytqdcp/Exercise2.pdf?rlkey=o5pbqj3c0wt8hmf9i7q6ke5ka&dl=0), [Fire.lua](https://www.dropbox.com/scl/fi/2or3mzl2zutap6rdo8lz7/Fire.lua?rlkey=9kq4b30v9sl070ch6p2z83alc&dl=0), [fire-average.lua](https://www.dropbox.com/scl/fi/tccn8w1qkjt1dgokad923/fire-average.lua?rlkey=z8esbcc3a9ej2f9k3t9tcurka&dl=0) (deadline TBD, 23h59 BRT)
+1.  [Water in the dam](https://www.dropbox.com/scl/fi/dup3fz02v6tw87oo5t66i/Exercise1.pdf?rlkey=arajrlxq0cnpr57zz90wo8hld&dl=0) (deadline 16 Aug, 23h59 BRT)
+2. [Fire in the forest](https://www.dropbox.com/scl/fi/jry2b1jadaj2gvlytqdcp/Exercise2.pdf?rlkey=o5pbqj3c0wt8hmf9i7q6ke5ka&dl=0), [Fire.lua](https://www.dropbox.com/scl/fi/2or3mzl2zutap6rdo8lz7/Fire.lua?rlkey=9kq4b30v9sl070ch6p2z83alc&dl=0), [fire-average.lua](https://www.dropbox.com/scl/fi/tccn8w1qkjt1dgokad923/fire-average.lua?rlkey=z8esbcc3a9ej2f9k3t9tcurka&dl=0) (deadline 02 Sep, 23h59 BRT)
 
 ## Final Project
 
