@@ -64,6 +64,9 @@ The final project consists of an implementation and discussion of a model descri
 
 ### Final projects
 
+- Marina e Monique: Karafyllidis, I. and Thanailakis, A., 1997. A model for predicting forest fire spreading using cellular automata. Ecological Modelling, 99(1), pp.87-97.
+- Karina, Celly e Amanda: BARATI, Ali Akbar; AZADI, Hossein; SCHEFFRAN, Jürgen. A system dynamics model of smart groundwater governance. Agricultural Water Management, v. 221, p. 502–518, 2019.
+
 ### System Dynamics
 - Any model from Andrew Ford's Modeling the Environment
 - [Simple climate models](http://www.easterbrook.ca/steve/2013/01/simple-climate-models-to-play-with-in-the-classroom/) (some are not available anymore, check with the teacher)
