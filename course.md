@@ -66,6 +66,7 @@ The final project consists of an implementation and discussion of a model descri
 
 - Marina e Monique: Karafyllidis, I. and Thanailakis, A., 1997. A model for predicting forest fire spreading using cellular automata. Ecological Modelling, 99(1), pp.87-97.
 - Karina, Celly e Amanda: BARATI, Ali Akbar; AZADI, Hossein; SCHEFFRAN, Jürgen. A system dynamics model of smart groundwater governance. Agricultural Water Management, v. 221, p. 502–518, 2019.
+- Julio: Ermentrout, G.B. and Edelstein-Keshet, L., 1993. Cellular automata approaches to biological modeling. Journal of theoretical Biology, 160(1), pp.97-133.
 
 ### System Dynamics
 - Any model from Andrew Ford's Modeling the Environment
